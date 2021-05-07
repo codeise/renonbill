@@ -22,11 +22,11 @@ services:
     secrets:
       - db-password
     ports:
-      - "5432:54321"
+      - "54321:5432"
     environment:
       - POSTGRES_DATABASE=renonbill
       - POSTGRES_USER=renonbill
-      - POSTGRES_PASSWORD=/run/secrets/db-password
+      - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
 
   backend:
     build: backend
