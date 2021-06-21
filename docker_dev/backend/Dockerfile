@@ -6,4 +6,5 @@ RUN apt-get install -y netcat
 
 COPY ./entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
+WORKDIR /code
 ENTRYPOINT ["/entrypoint.sh"]
