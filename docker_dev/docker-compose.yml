@@ -38,7 +38,8 @@ services:
       - frontend-network
     volumes:
       - ../backend/:/code
-
+    ports:
+      - "8000:8000"
   frontend:
     build: frontend
     tty: true
