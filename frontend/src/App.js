@@ -9,15 +9,18 @@ import {
 } from "react-router-dom";
 import LoginForm from "./LoginForm";
 import ReactTest from "./ReactTest";
+import Projects from "./Projects";
 
 function App() {
   return (
       <Router>
-
         <Switch>
-          <Route path="/login">
+            <Route path="/login">
             <LoginForm />
-          </Route>
+            </Route>
+            <Route path="/projects">
+                <Projects />
+            </Route>
             <Route path="/">
                 <ReactTest />
             </Route>
