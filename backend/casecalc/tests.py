@@ -17,4 +17,7 @@ class TestCaseCalculations(TestCase):
         """
         area = case_calcs.calc_volume(5)
         self.assertEquals(area, 125, "volume is calculated correctly")
+        area = case_calcs.calc_volume(3)
+        self.assertEquals(area, 27, "volume is calculated correctly")
+        self.assertRaises(Exception, case_calcs.calc_volume, -1)
 
