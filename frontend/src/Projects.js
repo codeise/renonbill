@@ -1,38 +1,46 @@
-import React from "react"
-
-import BootstrapTable from 'react-bootstrap-table-next';
+import React, {useState} from "react"
+import Container from "react-bootstrap/Container";
+import Button from "react-bootstrap/Button";
+import Table from "./Table";
+import AddProjectModal from "./AddProjectModal";
 
 const columns = [{
     dataField: 'id',
-    text: 'Product ID'
+    text: 'ID'
 }, {
     dataField: 'name',
-    text: 'Product Name'
-}, {
-    dataField: 'price',
-    text: 'Product Price'
+    text: 'Project Name'
 }];
-const selectRow = {
-    mode: 'checkbox',
-    clickToSelect: true,
-    classes: 'selection-row',
-    bgColor: '#E3EBF3'
-};
+
 const products = [
-    { id: 1, name: 'George', price: '2' },
-    { id: 2, name: 'Jeffrey', price: '4' },
-    { id: 3, name: 'Alice', price: '6' },
-    { id: 4, name: 'Alice', price: '20' }
+    {id: 1, name: 'Project1'},
+    {id: 2, name: 'Project2'},
+    {id: 3, name: 'Project3'},
+    {id: 4, name: 'Project4'},
+    {id: 5, name: 'Project5'},
 ]
 
 function Projects() {
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
     return (
-        <BootstrapTable
-            keyField='id'
-            data={products}
-            columns={columns}
-            selectRow={selectRow}
-        />
+        <Container>
+            <div className="row">
+                <div className="col-md-2">
+                    <h3 className="mt-4">
+                        Projects
+                    </h3>
+                </div>
+                <div className="col-md-10">
+                    <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
+                </div>
+                {show ? <AddProjectModal handleClose={handleClose}/> : null}
+            </div>
+            <Table products={products} columns={columns}/>
+        </Container>
     )
 }
 
