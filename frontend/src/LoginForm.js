@@ -10,7 +10,7 @@ import {
 
 function LoginForm() {
     return (
-        <div className="centered-background">
+        <div className="gray-background">
             <Container className="d-flex vh-100">
                 <Row className="m-auto">
                     <Card style={{width: '25rem'}}>

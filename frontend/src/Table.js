@@ -1,8 +1,7 @@
 import React from "react"
-import BootstrapTable from 'react-bootstrap-table-next';
-import DataTable from 'react-data-table-component';
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import DataTable from 'react-data-table-component';
 
 function Table(props) {
     const actions = (

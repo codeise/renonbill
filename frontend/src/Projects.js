@@ -3,15 +3,29 @@ import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
-import * as Icon from 'react-bootstrap-icons';
+import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
 
-const columns = [{
-    name:'ID',
-    selector: 'id'
-}, {
-    name:'Project Name',
-    selector: 'name'
-}];
+const columns = [
+    {
+        name: 'ID',
+        selector: 'id'
+    },
+    {
+        name: 'Project Name',
+        selector: 'name'
+    },
+    {
+        cell: row => <Button variant="success" size="sm"><FolderSymlink/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    },
+    {
+        cell: row => <Button variant="danger" size="sm"><BoxArrowUp/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    }];
 
 const items = [
     {id: 1, name: 'Project1'},
@@ -24,17 +38,17 @@ const items = [
 function Projects() {
     const [show, setShow] = useState(false);
 
-    const handleClose = () => setShow(false);
-    const handleShow = () => setShow(true);
+    const handleClose = () => {setShow(false)};
+    const handleShow = () => {setShow(true)};
 
     return (
-        <Container>
-            <div className="row">
+            <Container>
+                <div className="row">
 
-                {show ? <AddProjectModal handleClose={handleClose}/> : null}
-            </div>
-            <Table items={items} columns={columns} handleShow={handleShow}/>
-        </Container>
+                    {show ? <AddProjectModal handleClose={handleClose}/> : null}
+                </div>
+                <Table items={items} columns={columns} handleShow={handleShow}/>
+            </Container>
     )
 }
 
