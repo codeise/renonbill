@@ -3,16 +3,31 @@ import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
+import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
 
-const columns = [{
-    dataField: 'id',
-    text: 'ID'
-}, {
-    dataField: 'name',
-    text: 'Project Name'
-}];
+const columns = [
+    {
+        name: 'ID',
+        selector: 'id'
+    },
+    {
+        name: 'Project Name',
+        selector: 'name'
+    },
+    {
+        cell: row => <Button variant="success" size="sm"><FolderSymlink/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    },
+    {
+        cell: row => <Button variant="danger" size="sm"><BoxArrowUp/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    }];
 
-const products = [
+const items = [
     {id: 1, name: 'Project1'},
     {id: 2, name: 'Project2'},
     {id: 3, name: 'Project3'},
@@ -23,24 +38,18 @@ const products = [
 function Projects() {
     const [show, setShow] = useState(false);
 
-    const handleClose = () => setShow(false);
-    const handleShow = () => setShow(true);
+    const handleClose = () => {setShow(false)};
+    const handleShow = () => {setShow(true)};
 
     return (
-        <Container>
-            <div className="row">
-                <div className="col-md-2">
-                    <h3 className="mt-4">
-                        Projects
-                    </h3>
+        <div className="gray-background vh-100">
+            <Container>
+                <div className="row">
+                    {show ? <AddProjectModal handleClose={handleClose}/> : null}
                 </div>
-                <div className="col-md-10">
-                    <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
-                </div>
-                {show ? <AddProjectModal handleClose={handleClose}/> : null}
-            </div>
-            <Table products={products} columns={columns}/>
-        </Container>
+                <Table items={items} columns={columns} handleShow={handleShow}/>
+            </Container>
+        </div>
     )
 }
 
