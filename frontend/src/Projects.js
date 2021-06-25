@@ -3,16 +3,17 @@ import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
+import * as Icon from 'react-bootstrap-icons';
 
 const columns = [{
-    dataField: 'id',
-    text: 'ID'
+    name:'ID',
+    selector: 'id'
 }, {
-    dataField: 'name',
-    text: 'Project Name'
+    name:'Project Name',
+    selector: 'name'
 }];
 
-const products = [
+const items = [
     {id: 1, name: 'Project1'},
     {id: 2, name: 'Project2'},
     {id: 3, name: 'Project3'},
@@ -33,13 +34,14 @@ function Projects() {
                     <h3 className="mt-4">
                         Projects
                     </h3>
+
                 </div>
                 <div className="col-md-10">
                     <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
                 </div>
                 {show ? <AddProjectModal handleClose={handleClose}/> : null}
             </div>
-            <Table products={products} columns={columns}/>
+            <Table items={items} columns={columns}/>
         </Container>
     )
 }
