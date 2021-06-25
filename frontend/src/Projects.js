@@ -42,13 +42,14 @@ function Projects() {
     const handleShow = () => {setShow(true)};
 
     return (
+        <div className="gray-background vh-100">
             <Container>
                 <div className="row">
-
                     {show ? <AddProjectModal handleClose={handleClose}/> : null}
                 </div>
                 <Table items={items} columns={columns} handleShow={handleShow}/>
             </Container>
+        </div>
     )
 }
 

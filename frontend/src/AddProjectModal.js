@@ -4,7 +4,7 @@ import AddProjectForm from "./AddProjectForm";
 
 function AddProjectModal(props) {
     return (
-        <Modal show={true} onHide={props.handleClose}>
+        <Modal show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton>
                 <Modal.Title>Add new project</Modal.Title>
             </Modal.Header>
