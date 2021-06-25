@@ -4,18 +4,19 @@ import Button from "react-bootstrap/Button";
 import DataTable from 'react-data-table-component';
 
 function Table(props) {
-    const actions = (
-        <Button variant="primary" className="mt-add-button" size="sm" onClick={props.handleShow}>Add Project</Button>
-    );
+
     return (
         <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
             <DataTable
-                title="Projects"
+                title={props.title}
                 data={props.items}
                 columns={props.columns}
                 highlightOnHover
                 theme="solarized"
-                actions={actions}
+                customStyles={props.customStyles}
+                actions={props.actions}
+                selectableRows
+                selectableRowsHighlight
             />
         </Card>
     )

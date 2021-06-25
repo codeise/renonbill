@@ -21,7 +21,7 @@ const columns = [
         width: '56px', // custom width for icon button
     },
     {
-        cell: row => <Button variant="danger" size="sm"><BoxArrowUp/></Button>,
+        cell: row => <Button variant="warning" size="sm"><BoxArrowUp/></Button>,
         allowOverflow: true,
         button: true,
         width: '56px', // custom width for icon button
@@ -35,11 +35,15 @@ const items = [
     {id: 5, name: 'Project5'},
 ]
 
+
 function Projects() {
     const [show, setShow] = useState(false);
 
     const handleClose = () => {setShow(false)};
     const handleShow = () => {setShow(true)};
+    const actions = (
+        <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
+    );
 
     return (
         <div className="gray-background vh-100">
@@ -47,7 +51,7 @@ function Projects() {
                 <div className="row">
                     {show ? <AddProjectModal handleClose={handleClose}/> : null}
                 </div>
-                <Table items={items} columns={columns} handleShow={handleShow}/>
+                <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
             </Container>
         </div>
     )

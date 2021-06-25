@@ -4,50 +4,120 @@ import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
 import Button from "react-bootstrap/Button";
 import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
+import {defaultThemes} from "react-data-table-component";
 
 const columns = [
     {
-        name: 'ID',
-        selector: 'id'
+        name: 'n',
+        selector: 'n'
     },
     {
-        name: 'Case Name',
-        selector: 'name'
+        name: 'n dw',
+        selector: 'ndw'
     },
     {
-        cell: row => <Button variant="success" size="sm"><FolderSymlink/></Button>,
+        name: 'n flo',
+        selector: 'nflo'
+    }, {
+
+        name: 'Country',
+        selector: 'country'
+    },
+    {
+        name: 'City',
+        selector: 'city'
+    },
+    {
+        name: 'Bild. Type',
+        selector: 'buildType'
+    },
+    {
+        name: 'Year',
+        selector: 'year'
+    },
+    {
+        name: 'Floor(Plt) Area',
+        selector: 'floorArea'
+    },
+    {
+        name: 'Invest.',
+        selector: 'invest'
+    },
+    {
+        name: 'Net Inv.',
+        selector: 'netInv'
+    },
+    {
+        name: 'NPV',
+        selector: 'npv'
+    },
+    {
+        name: 'NPV/m2',
+        selector: 'npvM2'
+    },
+    {
+        name: 'IRR',
+        selector: 'irr'
+    },
+    {
+        name: 'IRR-DRate',
+        selector: 'irrDRate'
+    },
+    {
+        name: 'DRate',
+        selector: 'dRate'
+    },
+    {
+        name: 'PI',
+        selector: 'pi'
+    },
+    {
+        name: 'DPBack',
+        selector: 'dpBack'
+    },
+    /*{
+        cell: row => <div className="dots"></div>,
         allowOverflow: true,
         button: true,
         width: '56px', // custom width for icon button
-    },
-    {
-        cell: row => <Button variant="danger" size="sm"><BoxArrowUp/></Button>,
-        allowOverflow: true,
-        button: true,
-        width: '56px', // custom width for icon button
-    }];
+    },*/];
 
 const items = [
-    {id: 1, name: 'Project1'},
-    {id: 2, name: 'Project2'},
-    {id: 3, name: 'Project3'},
-    {id: 4, name: 'Project4'},
-    {id: 5, name: 'Project5'},
+    {
+        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Muhchen", buildType: "apartment",
+        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
+        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+    },
+    {
+        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Berlin", buildType: "apartment",
+        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
+        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+    },
+    {
+        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Hamburg", buildType: "apartment",
+        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
+        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+    }
 ]
+const actions = (
+    <div></div>
+);
 
 function Project() {
     const [show, setShow] = useState(false);
 
-    const handleClose = () => {setShow(false)};
-    const handleShow = () => {setShow(true)};
+    const handleShow = () => {
+        setShow(true)
+    };
 
     return (
         <div className="gray-background vh-100">
             <Container>
                 <div className="row">
-                    {show ? <AddProjectModal handleClose={handleClose}/> : null}
+
                 </div>
-                <Table items={items} columns={columns} handleShow={handleShow}/>
+                <Table items={items} columns={columns} actions={actions} title="Project 1" handleShow={handleShow}/>
+
             </Container>
         </div>
     )
