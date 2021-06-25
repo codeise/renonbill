@@ -30,18 +30,10 @@ function Projects() {
     return (
         <Container>
             <div className="row">
-                <div className="col-md-2">
-                    <h3 className="mt-4">
-                        Projects
-                    </h3>
 
-                </div>
-                <div className="col-md-10">
-                    <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
-                </div>
                 {show ? <AddProjectModal handleClose={handleClose}/> : null}
             </div>
-            <Table items={items} columns={columns}/>
+            <Table items={items} columns={columns} handleShow={handleShow}/>
         </Container>
     )
 }
