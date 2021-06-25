@@ -1,0 +1,56 @@
+import React, {useState} from "react"
+import Container from "react-bootstrap/Container";
+import Table from "./Table";
+import AddProjectModal from "./AddProjectModal";
+import Button from "react-bootstrap/Button";
+import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
+
+const columns = [
+    {
+        name: 'ID',
+        selector: 'id'
+    },
+    {
+        name: 'Case Name',
+        selector: 'name'
+    },
+    {
+        cell: row => <Button variant="success" size="sm"><FolderSymlink/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    },
+    {
+        cell: row => <Button variant="danger" size="sm"><BoxArrowUp/></Button>,
+        allowOverflow: true,
+        button: true,
+        width: '56px', // custom width for icon button
+    }];
+
+const items = [
+    {id: 1, name: 'Project1'},
+    {id: 2, name: 'Project2'},
+    {id: 3, name: 'Project3'},
+    {id: 4, name: 'Project4'},
+    {id: 5, name: 'Project5'},
+]
+
+function Project() {
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => {setShow(false)};
+    const handleShow = () => {setShow(true)};
+
+    return (
+        <div className="gray-background vh-100">
+            <Container>
+                <div className="row">
+                    {show ? <AddProjectModal handleClose={handleClose}/> : null}
+                </div>
+                <Table items={items} columns={columns} handleShow={handleShow}/>
+            </Container>
+        </div>
+    )
+}
+
+export default Project
