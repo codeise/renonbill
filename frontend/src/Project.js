@@ -1,10 +1,8 @@
 import React, {useState} from "react"
 import Container from "react-bootstrap/Container";
 import Table from "./Table";
-import AddProjectModal from "./AddProjectModal";
-import Button from "react-bootstrap/Button";
-import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
-import {defaultThemes} from "react-data-table-component";
+import LoginForm from "./LoginForm";
+import EditCase from "./EditCase";
 
 const columns = [
     {
@@ -80,6 +78,7 @@ const columns = [
         allowOverflow: true,
         button: true,
         width: '56px', // custom width for icon button
+        width: '56px', // custom width for icon button
     },*/];
 
 const items = [
@@ -99,9 +98,6 @@ const items = [
         npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
     }
 ]
-const actions = (
-    <div></div>
-);
 
 function Project() {
     const [show, setShow] = useState(false);
@@ -116,8 +112,8 @@ function Project() {
                 <div className="row">
 
                 </div>
-                <Table items={items} columns={columns} actions={actions} title="Project 1" handleShow={handleShow}/>
-
+                <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
+               <EditCase/>
             </Container>
         </div>
     )
