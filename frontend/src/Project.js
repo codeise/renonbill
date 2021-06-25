@@ -107,11 +107,8 @@ function Project() {
     };
 
     return (
-        <div className="gray-background vh-100">
+        <div >
             <Container>
-                <div className="row">
-
-                </div>
                 <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
                <EditCase/>
             </Container>
