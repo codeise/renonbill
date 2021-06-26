@@ -8,7 +8,7 @@ import {
     Link,
 } from "react-router-dom";
 
-function LoginForm() {
+function LoginForm(props) {
     return (
         <div className="gray-background">
             <Container className="d-flex vh-100">
@@ -30,10 +30,11 @@ function LoginForm() {
                                         <Form.Label>Password</Form.Label>
                                         <Form.Control type="password" placeholder="Password"/>
                                     </Form.Group>
-                                    <Link to="/projects">
-                                        <Button variant="primary" type="submit">
+                                        <Button variant="primary" onClick={() => props.dispatch({type: 'increment'})}>
                                             Submit
                                         </Button>
+                                    <Link to="/projects">
+
                                     </Link>
                                 </Form>
                             </Card.Text>
