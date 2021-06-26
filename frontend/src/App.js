@@ -10,6 +10,7 @@ import ReactTest from "./ReactTest";
 import Projects from "./Projects";
 import {useReducer} from "react";
 import {reducer, init} from "./reducer"
+import Project from "./Project";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 2, init);
@@ -23,8 +24,11 @@ function App() {
                 <Route path="/login">
                     <LoginForm dispatch={dispatch}/>
                 </Route>
-                <Route path="/projects">
+                <Route exact path="/projects">
                     <Projects/>
+                </Route>
+                <Route exact path="/project">
+                    <Project/>
                 </Route>
                 <Route path="/">
                     <ReactTest/>
