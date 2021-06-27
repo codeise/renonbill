@@ -2,6 +2,9 @@ import React, {useState} from "react"
 import Container from "react-bootstrap/Container";
 import Table from "./Table";
 import EditCase from "./EditCase";
+import EquipmentSetup from "./EquipmentSetup";
+import Row from "react-bootstrap/Row";
+import {Col} from "react-bootstrap";
 
 const columns = [
     {
@@ -106,10 +109,17 @@ function Project() {
     };
 
     return (
-        <div >
+        <div>
             <Container>
                 <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
-               <EditCase/>
+                <Row className="mt-3">
+                    <Col>
+                        <EditCase/>
+                    </Col>
+                    <Col>
+                        <EquipmentSetup/>
+                    </Col>
+                </Row>
             </Container>
         </div>
     )
