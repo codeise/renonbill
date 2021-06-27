@@ -1,7 +1,7 @@
 import axios from "axios";
 import {useEffect, useState} from "react";
 
-const useFetchUsers = (url) => {
+const useFetch = (url) => {
     const [data, setData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isError, setIsError] = useState(false);
@@ -48,4 +48,4 @@ const useFetchUsers = (url) => {
     return [data, isLoading, isError];
 }
 
-export {useFetchUsers}
+export {useFetch}
