@@ -1,7 +1,6 @@
 import React, {useState} from "react"
 import Container from "react-bootstrap/Container";
 import Table from "./Table";
-import LoginForm from "./LoginForm";
 import EditCase from "./EditCase";
 
 const columns = [

@@ -2,19 +2,16 @@ import React from "react"
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
-import {Col, ToggleButton, ToggleButtonGroup} from "react-bootstrap";
+import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
+import ToggleButtonGroup from "./ToggleButtonGroup";
 
 function EditCase() {
     return (
         <div className="mt-3">
             <Card style={{width: '30rem'}}>
                 <Card.Header>
-                    <ToggleButtonGroup variant="warning" type="checkbox">
-                        <ToggleButton value={1}>Option 1</ToggleButton>
-                        <ToggleButton value={2}>Option 2</ToggleButton>
-                        <ToggleButton value={3}>Option 3</ToggleButton>
-                    </ToggleButtonGroup>
+                    <ToggleButtonGroup/>
                 </Card.Header>
                 <Card.Body>
                     <Form>
