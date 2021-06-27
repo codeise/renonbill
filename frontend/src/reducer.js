@@ -14,7 +14,7 @@ function reducer(state, action) {
         case 'users':
             return {...state, users: action.users, usersLoading: false};
         case 'usersLoadingError':
-            return {...state, usersLoadingError: action.error};
+            return {...state, usersLoadingError: action.error.message};
         default:
             throw new Error();
     }
