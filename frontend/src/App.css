@@ -50,7 +50,15 @@
   content: '\2807';
   font-size: 20px;
 }
-/*
-.radio > label{
-  margin-left: -110px;
-}*/
+body{
+  background-color: #efefef;
+}
+.center {
+  text-align: center;
+}
+.rotate-vertically{
+  -webkit-transform: rotate(90deg);
+}
+.vertical-button{
+  margin-top: 20px;
+}

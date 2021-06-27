@@ -1,9 +1,10 @@
 import React from "react"
 import Card from "react-bootstrap/Card";
-import ToggleButtonGroup from "./ToggleButtonGroup";
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import Button from "react-bootstrap/Button";
+import { MDBBtn } from "mdbreact";
 
 function EquipmentSetup() {
     return (
@@ -14,8 +15,14 @@ function EquipmentSetup() {
             <Card.Body>
                 <Form>
                     <fieldset>
-                        <Form.Group as={Row}>
+                        <Row className="ml-2 mb-3">
+                            <Col sm={2}><Row></Row></Col>
+                            <Col sm={3} className="pl-5 center">Current</Col>
+                            <Col sm={3} className="center">Planned</Col>
+                            <Col sm={4} className="center">Extended Setup</Col>
 
+                        </Row>
+                        <Form.Group as={Row} className="ml-2">
                             <Col sm={2}>
                                 <Row> burner</Row>
                                 <Row>
@@ -23,29 +30,42 @@ function EquipmentSetup() {
                                 </Row>
                                 <Row> heat pump (splitter)</Row>
                             </Col>
-                            <Col sm={10}>
-                                {/* <div>burner</div>*/}
+                            <Col sm={3} className="pl-5 center">
                                 <Form.Check
                                     type="radio"
-                                    name="formHorizontalRadios"
-                                    id="formHorizontalRadios1"
+                                    name="currentHeatingRadios"
+                                    id="currentHeatingRadios1"
                                 />
-
-
-                                {/* <div>pellet stove</div>*/}
                                 <Form.Check
                                     type="radio"
-                                    name="formHorizontalRadios"
-                                    id="formHorizontalRadios2"
+                                    name="currentHeatingRadios"
+                                    id="currentHeatingRadios2"
                                 />
-
-                                {/*  <div>heat pump</div>*/}
-                                {/*<div style={{position:"absolute",marginTop:"15px"}}>(splitter)</div>*/}
                                 <Form.Check
                                     type="radio"
-                                    name="formHorizontalRadios"
-                                    id="formHorizontalRadios3"
+                                    name="currentHeatingRadios"
+                                    id="currentHeatingRadios3"
                                 />
+                            </Col>
+                            <Col sm={3} className="center">
+                                <Form.Check
+                                    type="radio"
+                                    name="plannedHeatingRadios"
+                                    id="plannedHeatingRadios1"
+                                />
+                                <Form.Check
+                                    type="radio"
+                                    name="plannedHeatingRadios"
+                                    id="plannedHeatingRadios2"
+                                />
+                                <Form.Check
+                                    type="radio"
+                                    name="plannedHeatingRadios"
+                                    id="plannedHeatingRadios3"
+                                />
+                            </Col>
+                            <Col sm={4}>
+                                <Button variant="warning" className="rotate-vertically vertical-button ml-4">Button</Button>
                             </Col>
                         </Form.Group>
                     </fieldset>
