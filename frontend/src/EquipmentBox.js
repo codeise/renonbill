@@ -10,20 +10,19 @@ function EquipmentBox(props) {
             <fieldset>
                 <Row className="ml-2 mb-3">
                     <Col sm={2}><Row></Row></Col>
-                    <Col sm={3} className="pl-5 center">Current</Col>
+                    <Col sm={3} className="center">Current</Col>
                     <Col sm={3} className="center">Planned</Col>
                     <Col sm={4} className="center">Extended Setup</Col>
 
                 </Row>
                 <Form.Group as={Row} className="ml-2">
-                    <Col sm={2}>
-                        <Row> burner</Row>
-                        <Row>
-                            pellet stove
-                        </Row>
-                        <Row> heat pump (splitter)</Row>
+                    <Col sm={3}>
+                        {props.currentRadios ? props.currentRadios.map((radio, i) =>
+                            <Row key={i}> {radio.label}</Row>
+                        ) : null}
+
                     </Col>
-                    <Col sm={3} className="pl-5 center">
+                    <Col sm={3} >
                         {props.currentRadios ? props.currentRadios.map((radio, i) =>
                             <Form.Check key={i}
                                 type="radio"
@@ -33,7 +32,7 @@ function EquipmentBox(props) {
                         ) : null}
 
                     </Col>
-                    <Col sm={3} className="center">
+                    <Col sm={3}>
                         {props.plannedRadios ? props.plannedRadios.map((radio, i) =>
                             <Form.Check key={i}
                                         type="radio"
@@ -42,7 +41,7 @@ function EquipmentBox(props) {
                             />
                         ) : null}
                     </Col>
-                    <Col sm={4}>
+                    <Col sm={3}>
                         <Button variant="warning" className="rotate-vertically vertical-button ml-4">Button</Button>
                     </Col>
                 </Form.Group>
