@@ -27,7 +27,7 @@ SECRET_KEY = '&%!wueklfds-rz$i0#(jfwsds!u8(!@i*^9q7rxyp8$ypcw%c0'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', '0.0.0.0']
 
 # Application definition
 

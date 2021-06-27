@@ -7,14 +7,11 @@ import Projects from "./Projects";
 import {useEffect, useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {FetchUsers} from "./hooks";
+import {useFetchUsers} from "./hooks";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 2, init);
-    const [{data, isLoading, isError}, doFetch] = FetchUsers();
-    useEffect(() => {
-        doFetch('http://127.0.0.1:8000/api/users/')
-    }, [doFetch])
+    const [data, isLoading, isError] = useFetchUsers('http://127.0.0.1:8000/api/users/');
     return (
         <Router>
             <div>
