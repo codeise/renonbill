@@ -1,20 +1,22 @@
 function init(initialCount) {
     return {
+        App_users: {
+            data: [],
+            isLoading: false,
+            isError: false
+        },
         count: initialCount,
-        users: [],
-        usersLoading: true,
-        usersLoadingError: null
     };
 }
 
 function reducer(state, action) {
+    if (typeof (action) === 'function') {
+        return action(state);
+    }
+
     switch (action.type) {
-        case 'increment':
-            return {count: state.count + 1};
-        case 'users':
-            return {...state, users: action.users, usersLoading: false};
-        case 'usersLoadingError':
-            return {...state, usersLoadingError: action.error.message};
+        case 'fetchUpdate':
+            return {...state, [action.prefix]: {...state[action.prefix], ...action.payload}};
         default:
             throw new Error();
     }
