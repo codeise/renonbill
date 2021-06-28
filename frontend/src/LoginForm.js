@@ -7,8 +7,17 @@ import Row from 'react-bootstrap/Row';
 import {
     Link,
 } from "react-router-dom";
+import {getTokens} from "./commonFunctions";
 
 function LoginForm(props) {
+    function onSubmit() {
+        getTokens().then(r => {
+            console.log("tokens: ", r.data)
+            localStorage.setItem("access_token", r.data.access)
+            localStorage.setItem("refresh_token", r.data.refresh)
+        })
+    }
+
     return (
         <Fragment>
             {props.usersLoadingError && <div>Something went wrong ... ({props.usersLoadingError})</div>}
@@ -37,7 +46,7 @@ function LoginForm(props) {
                                                     <Form.Control type="password" placeholder="Password"/>
                                                 </Form.Group>
                                                 <Button variant="primary"
-                                                        onClick={() => props.dispatch({type: 'increment'})}>
+                                                        onClick={onSubmit}>
                                                     Submit
                                                 </Button>
                                                 <Link to="/projects">
@@ -54,4 +63,5 @@ function LoginForm(props) {
         </Fragment>
     )
 }
+
 export default LoginForm
