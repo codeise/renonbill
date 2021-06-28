@@ -4,17 +4,11 @@ import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 
-function EquipmentBox(props) {
+function EquipmentRadiosBox(props) {
     return (
         <Form>
             <fieldset>
-                <Row className="ml-2 mb-3">
-                    <Col sm={2}><Row></Row></Col>
-                    <Col sm={3} className="center">Current</Col>
-                    <Col sm={3} className="center">Planned</Col>
-                    <Col sm={4} className="center">Extended Setup</Col>
-
-                </Row>
+              
                 <Form.Group as={Row} className="ml-2">
                     <Col sm={3}>
                         {props.currentRadios ? props.currentRadios.map((radio, i) =>
@@ -50,4 +44,4 @@ function EquipmentBox(props) {
     )
 }
 
-export default EquipmentBox
+export default EquipmentRadiosBox

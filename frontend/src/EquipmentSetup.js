@@ -1,6 +1,9 @@
 import React from "react"
 import Card from "react-bootstrap/Card";
-import EquipmentBox from "./EquipmentBox";
+import EquipmentRadiosBox from "./EquipmentRadiosBox";
+import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
+import {Col} from "react-bootstrap";
+import Row from "react-bootstrap/Row";
 
 const heatingCurrentRadios = [
     {id: "heatingCurrentRadios1", name: "heatingCurrentRadios",label:"burner"}, {
@@ -23,13 +26,22 @@ const DHWCurrentRadios = [
 
 ]
 const DHWPlannedRadios = [
-    {id: "noDevice2", name: "noDevice"}, {
-        id: "electricBoiler2",
-        name: "electricBoiler"
-    }, {id: "gasBurner2", name: "gasBurner"},
-    {id: "DHWheatPump2", name: "DHWheatPump"}
+    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios"}, {
+        id: "DHWPlannedRadios2",
+        name: "DHWPlannedRadios"
+    }, {id: "DHWPlannedRadios3", name: "DHWPlannedRadios"},
+    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios"}
 ]
-
+const envelopeCurrentCheckbox=[
+    {id: "envelopCurrentCheckbox1", name: "envelopeCurrentCheckbox1", label: "insul. walls"},
+    {id: "envelopeCurrentCheckbox2", name: "envelopeCurrentCheckbox2", label: "insul. roof"},
+    {id: "envelopeCurrentCheckbox3", name: "envelopeCurrentCheckbox3", label: "insul. floor"}
+]
+const envelopePlannedCheckbox=[
+    {id: "envelopePlannedCheckbox1", name: "envelopePlannedCheckbox1"},
+    {id: "envelopePlannedCheckbox2", name: "envelopePlannedCheckbox2"},
+    {id: "envelopePlannedCheckbox3", name: "envelopePlannedCheckbox3"}
+]
 
 function EquipmentSetup() {
     return (
@@ -38,8 +50,16 @@ function EquipmentSetup() {
                 Equipment Setup
             </Card.Header>
             <Card.Body>
-                <EquipmentBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}/>
-                <EquipmentBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}/>
+                <Row className="ml-2 mb-3">
+                    <Col sm={2}><Row></Row></Col>
+                    <Col sm={3} className="center">Current</Col>
+                    <Col sm={3} className="center">Planned</Col>
+                    <Col sm={4} className="center">Extended Setup</Col>
+
+                </Row>
+                <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}/>
+                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}/>
+                <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox} plannedCheckbox={envelopePlannedCheckbox}/>
             </Card.Body>
         </Card>)
 }
