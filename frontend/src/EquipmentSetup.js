@@ -3,23 +3,23 @@ import Card from "react-bootstrap/Card";
 import EquipmentBox from "./EquipmentBox";
 
 const heatingCurrentRadios = [
-    {id: "burnerRadios1", name: "burnerRadios",label:"burner"}, {
-        id: "pelletStove1",
-        name: "pelletStove",label:"pallet stove"
-    }, {id: "heatPump1", name: "heatPump", label:"heat pump (splitter)"}
+    {id: "heatingCurrentRadios1", name: "heatingCurrentRadios",label:"burner"}, {
+        id: "heatingCurrentRadios2",
+        name: "heatingCurrentRadios",label:"pallet stove"
+    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label:"heat pump (splitter)"}
 ]
 const heatingPlannedRadios = [
-    {id: "burnerRadios2", name: "burnerRadios"}, {
-        id: "pelletStove2",
-        name: "pelletStove"
-    }, {id: "heatPump2", name: "heatPump"}
+    {id: "heatingPlannedRadios1", name: "heatingPlannedRadios"}, {
+        id: "heatingPlannedRadios2",
+        name: "heatingPlannedRadios"
+    }, {id: "heatingPlannedRadios3", name: "heatingPlannedRadios"}
 ]
 const DHWCurrentRadios = [
-    {id: "noDevice1", name: "noDevice", label: "no device"}, {
-        id: "electricBoiler1",
-        name: "electricBoiler",label: "electric boiler"
-    }, {id: "gasBurner1", name: "gasBurner", label: "gas burner"},
-    {id: "DHWheatPump1", name: "DHWheatPump", label: "heat pump"}
+    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device"}, {
+        id: "DHWCurrentRadios2",
+        name: "DHWCurrentRadios",label: "electric boiler"
+    }, {id: "DHWCurrentRadios3", name: "DHWCurrentRadios", label: "gas burner"},
+    {id: "DHWCurrentRadios4", name: "DHWCurrentRadios", label: "heat pump"}
 
 ]
 const DHWPlannedRadios = [
