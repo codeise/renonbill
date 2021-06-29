@@ -11,7 +11,7 @@ const heatingCurrentRadios = [
     {id: "heatingCurrentRadios1", name: "heatingCurrentRadios", label: "burner"}, {
         id: "heatingCurrentRadios2",
         name: "heatingCurrentRadios", label: "pallet stove"
-    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: "heat pump (splitter)"}
+    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: <>heat pump<br />(splitter)</>}
 ]
 const heatingPlannedRadios = [
     {id: "heatingPlannedRadios1", name: "heatingPlannedRadios"}, {
@@ -66,7 +66,7 @@ function EquipmentSetup() {
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"/>
 
                 <Form.Group as={Row} className="ml-2">
-                    <Col sm={3}>
+                    <Col sm={3} className="small-text">
                         <Row> multi glazed</Row>
                     </Col>
                     <Col sm={3}>

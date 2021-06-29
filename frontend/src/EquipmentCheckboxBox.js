@@ -10,9 +10,9 @@ function EquipmentCheckboxBox(props) {
             <fieldset>
                 <div className="">
                 <Form.Group as={Row} className="ml-2 mt-2">
-                    <Col sm={3}>
+                    <Col sm={3} className="small-text">
                         {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
-                            <Row key={i}> {checkbox.label}</Row>
+                            <Row key={i} className="small-padding"> {checkbox.label}</Row>
                         ) : null}
 
                     </Col>

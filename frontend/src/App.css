@@ -67,14 +67,14 @@ body{
   width: 100px;
   height: 35px;
   font-size: 0.9em !important;
-  transform: rotate(90deg);
+  transform: rotate(270deg);
   margin-top: 35px;
 }
 .equipment-envelope-modal-button{
   width: 140px;
   height: 35px;
   font-size: 0.9em !important;
-  transform: rotate(90deg);
+  transform: rotate(270deg);
   margin-top: 50px;
   margin-left: -19px;
 }
@@ -88,4 +88,11 @@ body{
   /* position: absolute; */
   margin-top: -15px;
   font-size: 0.8em;
+}
+
+.small-text{
+  font-size: 0.9em;
+}
+.small-padding{
+  padding-top:2px;
 }

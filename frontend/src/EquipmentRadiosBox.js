@@ -10,9 +10,9 @@ function EquipmentRadiosBox(props) {
             <fieldset>
                 <div className="">
                     <Form.Group as={Row} className="ml-2">
-                        <Col sm={3}>
+                        <Col sm={3} className="small-text">
                             {props.currentRadios ? props.currentRadios.map((radio, i) =>
-                                <Row key={i}> {radio.label}</Row>
+                                <Row key={i} className="small-padding"> {radio.label}</Row>
                             ) : null}
 
                         </Col>
