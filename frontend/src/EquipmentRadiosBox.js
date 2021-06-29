@@ -8,37 +8,38 @@ function EquipmentRadiosBox(props) {
     return (
         <Form>
             <fieldset>
-              
-                <Form.Group as={Row} className="ml-2">
-                    <Col sm={3}>
-                        {props.currentRadios ? props.currentRadios.map((radio, i) =>
-                            <Row key={i}> {radio.label}</Row>
-                        ) : null}
+                <div className="">
+                    <Form.Group as={Row} className="ml-2">
+                        <Col sm={3}>
+                            {props.currentRadios ? props.currentRadios.map((radio, i) =>
+                                <Row key={i}> {radio.label}</Row>
+                            ) : null}
 
-                    </Col>
-                    <Col sm={3} >
-                        {props.currentRadios ? props.currentRadios.map((radio, i) =>
-                            <Form.Check key={i}
-                                type="radio"
-                                name={radio.name}
-                                id={radio.id}
-                            />
-                        ) : null}
+                        </Col>
+                        <Col sm={3}>
+                            {props.currentRadios ? props.currentRadios.map((radio, i) =>
+                                <Form.Check key={i}
+                                            type="radio"
+                                            name={radio.name}
+                                            id={radio.id}
+                                />
+                            ) : null}
 
-                    </Col>
-                    <Col sm={3}>
-                        {props.plannedRadios ? props.plannedRadios.map((radio, i) =>
-                            <Form.Check key={i}
-                                        type="radio"
-                                        name={radio.name}
-                                        id={radio.id}
-                            />
-                        ) : null}
-                    </Col>
-                    <Col sm={3}>
-                        <Button variant="warning" className="rotate-vertically vertical-button ml-4">Button</Button>
-                    </Col>
-                </Form.Group>
+                        </Col>
+                        <Col sm={3}>
+                            {props.plannedRadios ? props.plannedRadios.map((radio, i) =>
+                                <Form.Check key={i}
+                                            type="radio"
+                                            name={radio.name}
+                                            id={radio.id}
+                                />
+                            ) : null}
+                        </Col>
+                        <Col sm={3}>
+                            <Button variant="warning" className="equipment-modal-button">{props.button}</Button>
+                        </Col>
+                    </Form.Group>
+                </div>
             </fieldset>
         </Form>
     )

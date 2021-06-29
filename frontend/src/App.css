@@ -55,10 +55,37 @@ body{
 }
 .center {
   text-align: center;
+
 }
 .rotate-vertically{
-  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
 }
 .vertical-button{
   margin-top: 20px;
+}
+.equipment-modal-button{
+  width: 100px;
+  height: 35px;
+  font-size: 0.9em !important;
+  transform: rotate(90deg);
+  margin-top: 35px;
+}
+.equipment-envelope-modal-button{
+  width: 140px;
+  height: 35px;
+  font-size: 0.9em !important;
+  transform: rotate(90deg);
+  margin-top: 50px;
+  margin-left: -19px;
+}
+.windows-box{
+  width: 350px;
+  height: 40px;
+  background-color: #f3f3f3;
+}
+.windows-num{
+  margin-left: 31px;
+  /* position: absolute; */
+  margin-top: -15px;
+  font-size: 0.8em;
 }

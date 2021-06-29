@@ -8,7 +8,8 @@ function EquipmentCheckboxBox(props) {
     return (
         <Form>
             <fieldset>
-                <Form.Group as={Row} className="ml-2">
+                <div className="">
+                <Form.Group as={Row} className="ml-2 mt-2">
                     <Col sm={3}>
                         {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
                             <Row key={i}> {checkbox.label}</Row>
@@ -33,9 +34,10 @@ function EquipmentCheckboxBox(props) {
                         ) : null}
                     </Col>
                     <Col sm={3}>
-                        <Button variant="warning" className="rotate-vertically vertical-button ml-4">Button</Button>
+                        <Button variant="warning" className="equipment-envelope-modal-button">{props.button}</Button>
                     </Col>
                 </Form.Group>
+                </div>
             </fieldset>
         </Form>
     )
