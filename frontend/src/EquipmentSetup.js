@@ -1,17 +1,18 @@
-import React from "react"
+import React, {useState} from "react"
 import Card from "react-bootstrap/Card";
 import EquipmentRadiosBox from "./EquipmentRadiosBox";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
+import AddProjectModal from "./AddProjectModal";
+import EquipmentModal from "./EquipmentModal";
 
 const heatingCurrentRadios = [
     {id: "heatingCurrentRadios1", name: "heatingCurrentRadios", label: "burner"}, {
         id: "heatingCurrentRadios2",
         name: "heatingCurrentRadios", label: "pallet stove"
-    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: <>heat pump<br />(splitter)</>}
+    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
     {id: "heatingPlannedRadios1", name: "heatingPlannedRadios"}, {
@@ -46,6 +47,9 @@ const envelopePlannedCheckbox = [
 ]
 
 function EquipmentSetup() {
+    const [show, setShow] = useState(false);
+    const handleClose = () => {setShow(false)}
+    const handleShow= () => {console.log("clicked");setShow(true)}
     return (
         <Card style={{width: '35rem'}}>
             <Card.Header>
@@ -57,14 +61,12 @@ function EquipmentSetup() {
                     <Col sm={3} className="center">Current</Col>
                     <Col sm={3} className="center">Planned</Col>
                     <Col sm={4} className="center">Extended Setup</Col>
-
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                    button="heating"/>
-                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW"/>
+                                    button="heating" handleShow={handleShow}/>
+                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW" handleShow={handleShow}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
-                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"/>
-
+                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins" handleShow={handleShow}/>
                 <Form.Group as={Row} className="ml-2">
                     <Col sm={3} className="small-text">
                         <Row> multi glazed</Row>
@@ -82,9 +84,12 @@ function EquipmentSetup() {
                     <Col sm={3}>
                     </Col>
                 </Form.Group>
-
+                <div className="row">
+                    {show ? <EquipmentModal handleClose={handleClose}/> : null}
+                </div>
             </Card.Body>
-        </Card>)
+        </Card>
+    )
 }
 
 export default EquipmentSetup

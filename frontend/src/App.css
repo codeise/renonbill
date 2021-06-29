@@ -76,7 +76,7 @@ body{
   font-size: 0.9em !important;
   transform: rotate(270deg);
   margin-top: 50px;
-  margin-left: -19px;
+  margin-left: -20px;
 }
 .windows-box{
   width: 350px;
@@ -95,4 +95,14 @@ body{
 }
 .small-padding{
   padding-top:2px;
+}
+.modal-90w{
+  min-width: 80vw;   /* Occupy the 90% of the screen width */
+  max-width: 95vw;
+}
+.flex-one{
+  flex-grow: 3;
+}
+.flex-two{
+  flex-grow: 4;
 }
