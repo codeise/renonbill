@@ -109,3 +109,9 @@ body{
 .label-width{
   width: 150px;
 }
+.solar-heating-small-text{
+  position: absolute;
+  margin-left: 155px;
+  margin-top: 30px;
+  font-size: 0.7em;
+}
