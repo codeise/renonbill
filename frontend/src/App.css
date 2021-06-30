@@ -106,3 +106,6 @@ body{
 .flex-two{
   flex-grow: 4;
 }
+.label-width{
+  width: 150px;
+}
