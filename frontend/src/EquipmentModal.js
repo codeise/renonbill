@@ -15,10 +15,10 @@ function AddProjectModal(props) {
             <Modal.Body>
                 <Row className="mb-3">
                     <Col sm={3}>
-                        <div className="center" style={{marginLeft: "85px"}}>current</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>current</div>
                     </Col>
                     <Col sm={3}>
-                        <div className="center" style={{marginLeft: "85px"}}>planned</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>planned</div>
                     </Col>
                 </Row>
                 <Row>
@@ -118,6 +118,7 @@ function AddProjectModal(props) {
                             5- Ceiling and wall panels <br/>
                             6- Other types
                         </div>
+                        <div className="float-right mt-2"> <Button variant="success">Done</Button></div>
                     </Col>
                 </Row>
             </Modal.Body>
