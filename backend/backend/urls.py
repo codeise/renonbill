@@ -16,10 +16,11 @@ Including another URLconf
 from django.contrib import admin
 from django.conf.urls import url
 from django.urls import path, include
-from backend.views import UserViewSet
 from rest_framework import routers
 
 # Routers provide a way of automatically determining the URL conf.
+from views import UserViewSet
+
 router = routers.DefaultRouter()
 router.register(r'users', UserViewSet)
 
