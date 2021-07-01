@@ -1,3 +1,8 @@
+import math
+
+from casecalc.case import case
+
+
 def calculate_area(x, y):
     return x * y
 
@@ -13,8 +18,17 @@ def validate_value(val):
         raise ValueIsNotNumericError
     elif val < 0:
         raise NumberIsNotPositiveError
-    else
+    else:
         return val
+
+
+def validate_suraface_to_volume(building_type, wall_height, floor_count, floor_area, s_v):
+    if building_type == "multistorey" or building_type == "detached house":
+        s_v_min = 2 * (0.5 / (wall_height * floor_count) + 1.7724 / math.sqrt(floor_area))
+        if s_v < s_v_min:
+            raise SurfaceToVolumeIsLessThanMin(
+                "Entered S/V value is less than min S/V value " + "{:.2f}".format(s_v_min))
+    return s_v
 
 
 class NumberIsNotPositiveError(Exception):
@@ -23,3 +37,88 @@ class NumberIsNotPositiveError(Exception):
 
 class ValueIsNotNumericError(Exception):
     pass
+
+
+class SurfaceToVolumeIsLessThanMin(Exception):
+    pass
+
+
+def add_window_values(c):  # function to replace windows_addinput. c is case that we want to add
+    if c.record[59]:  # value of checkbox at envelope form
+        x = 0  # indent, can be deleted
+        # take default values.
+    else:
+        x = 1  # indent, can be deleted
+        # take values from user
+
+
+def add_transmittance_values(c):  # function to replace Transmittances_surfaces_addinput. c is case that we want to add
+    """
+    On virtual basic code, they check the default checkbox on thremal transmittance here.
+    But this value is also assigned to index 0 for each case.
+    """
+    if c.record[0]:  # value od checkbox left of thermal transmittance text
+        x = 0  # indent, can be deleted
+        # take default values
+    else:
+        x = 1  # indent, can be deleted
+        # take values from user
+
+
+def add_heating_input(c):  # function to replace heating_addinput. c is case that we want to add
+    """
+    take heating values from user.
+    """
+
+
+def add_DHW_input(c):  # function to replace DHW_addinput. c is case that we want to add
+    """
+    take DHW values from user.
+    """
+
+
+def add_envelope_values(c):  # function to replace envelope_addinput. c is case that we want to add
+    if c.record[59]:
+        x = 0  # indent, can be deleted
+        # take default values
+    else:
+        x = 1  # indent, can be deleted
+        # take values from user
+
+
+cases = []
+
+
+def add_case(add_flag, transmittance_auto, dwelling_count, floor_count, country, city,
+             building_type, build_year, floor_area, position, envelope_auto):
+    """
+    check if user is making an edit operation or adding case.
+    """
+    if add_flag:
+        c = case()
+    else:
+        c = 0  # instead of 0, insert selected case to edit
+
+    if building_type != "multistorey":
+        floor_count = 1
+    if building_type != "apartment":
+        position = "--"
+    if building_type == "apartment" and position == "--":
+        position = "mid"
+
+    c.record[0] = transmittance_auto
+    c.record[1] = max(1, dwelling_count)
+    c.record[2] = max(1, floor_count)
+    c.record[3] = country
+    c.record[4] = city
+    c.record[5] = building_type
+    c.record[6] = build_year
+    c.record[7] = floor_area
+    c.record[8] = position
+    c.record[59] = envelope_auto
+
+    add_window_values(c)
+    add_transmittance_values(c)
+    add_heating_input(c)
+    add_DHW_input(c)
+    add_envelope_values(c)
