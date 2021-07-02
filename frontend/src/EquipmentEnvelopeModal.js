@@ -13,34 +13,194 @@ function EquipmentEnvelopeModal(props) {
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-3">
-                    <Col sm={3}>
+                    <Col sm={6}>
                         <div className="center font-weight-bold" style={{marginLeft: "85px"}}>current</div>
                     </Col>
-                    <Col sm={3}>
+                    <Col sm={6}>
                         <div className="center font-weight-bold" style={{marginLeft: "85px"}}>planned</div>
                     </Col>
                 </Row>
                 <Row>
-                    <Col sm={3} className="pl-4">
-                        <div className="d-flex mt-4">
-                            <div className="label-width">Walls</div>
-                            <div> <Form.Check
-                                checkbox="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div className="d-flex mt-4">
-                            <div className="label-width">Roof</div>
-                            <div> <Form.Check
-                                checkbox="test"
-                                id="test1"
-                            /></div>
-                        </div>
+                    <Col sm={6}>
+                        <Row className="pl-2 pb-4 border ml-1">
+                            <Col sm={4} className="pl-4">
+                            <div className="d-flex mt-4">
+                                <div className="label-width">Walls</div>
+                                <div><Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                /></div>
+                            </div>
+                            <div className="d-flex mt-4">
+                                <div className="label-width">Roof</div>
+                                <div><Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                /></div>
+                            </div>
+                            <div className="d-flex mt-4">
+                                <div className="label-width">Floor</div>
+                                <div><Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                /></div>
+                            </div>
+                        </Col>
+                            <Col sm={4} className="">
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">w =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">R =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">F =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+                            </Col>
+                            <Col sm={4} className="">
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">w =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">R =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">F =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
                     </Col>
+                    <Col sm={6}>
+                        <Row className="pb-4 border mr-1 ml-1">
+                            <Col sm={4} className="pl-4">
+                                <div className="d-flex mt-4">
+                                    <div className="label-width">Walls</div>
+                                    <div><Form.Check
+                                        checkbox="test"
+                                        id="test1"
+                                    /></div>
+                                </div>
+                                <div className="d-flex mt-4">
+                                    <div className="label-width">Roof</div>
+                                    <div><Form.Check
+                                        checkbox="test"
+                                        id="test1"
+                                    /></div>
+                                </div>
+                                <div className="d-flex mt-4">
+                                    <div className="label-width">Floor</div>
+                                    <div><Form.Check
+                                        checkbox="test"
+                                        id="test1"
+                                    /></div>
+                                </div>
+                            </Col>
+                            <Col sm={4} className="">
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">w =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">R =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">λ</div>
+                                        <div className="small-text letter-next-lambda">F =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
+                                    </div>
+                                </div>
+                            </Col>
+                            <Col sm={4} className="">
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">w =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">R =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+                                <div className="ml-3 d-flex" style={{marginTop:"18px"}}>
+                                    <div className="mr-3">
+                                        <div className="lambda">S</div>
+                                        <div className="small-text letter-next-lambda">F =</div>
+                                    </div>
+                                    <div className="ml-4" style={{width: "50px"}}>
+                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Col>
+
+
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-                <div className="float-right mt-2"> <Button variant="success">Done</Button></div>
+                <div className="float-right mt-2"><Button variant="success">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );

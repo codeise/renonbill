@@ -115,3 +115,11 @@ body{
   margin-top: 30px;
   font-size: 0.7em;
 }
+.letter-next-lambda{
+  position: absolute;
+  margin-left: 15px;
+  margin-top: -18px;
+}
+.lambda{
+  font-size: 1.2em;
+}
