@@ -1,0 +1,33 @@
+from django.db import models
+from django.contrib.auth.models import User
+
+
+class Project(models.Model):
+    name = models.CharField(max_length=50)
+    params = models.JSONField()
+
+    class Meta:
+        db_table = "projects"
+
+
+class Case(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+    params = models.JSONField()
+
+    class Meta:
+        db_table = "cases"
+
+
+class Constants(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    thermal_data = models.JSONField()
+    envelope_windows = models.JSONField()
+    heating_dhw = models.JSONField()
+    other_thermal_data = models.JSONField()
+    variable_costs = models.JSONField()
+    default_uncertainty = models.JSONField()
+    uncertain_variables = models.JSONField()
+
+    class Meta:
+        db_table = "constants"
