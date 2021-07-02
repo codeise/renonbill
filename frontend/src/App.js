@@ -10,11 +10,11 @@ import Project from "./Project";
 import {fetch, getTokens} from "./commonFunctions"
 
 function App() {
-    const [state, dispatch] = useReducer(reducer, 2, init);
+    /*const [state, dispatch] = useReducer(reducer, 2, init);*/
 
-    useEffect(() => {
+ /*  /!* useEffect(() => {
         fetch('http://127.0.0.1:8000/api/users/', dispatch, "App_users")
-    }, [])
+    }, *!/[])*/
 
     // useEffect(() => {
     //     console.log("state: ", state)
@@ -22,7 +22,7 @@ function App() {
 
     return (
         <Router>
-            <div>
+           {/* <div>
                 <ul>
                     {
                         state.App_users.isLoading ?
@@ -39,15 +39,15 @@ function App() {
                             )
                     }
                 </ul>
-            </div>
+            </div>*/}
             <Switch>
-                <Route path="/login">
+              {/*  <Route path="/login">
                     <LoginForm
                         usersLoading={state.App_users.isLoading}
                         usersLoadingError={state.App_users.isError}
                         dispatch={dispatch}
                     />
-                </Route>
+                </Route>*/}
                 <Route exact path="/projects">
                     <Projects/>
                 </Route>

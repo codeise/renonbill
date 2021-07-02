@@ -1,16 +1,15 @@
 import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import AddProjectForm from "./AddProjectForm";
 import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
 
-function AddProjectModal(props) {
+function EquipmentHeatingModal(props) {
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton>
-                <Modal.Title>Test</Modal.Title>
+                <Modal.Title>Heating Means Setup</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-3">
@@ -118,16 +117,15 @@ function AddProjectModal(props) {
                             5- Ceiling and wall panels <br/>
                             6- Other types
                         </div>
-                        <div className="float-right mt-2"> <Button variant="success">Done</Button></div>
                     </Col>
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-
+                <div className="float-right mt-2"> <Button variant="success">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );
 
 }
 
-export default AddProjectModal
+export default EquipmentHeatingModal
