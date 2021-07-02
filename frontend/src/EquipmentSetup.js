@@ -7,6 +7,7 @@ import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
+import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 
 const heatingCurrentRadios = [
     {id: "heatingCurrentRadios1", name: "heatingCurrentRadios", label: "burner"}, {
@@ -50,9 +51,14 @@ function EquipmentSetup() {
     const [show, setShow] = useState(false);
     const handleClose = () => {setShow(false)}
     const handleShow= () => {console.log("clicked");setShow(true)}
+
     const [showDhW, setShowDHW] = useState(false);
     const handleDHWClose = () => {setShowDHW(false)}
     const handleDHWShow= () => {console.log("clicked DHW");setShowDHW(true)}
+
+    const [showEnvelope, setShowEnvelope] = useState(false);
+    const handleEnvelopeClose = () => {setShowEnvelope(false)}
+    const handleEnvelopeShow= () => {console.log("clicked Envelope");setShowEnvelope(true)}
     return (
         <Card style={{width: '35rem'}}>
             <Card.Header>
@@ -69,7 +75,7 @@ function EquipmentSetup() {
                                     button="heating" handleShow={handleShow}/>
                 <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW" handleShow={handleDHWShow}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
-                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins" handleShow={handleShow}/>
+                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins" handleShow={handleEnvelopeShow}/>
                 <Form.Group as={Row} className="ml-2">
                     <Col sm={3} className="small-text">
                         <Row> multi glazed</Row>
@@ -90,6 +96,7 @@ function EquipmentSetup() {
                 <div className="row">
                     {show ? <EquipmentHeatingModal handleClose={handleClose}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
+                    {showEnvelope ? <EquipmentEnvelopeModal handleClose={handleEnvelopeClose}/> : null}
                 </div>
             </Card.Body>
         </Card>
