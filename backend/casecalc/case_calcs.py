@@ -1,8 +1,6 @@
-
-
 import math
 
-from casecalc.case import case
+from backend.casecalc.case import case
 
 
 def calculate_area(x, y):
@@ -46,7 +44,7 @@ class SurfaceToVolumeIsLessThanMin(Exception):
 
 
 def add_window_values(c):  # function to replace windows_addinput. c is case that we want to add
-    if c.record[59]:  # value of checkbox at envelope form
+    if c.envelope_auto:  # value of checkbox at envelope form
         x = 0  # indent, can be deleted
         # take default values.
     else:
@@ -59,7 +57,7 @@ def add_transmittance_values(c):  # function to replace Transmittances_surfaces_
     On virtual basic code, they check the default checkbox on thremal transmittance here.
     But this value is also assigned to index 0 for each case.
     """
-    if c.record[0]:  # value od checkbox left of thermal transmittance text
+    if c.transmittance_auto:  # value od checkbox left of thermal transmittance text
         x = 0  # indent, can be deleted
         # take default values
     else:
@@ -80,7 +78,7 @@ def add_DHW_input(c):  # function to replace DHW_addinput. c is case that we wan
 
 
 def add_envelope_values(c):  # function to replace envelope_addinput. c is case that we want to add
-    if c.record[59]:
+    if c.envelope_auto:
         x = 0  # indent, can be deleted
         # take default values
     else:
@@ -91,7 +89,7 @@ def add_envelope_values(c):  # function to replace envelope_addinput. c is case 
 cases = []
 
 
-def add_case(add_flag, transmittance_auto, dwelling_count, floor_count, country, city,
+def add_or_edit_case(add_flag, transmittance_auto, dwelling_count, floor_count, country, city,
              building_type, build_year, floor_area, position, envelope_auto):
     """
     check if user is making an edit operation or adding case.
@@ -108,19 +106,24 @@ def add_case(add_flag, transmittance_auto, dwelling_count, floor_count, country,
     if building_type == "apartment" and position == "--":
         position = "mid"
 
-    c.record[0] = transmittance_auto
-    c.record[1] = max(1, dwelling_count)
-    c.record[2] = max(1, floor_count)
-    c.record[3] = country
-    c.record[4] = city
-    c.record[5] = building_type
-    c.record[6] = build_year
-    c.record[7] = floor_area
-    c.record[8] = position
-    c.record[59] = envelope_auto
+    c.transmittance_auto = transmittance_auto
+    c.dwelling_count = max(1, dwelling_count)
+    c.floor_count = max(1, floor_count)
+    c.country = country
+    c.city = city
+    c.building_type = building_type
+    c.build_year = build_year
+    c.floor_area = floor_area
+    c.position = position
+    c.envelope_auto = envelope_auto
 
     add_window_values(c)
     add_transmittance_values(c)
     add_heating_input(c)
     add_DHW_input(c)
     add_envelope_values(c)
+
+    """
+    Using serializer, create json object of c and send it to frontend
+    Lastly update cases and report on frontend and call costifissie
+    """
