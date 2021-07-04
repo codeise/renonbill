@@ -19,11 +19,12 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from .views import ProjectList
+from .views import ProjectList, ProjectDetail
 
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
-    path('projects/', ProjectList.as_view(), name='projects')
+    path('projects/', ProjectList.as_view(), name='projects-list'),
+    path('projects/<int:pk>', ProjectDetail.as_view(), name='projects-detail')
 ]

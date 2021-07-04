@@ -40,9 +40,9 @@ class CaseSerializer(serializers.ModelSerializer):
 
 
 class ProjectSerializer(serializers.ModelSerializer):
-    cases = CaseSerializer(many=True)
     params = JSONField()
+    cases = CaseSerializer(many=True)
 
     class Meta:
         model = Project
-        fields = ['id', 'name', 'cases', 'params']
+        fields = ['id', 'name', 'params', 'cases']
