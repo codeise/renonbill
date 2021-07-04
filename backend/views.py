@@ -1,6 +1,11 @@
 from django.contrib.auth.models import User
-from rest_framework import viewsets, permissions
-from serializers import UserSerializer
+from django.http import Http404
+from rest_framework import viewsets, permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from backend.api.models import Project
+from serializers import UserSerializer, ProjectSerializer
 
 
 # ViewSets define the view behavior.
