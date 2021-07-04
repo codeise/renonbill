@@ -11,7 +11,7 @@ class Project(models.Model):
 
 
 class Case(models.Model):
-    project = models.ForeignKey(Project, on_delete=models.CASCADE)
+    project = models.ForeignKey(Project, related_name='cases', on_delete=models.CASCADE)
     name = models.CharField(max_length=50)
     params = models.JSONField()
 
@@ -20,7 +20,7 @@ class Case(models.Model):
 
 
 class Constants(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, related_name='constants', on_delete=models.CASCADE)
     thermal_data = models.JSONField()
     envelope_windows = models.JSONField()
     heating_dhw = models.JSONField()

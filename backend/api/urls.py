@@ -19,7 +19,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from backend.views import ProjectList
+from .views import ProjectList
 
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),

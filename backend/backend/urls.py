@@ -19,7 +19,7 @@ from django.urls import path, include
 from rest_framework import routers
 
 # Routers provide a way of automatically determining the URL conf.
-from views import UserViewSet
+from .views import UserViewSet
 
 router = routers.DefaultRouter()
 router.register(r'users', UserViewSet)

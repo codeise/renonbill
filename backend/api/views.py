@@ -3,8 +3,9 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from backend.api.models import Project
-from backend.serializers import ProjectSerializer
+from .models import Project
+from .serializers import ProjectSerializer
+
 
 # Create your views here.
 class ProjectList(APIView):

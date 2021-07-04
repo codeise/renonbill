@@ -3,7 +3,7 @@ from rest_framework import serializers
 from rest_framework.fields import JSONField
 from rest_framework.relations import PrimaryKeyRelatedField
 
-from api.models import Project, Case, Constants
+from .models import Project, Case, Constants
 
 
 class ConstantsSerializer(serializers.ModelSerializer):
