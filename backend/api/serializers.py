@@ -7,7 +7,7 @@ from .models import Project, Case, Constants
 
 
 class ConstantsSerializer(serializers.ModelSerializer):
-    user = PrimaryKeyRelatedField(queryset=User.objects.all())
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
     thermal_data = JSONField()
     envelope_windows = JSONField()
     heating_dhw = JSONField()
@@ -18,31 +18,23 @@ class ConstantsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Constants
-        fields = ['id', 'user', 'thermal_data', 'envelope_windows', 'heating_dhw', 'other_thermal_data',
+        fields = ['id', 'user_id', 'thermal_data', 'envelope_windows', 'heating_dhw', 'other_thermal_data',
                   'variable_costs', 'default_uncertainty', 'uncertain_variables']
 
 
-class UserSerializer(serializers.HyperlinkedModelSerializer):
-    constants = ConstantsSerializer(many=True)
-
-    class Meta:
-        model = User
-        fields = ['url', 'username', 'email', 'is_staff', 'constants']
-
-
 class CaseSerializer(serializers.ModelSerializer):
-    project = PrimaryKeyRelatedField(queryset=Project.objects.all())
+    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
     params = JSONField()
 
     class Meta:
         model = Case
-        fields = ['id', 'name', 'project', 'params']
+        fields = ['id', 'name', 'project_id', 'params']
 
 
 class ProjectSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
     params = JSONField()
-    cases = CaseSerializer(many=True)
 
     class Meta:
         model = Project
-        fields = ['id', 'name', 'params', 'cases']
+        fields = ['id', 'name', 'user_id', 'params']

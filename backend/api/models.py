@@ -4,6 +4,7 @@ from django.contrib.auth.models import User
 
 class Project(models.Model):
     name = models.CharField(max_length=50)
+    user = models.ForeignKey(User, related_name="projects", on_delete=models.CASCADE)
     params = models.JSONField()
 
     class Meta:
