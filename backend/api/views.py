@@ -3,8 +3,8 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Project, Case
-from .serializers import ProjectSerializer, CaseSerializer
+from .models import Project, Case, Constants
+from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer
 
 
 # Create your views here.
@@ -85,4 +85,41 @@ class CaseDetail(APIView):
     def delete(self, request, pk):
         case = self.get_object(pk)
         case.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ConstantsList(APIView):
+    def get(self, request):
+        consants = Constants.objects.all()
+        serializer = ConstantsSerializer(consants, many=True)
+        return Response(serializer.data)
+
+    def post(self, request):
+        user_id = request.data['user_id']
+        constants = Constants.objects.all().filter(user_id=user_id).first()
+        if not constants:
+            serializer = ConstantsSerializer(data=request.data)
+        else:
+            serializer = ConstantsSerializer(constants, data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class ConstantsDetail(APIView):
+    def get_object(self, pk):
+        try:
+            return Constants.objects.get(pk=pk)
+        except Constants.DoesNotExist:
+            raise Http404
+
+    def get(self, request, pk):
+        consants = self.get_object(pk)
+        serializer = ConstantsSerializer(consants)
+        return Response(serializer.data)
+
+    def delete(self, request, pk):
+        consants = self.get_object(pk)
+        consants.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
