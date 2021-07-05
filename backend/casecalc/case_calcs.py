@@ -90,7 +90,7 @@ cases = []
 
 
 def add_or_edit_case(add_flag, transmittance_auto, dwelling_count, floor_count, country, city,
-             building_type, build_year, floor_area, position, envelope_auto):
+                     building_type, build_year, floor_area, position, envelope_auto):
     """
     check if user is making an edit operation or adding case.
     """
@@ -127,3 +127,8 @@ def add_or_edit_case(add_flag, transmittance_auto, dwelling_count, floor_count, 
     Using serializer, create json object of c and send it to frontend
     Lastly update cases and report on frontend and call costifissie
     """
+
+
+def costifissi():  # TODO function should be renamed
+    if len(cases) == 0:
+        return None
