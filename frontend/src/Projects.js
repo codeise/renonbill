@@ -4,6 +4,9 @@ import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
 import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
+import {Tab, Tabs} from "react-bootstrap";
+import Card from "react-bootstrap/Card";
+import UsersTable from "./UsersTable";
 
 const columns = [
     {
@@ -36,6 +39,7 @@ const items = [
 ]
 
 
+
 function Projects() {
     const [show, setShow] = useState(false);
 
@@ -47,11 +51,24 @@ function Projects() {
 
     return (
         <div className="gray-background vh-100">
+
             <Container>
                 <div className="row">
                     {show ? <AddProjectModal handleClose={handleClose}/> : null}
                 </div>
-                <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
+                <Card className="mt-3">
+                    <Card.Body className="h-100">
+                        <Tabs defaultActiveKey="profile" id="uncontrolled-tab-example" className="border-bottom">
+                            <Tab eventKey="projects" title="Projects">
+                                <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
+                            </Tab>
+                            <Tab eventKey="users" title="Users">
+                               <UsersTable/>
+                            </Tab>
+                        </Tabs>
+                    </Card.Body>
+                </Card>
+
             </Container>
         </div>
     )
