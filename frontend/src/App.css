@@ -123,3 +123,11 @@ body{
 .lambda{
   font-size: 1.2em;
 }
+.outline-close
+{
+  border-color: #c7c7c7b5 !important;
+}
+.constants-button{
+  margin-top: -4px;
+  margin-left: 25px;
+}
