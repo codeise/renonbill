@@ -5,8 +5,6 @@ import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
 import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
-import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
 
 
 const users = [

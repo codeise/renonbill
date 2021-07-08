@@ -58,9 +58,9 @@ function Projects() {
                 </div>
                 <Card className="mt-3">
                     <Card.Body className="h-100">
-                        <Tabs defaultActiveKey="profile" id="uncontrolled-tab-example" className="border-bottom">
+                        <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
                             <Tab eventKey="projects" title="Projects">
-                                <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
+                                    <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
                             </Tab>
                             <Tab eventKey="users" title="Users">
                                <UsersTable/>
