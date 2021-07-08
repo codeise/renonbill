@@ -19,7 +19,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
 )
 
-from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail
+from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, CostifissiView
 
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),
@@ -30,5 +30,5 @@ urlpatterns = [
     path('cases/', CaseList.as_view(), name='cases-list'),
     path('cases/<int:pk>', CaseDetail.as_view(), name='cases-detail'),
     path('constants/', ConstantsList.as_view(), name='constants-list'),
-    path('constants/<int:pk>', ConstantsDetail.as_view(), name='constants-detail')
+    path('constants/<int:pk>', ConstantsDetail.as_view(), name='constants-detail'),
 ]

@@ -26,6 +26,21 @@ class CaseSerializer(serializers.ModelSerializer):
     project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
     params = JSONField()
 
+    def validate_params(self, params):
+        errors = {}
+        building_type = params["building_type"]
+        floor_count = params["floor_count"]
+        position = params["position"]
+        if building_type != "multistorey" and floor_count > 1:
+            errors["floor_count"] = ["The floor count cannot be more than 1 if building type is not multistorey"]
+        if building_type != "apartment" and position != "--":
+            errors["position"] = ["Position must be -- for all buildings which is not an apartment"]
+        elif building_type == "apartment" and position == "--":
+            errors["position"] = ["For apartments, position can not be --, it needs to be changed to mid"]
+        if bool(errors):
+            raise serializers.ValidationError(errors)
+        return params
+
     class Meta:
         model = Case
         fields = ['id', 'name', 'project_id', 'params']
