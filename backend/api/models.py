@@ -13,7 +13,6 @@ class Project(models.Model):
 
 class Case(models.Model):
     project = models.ForeignKey(Project, related_name='cases', on_delete=models.CASCADE)
-    name = models.CharField(max_length=50)
     params = models.JSONField()
 
     class Meta:
