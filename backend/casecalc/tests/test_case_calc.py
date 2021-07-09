@@ -55,4 +55,3 @@ class MyTestCase(unittest.TestCase):
                           ["detached house", 3.8, 1, 10, 1.37])
         s_v = case_calcs.validate_suraface_to_volume("multistorey", 3.8, 1, 10, 1.38)
         self.assertEqual(s_v, 1.38, "function did not check for S/V value")
-
