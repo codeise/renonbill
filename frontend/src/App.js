@@ -4,44 +4,19 @@ import {BrowserRouter as Router, Route, Switch,} from "react-router-dom";
 import LoginForm from "./LoginForm";
 import ReactTest from "./ReactTest";
 import Projects from "./Projects";
-import {useEffect, useReducer} from "react";
+import {useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {fetch, getTokens} from "./commonFunctions"
+import {refreshTokens, setNewTokens} from "./commonFunctions";
+import Button from "react-bootstrap/Button";
 
 function App() {
-    /*const [state, dispatch] = useReducer(reducer, 2, init);*/
-
- /*  /!* useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/users/', dispatch, "App_users")
-    }, *!/[])*/
-
-    // useEffect(() => {
-    //     console.log("state: ", state)
-    // })
+    const [state, dispatch] = useReducer(reducer, 1, init);
 
     return (
         <Router>
-           {/* <div>
-                <ul>
-                    {
-                        state.App_users.isLoading ?
-                            (
-                                <div>loading</div>
-                            )
-                            :
-                            (
-                                state.App_users.data.map(item => (
-                                    <li key={item.url}>
-                                        <a href={item.url}>{item.username}</a>
-                                    </li>
-                                ))
-                            )
-                    }
-                </ul>
-            </div>*/}
             <Switch>
-              {/*  <Route path="/login">
+                {/*  <Route path="/login">
                     <LoginForm
                         usersLoading={state.App_users.isLoading}
                         usersLoadingError={state.App_users.isError}
@@ -49,12 +24,18 @@ function App() {
                     />
                 </Route>*/}
                 <Route exact path="/projects">
-                    <Projects/>
+                    <Projects state={state} dispatch={dispatch}/>
                 </Route>
                 <Route exact path="/project">
                     <Project/>
                 </Route>
-                <Route path="/">
+                <Route exact path="/setNewTokens">
+                    <div>
+                        <Button onClick={() => setNewTokens().then(tokens => console.log(tokens))}/>
+                        <Button onClick={() => refreshTokens().then(tokens => console.log(tokens))}/>
+                    </div>
+                </Route>
+                <Route exact path="/">
                     <ReactTest/>
                 </Route>
             </Switch>

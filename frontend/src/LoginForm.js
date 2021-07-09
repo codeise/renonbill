@@ -7,15 +7,11 @@ import Row from 'react-bootstrap/Row';
 import {
     Link,
 } from "react-router-dom";
-import {getTokens} from "./commonFunctions";
+import {setNewTokens} from "./commonFunctions";
 
 function LoginForm(props) {
     function onSubmit() {
-        getTokens().then(r => {
-            console.log("tokens: ", r.data)
-            localStorage.setItem("access_token", r.data.access)
-            localStorage.setItem("refresh_token", r.data.refresh)
-        })
+        setNewTokens().then(tokens => console.log("tokens: ", tokens))
     }
 
     return (

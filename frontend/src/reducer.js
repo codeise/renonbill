@@ -1,11 +1,10 @@
-function init(initialCount) {
+function init(a) {
     return {
-        App_users: {
+        Projects_projects: {
             data: [],
             isLoading: false,
             isError: false
         },
-        count: initialCount,
     };
 }
 
