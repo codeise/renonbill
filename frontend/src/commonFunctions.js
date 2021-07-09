@@ -41,8 +41,7 @@ function fetch(url, method, data, dispatch, prefix, preReducerCallback = null) {
     dispatch(fetchUpdateAction(prefix, {isLoading: true}))
 
     const fetchHelper = (access_token) => {
-        console.log("access_token: ", access_token)
-        axios({
+        return axios({
             method: method,
             url: url,
             data: data,

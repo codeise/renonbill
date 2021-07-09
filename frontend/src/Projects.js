@@ -33,34 +33,31 @@ const columns = [
 
 function Projects(props) {
     const prefix = "Projects_";
-
     const [show, setShow] = useState(false);
-    const handleClose = () => {
-        setShow(false)
-    };
-    const handleShow = () => {
-        setShow(true)
-    };
+
+    const handleClose = () => {setShow(false)};
+    const handleSave = () => {fetchProjects().then(() => handleClose())}
+    const handleShow = () => {setShow(true)};
     const actions = (
         <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
     );
-
     const projects = props.state ? props.state[prefix + "projects"] : null;
 
-    useEffect(() => {
-        if (props.dispatch) fetch('http://127.0.0.1:8000/api/projects/', "GET", {}, props.dispatch,
+    function fetchProjects(){
+        return fetch('http://127.0.0.1:8000/api/projects/', "GET", {}, props.dispatch,
             prefix + "projects")
-    }, [props.dispatch])
+    }
 
     useEffect(() => {
-        console.log("state: ", projects)
-    }, [props.state])
+        if (props.dispatch) fetchProjects()
+    }, [props.dispatch])
 
     return (
         (projects && !projects.isLoading) ? <div className="gray-background vh-100">
             <Container>
                 <div className="row">
-                    {show ? <AddProjectModal handleClose={handleClose}/> : null}
+                    {show ? <AddProjectModal dispatch={props.dispatch}
+                                             handleClose={handleClose} handleSave={handleSave}/> : null}
                 </div>
                 <Card className="mt-3">
                     <Card.Body className="h-100">
