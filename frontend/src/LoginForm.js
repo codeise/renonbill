@@ -1,4 +1,4 @@
-import React, {Fragment} from "react"
+import React, {Fragment, useState} from "react"
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Card from 'react-bootstrap/Card';
@@ -7,55 +7,53 @@ import Row from 'react-bootstrap/Row';
 import {
     Link,
 } from "react-router-dom";
-import {setNewTokens} from "./commonFunctions";
+import {login} from "./commonFunctions";
 
 function LoginForm(props) {
-    function onSubmit() {
-        setNewTokens().then(tokens => console.log("tokens: ", tokens))
+    const [username, setUsername] = useState("")
+    const [password, setPassword] = useState("")
+
+    function onSubmit(e) {
+        e.preventDefault()
+        login(username, password).then(tokens => console.log("tokens: ", tokens)).catch(error => {
+            if (error.response.status === 401) {
+
+            }
+        })
     }
 
     return (
         <Fragment>
-            {props.usersLoadingError && <div>Something went wrong ... ({props.usersLoadingError})</div>}
-            {
-                props.usersLoading ?
-                    (<div>Loading ...</div>)
-                    :
-                    (
-                        <div className="gray-background">
-                            <Container className="d-flex vh-100">
-                                <Row className="m-auto">
-                                    <Card style={{width: '25rem'}}>
-                                        <Card.Body>
-                                            <Card.Title>Login</Card.Title>
-                                            <Form>
-                                                <Form.Group controlId="formBasicEmail">
-                                                    <Form.Label>Email address</Form.Label>
-                                                    <Form.Control type="email" placeholder="Enter email"/>
-                                                    <Form.Text className="text-muted">
-                                                        We'll never share your email with anyone else.
-                                                    </Form.Text>
-                                                </Form.Group>
+            <div className="gray-background">
+                <Container className="d-flex vh-100">
+                    <Row className="m-auto">
+                        <Card style={{width: '25rem'}}>
+                            <Card.Body>
+                                <Card.Title>Login</Card.Title>
+                                <Form onSubmit={onSubmit}>
+                                    <Form.Group controlId="formBasicEmail">
+                                        <Form.Label>Email address</Form.Label>
+                                        <Form.Control type="text" name="username" placeholder="Enter username"
+                                                      onChange={e => setUsername(e.target.value)} value={username}/>
+                                    </Form.Group>
 
-                                                <Form.Group controlId="formBasicPassword">
-                                                    <Form.Label>Password</Form.Label>
-                                                    <Form.Control type="password" placeholder="Password"/>
-                                                </Form.Group>
-                                                <Button variant="primary"
-                                                        onClick={onSubmit}>
-                                                    Submit
-                                                </Button>
-                                                <Link to="/projects">
+                                    <Form.Group controlId="formBasicPassword">
+                                        <Form.Label>Password</Form.Label>
+                                        <Form.Control type="password" name="password" placeholder="Password"
+                                                      onChange={e => setPassword(e.target.value)} value={password}/>
+                                    </Form.Group>
+                                    <Button variant="primary" type="submit">
+                                        Submit
+                                    </Button>
+                                    <Link to="/projects">
 
-                                                </Link>
-                                            </Form>
-                                        </Card.Body>
-                                    </Card>
-                                </Row>
-                            </Container>
-                        </div>
-                    )
-            }
+                                    </Link>
+                                </Form>
+                            </Card.Body>
+                        </Card>
+                    </Row>
+                </Container>
+            </div>
         </Fragment>
     )
 }

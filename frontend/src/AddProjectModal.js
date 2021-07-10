@@ -9,15 +9,13 @@ function AddProjectModal(props) {
     const prefix = "AddProjectModal_"
     const [name, setName] = useState("");
 
-    function onClickSave() {
+    function onSubmit(e) {
+        e.preventDefault()
         fetch('http://127.0.0.1:8000/api/projects/', "POST", {
             "name": name,
             "user_id": 6,
-            "params": {
-                "foo": "some foo2 text",
-                "boo": "some boo2 text"
-            }
-        }, props.dispatch, prefix + "addProject").then(() => {props.handleSave()})
+            "params": {}
+        }).then(() => {props.handleSave()})
     }
 
     return (
@@ -25,8 +23,8 @@ function AddProjectModal(props) {
             <Modal.Header closeButton>
                 <Modal.Title>Add new project</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-                <Form>
+            <Form onSubmit={onSubmit}>
+                <Modal.Body>
                     <Form.Group as={Row} controlId="formPlaintextEmail">
                         <Form.Label column sm="3" className="pr-0">
                             Project Name
@@ -36,16 +34,16 @@ function AddProjectModal(props) {
                                           onChange={e => setName(e.target.value)} value={name}/>
                         </Col>
                     </Form.Group>
-                </Form>
-            </Modal.Body>
-            <Modal.Footer>
-                <Button variant="secondary" onClick={props.handleClose}>
-                    Close
-                </Button>
-                <Button variant="primary" onClick={onClickSave}>
-                    Save
-                </Button>
-            </Modal.Footer>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={props.handleClose}>
+                        Close
+                    </Button>
+                    <Button type="submit" variant="primary">
+                        Save
+                    </Button>
+                </Modal.Footer>
+            </Form>
         </Modal>
     );
 

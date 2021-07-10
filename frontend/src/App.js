@@ -7,7 +7,7 @@ import Projects from "./Projects";
 import {useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {refreshTokens, setNewTokens} from "./commonFunctions";
+import {refreshTokens} from "./commonFunctions";
 import Button from "react-bootstrap/Button";
 
 function App() {
@@ -16,22 +16,17 @@ function App() {
     return (
         <Router>
             <Switch>
-                {/*  <Route path="/login">
-                    <LoginForm
-                        usersLoading={state.App_users.isLoading}
-                        usersLoadingError={state.App_users.isError}
-                        dispatch={dispatch}
-                    />
-                </Route>*/}
+                <Route exact path="/login">
+                    <LoginForm/>
+                </Route>
                 <Route exact path="/projects">
                     <Projects state={state} dispatch={dispatch}/>
                 </Route>
                 <Route exact path="/project">
                     <Project/>
                 </Route>
-                <Route exact path="/setNewTokens">
+                <Route exact path="/refreshTokens">
                     <div>
-                        <Button onClick={() => setNewTokens().then(tokens => console.log(tokens))}/>
                         <Button onClick={() => refreshTokens().then(tokens => console.log(tokens))}/>
                     </div>
                 </Route>
