@@ -4,30 +4,27 @@ import Form from 'react-bootstrap/Form';
 import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
-import {
-    Link, Redirect,
-} from "react-router-dom";
+import {Redirect} from "react-router-dom";
 import {login} from "./commonFunctions";
 import {generalUpdateAction} from "./actions";
 import axios from "axios";
+import {home_route} from "./constants";
 
-function LoginForm(props) {
+function Login(props) {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
     const [authRedirect, setAuthRedirect] = useState(false)
 
-    const auth_redirect_route = "/projects"
-
-    useEffect(() => {
-        let access_token = localStorage.getItem("access_token");
-        if (!access_token) access_token = ""
-        axios({
-            method: 'POST',
-            url: 'http://127.0.0.1:8000/api/auth_test/',
-            data: {},
-            headers: {'Accept': 'application/json; indent=4', 'Authorization': 'Bearer ' + access_token}
-        }).then(r => setAuthRedirect(true)).catch(error => {})
-    }, [])
+    // useEffect(() => {
+    //     let access_token = localStorage.getItem("access_token");
+    //     if (!access_token) access_token = ""
+    //     axios({
+    //         method: 'POST',
+    //         url: 'http://127.0.0.1:8000/api/auth_test/',
+    //         data: {},
+    //         headers: {'Accept': 'application/json; indent=4', 'Authorization': 'Bearer ' + access_token}
+    //     }).then(r => setAuthRedirect(true)).catch(error => {})
+    // }, [])
 
     function onSubmit(e) {
         e.preventDefault()
@@ -72,8 +69,8 @@ function LoginForm(props) {
                     </Row>
                 </Container>
             </div>
-        </Fragment> : <Redirect to={auth_redirect_route}/>
+        </Fragment> : <Redirect to={home_route}/>
     )
 }
 
-export default LoginForm
+export default Login

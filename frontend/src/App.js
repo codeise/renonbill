@@ -1,13 +1,14 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {BrowserRouter as Router, Route, Switch,} from "react-router-dom";
-import LoginForm from "./LoginForm";
+import Login from "./Login";
 import ReactTest from "./ReactTest";
 import Projects from "./Projects";
 import {useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {AuthenticatedRoute} from "./AuthRoutes";
+import {AuthenticatedRoute, OnlyGuestRoute} from "./AuthRoutes";
+import Home from "./Home";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
@@ -15,9 +16,14 @@ function App() {
     return (
         <Router>
             <Switch>
-                <Route exact path="/login">
-                    <LoginForm dispatch={dispatch} state={state}/>
-                </Route>
+                <OnlyGuestRoute exact path="/login"
+                            component={Login} dispatch={dispatch} state={state}/>
+                <AuthenticatedRoute exact path="/home"
+                            component={Home} dispatch={dispatch} state={state}/>
+                <AuthenticatedRoute exact path="/projects"
+                            component={Projects} dispatch={dispatch} state={state}/>
+                <AuthenticatedRoute exact path="/projects"
+                            component={Projects} dispatch={dispatch} state={state}/>
                 <AuthenticatedRoute exact path="/projects"
                             component={Projects} dispatch={dispatch} state={state}/>
                 <AuthenticatedRoute exact path="/project/:id"
