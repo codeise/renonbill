@@ -25,7 +25,7 @@ function login(name, password) {
 
 function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null) {
     const access_token = localStorage.getItem("access_token");
-    if (access_token === null || access_token === "") {
+    if (!access_token || access_token === "") {
         throw Error("Please make sure you have access_token saved in localStorage");
     }
 

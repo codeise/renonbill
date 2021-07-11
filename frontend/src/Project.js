@@ -101,8 +101,9 @@ const items = [
     }
 ]
 
-function Project() {
+function Project(props) {
     const [show, setShow] = useState(false);
+    const id = props.match.params.id;
 
     const handleShow = () => {
         setShow(true)
@@ -111,7 +112,7 @@ function Project() {
     return (
         <div>
             <Container>
-                <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
+                <Table items={items} columns={columns} actions="" title={"Project" + id} handleShow={handleShow}/>
                 <Row className="mt-3">
                     <Col>
                         <EditCase/>

@@ -1,29 +1,50 @@
-import React, {Fragment, useState} from "react"
+import React, {Fragment, useEffect, useState} from "react"
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import {
-    Link,
+    Link, Redirect,
 } from "react-router-dom";
 import {login} from "./commonFunctions";
+import {generalUpdateAction} from "./actions";
+import axios from "axios";
 
 function LoginForm(props) {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
+    const [authRedirect, setAuthRedirect] = useState(false)
+
+    const auth_redirect_route = "/projects"
+
+    useEffect(() => {
+        let access_token = localStorage.getItem("access_token");
+        if (!access_token) access_token = ""
+        axios({
+            method: 'POST',
+            url: 'http://127.0.0.1:8000/api/auth_test/',
+            data: {},
+            headers: {'Accept': 'application/json; indent=4', 'Authorization': 'Bearer ' + access_token}
+        }).then(r => setAuthRedirect(true)).catch(error => {})
+    }, [])
 
     function onSubmit(e) {
         e.preventDefault()
-        login(username, password).then(r => localStorage.setItem("user_id", r.user_id)).catch(error => {
-            if (error.response.status === 401) {
-
+        login(username, password).then(r => {
+            props.dispatch(generalUpdateAction("refreshTokensFailed", false))
+            localStorage.setItem("user_id", r.user_id)
+            setAuthRedirect(true)
+        }).catch(error => {
+            console.log(error)
+            if (error.response && error.response.status === 401) {
+                window.location.reload()
             }
         })
     }
 
     return (
-        <Fragment>
+        !authRedirect ? <Fragment>
             <div className="gray-background">
                 <Container className="d-flex vh-100">
                     <Row className="m-auto">
@@ -45,16 +66,13 @@ function LoginForm(props) {
                                     <Button variant="primary" type="submit">
                                         Submit
                                     </Button>
-                                    <Link to="/projects">
-
-                                    </Link>
                                 </Form>
                             </Card.Body>
                         </Card>
                     </Row>
                 </Container>
             </div>
-        </Fragment>
+        </Fragment> : <Redirect to={auth_redirect_route}/>
     )
 }
 

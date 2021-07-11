@@ -1,15 +1,13 @@
 import React from 'react';
 import {Route, Redirect} from 'react-router-dom';
 
-const ProtectedRoute = ({component: Component, state, ...rest}) => {
+const AuthenticatedRoute = ({component: Component, state, ...rest}) => {
     return (
         <Route {...rest} render={
             props => {
                 if (!state.refreshTokensFailed) {
-                    console.log("boom1!")
-                    return <Component {...rest} {...props} />
+                    return <Component state={state} {...rest} {...props} />
                 } else {
-                    console.log("boom2!")
                     return <Redirect to='/login'/>
                 }
             }
@@ -17,4 +15,4 @@ const ProtectedRoute = ({component: Component, state, ...rest}) => {
     )
 }
 
-export default ProtectedRoute;
+export {AuthenticatedRoute};
