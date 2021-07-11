@@ -15,7 +15,7 @@ function LoginForm(props) {
 
     function onSubmit(e) {
         e.preventDefault()
-        login(username, password).then(tokens => console.log("tokens: ", tokens)).catch(error => {
+        login(username, password).then(r => localStorage.setItem("user_id", r.user_id)).catch(error => {
             if (error.response.status === 401) {
 
             }

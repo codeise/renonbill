@@ -2,12 +2,17 @@ from django.http import Http404
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .models import Project, Case, Constants
-from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer
+from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer, CustomTokenObtainPairSerializer
 
 
 # Create your views here.
+class CustomTokenObtainPairView(TokenObtainPairView):
+    serializer_class = CustomTokenObtainPairSerializer
+
+
 class ProjectList(APIView):
     def get(self, request):
         projects = Project.objects.all()

@@ -7,8 +7,7 @@ import Projects from "./Projects";
 import {useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {refreshTokens} from "./commonFunctions";
-import Button from "react-bootstrap/Button";
+import ProtectedRoute from "./ProtectedRoute";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
@@ -16,23 +15,14 @@ function App() {
     return (
         <Router>
             <Switch>
-                <Route exact path="/login">
-                    <LoginForm/>
-                </Route>
-                <Route exact path="/projects">
-                    <Projects state={state} dispatch={dispatch}/>
-                </Route>
-                <Route exact path="/project">
-                    <Project/>
-                </Route>
-                <Route exact path="/refreshTokens">
-                    <div>
-                        <Button onClick={() => refreshTokens().then(tokens => console.log(tokens))}/>
-                    </div>
-                </Route>
-                <Route exact path="/">
-                    <ReactTest/>
-                </Route>
+                <Route exact path="/login"
+                                component={LoginForm} state={state}/>
+                <ProtectedRoute exact path="/projects"
+                                component={Projects} dispatch={dispatch} state={state}/>
+                <ProtectedRoute exact path="/project"
+                                component={Project} state={state}/>
+                <ProtectedRoute exact path="/"
+                                component={ReactTest} state={state}/>
             </Switch>
         </Router>
     );

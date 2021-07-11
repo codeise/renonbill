@@ -1,5 +1,5 @@
 import axios from "axios";
-import {fetchUpdateAction} from "./actions"
+import {fetchUpdateAction, generalUpdateAction} from "./actions"
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
@@ -17,14 +17,6 @@ function getRefreshedTokens() {
 
 function login(name, password) {
     return getNewTokens(name, password).then(r => {
-        localStorage.setItem("access_token", r.data["access"])
-        localStorage.setItem("refresh_token", r.data["refresh"])
-        return {...r.data}
-    })
-}
-
-function refreshTokens() {
-    return getRefreshedTokens().then(r => {
         localStorage.setItem("access_token", r.data["access"])
         localStorage.setItem("refresh_token", r.data["refresh"])
         return {...r.data}
@@ -55,18 +47,27 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                 }))
         })
             .catch(error => {
-                    if (error.response.status === 401)
-                        refreshTokens().then(tokens => fetchHelper(tokens['access']))
-                    else if (dispatch && prefix)
-                        dispatch(fetchUpdateAction(prefix, {isError: true, error: error}))
+                    if (error.response.status === 401) {
+                        return getRefreshedTokens().then(r => {
+                            localStorage.setItem("access_token", r.data["access"])
+                            localStorage.setItem("refresh_token", r.data["refresh"])
+                            return fetchHelper(r.data["access"])
+                        }).catch(error => {
+                            if (error.response.status === 401) {
+                                return dispatch(generalUpdateAction("refreshTokensFailed", true))
+                            }
+                        })
+                    } else if (dispatch && prefix) {
+                        return dispatch(fetchUpdateAction(prefix, {isError: true, error: error}))
+                    }
                 }
             )
             .then(() => {
-                if (dispatch && prefix) dispatch(fetchUpdateAction(prefix, {isLoading: false}))
+                if (dispatch && prefix) return dispatch(fetchUpdateAction(prefix, {isLoading: false}))
             })
     }
 
     return fetchHelper(access_token);
 }
 
-export {fetch, login, refreshTokens}
+export {fetch, login}

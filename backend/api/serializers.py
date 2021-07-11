@@ -2,8 +2,16 @@ from django.contrib.auth.models import User
 from rest_framework import serializers
 from rest_framework.fields import JSONField
 from rest_framework.relations import PrimaryKeyRelatedField
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .models import Project, Case, Constants
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def validate(self, attrs):
+        data = super(CustomTokenObtainPairSerializer, self).validate(attrs)
+        data.update({'user_id': self.user.id})
+        return data
 
 
 class ConstantsSerializer(serializers.ModelSerializer):

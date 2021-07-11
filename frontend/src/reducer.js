@@ -1,5 +1,6 @@
 function init(a) {
     return {
+        refreshTokensFailed: false,
         Projects_projects: {
             data: [],
             isLoading: false,
@@ -16,6 +17,8 @@ function reducer(state, action) {
     switch (action.type) {
         case 'fetchUpdate':
             return {...state, [action.prefix]: {...state[action.prefix], ...action.payload}};
+        case 'generalUpdate':
+            return {...state, [action.key]: action.value};
         default:
             throw new Error();
     }
