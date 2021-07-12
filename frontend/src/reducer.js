@@ -1,7 +1,12 @@
 function init(a) {
     return {
         refreshTokensFailed: false,
-        Projects_projects: {
+        Home_Projects_projects: {
+            data: [],
+            isLoading: false,
+            isError: false
+        },
+        Home_Users_users: {
             data: [],
             isLoading: false,
             isError: false

@@ -28,8 +28,9 @@ const columns = [
     }];
 
 function Projects(props) {
-    const prefix = "Projects_";
+    const prefix = props.prefix + "Projects_";
     const [show, setShow] = useState(false);
+    const projects = props.state ? props.state[prefix + "projects"] : null;
 
     const handleClose = () => {
         setShow(false)
@@ -43,7 +44,6 @@ function Projects(props) {
     const actions = (
         <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
     );
-    const projects = props.state ? props.state[prefix + "projects"] : null;
 
     function fetchProjects() {
         return fetch('http://127.0.0.1:8000/api/projects/', "GET", {}, props.dispatch,

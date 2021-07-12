@@ -7,11 +7,12 @@ function getNewTokens(username, password) {
 }
 
 function getRefreshedTokens() {
-    if (!localStorage.getItem("refresh_token")) {
-        return Error("Please make sure you have refresh_token " +
-            "saved in localStorage before calling this function: refreshTokens()");
+    let refresh_token = localStorage.getItem("refresh_token")
+    if (!refresh_token) {
+        refresh_token = ""
     }
-    return axios.post('http://127.0.0.1:8000/api/token/refresh/', {"refresh": localStorage.getItem("refresh_token")},
+
+    return axios.post('http://127.0.0.1:8000/api/token/refresh/', {"refresh": refresh_token},
         {headers: {'Accept': 'application/json; indent=4'}})
 }
 
@@ -24,9 +25,9 @@ function login(name, password) {
 }
 
 function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null) {
-    const access_token = localStorage.getItem("access_token");
-    if (!access_token || access_token === "") {
-        throw Error("Please make sure you have access_token saved in localStorage");
+    let access_token = localStorage.getItem("access_token");
+    if (!access_token) {
+        access_token = ""
     }
 
     if (dispatch && prefix) dispatch(fetchUpdateAction(prefix, {isLoading: true}))

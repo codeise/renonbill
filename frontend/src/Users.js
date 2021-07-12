@@ -1,0 +1,113 @@
+import React, {useEffect, useState} from "react"
+import Card from "react-bootstrap/Card";
+import DataTable from 'react-data-table-component';
+import Button from "react-bootstrap/Button";
+import {XSquare} from "react-bootstrap-icons";
+import DeleteUserModal from "./DeleteUserModal";
+import AddUserModal from "./AddUserModal";
+import {fetch} from "./commonFunctions";
+
+function Users(props) {
+    const prefix = props.prefix + "Users_"
+    const [showDelete, setDeleteShow] = useState(false);
+    const users = props.state ? props.state[prefix + "users"] : null;
+    const current_user = props.state ? props.state[prefix + "current_user"] : null;
+
+    const handleDeleteClose = () => {
+        setDeleteShow(false)
+    };
+    const handleDeleteShow = () => {
+        setDeleteShow(true)
+    };
+    const [showAdd, setAddShow] = useState(false);
+    const handleAddClose = () => {
+        setAddShow(false)
+    };
+    const handleAddShow = () => {
+        setAddShow(true)
+    };
+    const actions = (
+        <Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add User</Button>
+    );
+
+    const columns = [
+        {
+            name: 'ID',
+            selector: 'id'
+        },
+        {
+            name: 'User Name',
+            selector: 'name'
+        },
+        {
+            name: 'Email',
+            selector: 'email'
+        },
+        {
+            cell: row => <Button variant="danger" size="sm" onClick={handleDeleteShow}><XSquare/></Button>,
+            allowOverflow: true,
+            button: true,
+            width: '56px', // custom width for icon button
+        }];
+
+    function fetchUsers() {
+        return fetch('http://127.0.0.1:8000/api/users/', "GET", {}, props.dispatch,
+            prefix + "users")
+    }
+
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
+            props.dispatch, prefix + "current_user")
+    }, [])
+
+    useEffect(() => {
+        if (props.dispatch) {
+            fetchUsers()
+        }
+    }, [props.dispatch])
+
+    return (
+        (users && !users.isLoading && current_user && !current_user.isLoading) ?
+            <div>
+                <div className="row">
+                    {showDelete ? <DeleteUserModal handleClose={handleDeleteClose}/> : null}
+                </div>
+                <div className="row">
+                    {showAdd ? <AddUserModal handleClose={handleAddClose}/> : null}
+                </div>
+                <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
+
+                    <Card.Body>
+                        <div className="d-flex">
+                            <div style={{width: "110px"}}>Current user:</div>
+                            <div className="ml-3">{current_user.data.username}</div>
+
+                        </div>
+                        <div className="mt-4 d-flex">
+                            <div style={{width: "110px"}}>Constants file:</div>
+                            <div className="ml-3">Foo</div>
+                            <Button variant="warning" size="sm" className="constants-button">Upload new constants
+                                file</Button>
+                            <Button variant="warning" size="sm" className="constants-button">Download constants
+                                file</Button>
+                        </div>
+
+                    </Card.Body>
+                </Card>
+                <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
+                    <DataTable
+                        title="Users"
+                        data={users.data}
+                        columns={columns}
+                        highlightOnHover
+                        theme="solarized"
+                        actions={actions}
+                        selectableRowsHighlight
+                    />
+                </Card>
+            </div> : null
+    )
+
+}
+
+export default Users

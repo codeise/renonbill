@@ -20,7 +20,7 @@ class Case(models.Model):
 
 
 class Constants(models.Model):
-    user = models.ForeignKey(User, related_name='constants', on_delete=models.CASCADE)
+    user = models.OneToOneField(User, related_name='constants', on_delete=models.CASCADE)
     thermal_data = models.JSONField()
     envelope_windows = models.JSONField()
     heating_dhw = models.JSONField()

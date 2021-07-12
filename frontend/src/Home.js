@@ -1,8 +1,8 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
 import {Tab, Tabs} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
-import UsersTable from "./UsersTable";
+import Users from "./Users";
 import Projects from "./Projects";
 
 function Home(props) {
@@ -15,10 +15,10 @@ function Home(props) {
                     <Card.Body className="h-100">
                         <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
                             <Tab eventKey="projects" title="Projects">
-                                <Projects {...props}/>
+                                <Projects prefix={prefix} {...props}/>
                             </Tab>
                             <Tab eventKey="users" title="Users">
-                                <UsersTable/>
+                                <Users prefix={prefix} {...props}/>
                             </Tab>
                         </Tabs>
                     </Card.Body>
