@@ -2,7 +2,9 @@ from django.http import Http404
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.exceptions import InvalidToken
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from .models import Project, Case, Constants
 from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer, CustomTokenObtainPairSerializer
@@ -11,6 +13,17 @@ from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer,
 # Create your views here.
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
+
+
+class CustomTokenRefreshView(TokenRefreshView):
+    def post(self, request, *args, **kwargs):
+        response = super(CustomTokenRefreshView, self).post(request, args, kwargs)
+        if request.user.is_anonymous:
+            raise InvalidToken()
+        else:
+            return response
+
+    serializer_class = TokenRefreshSerializer
 
 
 class ProjectList(APIView):

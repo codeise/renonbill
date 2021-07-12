@@ -22,7 +22,7 @@ from rest_framework_simplejwt.views import (
 )
 
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
-    CustomTokenObtainPairView
+    CustomTokenObtainPairView, CustomTokenRefreshView
 
 
 @api_view(['POST'])
@@ -33,7 +33,7 @@ def auth_test(request):
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),
     path('token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
-    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('token/refresh/', CustomTokenRefreshView.as_view(), name='token_refresh'),
     path('projects/', ProjectList.as_view(), name='projects-list'),
     path('projects/<int:pk>', ProjectDetail.as_view(), name='projects-detail'),
     path('auth_test/', auth_test, name='auth-test'),

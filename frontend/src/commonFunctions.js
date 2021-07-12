@@ -49,6 +49,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
         })
             .catch(error => {
                     if (error.response.status === 401) {
+                        console.log("boo")
                         return getRefreshedTokens().then(r => {
                             localStorage.setItem("access_token", r.data["access"])
                             localStorage.setItem("refresh_token", r.data["refresh"])

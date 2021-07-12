@@ -20,6 +20,7 @@ class Case(models.Model):
 
 
 class Constants(models.Model):
+    file = models.FileField(upload_to='constants/')
     user = models.OneToOneField(User, related_name='constants', on_delete=models.CASCADE)
     thermal_data = models.JSONField()
     envelope_windows = models.JSONField()

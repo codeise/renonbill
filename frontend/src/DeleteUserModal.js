@@ -1,8 +1,15 @@
 import {Modal} from "react-bootstrap";
 import React from "react";
 import Button from "react-bootstrap/Button";
+import {fetch} from "./commonFunctions";
 
 function DeleteUserModal(props) {
+    function onDelete(e) {
+        e.preventDefault()
+        fetch('http://127.0.0.1:8000/api/users/' + props.deleteID, "DELETE")
+            .then(() => {props.handleDelete()})
+    }
+
     return (
         <Modal show={true} onHide={props.handleClose}>
             <Modal.Header closeButton>
@@ -17,7 +24,7 @@ function DeleteUserModal(props) {
                 <Button variant="default" className="outline-close" onClick={props.handleClose}>
                     Close
                 </Button>
-                <Button variant="danger" onClick={props.handleClose}>
+                <Button variant="danger" onClick={onDelete}>
                     Delete
                 </Button>
             </Modal.Footer>

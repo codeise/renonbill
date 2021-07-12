@@ -9,23 +9,18 @@ import {fetch} from "./commonFunctions";
 
 function Users(props) {
     const prefix = props.prefix + "Users_"
-    const [showDelete, setDeleteShow] = useState(false);
+    const [showAdd, setAddShow] = useState(false);
+    const [deleteID, setDeleteID] = useState(null)
     const users = props.state ? props.state[prefix + "users"] : null;
     const current_user = props.state ? props.state[prefix + "current_user"] : null;
 
-    const handleDeleteClose = () => {
-        setDeleteShow(false)
-    };
-    const handleDeleteShow = () => {
-        setDeleteShow(true)
-    };
-    const [showAdd, setAddShow] = useState(false);
-    const handleAddClose = () => {
-        setAddShow(false)
-    };
-    const handleAddShow = () => {
-        setAddShow(true)
-    };
+    const handleDeleteClose = () => {setDeleteID(null)};
+    const handleDeleteShow = (id) => {setDeleteID(id)};
+    const handleDelete = () => {
+        fetchUsers().then(() => handleDeleteClose())
+    }
+    const handleAddClose = () => {setAddShow(false)};
+    const handleAddShow = () => {setAddShow(true)};
     const actions = (
         <Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add User</Button>
     );
@@ -44,7 +39,8 @@ function Users(props) {
             selector: 'email'
         },
         {
-            cell: row => <Button variant="danger" size="sm" onClick={handleDeleteShow}><XSquare/></Button>,
+            cell: row => <Button variant="danger" size="sm"
+                                 onClick={() => handleDeleteShow(row.id)}><XSquare/></Button>,
             allowOverflow: true,
             button: true,
             width: '56px', // custom width for icon button
@@ -70,7 +66,7 @@ function Users(props) {
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
             <div>
                 <div className="row">
-                    {showDelete ? <DeleteUserModal handleClose={handleDeleteClose}/> : null}
+                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} handleDelete={handleDelete}/> : null}
                 </div>
                 <div className="row">
                     {showAdd ? <AddUserModal handleClose={handleAddClose}/> : null}
@@ -81,11 +77,10 @@ function Users(props) {
                         <div className="d-flex">
                             <div style={{width: "110px"}}>Current user:</div>
                             <div className="ml-3">{current_user.data.username}</div>
-
                         </div>
                         <div className="mt-4 d-flex">
                             <div style={{width: "110px"}}>Constants file:</div>
-                            <div className="ml-3">Foo</div>
+                            <div className="ml-3">ABC</div>
                             <Button variant="warning" size="sm" className="constants-button">Upload new constants
                                 file</Button>
                             <Button variant="warning" size="sm" className="constants-button">Download constants

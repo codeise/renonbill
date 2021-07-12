@@ -15,17 +15,6 @@ function Login(props) {
     const [password, setPassword] = useState("")
     const [authRedirect, setAuthRedirect] = useState(false)
 
-    // useEffect(() => {
-    //     let access_token = localStorage.getItem("access_token");
-    //     if (!access_token) access_token = ""
-    //     axios({
-    //         method: 'POST',
-    //         url: 'http://127.0.0.1:8000/api/auth_test/',
-    //         data: {},
-    //         headers: {'Accept': 'application/json; indent=4', 'Authorization': 'Bearer ' + access_token}
-    //     }).then(r => setAuthRedirect(true)).catch(error => {})
-    // }, [])
-
     function onSubmit(e) {
         e.preventDefault()
         login(username, password).then(r => {
