@@ -13,7 +13,9 @@ class Project(models.Model):
 
 class Case(models.Model):
     project = models.ForeignKey(Project, related_name='cases', on_delete=models.CASCADE)
-    params = models.JSONField()
+    common_params = models.JSONField()
+    current_params = models.JSONField()
+    planned_params = models.JSONField()
 
     class Meta:
         db_table = "cases"

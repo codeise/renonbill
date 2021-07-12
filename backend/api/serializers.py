@@ -24,7 +24,9 @@ class ConstantsSerializer(serializers.ModelSerializer):
 
 class CaseSerializer(serializers.ModelSerializer):
     project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
-    params = JSONField()
+    common_params = JSONField()
+    current_params = JSONField()
+    planned_params = JSONField()
 
     # def validate_params(self, params):
     #     errors = {}
@@ -43,7 +45,7 @@ class CaseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Case
-        fields = ['id', 'project_id', 'params']
+        fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
 
 
 class ProjectSerializer(serializers.ModelSerializer):
