@@ -1,0 +1,58 @@
+from django.contrib.auth.models import User
+from rest_framework import serializers
+from rest_framework.fields import JSONField
+from rest_framework.relations import PrimaryKeyRelatedField
+
+from .models import Project, Case, Constants
+
+
+class ConstantsSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    city_climate = JSONField()
+    thermal_data = JSONField()
+    envelope_windows = JSONField()
+    heating_dhw = JSONField()
+    other_thermal_data = JSONField()
+    variable_costs = JSONField()
+    default_uncertainty = JSONField()
+    uncertain_variables = JSONField()
+
+    class Meta:
+        model = Constants
+        fields = ['id', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows', 'heating_dhw', 'other_thermal_data',
+                  'variable_costs', 'default_uncertainty', 'uncertain_variables']
+
+
+class CaseSerializer(serializers.ModelSerializer):
+    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
+    common_params = JSONField()
+    current_params = JSONField()
+    planned_params = JSONField()
+
+    # def validate_params(self, params):
+    #     errors = {}
+    #     building_type = params["building_type"]
+    #     floor_count = params["floor_count"]
+    #     position = params["position"]
+    #     if building_type != "multistorey" and floor_count > 1:
+    #         errors["floor_count"] = ["The floor count cannot be more than 1 if building type is not multistorey"]
+    #     if building_type != "apartment" and position != "--":
+    #         errors["position"] = ["Position must be -- for all buildings which is not an apartment"]
+    #     elif building_type == "apartment" and position == "--":
+    #         errors["position"] = ["For apartments, position can not be --, it needs to be changed to mid"]
+    #     if bool(errors):
+    #         raise serializers.ValidationError(errors)
+    #     return params
+
+    class Meta:
+        model = Case
+        fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
+
+
+class ProjectSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    params = JSONField()
+
+    class Meta:
+        model = Project
+        fields = ['id', 'name', 'user_id', 'params']
