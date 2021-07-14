@@ -60,7 +60,7 @@ function Projects() {
                             <Tab eventKey="projects" title="Projects">
                                     <Table items={items} columns={columns} actions={actions} title="Projects" handleShow={handleShow}/>
                             </Tab>
-                            <Tab eventKey="users" title="Users">
+                            <Tab eventKey="users" title="UsersTable">
                                <UsersTable/>
                             </Tab>
                         </Tabs>
