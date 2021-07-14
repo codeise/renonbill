@@ -5,6 +5,7 @@ import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import Card from "react-bootstrap/Card";
 
 const columns = [
     {
@@ -101,28 +102,30 @@ const items = [
     }
 ]
 
-function Project(props) {
+function Project() {
     const [show, setShow] = useState(false);
-    const id = props.match.params.id;
 
     const handleShow = () => {
         setShow(true)
     };
 
     return (
-        <div>
-            <Container>
-                <Table items={items} columns={columns} actions="" title={"Project" + id} handleShow={handleShow}/>
-                <Row className="mt-3">
-                    <Col>
-                        <EditCase/>
-                    </Col>
-                    <Col>
-                        <EquipmentSetup/>
-                    </Col>
-                </Row>
-            </Container>
-        </div>
+
+        <Container className="pt-3">
+            <Card>
+                <Card.Body className="h-100">
+                    <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
+                    <Row className="mt-3">
+                        <Col sm="5">
+                            <EditCase/>
+                        </Col>
+                        <Col sm="7">
+                            <EquipmentSetup/>
+                        </Col>
+                    </Row>
+                </Card.Body>
+            </Card>
+        </Container>
     )
 }
 

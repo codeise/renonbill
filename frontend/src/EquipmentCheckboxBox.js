@@ -9,27 +9,23 @@ function EquipmentCheckboxBox(props) {
         <Form>
             <fieldset>
                 <div className="">
-                <Form.Group as={Row} className="ml-2 mt-2">
-                    <Col sm={3} className="small-text">
-                        {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
-                            <Row key={i} className="small-padding"> {checkbox.label}</Row>
-                        ) : null}
-
-                    </Col>
-                    <Col sm={3} >
+                <Form.Group as={Row} className="ml-2 mt-2 ">
+                    <Col sm={4} >
                         {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
                             <Form.Check key={i}
                                         checkbox={checkbox.name}
                                         id={checkbox.id}
+                                        label={checkbox.label}
                             />
                         ) : null}
 
                     </Col>
-                    <Col sm={3}>
+                    <Col sm={4}>
                         {props.plannedCheckbox ? props.plannedCheckbox.map((checkbox, i) =>
                             <Form.Check key={i}
                                         name={checkbox.name}
                                         id={checkbox.id}
+                                        label={checkbox.label}
                             />
                         ) : null}
                     </Col>

@@ -1,36 +1,64 @@
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {BrowserRouter as Router, Route, Switch,} from "react-router-dom";
-import Login from "./Login";
+import LoginForm from "./LoginForm";
 import ReactTest from "./ReactTest";
 import Projects from "./Projects";
-import {useReducer} from "react";
+import {useEffect, useReducer} from "react";
 import {init, reducer} from "./reducer"
 import Project from "./Project";
-import {AuthenticatedRoute, OnlyGuestRoute} from "./AuthRoutes";
-import Home from "./Home";
-import Logout from "./Logout";
+import {fetch, getTokens} from "./commonFunctions"
 
 function App() {
-    const [state, dispatch] = useReducer(reducer, 1, init);
+    /*const [state, dispatch] = useReducer(reducer, 2, init);*/
+
+    /*  /!* useEffect(() => {
+           fetch('http://127.0.0.1:8000/api/users/', dispatch, "App_users")
+       }, *!/[])*/
+
+    // useEffect(() => {
+    //     console.log("state: ", state)
+    // })
 
     return (
-        state ?
-        <Router>
-            <Switch>
-                <OnlyGuestRoute exact path="/login"
-                            component={Login} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/logout"
-                            component={Logout} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/home"
-                            component={Home} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/projects"
-                            component={Projects} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/project/:id"
-                            component={Project} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/" component={ReactTest}/>
-            </Switch>
-        </Router> : null
+            <Router>
+                {/* <div>
+                <ul>
+                    {
+                        state.App_users.isLoading ?
+                            (
+                                <div>loading</div>
+                            )
+                            :
+                            (
+                                state.App_users.data.map(item => (
+                                    <li key={item.url}>
+                                        <a href={item.url}>{item.username}</a>
+                                    </li>
+                                ))
+                            )
+                    }
+                </ul>
+            </div>*/}
+                <Switch>
+                    {/*  <Route path="/login">
+                    <LoginForm
+                        usersLoading={state.App_users.isLoading}
+                        usersLoadingError={state.App_users.isError}
+                        dispatch={dispatch}
+                    />
+                </Route>*/}
+                    <Route exact path="/projects">
+                        <Projects/>
+                    </Route>
+                    <Route exact path="/project">
+                        <Project/>
+                    </Route>
+                    <Route path="/">
+                        <ReactTest/>
+                    </Route>
+                </Switch>
+            </Router>
     );
 }
 
