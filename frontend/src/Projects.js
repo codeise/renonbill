@@ -50,13 +50,11 @@ function Projects() {
     );
 
     return (
-        <div className="gray-background vh-100">
-
-            <Container>
+            <Container  className="pt-3">
                 <div className="row">
                     {show ? <AddProjectModal handleClose={handleClose}/> : null}
                 </div>
-                <Card className="mt-3">
+                <Card>
                     <Card.Body className="h-100">
                         <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
                             <Tab eventKey="projects" title="Projects">
@@ -68,9 +66,7 @@ function Projects() {
                         </Tabs>
                     </Card.Body>
                 </Card>
-
             </Container>
-        </div>
     )
 }
 
