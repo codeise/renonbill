@@ -1,5 +1,5 @@
 from django.test import TestCase
-from . import case_calcs
+from casecalc import case_calcs
 
 
 class TestCaseCalculations(TestCase):

@@ -18,7 +18,6 @@ class CaseFunc:
 
         for case in self.cases:
             common_params = case.common_params
-            name = case.name
             country_city()
             write_param()
             read_param_VC()
