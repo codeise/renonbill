@@ -72,4 +72,4 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
     return fetchHelper(access_token);
 }
 
-export {fetch, login}
+export {fetch, login, getRefreshedTokens}

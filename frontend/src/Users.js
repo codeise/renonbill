@@ -66,7 +66,7 @@ function Users(props) {
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
             <div>
                 <div className="row">
-                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} handleDelete={handleDelete}/> : null}
+                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} handleSave={handleDelete}/> : null}
                 </div>
                 <div className="row">
                     {showAdd ? <AddUserModal handleClose={handleAddClose}/> : null}

@@ -18,10 +18,10 @@ class CustomTokenObtainPairView(TokenObtainPairView):
 class CustomTokenRefreshView(TokenRefreshView):
     def post(self, request, *args, **kwargs):
         response = super(CustomTokenRefreshView, self).post(request, args, kwargs)
-        if request.user.is_anonymous:
-            raise InvalidToken()
-        else:
-            return response
+        # if request.user.is_anonymous: TODO: enable this check in a middleware
+        #     raise InvalidToken()
+        # else:
+        return response
 
     serializer_class = TokenRefreshSerializer
 

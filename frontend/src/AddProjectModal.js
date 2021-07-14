@@ -6,14 +6,13 @@ import Row from "react-bootstrap/Row";
 import React, {useState} from "react";
 
 function AddProjectModal(props) {
-    const prefix = "AddProjectModal_"
     const [name, setName] = useState("");
 
     function onSubmit(e) {
         e.preventDefault()
         fetch('http://127.0.0.1:8000/api/projects/', "POST", {
             "name": name,
-            "user_id": 6,
+            "user_id": localStorage.getItem("user_id"),
             "params": {}
         }).then(() => {props.handleSave()})
     }

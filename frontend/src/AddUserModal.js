@@ -1,11 +1,14 @@
-import {Col, Modal} from "react-bootstrap";
-import React from "react";
+import {Modal} from "react-bootstrap";
+import React, {useState} from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import Row from "react-bootstrap/Row";
 import Container from "react-bootstrap/Container";
 
 function AddUserModal(props) {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
     return (
         <Modal show={true} onHide={props.handleClose}>
             <Modal.Header closeButton>
@@ -18,18 +21,20 @@ function AddUserModal(props) {
                             <Form.Label>
                                 Name
                             </Form.Label>
-                            <Form.Control type="text" placeholder="Name"/>
+                            <Form.Control type="text" placeholder="Name"
+                                          onChange={e => setName(e.target.value)} value={name}/>
                         </Form.Group>
                         <Form.Group controlId="exampleForm.ControlInput1">
                             <Form.Label>Email address</Form.Label>
-                            <Form.Control type="email" placeholder="name@example.com"/>
+                            <Form.Control type="email" placeholder="name@example.com"
+                                          onChange={e => setEmail(e.target.value)} value={email}/>
                         </Form.Group>
-
                         <Form.Group controlId="formPlaintextPassword">
                             <Form.Label>
                                 Password
                             </Form.Label>
-                            <Form.Control type="password" placeholder="Password"/>
+                            <Form.Control type="password" placeholder="Password"
+                                          onChange={e => setPassword(e.target.value)} value={password}/>
                         </Form.Group>
                     </Form>
                 </Container>
