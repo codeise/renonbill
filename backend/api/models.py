@@ -13,7 +13,9 @@ class Project(models.Model):
 
 class Case(models.Model):
     project = models.ForeignKey(Project, related_name='cases', on_delete=models.CASCADE)
-    params = models.JSONField()
+    common_params = models.JSONField()
+    current_params = models.JSONField()
+    planned_params = models.JSONField()
 
     class Meta:
         db_table = "cases"
@@ -22,6 +24,7 @@ class Case(models.Model):
 class Constants(models.Model):
     file = models.FileField(upload_to='constants/')
     user = models.OneToOneField(User, related_name='constants', on_delete=models.CASCADE)
+    city_climate = models.JSONField()
     thermal_data = models.JSONField()
     envelope_windows = models.JSONField()
     heating_dhw = models.JSONField()
