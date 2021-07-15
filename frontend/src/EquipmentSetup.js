@@ -92,25 +92,6 @@ function EquipmentSetup() {
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow}/>
-                <Form.Group as={Row} className="ml-2">
-                    <Col sm={4} className="small-text d-flex">
-
-                        <div><i>No</i>
-                            <div className="windows-num">4.9</div>
-                        </div>
-                        multi glazed
-                    </Col>
-                    <Col sm={3}>
-
-                    </Col>
-                    <Col sm={3}>
-                        <div><i>No</i>
-                            <div className="windows-num">4.9</div>
-                        </div>
-                    </Col>
-                    <Col sm={3}>
-                    </Col>
-                </Form.Group>
                 <div className="row">
                     {show ? <EquipmentHeatingModal handleClose={handleClose}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
