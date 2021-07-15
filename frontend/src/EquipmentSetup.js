@@ -80,10 +80,10 @@ function EquipmentSetup() {
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">
-                <Row className="ml-2 mb-3">
-                    <Col sm={4} className="equipment-padding">Current</Col>
-                    <Col sm={4} className="equipment-padding">Planned</Col>
-                    <Col sm={4} className="equipment-buttons-padding">Extended Setup</Col>
+                <Row style={{marginBottom:"8px"}}>
+                    <Col sm={4} className="font-size-95" style={{paddingLeft:"50px"}}>Current</Col>
+                    <Col sm={4} className="font-size-95" style={{paddingLeft:"46px"}}>Planned</Col>
+                    <Col sm={4} className="font-size-09" style={{paddingLeft:"32px"}}>Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                     button="heating" handleShow={handleShow}/>

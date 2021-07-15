@@ -177,7 +177,7 @@ body{
   font-size: 0.85em;
 }
 .equipment-padding{
-  padding-left: 40px;
+  padding-left: 50px !important;
 }
 .equipment-buttons-padding{
   padding-left: 25px !important;
@@ -190,4 +190,7 @@ body{
 }
 .our-form-padding {
   padding-left: 1.5rem !important;
+}
+.font-size-95{
+  font-size: 0.95em;
 }
