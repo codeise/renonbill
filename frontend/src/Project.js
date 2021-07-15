@@ -7,7 +7,6 @@ import Row from "react-bootstrap/Row";
 import {Col, ThemeProvider} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
-import UsersTable from "./UsersTable";
 
 const columns = [
     {
@@ -101,12 +100,16 @@ const items = [
         n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Hamburg", buildType: "apartment",
         year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
         npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+    },
+    {
+        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Hamburg", buildType: "apartment",
+        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
+        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
     }
 ]
 const customStyles = {
     rows: {
         style: {
-            /*minHeight: '72px', // override the row height*/
             fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif"
         }
     },
@@ -120,6 +123,13 @@ const customStyles = {
         style: {
             borderTopStyle: 'solid',
             borderTopWidth: '0.3px',
+            backgroundColor: '#e6ebff'
+        },
+    },
+    header:{
+        style: {
+            fontSize: '14px',
+            minHeight: '40px',
         },
     },
     cells: {
@@ -127,13 +137,9 @@ const customStyles = {
             /* paddingLeft: '8px', // override the cell padding for data cells
              paddingRight: '8px',*/
         },
-    },
-    title: {
-        style: {
-            fontSize: '15px'
-        },
     }
 };
+
 
 function Project() {
     const [show, setShow] = useState(false);
@@ -151,7 +157,7 @@ function Project() {
                         <Tab eventKey="caseDefinition" title="Case Definition" >
                             <Table items={items} columns={columns} actions="" customStyles={customStyles}
                                    title="Project 1"
-                                   handleShow={handleShow}/>
+                                   handleShow={handleShow} theme="solarized"/>
                             <Row className="mt-3">
                                 <Col sm="5">
                                     <EditCase/>

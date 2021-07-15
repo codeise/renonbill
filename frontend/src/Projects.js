@@ -60,7 +60,7 @@ function Projects() {
                     <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
                         <Tab eventKey="projects" title="Projects">
                             <Table items={items} columns={columns} actions={actions} title="Projects"
-                                   handleShow={handleShow}/>
+                                   handleShow={handleShow} useZebraStyles />
                         </Tab>
                         <Tab eventKey="users" title="UsersTable">
                             {/*<UsersTable/>*/}
