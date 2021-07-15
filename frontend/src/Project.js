@@ -10,7 +10,8 @@ import Card from "react-bootstrap/Card";
 const columns = [
     {
         name: 'n',
-        selector: 'n'
+        selector: 'n',
+        style:"table-column"
     },
     {
         name: 'n dw',
@@ -101,6 +102,30 @@ const items = [
         npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
     }
 ]
+const customStyles = {
+    rows: {
+        style: {
+            /*minHeight: '72px', // override the row height*/
+        }
+    },
+    headCells: {
+        style: {
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            borderTopStyle: 'solid',
+            borderTopWidth: '1px',
+        },
+    },
+    cells: {
+        style: {
+           /* paddingLeft: '8px', // override the cell padding for data cells
+            paddingRight: '8px',*/
+        },
+    },
+};
 
 function Project() {
     const [show, setShow] = useState(false);
@@ -114,7 +139,7 @@ function Project() {
         <Container className="pt-3">
             <Card>
                 <Card.Body className="h-100">
-                    <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
+                    <Table items={items} columns={columns} actions="" customStyles={customStyles} title="Project 1" handleShow={handleShow}/>
                     <Row className="mt-3">
                         <Col sm="5">
                             <EditCase/>

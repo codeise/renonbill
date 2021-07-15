@@ -142,3 +142,6 @@ body{
 .my-background-color{
   background-color: rgba(203,203,210,.15);
 }
+.table-column{
+  font-weight: bold;
+}
