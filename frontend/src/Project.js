@@ -4,24 +4,13 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
+import {Col, ThemeProvider} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
+import {Tab, Tabs} from "react-bootstrap";
+import UsersTable from "./UsersTable";
 
 const columns = [
     {
-        name: 'n',
-        selector: 'n',
-        style:"table-column"
-    },
-    {
-        name: 'n dw',
-        selector: 'ndw'
-    },
-    {
-        name: 'n flo',
-        selector: 'nflo'
-    }, {
-
         name: 'Country',
         selector: 'country'
     },
@@ -40,6 +29,19 @@ const columns = [
     {
         name: 'Floor(Plt) Area',
         selector: 'floorArea'
+    },
+    {
+        name: 'n',
+        selector: 'n',
+        style: "table-column"
+    },
+    {
+        name: 'n dw',
+        selector: 'ndw'
+    },
+    {
+        name: 'n flo',
+        selector: 'nflo'
     },
     {
         name: 'Invest.',
@@ -84,7 +86,6 @@ const columns = [
         width: '56px', // custom width for icon button
         width: '56px', // custom width for icon button
     },*/];
-
 const items = [
     {
         n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Muhchen", buildType: "apartment",
@@ -106,25 +107,32 @@ const customStyles = {
     rows: {
         style: {
             /*minHeight: '72px', // override the row height*/
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif"
         }
     },
     headCells: {
         style: {
             fontWeight: 600,
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif"
         },
     },
     headRow: {
         style: {
             borderTopStyle: 'solid',
-            borderTopWidth: '1px',
+            borderTopWidth: '0.3px',
         },
     },
     cells: {
         style: {
-           /* paddingLeft: '8px', // override the cell padding for data cells
-            paddingRight: '8px',*/
+            /* paddingLeft: '8px', // override the cell padding for data cells
+             paddingRight: '8px',*/
         },
     },
+    title: {
+        style: {
+            fontSize: '15px'
+        },
+    }
 };
 
 function Project() {
@@ -139,15 +147,33 @@ function Project() {
         <Container className="pt-3">
             <Card>
                 <Card.Body className="h-100">
-                    <Table items={items} columns={columns} actions="" customStyles={customStyles} title="Project 1" handleShow={handleShow}/>
-                    <Row className="mt-3">
-                        <Col sm="5">
-                            <EditCase/>
-                        </Col>
-                        <Col sm="7">
-                            <EquipmentSetup/>
-                        </Col>
-                    </Row>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                        <Tab eventKey="caseDefinition" title="Case Definition" >
+                            <Table items={items} columns={columns} actions="" customStyles={customStyles}
+                                   title="Project 1"
+                                   handleShow={handleShow}/>
+                            <Row className="mt-3">
+                                <Col sm="5">
+                                    <EditCase/>
+                                </Col>
+                                <Col sm="7">
+                                    <EquipmentSetup/>
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                    </Tabs>
+
                 </Card.Body>
             </Card>
         </Container>
