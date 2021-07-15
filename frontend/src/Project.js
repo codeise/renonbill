@@ -130,7 +130,7 @@ const customStyles = {
     header:{
         style: {
             fontSize: '14px',
-            minHeight: '40px',
+            minHeight: '48px',
         },
     },
     cells: {
