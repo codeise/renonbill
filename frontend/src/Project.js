@@ -10,71 +10,71 @@ import {fetch} from "./commonFunctions";
 let columns = [
     {
         name: 'n',
-        selector: 'params.n'
+        selector: 'common_params.n'
     },
     {
         name: 'n dw',
-        selector: 'params.ndw'
+        selector: 'common_params.ndw'
     },
     {
         name: 'n flo',
-        selector: 'params.nflo'
+        selector: 'common_params.nflo'
     }, {
 
         name: 'Country',
-        selector: 'params.country'
+        selector: 'common_params.country'
     },
     {
         name: 'City',
-        selector: 'params.city'
+        selector: 'common_params.city'
     },
     {
         name: 'Bild. Type',
-        selector: 'params.buildType'
+        selector: 'common_params.buildType'
     },
     {
         name: 'Year',
-        selector: 'params.year'
+        selector: 'common_params.year'
     },
     {
         name: 'Floor(Plt) Area',
-        selector: 'params.floorArea'
+        selector: 'common_params.floorArea'
     },
     {
         name: 'Invest.',
-        selector: 'params.invest'
+        selector: 'common_params.invest'
     },
     {
         name: 'Net Inv.',
-        selector: 'params.netInv'
+        selector: 'common_params.netInv'
     },
     {
         name: 'NPV',
-        selector: 'params.npv'
+        selector: 'common_params.npv'
     },
     {
         name: 'NPV/m2',
-        selector: 'params.npvM2'
+        selector: 'common_params.npvM2'
     },
     {
         name: 'IRR',
-        selector: 'params.irr'
+        selector: 'common_params.irr'
     },
     {
         name: 'IRR-DRate',
-        selector: 'params.irrDRate'
+        selector: 'common_params.irrDRate'
     },
     {
         name: 'DRate',
-        selector: 'params.dRate'
+        selector: 'common_params.dRate'
     },
     {
         name: 'PI',
-        selector: 'params.pi'
+        selector: 'common_params.pi'
     },
     {
         name: 'DPBack',
-        selector: 'params.dpBack'
+        selector: 'common_params.dpBack'
     }
 ];
 
@@ -92,7 +92,7 @@ function Project(props) {
     }, [props.dispatch])
 
     useEffect(() => {
-        console.log(cases)
+        // console.log(cases)
     }, [cases])
 
     return (
@@ -102,7 +102,7 @@ function Project(props) {
                     <Table items={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
                 <Row className="mt-3">
                     <Col>
-                        <EditCase prefix={prefix}/>
+                        <EditCase dispatch={props.dispatch} prefix={prefix}/>
                     </Col>
                     <Col>
                         <EquipmentSetup prefix={prefix}/>
