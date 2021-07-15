@@ -57,7 +57,7 @@ function Projects() {
             </div>
             <Card>
                 <Card.Body className="h-100">
-                    <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
+                    <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom mb-3">
                         <Tab eventKey="projects" title="Projects">
                             <Table items={items} columns={columns} actions={actions} title="Projects"
                                    handleShow={handleShow} useZebraStyles />

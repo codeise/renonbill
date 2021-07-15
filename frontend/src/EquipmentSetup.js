@@ -76,7 +76,7 @@ function EquipmentSetup() {
     }
     return (
         <Card style={{width: '100%'}}>
-            <Card.Header>
+            <Card.Header className="my-card-header">
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">

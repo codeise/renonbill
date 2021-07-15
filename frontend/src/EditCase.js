@@ -9,7 +9,7 @@ import ToggleButtonGroup from "./ToggleButtonGroup";
 function EditCase() {
     return (
         <Card style={{width: '100%'}}>
-            <Card.Header>
+            <Card.Header className="my-card-header">
                 <ToggleButtonGroup/>
             </Card.Header>
             <Card.Body>

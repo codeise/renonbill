@@ -64,11 +64,20 @@ body{
   margin-top: 20px;
 }
 .equipment-modal-button{
-  width: 100px;
-  height: 35px;
-  font-size: 0.9em !important;
-  transform: rotate(270deg);
+  width: 135px;
+  font-size: 0.85em !important;
   margin-top: 35px;
+  color: #fff !important;
+  background: #1890ff !important;
+  border-color: #1890ff !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.12) !important;
+  box-shadow: 0 2px #0000000b !important;
+
+}
+.rb-button{
+  border-radius: 2px !important;
+  padding: 4px 15px !important;
+  border: 1px solid transparent;
 }
 .equipment-envelope-modal-button{
   width: 140px;
@@ -140,8 +149,19 @@ body{
   background: rgba(203,203,210,.15);
 }
 .my-background-color{
-  background-color: rgba(203,203,210,.15);
+  background-color: #dedede;
 }
 .table-column{
   font-weight: bold;
+}
+.tab-text-color{
+  color: red;
+}
+
+.nav-tabs .nav-link{
+  color: #3c4e98;
+}
+.my-card-header{
+  background-color: white !important;
+ border-bottom: 0px !important;
 }

@@ -152,9 +152,9 @@ function Project() {
 
         <Container className="pt-3">
             <Card>
-                <Card.Body className="h-100">
+                <Card.Body className="h-100" style={{backgroundColor:'rgb(243 243 243)'}}>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
-                        <Tab eventKey="caseDefinition" title="Case Definition" >
+                        <Tab eventKey="caseDefinition" title="Case Definition"  tabClassName="tab-text-color" >
                             <Table items={items} columns={columns} actions="" customStyles={customStyles}
                                    title="Project 1"
                                    handleShow={handleShow} theme="solarized"/>
@@ -168,6 +168,17 @@ function Project() {
                             </Row>
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
                                 <Col sm="5">
                                     <Card>

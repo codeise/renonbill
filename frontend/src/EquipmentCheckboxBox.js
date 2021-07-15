@@ -29,8 +29,8 @@ function EquipmentCheckboxBox(props) {
                             />
                         ) : null}
                     </Col>
-                    <Col sm={3}>
-                        <Button variant="warning" className="equipment-envelope-modal-button" onClick={props.handleShow}>{props.button}</Button>
+                    <Col sm={4}>
+                        <Button className="equipment-modal-button rb-button" onClick={props.handleShow}>{props.button}</Button>
                     </Col>
                 </Form.Group>
                 </div>
