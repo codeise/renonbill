@@ -32,9 +32,11 @@ function Users(props) {
     const handleAdd = () => {
         fetchUsers().then(() => handleAddClose())
     }
-    const actions = (
-        <Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add User</Button>
-    );
+    const actions = [];
+    if (current_user && current_user.data && current_user.data.is_superuser) {
+        actions.push(<Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add
+            User</Button>);
+    }
     const columns = [
         {
             name: 'ID',
@@ -50,7 +52,8 @@ function Users(props) {
         },
         {
             cell: row => {
-                return (!current_user || !current_user.data || row.id !== current_user.data.id) ?
+                return current_user && current_user.data && current_user.data.is_superuser
+                && (row.id !== current_user.data.id) ?
                     <Button variant="danger" size="sm" onClick={() => handleDeleteShow(row.id)}><XSquare/></Button>
                     : null
             },
