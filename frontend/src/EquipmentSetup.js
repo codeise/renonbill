@@ -75,14 +75,14 @@ function EquipmentSetup() {
         setShowEnvelope(true)
     }
     return (
-        <Card style={{width: '100%'}}>
+        <Card style={{width: '100%'}} className="small-border-radius">
             <Card.Header className="my-card-header">
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">
                 <Row className="ml-2 mb-3">
-                    <Col sm={3} className="center">Current</Col>
-                    <Col sm={3} className="center">Planned</Col>
+                    <Col sm={4} >Current</Col>
+                    <Col sm={4} className="center">Planned</Col>
                     <Col sm={4} className="center">Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}

@@ -11,7 +11,7 @@ function Table(props) {
     return (
         <Card style={{height: '100%'}} className="MuiPaper-elevation1">
             <DataTable
-                striped={true}
+                /*striped={true}*/
                 title={props.title}
                 data={props.items}
                 columns={props.columns}

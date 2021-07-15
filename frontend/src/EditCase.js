@@ -8,10 +8,7 @@ import ToggleButtonGroup from "./ToggleButtonGroup";
 
 function EditCase() {
     return (
-        <Card style={{width: '100%'}}>
-            <Card.Header className="my-card-header">
-                <ToggleButtonGroup/>
-            </Card.Header>
+        <Card style={{width: '100%'}} className="small-border-radius">
             <Card.Body>
                 <Form>
                     <Form.Group as={Row} controlId="formBasicEmail">

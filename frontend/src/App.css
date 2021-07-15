@@ -65,19 +65,21 @@ body{
 }
 .equipment-modal-button{
   width: 135px;
-  font-size: 0.85em !important;
-  margin-top: 35px;
-  color: #fff !important;
-  background: #1890ff !important;
-  border-color: #1890ff !important;
-  text-shadow: 0 -1px 0 rgba(0,0,0,.12) !important;
-  box-shadow: 0 2px #0000000b !important;
-
 }
 .rb-button{
   border-radius: 2px !important;
   padding: 4px 15px !important;
   border: 1px solid transparent;
+  color: #fff !important;
+  background: #1890ff !important;
+  border-color: #1890ff !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.12) !important;
+  box-shadow: 0 2px #0000000b !important;
+  font-size: 0.85em !important;
+}
+.add-case-button{
+  background: #00ac69!important;
+  border-color: #00ac69 !important;
 }
 .equipment-envelope-modal-button{
   width: 140px;
@@ -161,7 +163,10 @@ body{
 .nav-tabs .nav-link{
   color: #3c4e98;
 }
-.my-card-header{
+.my-card-header {
   background-color: white !important;
- border-bottom: 0px !important;
+  border-bottom: 0px !important;
+}
+.small-border-radius{
+  border-radius: .1rem !important;
 }

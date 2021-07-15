@@ -7,6 +7,7 @@ import Row from "react-bootstrap/Row";
 import {Col, ThemeProvider} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
+import Button from "react-bootstrap/Button";
 
 const columns = [
     {
@@ -147,7 +148,9 @@ function Project() {
     const handleShow = () => {
         setShow(true)
     };
-
+    const actions = (
+        <Button variant="primary"size="sm" className="rb-button add-case-button" onClick={handleShow}>Add Case</Button>
+    );
     return (
 
         <Container className="pt-3">
@@ -155,7 +158,7 @@ function Project() {
                 <Card.Body className="h-100" style={{backgroundColor:'rgb(243 243 243)'}}>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition"  tabClassName="tab-text-color" >
-                            <Table items={items} columns={columns} actions="" customStyles={customStyles}
+                            <Table items={items} columns={columns} actions={actions} customStyles={customStyles}
                                    title="Project 1"
                                    handleShow={handleShow} theme="solarized"/>
                             <Row className="mt-3">
