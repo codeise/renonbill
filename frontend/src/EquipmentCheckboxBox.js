@@ -16,6 +16,7 @@ function EquipmentCheckboxBox(props) {
                                         checkbox={checkbox.name}
                                         id={checkbox.id}
                                         label={checkbox.label}
+                                        className="our-form-label"
                             />
                         ) : null}
 
@@ -26,10 +27,11 @@ function EquipmentCheckboxBox(props) {
                                         name={checkbox.name}
                                         id={checkbox.id}
                                         label={checkbox.label}
+                                        className="our-form-label"
                             />
                         ) : null}
                     </Col>
-                    <Col sm={4}>
+                    <Col sm={4} className="m-auto">
                         <Button className="equipment-modal-button rb-button" onClick={props.handleShow}>{props.button}</Button>
                     </Col>
                 </Form.Group>

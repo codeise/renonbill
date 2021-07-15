@@ -81,9 +81,9 @@ function EquipmentSetup() {
             </Card.Header>
             <Card.Body className="h-100">
                 <Row className="ml-2 mb-3">
-                    <Col sm={4} >Current</Col>
-                    <Col sm={4} className="center">Planned</Col>
-                    <Col sm={4} className="center">Extended Setup</Col>
+                    <Col sm={4} className="equipment-padding">Current</Col>
+                    <Col sm={4} className="equipment-padding">Planned</Col>
+                    <Col sm={4} className="equipment-buttons-padding">Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                     button="heating" handleShow={handleShow}/>
