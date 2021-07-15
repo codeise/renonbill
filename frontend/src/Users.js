@@ -21,6 +21,9 @@ function Users(props) {
     }
     const handleAddClose = () => {setAddShow(false)};
     const handleAddShow = () => {setAddShow(true)};
+    const handleAdd = () => {
+        fetchUsers().then(() => handleAddClose())
+    }
     const actions = (
         <Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add User</Button>
     );
@@ -32,7 +35,7 @@ function Users(props) {
         },
         {
             name: 'User Name',
-            selector: 'name'
+            selector: 'username'
         },
         {
             name: 'Email',
@@ -52,13 +55,9 @@ function Users(props) {
     }
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
-            props.dispatch, prefix + "current_user")
-    }, [])
-
-    useEffect(() => {
         if (props.dispatch) {
-            fetchUsers()
+            fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
+            props.dispatch, prefix + "current_user").then(() => fetchUsers())
         }
     }, [props.dispatch])
 
@@ -66,10 +65,10 @@ function Users(props) {
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
             <div>
                 <div className="row">
-                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} handleSave={handleDelete}/> : null}
+                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} handleDelete={handleDelete}/> : null}
                 </div>
                 <div className="row">
-                    {showAdd ? <AddUserModal handleClose={handleAddClose}/> : null}
+                    {showAdd ? <AddUserModal handleClose={handleAddClose} handleSave={handleAdd}/> : null}
                 </div>
                 <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
 
@@ -80,7 +79,7 @@ function Users(props) {
                         </div>
                         <div className="mt-4 d-flex">
                             <div style={{width: "110px"}}>Constants file:</div>
-                            <div className="ml-3">ABC</div>
+                            <div className="ml-3">constants1.xlsx</div>
                             <Button variant="warning" size="sm" className="constants-button">Upload new constants
                                 file</Button>
                             <Button variant="warning" size="sm" className="constants-button">Download constants
