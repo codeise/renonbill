@@ -17,7 +17,7 @@ function DeleteUserModal(props) {
             </Modal.Header>
             <Modal.Body>
                 <div className="alert alert-danger">
-                    Are you sure you want to delete this account?
+                    Are you sure you want to delete this user?
                 </div>
             </Modal.Body>
             <Modal.Footer>

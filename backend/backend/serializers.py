@@ -4,10 +4,17 @@ from rest_framework import serializers
 from api.serializers import ProjectSerializer, ConstantsSerializer
 
 
-class UserSerializer(serializers.HyperlinkedModelSerializer):
+class UserSerializer(serializers.ModelSerializer):
     projects = ProjectSerializer(many=True, read_only=True)
     constants = ConstantsSerializer(read_only=True)
+    password = serializers.CharField(write_only=True)
+    is_superuser = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'is_staff', 'projects', 'constants']
+        fields = ['id', 'username', 'email', 'is_staff', 'is_superuser', 'password', 'projects', 'constants']
+
+    def save(self, **kwargs):
+        user = User(username=self.validated_data["username"], email=self.validated_data["email"])
+        user.set_password(self.validated_data["password"])
+        user.save()

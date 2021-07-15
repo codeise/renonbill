@@ -1,49 +1,62 @@
-import {Modal} from "react-bootstrap";
-import React, {useState} from "react";
+import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
+import {fetch} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
-import Container from "react-bootstrap/Container";
+import React, {useState} from "react";
 
 function AddUserModal(props) {
-    const [name, setName] = useState("");
+    const [username, setUsermame] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
+    function onSubmit(e) {
+        e.preventDefault()
+        fetch('http://127.0.0.1:8000/api/users/', "POST", {
+            "username": username,
+            "email": email,
+            "password": password,
+            "params": {}
+        }).then(() => {
+            props.handleSave()
+        })
+    }
+
     return (
-        <Modal show={true} onHide={props.handleClose}>
+        <Modal show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton>
-                <Modal.Title>Add user</Modal.Title>
+                <Modal.Title>Add new project</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-                <Container className="p-3">
-                    <Form>
-                        <Form.Group controlId="formPlaintextEmail">
-                            <Form.Label>
-                                Name
-                            </Form.Label>
-                            <Form.Control type="text" placeholder="Name"
-                                          onChange={e => setName(e.target.value)} value={name}/>
-                        </Form.Group>
-                        <Form.Group controlId="exampleForm.ControlInput1">
-                            <Form.Label>Email address</Form.Label>
-                            <Form.Control type="email" placeholder="name@example.com"
-                                          onChange={e => setEmail(e.target.value)} value={email}/>
-                        </Form.Group>
-                        <Form.Group controlId="formPlaintextPassword">
-                            <Form.Label>
-                                Password
-                            </Form.Label>
-                            <Form.Control type="password" placeholder="Password"
-                                          onChange={e => setPassword(e.target.value)} value={password}/>
-                        </Form.Group>
-                    </Form>
-                </Container>
-            </Modal.Body>
-            <Modal.Footer>
-                <Button variant="success" onClick={props.handleClose}>
-                    Create
-                </Button>
-            </Modal.Footer>
+            <Form onSubmit={onSubmit}>
+                <Modal.Body>
+                    <Form.Group controlId="formPlaintextEmail">
+                        <Form.Label>
+                            Username
+                        </Form.Label>
+                        <Form.Control type="text" placeholder="Username"
+                                      onChange={e => setUsermame(e.target.value)} value={username}/>
+                    </Form.Group>
+                    <Form.Group controlId="exampleForm.ControlInput1">
+                        <Form.Label>Email address</Form.Label>
+                        <Form.Control type="email" placeholder="name@example.com"
+                                      onChange={e => setEmail(e.target.value)} value={email}/>
+                    </Form.Group>
+                    <Form.Group controlId="formPlaintextPassword">
+                        <Form.Label>
+                            Password
+                        </Form.Label>
+                        <Form.Control type="password" placeholder="Password"
+                                      onChange={e => setPassword(e.target.value)} value={password}/>
+                    </Form.Group>
+                </Modal.Body>
+                <Modal.Footer>
+                    <Button variant="secondary" onClick={props.handleClose}>
+                        Close
+                    </Button>
+                    <Button type="submit" variant="primary">
+                        Create
+                    </Button>
+                </Modal.Footer>
+            </Form>
         </Modal>
     );
 
