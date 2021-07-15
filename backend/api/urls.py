@@ -14,20 +14,10 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.urls import include, path
-from rest_framework import status
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
-from rest_framework_simplejwt.views import (
-    TokenRefreshView,
-)
 
+from .api_endpoint_functions import auth_test
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
-
-
-@api_view(['POST'])
-def auth_test(request):
-    return Response({}, status=status.HTTP_200_OK)
 
 
 urlpatterns = [

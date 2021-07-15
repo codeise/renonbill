@@ -6,7 +6,10 @@ import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import ToggleButtonGroup from "./ToggleButtonGroup";
 
-function EditCase() {
+function EditCase(props) {
+    const prefix = props.prefix + "EditCase_";
+
+
     return (
         <Card style={{width: '30rem'}}>
             <Card.Header>

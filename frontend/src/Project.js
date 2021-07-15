@@ -1,124 +1,111 @@
-import React, {useState} from "react"
+import React, {useEffect, useState} from "react"
 import Container from "react-bootstrap/Container";
 import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import {fetch} from "./commonFunctions";
 
-const columns = [
+let columns = [
     {
         name: 'n',
-        selector: 'n'
+        selector: 'params.n'
     },
     {
         name: 'n dw',
-        selector: 'ndw'
+        selector: 'params.ndw'
     },
     {
         name: 'n flo',
-        selector: 'nflo'
+        selector: 'params.nflo'
     }, {
 
         name: 'Country',
-        selector: 'country'
+        selector: 'params.country'
     },
     {
         name: 'City',
-        selector: 'city'
+        selector: 'params.city'
     },
     {
         name: 'Bild. Type',
-        selector: 'buildType'
+        selector: 'params.buildType'
     },
     {
         name: 'Year',
-        selector: 'year'
+        selector: 'params.year'
     },
     {
         name: 'Floor(Plt) Area',
-        selector: 'floorArea'
+        selector: 'params.floorArea'
     },
     {
         name: 'Invest.',
-        selector: 'invest'
+        selector: 'params.invest'
     },
     {
         name: 'Net Inv.',
-        selector: 'netInv'
+        selector: 'params.netInv'
     },
     {
         name: 'NPV',
-        selector: 'npv'
+        selector: 'params.npv'
     },
     {
         name: 'NPV/m2',
-        selector: 'npvM2'
+        selector: 'params.npvM2'
     },
     {
         name: 'IRR',
-        selector: 'irr'
+        selector: 'params.irr'
     },
     {
         name: 'IRR-DRate',
-        selector: 'irrDRate'
+        selector: 'params.irrDRate'
     },
     {
         name: 'DRate',
-        selector: 'dRate'
+        selector: 'params.dRate'
     },
     {
         name: 'PI',
-        selector: 'pi'
+        selector: 'params.pi'
     },
     {
         name: 'DPBack',
-        selector: 'dpBack'
-    },
-    /*{
-        cell: row => <div className="dots"></div>,
-        allowOverflow: true,
-        button: true,
-        width: '56px', // custom width for icon button
-        width: '56px', // custom width for icon button
-    },*/];
-
-const items = [
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Muhchen", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
-    },
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Berlin", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
-    },
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Hamburg", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+        selector: 'params.dpBack'
     }
-]
+];
 
 function Project(props) {
-    const [show, setShow] = useState(false);
+    const prefix = props.prefix + "Project_"
     const id = props.match.params.id;
+    const cases = props.state ? props.state[prefix + "cases"] : null;
+    function fetchCases() {
+        return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
+            prefix + "cases")
+    }
 
-    const handleShow = () => {
-        setShow(true)
-    };
+    useEffect(() => {
+        if (props.dispatch) fetchCases()
+    }, [props.dispatch])
+
+    useEffect(() => {
+        console.log(cases)
+    }, [cases])
 
     return (
         <div>
             <Container>
-                <Table items={items} columns={columns} actions="" title={"Project" + id} handleShow={handleShow}/>
+                {(cases && !cases.isLoading) ?
+                    <Table items={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
                 <Row className="mt-3">
                     <Col>
-                        <EditCase/>
+                        <EditCase prefix={prefix}/>
                     </Col>
                     <Col>
-                        <EquipmentSetup/>
+                        <EquipmentSetup prefix={prefix}/>
                     </Col>
                 </Row>
             </Container>
