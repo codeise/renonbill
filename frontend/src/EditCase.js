@@ -4,7 +4,6 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import ToggleButtonGroup from "./ToggleButtonGroup";
 
 function EditCase() {
     return (

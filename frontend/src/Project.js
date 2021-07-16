@@ -4,7 +4,7 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {Col, ThemeProvider} from "react-bootstrap";
+import {Col} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import Button from "react-bootstrap/Button";

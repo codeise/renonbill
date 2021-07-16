@@ -118,7 +118,7 @@ body{
   flex-grow: 4;
 }
 .label-width{
-  width: 150px;
+  width: 100px;
 }
 .solar-heating-small-text{
   position: absolute;
@@ -193,4 +193,8 @@ body{
 }
 .font-size-95{
   font-size: 0.95em;
+}
+.heating-input{
+  font-size: .7rem !important;
+  border-radius: .0rem !important;
 }
