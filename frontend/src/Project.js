@@ -79,9 +79,9 @@ let columns = [
 ];
 
 function Project(props) {
-    const prefix = props.prefix + "Project_"
+    const prefix = "Project_"
     const id = props.match.params.id;
-    const cases = props.state ? props.state[prefix + "cases"] : null;
+    const cases = props.state[prefix + "cases"];
     function fetchCases() {
         return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
             prefix + "cases")
@@ -98,11 +98,11 @@ function Project(props) {
     return (
         <div>
             <Container>
-                {(cases && !cases.isLoading) ?
+                {!cases.isLoading ?
                     <Table items={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
                 <Row className="mt-3">
                     <Col>
-                        <EditCase dispatch={props.dispatch} prefix={prefix}/>
+                        <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
                     </Col>
                     <Col>
                         <EquipmentSetup prefix={prefix}/>

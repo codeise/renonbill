@@ -15,7 +15,7 @@ Including another URLconf
 """
 from django.urls import include, path
 
-from .api_endpoint_functions import auth_test
+from .api_endpoint_functions import auth_test, get_case_constants
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -31,4 +31,5 @@ urlpatterns = [
     path('cases/<int:pk>', CaseDetail.as_view(), name='cases-detail'),
     path('constants/', ConstantsList.as_view(), name='constants-list'),
     path('constants/<int:pk>', ConstantsDetail.as_view(), name='constants-detail'),
+    path('case_info_constants/<int:user_id>', get_case_constants, name='case-constants'),
 ]

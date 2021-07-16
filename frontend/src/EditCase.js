@@ -9,35 +9,28 @@ import {fetch} from "./commonFunctions";
 
 function EditCase(props) {
     const prefix = props.prefix + "EditCase_";
-    const current_user = props.state ? props.state[prefix + "current_user"] : null;
+    const case_info_constants = props.state[prefix + "case_info_constants"];
 
-    const [constants, setConstants] = useState({});
+    const [selectedCountry, setSelectedCountry] = useState("");
 
-    function fetchCurrentUser() {
-        return fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {}, props.dispatch,
-            prefix + "current_user")
+    function fetchCaseConstants() {
+        return fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"), "GET", {}, props.dispatch,
+            prefix + "case_info_constants")
     }
 
     useEffect(() => {
-        if (props.dispatch) fetchCurrentUser()
+        if (props.dispatch) fetchCaseConstants()
     }, [props.dispatch])
 
     useEffect(() => {
-            console.log(current_user)
-            // const constants = current_user.data.constants;
-            // const cities = [];
-            // const countries = constants.city_climate.map(c => {
-            //     cities[c.country] = c.city;
-            //     return c.country;
-            // });
-            // setConstants({
-            //     countries: countries,
-            //     cities: cities,
-            // })
-    }, [current_user])
+        if (case_info_constants.data.countries) {
+            setSelectedCountry(case_info_constants.data.countries[0])
+        }
+        console.log(case_info_constants)
+    }, [case_info_constants])
 
     return (
-        constants ? <Card style={{width: '30rem'}}>
+        <Card style={{width: '30rem'}}>
             <Card.Header>
                 <ToggleButtonGroup/>
             </Card.Header>
@@ -48,8 +41,8 @@ function EditCase(props) {
                             Country
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox
-                                options={constants.countries ? constants.countries : []}/>
+                            <ComboBox controlId="countries_combobox" onChange={c => setSelectedCountry(c.target.value)}
+                                      options={case_info_constants.data.countries || []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -57,7 +50,8 @@ function EditCase(props) {
                             City
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox options={constants.cities ? constants.cities : []}/>
+                            <ComboBox options={case_info_constants.data.cities && selectedCountry !== "" ?
+                                                case_info_constants.data.cities[selectedCountry] : []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -65,7 +59,7 @@ function EditCase(props) {
                             Building Type
                         </Form.Label>
                         <Col sm="5">
-                            <ComboBox options={["apartment", "flat"]}/>
+                            <ComboBox options={case_info_constants.data.building_types || []}/>
                         </Col>
                         <Col sm="3">
                             <Form.Control size="sm" type="text" placeholder="Num"/>
@@ -76,7 +70,7 @@ function EditCase(props) {
                             Floor Position
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox options={["mid", "top"]}/>
+                            <ComboBox options={["mid", "top", "ground"]}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -84,7 +78,7 @@ function EditCase(props) {
                             Building Year
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox options={["1991-2005", "2006-2021"]}/>
+                            <ComboBox options={case_info_constants.data.building_years || []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -106,7 +100,7 @@ function EditCase(props) {
                 </Form>
 
             </Card.Body>
-        </Card> : null
+        </Card>
     )
 }
 

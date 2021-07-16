@@ -11,6 +11,16 @@ function init(a) {
             isLoading: false,
             isError: false
         },
+        Project_cases: {
+            data: [],
+            isLoading: false,
+            isError: false
+        },
+        Project_EditCase_case_info_constants: {
+            data: [],
+            isLoading: false,
+            isError: false
+        }
     };
 }
 

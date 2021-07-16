@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from rest_framework import serializers
 from rest_framework.fields import JSONField
 from rest_framework.relations import PrimaryKeyRelatedField
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .models import Project, Case, Constants
 
@@ -12,6 +12,15 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         data = super(CustomTokenObtainPairSerializer, self).validate(attrs)
         data.update({'user_id': self.user.id})
         return data
+
+
+class ProjectSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    params = JSONField()
+
+    class Meta:
+        model = Project
+        fields = ['id', 'name', 'user_id', 'params']
 
 
 class ConstantsSerializer(serializers.ModelSerializer):
@@ -57,11 +66,3 @@ class CaseSerializer(serializers.ModelSerializer):
         model = Case
         fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
 
-
-class ProjectSerializer(serializers.ModelSerializer):
-    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
-    params = JSONField()
-
-    class Meta:
-        model = Project
-        fields = ['id', 'name', 'user_id', 'params']
