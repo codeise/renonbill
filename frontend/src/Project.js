@@ -111,7 +111,8 @@ const items = [
 const customStyles = {
     rows: {
         style: {
-            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif"
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif",
+            minHeight: '40px',
         }
     },
     headCells: {
@@ -124,7 +125,8 @@ const customStyles = {
         style: {
             borderTopStyle: 'solid',
             borderTopWidth: '0.3px',
-            backgroundColor: '#e6ebff'
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
         },
     },
     header:{
