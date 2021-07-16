@@ -149,7 +149,7 @@ function Project() {
         setShow(true)
     };
     const actions = (
-        <Button variant="primary"size="sm" className="rb-button add-case-button" onClick={handleShow}>Add Case</Button>
+        <Button variant="primary"size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Case</Button>
     );
     return (
 

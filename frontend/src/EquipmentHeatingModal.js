@@ -128,7 +128,7 @@ function EquipmentHeatingModal(props) {
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-                <div className="float-right mt-2"><Button variant="success">Done</Button></div>
+                <div className="float-right mt-2"><Button className="rb-button rb-green-button">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );
