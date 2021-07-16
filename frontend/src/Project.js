@@ -6,6 +6,7 @@ import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import {fetch} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 
 let columns = [
     {
@@ -82,6 +83,7 @@ function Project(props) {
     const prefix = "Project_"
     const id = props.match.params.id;
     const cases = props.state[prefix + "cases"];
+
     function fetchCases() {
         return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
             prefix + "cases")
@@ -95,11 +97,20 @@ function Project(props) {
         // console.log(cases)
     }, [cases])
 
+    function onSelectedRowsChange(o) {
+        const {allSelected, selectedCount, selectedRows} = o;
+        props.dispatch(prefixUpdateAction(prefix + "cases", {
+            allSelected: allSelected,
+            selectedCount: selectedCount,
+            selected: selectedRows
+        }))
+    }
+
     return (
         <div>
             <Container>
                 {!cases.isLoading ?
-                    <Table items={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
+                    <Table onSelectedRowsChange={onSelectedRowsChange} data={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
                 <Row className="mt-3">
                     <Col>
                         <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>

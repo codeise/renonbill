@@ -3,17 +3,12 @@ import Card from "react-bootstrap/Card";
 import DataTable from 'react-data-table-component';
 
 function Table(props) {
-
     return (
         <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
             <DataTable
-                title={props.title}
-                data={props.items}
-                columns={props.columns}
+                {...props}
                 highlightOnHover
                 theme="solarized"
-                customStyles={props.customStyles}
-                actions={props.actions}
                 selectableRows
                 selectableRowsHighlight
             />

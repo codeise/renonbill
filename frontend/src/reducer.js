@@ -14,7 +14,10 @@ function init(a) {
         Project_cases: {
             data: [],
             isLoading: false,
-            isError: false
+            isError: false,
+            allSelected: false,
+            selectedCount: 0,
+            selected: []
         },
         Project_EditCase_case_info_constants: {
             data: [],
@@ -30,9 +33,9 @@ function reducer(state, action) {
     }
 
     switch (action.type) {
-        case 'fetchUpdate':
+        case 'prefixUpdate':
             return {...state, [action.prefix]: {...state[action.prefix], ...action.payload}};
-        case 'generalUpdate':
+        case 'keyValueUpdate':
             return {...state, [action.key]: action.value};
         default:
             throw new Error();

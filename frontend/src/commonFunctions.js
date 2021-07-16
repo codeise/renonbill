@@ -1,5 +1,5 @@
 import axios from "axios";
-import {fetchUpdateAction, generalUpdateAction} from "./actions"
+import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
@@ -30,7 +30,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
         access_token = ""
     }
 
-    if (dispatch && prefix) dispatch(fetchUpdateAction(prefix, {isLoading: true}))
+    if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: true}))
 
     const fetchHelper = (access_token) => {
         return axios({
@@ -43,7 +43,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             }
         }).then(result => {
             if (dispatch && prefix)
-                dispatch(fetchUpdateAction(prefix, {
+                dispatch(prefixUpdateAction(prefix, {
                     data: preReducerCallback ? preReducerCallback(result.data) : result.data
                 }))
         })
@@ -55,16 +55,16 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                             return fetchHelper(r.data["access"])
                         }).catch(error => {
                             if (error.response.status === 401) {
-                                return dispatch(generalUpdateAction("refreshTokensFailed", true))
+                                return dispatch(keyValueUpdateAction("refreshTokensFailed", true))
                             }
                         })
                     } else if (dispatch && prefix) {
-                        return dispatch(fetchUpdateAction(prefix, {isError: true, error: error}))
+                        return dispatch(prefixUpdateAction(prefix, {isError: true, error: error}))
                     }
                 }
             )
             .then(() => {
-                if (dispatch && prefix) return dispatch(fetchUpdateAction(prefix, {isLoading: false}))
+                if (dispatch && prefix) return dispatch(prefixUpdateAction(prefix, {isLoading: false}))
             })
     }
 

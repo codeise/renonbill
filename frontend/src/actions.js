@@ -1,9 +1,9 @@
-const fetchUpdateAction = (prefix, payload) => {
-    return {type: 'fetchUpdate', prefix: prefix, payload: payload};
+const prefixUpdateAction = (prefix, payload) => {
+    return {type: 'prefixUpdate', prefix: prefix, payload: payload};
 }
 
-const generalUpdateAction = (key, value) => {
-    return {type: 'generalUpdate', key: key, value: value};
+const keyValueUpdateAction = (key, value) => {
+    return {type: 'keyValueUpdate', key: key, value: value};
 }
 
-export {fetchUpdateAction, generalUpdateAction}
+export {prefixUpdateAction, keyValueUpdateAction}
