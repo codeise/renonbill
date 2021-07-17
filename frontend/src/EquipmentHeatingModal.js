@@ -14,10 +14,10 @@ function EquipmentHeatingModal(props) {
             <Modal.Body>
                 <Row className="mb-2 mt-2">
                     <Col sm={3}>
-                        <div style={{textAlign: "center"}}>Current</div>
+                        <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
                     </Col>
                     <Col sm={3}>
-                        <div style={{textAlign: "center"}}>Planned</div>
+                        <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
                     </Col>
                 </Row>
                 <Row className="ml-1">

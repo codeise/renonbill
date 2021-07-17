@@ -203,3 +203,7 @@ body{
   font-size: .75rem !important;
   border-radius: .12rem !important;
 }
+.envelope-input{
+  margin-left: 2.4rem !important;
+  width: 50px !important;
+}

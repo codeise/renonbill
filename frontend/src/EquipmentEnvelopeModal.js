@@ -28,7 +28,7 @@ function EquipmentEnvelopeModal(props) {
                     </Col>
                 </Row>
                 <Row>
-                    <Col sm={6}>
+                    <Col sm={6} className="font-size-95">
                         <Row className="pl-2 pb-4 border ml-1">
                             <Col sm={4} className="pl-4">
                                 <div className="d-flex mt-4">
@@ -59,7 +59,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">w =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -69,7 +69,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">R =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -78,7 +78,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">F =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -89,7 +89,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">w =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
@@ -99,7 +99,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">R =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
@@ -108,17 +108,14 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">F =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
                             </Col>
                         </Row>
-                        <Row>
-
-                        </Row>
                     </Col>
-                    <Col sm={6}>
+                    <Col sm={6} className="font-size-95">
                         <Row className="pb-4 border mr-1 ml-1">
                             <Col sm={4} className="pl-4">
                                 <div className="d-flex mt-4">
@@ -149,7 +146,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">w =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -159,7 +156,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">R =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -168,7 +165,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">λ</div>
                                         <div className="small-text letter-next-lambda">F =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.03"/>
                                     </div>
                                 </div>
@@ -179,7 +176,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">w =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
@@ -189,7 +186,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">R =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
@@ -198,7 +195,7 @@ function EquipmentEnvelopeModal(props) {
                                         <div className="lambda">S</div>
                                         <div className="small-text letter-next-lambda">F =</div>
                                     </div>
-                                    <div className="ml-4" style={{width: "50px"}}>
+                                    <div className="envelope-input">
                                         <Form.Control size="sm" type="text" placeholder="0.1"/>
                                     </div>
                                 </div>
@@ -208,7 +205,7 @@ function EquipmentEnvelopeModal(props) {
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-                <div className="float-right mt-2"><Button variant="success">Done</Button></div>
+                <div className="float-right mt-2"><Button className="rb-button rb-green-button">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );
