@@ -194,7 +194,12 @@ body{
 .font-size-95{
   font-size: 0.95em;
 }
-.heating-input{
-  font-size: .7rem !important;
-  border-radius: .1rem !important;
+.modal-input{
+  font-size: .75rem !important;
+  border-radius: .12rem !important;
+  width: 190px !important;
+}
+.input-style{
+  font-size: .75rem !important;
+  border-radius: .12rem !important;
 }

@@ -14,16 +14,17 @@ function EquipmentHeatingModal(props) {
             <Modal.Body>
                 <Row className="mb-2 mt-2">
                     <Col sm={3}>
-                        <div style={{textAlign:"center"}}>Current</div>
+                        <div style={{textAlign: "center"}}>Current</div>
                     </Col>
                     <Col sm={3}>
-                        <div style={{textAlign:"center"}}>Planned</div>
+                        <div style={{textAlign: "center"}}>Planned</div>
                     </Col>
                 </Row>
                 <Row className="ml-1">
                     <Col sm={6} className="border-top border">
                         <Row>
                             <Col sm={6} className="font-size-95 pl-4">
+
                                 <div className="d-flex mt-4">
                                     <Form.Check
                                         type="radio"
@@ -32,7 +33,7 @@ function EquipmentHeatingModal(props) {
                                         label="burner"
                                     />
                                 </div>
-                                <div className="mt-1 mb-3" style={{width: "200px"}}><ComboBox className="heating-input"/></div>
+                                <ComboBox className="mb-3 modal-input"/>
 
                                 <div className="d-flex">
                                     <div><Form.Check
@@ -51,7 +52,7 @@ function EquipmentHeatingModal(props) {
                                     /></div>
                                 </div>
                                 <div style={{marginTop: "75px"}}>heat emission
-                                    <div className="mt-1" style={{width: "200px"}}><ComboBox className="heating-input"/></div>
+                                    <ComboBox className="mt-1 modal-input"/>
                                 </div>
                                 <div className="mt-5 d-flex">
 
@@ -59,7 +60,7 @@ function EquipmentHeatingModal(props) {
                                     <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
                                     <div className="solar-heating-small-text">0...1</div>
                                     <div className="ml-4 " style={{width: "50px"}}>
-                                        <Form.Control className="heating-input" size="sm" type="text" placeholder="0"/>
+                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
                                     </div>
                                 </div>
                             </Col>
@@ -72,7 +73,7 @@ function EquipmentHeatingModal(props) {
                                         label="burner"
                                     /></div>
                                 </div>
-                                <div className="mt-1 mb-3" style={{width: "200px"}}><ComboBox className="heating-input"/></div>
+                                <ComboBox className="mt-1 mb-3 modal-input"/>
 
                                 <div className="d-flex">
                                     <div><Form.Check
@@ -91,14 +92,14 @@ function EquipmentHeatingModal(props) {
                                     /></div>
                                 </div>
                                 <div style={{marginTop: "75px"}}>heat emission
-                                    <div className="mt-1" style={{width: "200px"}}><ComboBox className="heating-input"/></div>
+                                    <ComboBox className="mt-1 modal-input"/>
                                 </div>
                                 <div className="mt-5 d-flex">
                                     <div className="mt-2"><Form.Check type="checkbox"/></div>
                                     <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
                                     <div className="solar-heating-small-text">0...1</div>
                                     <div className="ml-4 " style={{width: "50px"}}>
-                                        <Form.Control className="heating-input" size="sm" type="text" placeholder="0"/>
+                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
                                     </div>
                                 </div>
                             </Col>
