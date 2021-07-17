@@ -1,26 +1,21 @@
-from api.helper_functions import append_if_not_existent
+from api.helper_functions import append_if_not_existent, safe_append
 from api.repositories import constants as constants_repo
 
 
 def get_case_data(user_id):
     constants = constants_repo.get_by_user_id(user_id)
-    countries = list()
-    cities = {}
+    countries = {}
+
     for cc in constants.city_climate:
-        append_if_not_existent(countries, cc["country"])
-        if not cities.get(cc["country"]):
-            cities[cc["country"]] = list()
-        cities[cc["country"]].append(cc["city"])
+        if cc["country"] not in countries:
+            countries[cc["country"]] = {}
+        safe_append(countries[cc["country"]], "cities", cc["city"])
 
-    building_types = list()
-    building_years = list()
     for td in constants.thermal_data:
-        append_if_not_existent(building_types, td["building_type"])
-        append_if_not_existent(building_years, td["building_year"])
+        if td["country"] not in countries:
+            countries[td["country"]] = {}
 
-    return {
-        "countries": countries,
-        "cities": cities,
-        "building_types": building_types,
-        "building_years": building_years,
-    }
+        safe_append(countries[td["country"]], "building_types", td["building_type"])
+        safe_append(countries[td["country"]], "building_years", td["building_year"])
+
+    return countries

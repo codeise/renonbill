@@ -14,7 +14,10 @@ function EditCase(props) {
     const case_info_constants = props.state[prefix + "case_info_constants"];
     const inputsDisabled = props.state.Project_cases.selectedCount > 1;
 
-    const [selectedCountry, setSelectedCountry] = useState("");
+    const [country, setCountry] = useState("")
+    const [city, setCity] = useState("")
+    const [buildingType, setBuildingType] = useState("")
+    const [buildingYear, setBuildingYear] = useState("")
     const [temporaryEditCase, setTemporaryEditCase] = useState(props.case);
     const [errors, setErrors] = useState({});
 
@@ -30,14 +33,14 @@ function EditCase(props) {
     }, [props.dispatch])
 
     useEffect(() => {
-        if (case_info_constants.data.countries) {
-            setSelectedCountry(case_info_constants.data.countries[0])
+        if (case_info_constants.data) {
+            setCountry(Object.keys(case_info_constants.data)[0])
         }
     }, [case_info_constants])
 
     function onClickSave(e) {
         const errors = validate(temporaryEditCase)
-        if(errors.length === 0){
+        if (errors.length === 0) {
             // fetch()
         } else {
             setErrors(errors)
@@ -60,9 +63,11 @@ function EditCase(props) {
                             Country
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled} controlId="countries_combobox"
-                                      onChange={c => setSelectedCountry(c.target.value)}
-                                      options={case_info_constants.data.countries || []}/>
+                            <ComboBox disabled={inputsDisabled}
+                                      onChange={e => setCountry(e.target.value)}
+                                      value={country}
+                                      options={case_info_constants.data ? Object.keys(case_info_constants.data) : []}/>
+
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -71,8 +76,9 @@ function EditCase(props) {
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      options={case_info_constants.data.cities && selectedCountry !== "" ?
-                                          case_info_constants.data.cities[selectedCountry] : []}/>
+                                      onChange={e => setCity(e.target.value)}
+                                      value={city}
+                                      options={case_info_constants.data[country] ? case_info_constants.data[country].cities : []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -81,7 +87,9 @@ function EditCase(props) {
                         </Form.Label>
                         <Col sm="5">
                             <ComboBox disabled={inputsDisabled}
-                                      options={case_info_constants.data.building_types || []}/>
+                                      onChange={e => setBuildingType(e.target.value)}
+                                      value={buildingType}
+                                      options={case_info_constants.data[country] ? case_info_constants.data[country].building_types : []}/>
                         </Col>
                         <Col sm="3">
                             <Form.Control disabled={inputsDisabled} size="sm" type="text" placeholder="Num"/>
@@ -101,7 +109,9 @@ function EditCase(props) {
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      options={case_info_constants.data.building_years || []}/>
+                                      onChange={e => setBuildingYear(e.target.value)}
+                                      value={buildingYear}
+                                      options={case_info_constants.data[country] ? case_info_constants.data[country].building_years : []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
