@@ -8,24 +8,30 @@ import ToggleButtonGroup from "./ToggleButtonGroup";
 import {fetch} from "./commonFunctions";
 import Button from "react-bootstrap/Button";
 import {validate} from "./Services/constants";
+import {prefixUpdateAction} from "./actions";
 
 function EditCase(props) {
     const prefix = props.prefix + "EditCase_";
-    const case_info_constants = props.state[prefix + "case_info_constants"];
+    const caseInfoConstants = props.state[prefix + "caseInfoConstants"];
     const inputsDisabled = props.state.Project_cases.selectedCount > 1;
+    const temporaryCase = props.state[prefix + "temporaryCase"];
+    const {
+        country, city, buildingType, numberOfApartments, floorPosition, buildingYear, floorPlantArea, bareWallTrans,
+        bareRoofTrans, bareFloorTrans, svRatio, height
+    } = temporaryCase;
 
-    const [country, setCountry] = useState("")
-    const [city, setCity] = useState("")
-    const [buildingType, setBuildingType] = useState("")
-    const [buildingYear, setBuildingYear] = useState("")
-    const [temporaryEditCase, setTemporaryEditCase] = useState(props.case);
+    const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
     const [errors, setErrors] = useState({});
 
     const errorsExist = Object.keys(errors).length > 0
 
     function fetchCaseConstants() {
         return fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"), "GET", {}, props.dispatch,
-            prefix + "case_info_constants")
+            prefix + "caseInfoConstants")
+    }
+
+    function dispatchSetField(field_name, value) {
+        return props.dispatch(prefixUpdateAction(prefix + "temporaryCase", {[field_name]: value}))
     }
 
     useEffect(() => {
@@ -33,16 +39,18 @@ function EditCase(props) {
     }, [props.dispatch])
 
     useEffect(() => {
-        if (case_info_constants.data) {
-            setCountry(Object.keys(case_info_constants.data)[0])
+        if (caseInfoConstants.data) {
+            dispatchSetField("country", Object.keys(caseInfoConstants.data)[0])
         }
-    }, [case_info_constants])
+    }, [caseInfoConstants])
 
     function onClickSave(e) {
-        const errors = validate(temporaryEditCase)
-        if (errors.length === 0) {
+        const errors = validate(temporaryCase)
+        if (Object.keys(errors).length === 0) {
+            console.log("No errors!")
             // fetch()
         } else {
+            console.log("Errors!", errors)
             setErrors(errors)
         }
     }
@@ -58,79 +66,160 @@ function EditCase(props) {
             </Card.Header>
             <Card.Body>
                 <Form>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Country
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      onChange={e => setCountry(e.target.value)}
+                                      onChange={e => dispatchSetField("country", e.target.value)}
                                       value={country}
-                                      options={case_info_constants.data ? Object.keys(case_info_constants.data) : []}/>
+                                      options={caseInfoConstants.data ? Object.keys(caseInfoConstants.data) : []}/>
 
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             City
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      onChange={e => setCity(e.target.value)}
+                                      onChange={e => dispatchSetField("city", e.target.value)}
                                       value={city}
-                                      options={case_info_constants.data[country] ? case_info_constants.data[country].cities : []}/>
+                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].cities : []}/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Building Type
                         </Form.Label>
                         <Col sm="5">
                             <ComboBox disabled={inputsDisabled}
-                                      onChange={e => setBuildingType(e.target.value)}
+                                      onChange={e => dispatchSetField("buildingType", e.target.value)}
                                       value={buildingType}
-                                      options={case_info_constants.data[country] ? case_info_constants.data[country].building_types : []}/>
+                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_types : []}/>
                         </Col>
+
                         <Col sm="3">
-                            <Form.Control disabled={inputsDisabled} size="sm" type="text" placeholder="Num"/>
+                            <Form.Control disabled={inputsDisabled} value={numberOfApartments}
+                                          onChange={e => dispatchSetField("numberOfApartments", e.target.value)}
+                                          size="sm" type="number" min={0} placeholder="Num"/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Floor Position
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled} options={["mid", "top", "ground"]}/>
+                            <ComboBox disabled={inputsDisabled}
+                                      onChange={e => dispatchSetField("floorPosition", e.target.value)}
+                                      value={floorPosition} options={["mid", "top", "ground"]}/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+
+                    {buildingType === "multistorey" ? <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Num of Floors
+                        </Form.Label>
+                        <Col sm="3">
+                            <Form.Control disabled={inputsDisabled} size="sm" type="text"/>
+                        </Col>
+                    </Form.Group> : null}
+
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Building Year
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      onChange={e => setBuildingYear(e.target.value)}
+                                      onChange={e => dispatchSetField("buildingYear", e.target.value)}
                                       value={buildingYear}
-                                      options={case_info_constants.data[country] ? case_info_constants.data[country].building_years : []}/>
+                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_years : []}/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Floor(plant) Area
                         </Form.Label>
                         <Col sm="8">
-                            <Form.Control disabled={inputsDisabled} size="sm" type="text" placeholder="Area"/>
+                            <Form.Control disabled={inputsDisabled} value={floorPlantArea}
+                                          onChange={e => dispatchSetField("floorPlantArea", e.target.value)}
+                                          size="sm" type="number" min={0} placeholder="Area"/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row} controlId="formBasicEmail">
+                    <Form.Group as={Row}>
                         <Form.Label column sm="5" className="pr-0 pt-0">
                             Thermal Transmittance
                         </Form.Label>
                         <Col sm="7">
-                            <Form.Check disabled={inputsDisabled} aria-label="option 1"/>
+                            <Form.Check checked={thermalTransmittanceOn}
+                                        onChange={e => setThermalTransmittanceOn(e.target.checked)}
+                                        disabled={inputsDisabled}/>
                         </Col>
                     </Form.Group>
+                    {thermalTransmittanceOn ? <div>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Bare Wall trans
+                            </Form.Label>
+                            <Col sm="2">
+                                <Form.Control disabled={inputsDisabled} value={bareWallTrans}
+                                              onChange={e => dispatchSetField("bareWallTrans", e.target.value)}
+                                              size="sm" type="number" step={0.01} min={0}/>
+                            </Col>
+
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                S/V ratio
+                            </Form.Label>
+                            <Col sm="2">
+                                <Form.Control disabled={inputsDisabled} value={svRatio}
+                                              onChange={e => dispatchSetField("svRatio", e.target.value)}
+                                              size="sm" type="number" step={0.01} min={0}/>
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Bare Roof trans
+                            </Form.Label>
+                            <Col sm="2">
+                                <Form.Control disabled={inputsDisabled} value={bareRoofTrans}
+                                              onChange={e => dispatchSetField("bareRoofTrans", e.target.value)}
+                                              size="sm" type="number" step={0.01} min={0}/>
+                            </Col>
+
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                h
+                            </Form.Label>
+                            <Col sm="2">
+                                <Form.Control disabled={inputsDisabled} value={height}
+                                              onChange={e => dispatchSetField("height", e.target.value)}
+                                              size="sm" type="number" step={0.01} min={0}/>
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Bare Floor trans
+                            </Form.Label>
+                            <Col sm="2">
+                                <Form.Control disabled={inputsDisabled} value={bareFloorTrans}
+                                              onChange={e => dispatchSetField("bareFloorTrans", e.target.value)}
+                                              size="sm" type="number" step={0.01} min={0}/>
+                            </Col>
+                        </Form.Group>
+                    </div> : null}
                 </Form>
+                <div>
+                    {
+                        Object.keys(errors).map(function (key, index) {
+                            if (errors[key] !== "") {
+                                return <p>{key}: {errors[key]}</p>
+                            } else {
+                                return null;
+                            }
+                        })
+                    }
+                </div>
+
                 <Button disabled={inputsDisabled} onClick={onClickCancel} variant="danger">Cancel</Button>
                 <Button disabled={errorsExist || inputsDisabled} onClick={onClickSave} variant="success">Save</Button>
             </Card.Body>

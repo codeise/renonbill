@@ -19,10 +19,24 @@ function init(a) {
             selectedCount: 0,
             selected: []
         },
-        Project_EditCase_case_info_constants: {
+        Project_EditCase_caseInfoConstants: {
             data: [],
             isLoading: false,
             isError: false
+        },
+        Project_EditCase_temporaryCase: {
+            country: "",
+            city: "",
+            buildingType: "",
+            numberOfApartments: 0,
+            floorPosition: "mid",
+            buildingYear: "",
+            floorPlantArea: 0,
+            bareWallTrans: 0,
+            bareRoofTrans: 0,
+            bareFloorTrans: 0,
+            svRatio: 0,
+            height: 0,
         }
     };
 }
