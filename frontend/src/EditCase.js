@@ -23,8 +23,6 @@ function EditCase(props) {
     const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
     const [errors, setErrors] = useState({});
 
-    const errorsExist = Object.keys(errors).length > 0
-
     function fetchCaseConstants() {
         return fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"), "GET", {}, props.dispatch,
             prefix + "caseInfoConstants")
@@ -47,10 +45,9 @@ function EditCase(props) {
     function onClickSave(e) {
         const errors = validate(temporaryCase)
         if (Object.keys(errors).length === 0) {
-            console.log("No errors!")
+            setErrors({})
             // fetch()
         } else {
-            console.log("Errors!", errors)
             setErrors(errors)
         }
     }
@@ -210,18 +207,12 @@ function EditCase(props) {
                 </Form>
                 <div>
                     {
-                        Object.keys(errors).map(function (key, index) {
-                            if (errors[key] !== "") {
-                                return <p>{key}: {errors[key]}</p>
-                            } else {
-                                return null;
-                            }
-                        })
+                        Object.keys(errors).map((key, index) => <p>{key}: {errors[key]}</p>)
                     }
                 </div>
 
                 <Button disabled={inputsDisabled} onClick={onClickCancel} variant="danger">Cancel</Button>
-                <Button disabled={errorsExist || inputsDisabled} onClick={onClickSave} variant="success">Save</Button>
+                <Button disabled={inputsDisabled} onClick={onClickSave} variant="success">Save</Button>
             </Card.Body>
         </Card>
     )
