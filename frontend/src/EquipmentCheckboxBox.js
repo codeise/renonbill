@@ -5,6 +5,10 @@ import {Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 
 function EquipmentCheckboxBox(props) {
+
+    /*const style = {
+        base: {  color: "#ea1111"},
+    };*/
     return (
         <Form>
             <fieldset>
@@ -18,16 +22,16 @@ function EquipmentCheckboxBox(props) {
                                                 id={checkbox.id}
                                                 label={checkbox.label}
                                                 className="our-form-label"
+
                                     />
                                 ) : null}
-                                <div className="d-flex">
-                                    <div style={{fontSize: "0.8em"}}>
-                                        No
-                                    </div>
-                                    <div className="windows-num">4.9</div>
-                                    <div className="our-form-label">multi glazed</div>
-                                </div>
-
+                                <Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                    label="multi glazed - 1"
+                                    className="our-form-label"
+                                    checked
+                                />
                             </Col>
                             <Col sm={4}>
                                 {props.plannedCheckbox ? props.plannedCheckbox.map((checkbox, i) =>
@@ -38,13 +42,12 @@ function EquipmentCheckboxBox(props) {
                                                 className="our-form-label"
                                     />
                                 ) : null}
-                                <div className="d-flex">
-                                    <div style={{fontSize: "0.8em"}}>
-                                        No
-                                    </div>
-                                    <div className="windows-num">4.9</div>
-                                    <div className="our-form-label">multi glazed</div>
-                                </div>
+                                <Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                    label="multi glazed - 4.9"
+                                    className="our-form-label"
+                                />
                             </Col>
                             <Col sm={4} className="m-auto">
                                 <Button className="equipment-modal-button rb-button"
