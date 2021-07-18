@@ -8,6 +8,9 @@ import ComboBox from "./ComboBox";
 function EditCase() {
     return (
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+            <Card.Header className="my-card-header">
+                Case details
+            </Card.Header>
             <Card.Body>
                 <Form className="font-size-95">
                     <Form.Group as={Row} controlId="formBasicEmail">
@@ -63,6 +66,30 @@ function EditCase() {
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Num of floors
+                        </Form.Label>
+                        <Col sm="1">
+                            <label></label>
+                        </Col>
+                        <Col sm="7">
+                            <div className="d-flex flex-row-reverse">
+                                <div style={{width: "50px"}} className="ml-2">
+                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                </div>
+                                <Form.Label className="pr-0 pt-0">
+                                    Vol
+                                </Form.Label>
+                                <div style={{width: "50px"}} className="ml-2 mr-3">
+                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                </div>
+                                <Form.Label className="pr-0 pt-0">
+                                    Shape
+                                </Form.Label>
+                            </div>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row} controlId="formBasicEmail">
                         <Col sm="7" className="mt-2">
                             <Form.Check aria-label="option 1" label=" Thermal Transmittance"/>
                         </Col>
@@ -80,7 +107,7 @@ function EditCase() {
                             <div style={{width: "50px"}} className="ml-4">
                                 <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
                             </div>
-                            <Form.Label  className="pr-0 pt-0">
+                            <Form.Label className="pr-0 pt-0">
                                 S/V ratio
                             </Form.Label>
                         </Col>
@@ -98,7 +125,7 @@ function EditCase() {
                             <div style={{width: "50px"}} className="ml-4">
                                 <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
                             </div>
-                            <Form.Label  className="pr-0 pt-0">
+                            <Form.Label className="pr-0 pt-0">
                                 h
                             </Form.Label>
                         </Col>
