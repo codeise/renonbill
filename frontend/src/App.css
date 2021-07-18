@@ -197,7 +197,7 @@ body{
 .modal-input{
   font-size: .75rem !important;
   border-radius: .12rem !important;
- /* width: 190px !important;*/
+  max-width: 190px !important;
 }
 .input-style{
   font-size: .75rem !important;
@@ -222,4 +222,10 @@ body{
   -o-filter: blur(5px);
   -ms-filter: blur(5px);
   filter: blur(5px);
+}
+.modal-background{
+  background-color: whitesmoke;
+}
+.white-background{
+  background-color: white;
 }
