@@ -9,7 +9,7 @@ function EditCase() {
     return (
         <Card style={{width: '100%'}} className="small-border-radius">
             <Card.Body>
-                <Form>
+                <Form className="font-size-95">
                     <Form.Group as={Row} controlId="formBasicEmail">
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Country

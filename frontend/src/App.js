@@ -4,6 +4,7 @@ import {BrowserRouter as Router, Route, Switch,} from "react-router-dom";
 import ReactTest from "./ReactTest";
 import Projects from "./Projects";
 import Project from "./Project";
+import Login from "./Login";
 
 function App() {
     /*const [state, dispatch] = useReducer(reducer, 2, init);*/
@@ -37,13 +38,13 @@ function App() {
                 </ul>
             </div>*/}
                 <Switch>
-                    {/*  <Route path="/login">
-                    <LoginForm
-                        usersLoading={state.App_users.isLoading}
-                        usersLoadingError={state.App_users.isError}
-                        dispatch={dispatch}
+                    {  <Route path="/login">
+                    <Login
+                        // usersLoading={state.App_users.isLoading}
+                        // usersLoadingError={state.App_users.isError}
+                        // dispatch={dispatch}
                     />
-                </Route>*/}
+                </Route>}
                     <Route exact path="/projects">
                         <Projects/>
                     </Route>
