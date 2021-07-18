@@ -22,7 +22,7 @@ function EquipmentDHWModal(props) {
                 </Row>
                 <Row>
                     <Col sm={6} className="font-size-95 ">
-                        <div className="border p-3 pl-5 pr-2 white-background">
+                        <div className="border p-3 pl-5 pr-2">
                             <Form.Check
                                 type="radio"
                                 name="test"
@@ -64,7 +64,7 @@ function EquipmentDHWModal(props) {
                     </Col>
 
                     <Col sm={6} className="font-size-95">
-                        <div className="border p-3 pl-5 white-background">
+                        <div className="border p-3 pl-5">
                             <Form.Check
                                 type="radio"
                                 name="test"

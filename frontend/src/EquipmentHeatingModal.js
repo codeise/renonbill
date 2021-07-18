@@ -25,7 +25,7 @@ function EquipmentHeatingModal(props) {
                     </Col>
                 </Row>
                 <Row className="ml-1">
-                    <Col sm={7} className="border-top border white-background">
+                    <Col sm={7} className="border-top border">
                         <Row>
                             <Col sm={6} className="font-size-95 pl-4 mt-3">
                                 <Form.Check
