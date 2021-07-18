@@ -173,7 +173,6 @@ body {
 
 .body {
     background: rgba(203, 203, 210, .15);
-    font-size: 0.95rem;;
 }
 
 .my-background-color {
@@ -286,7 +285,21 @@ body {
 .rb-logo {
     width: 70%;
 }
+.rb-login-logo{
+    width: 60%;
+    padding-bottom: 60px;
+}
 
 .small-combobox {
     width: 90px;
+}
+.login-padding{
+    padding: 2em;
+    filter: drop-shadow(2px 2px 40px rgba(255, 255, 255, 0.41));
+}
+.login-background{
+    background-color: #090929;
+}
+.login-button{
+    height: 35px;
 }
