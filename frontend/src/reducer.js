@@ -38,6 +38,8 @@ function init(a) {
             bareFloorTrans: 0,
             svRatio: 0,
             height: 0,
+            shape: null,
+            volume: null,
         }
     };
 }

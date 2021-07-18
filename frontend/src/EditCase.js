@@ -6,8 +6,8 @@ import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import {fetch} from "./commonFunctions";
 import Button from "react-bootstrap/Button";
-import {validate} from "./Services/constants";
 import {prefixUpdateAction} from "./actions";
+import {addCase, validateCase} from "./Services/Case";
 
 function EditCase(props) {
     const prefix = props.prefix + "EditCase_";
@@ -27,7 +27,9 @@ function EditCase(props) {
         bareRoofTrans,
         bareFloorTrans,
         svRatio,
-        height
+        height,
+        shape,
+        volume
     } = temporaryCase;
 
     const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
@@ -53,10 +55,13 @@ function EditCase(props) {
     }, [caseInfoConstants])
 
     function onClickSave(e) {
-        const errors = validate(temporaryCase)
+        const errors = validateCase(temporaryCase)
         if (Object.keys(errors).length === 0) {
             setErrors({})
-            // fetch()
+            addCase(temporaryCase).then(r => {
+                console.log(r)
+                // props.handleAddCase()
+            })
         } else {
             setErrors(errors)
         }
@@ -147,26 +152,29 @@ function EditCase(props) {
                     </Form.Group>
 
                     <Form.Group as={Row}>
-                        {buildingType === "multistorey" ? <div>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Num of floors
-                            </Form.Label>
-                            <Col sm="1">
-                                <Form.Control disabled={inputsDisabled} size="sm"
-                                              type="number" value={numberOfFloors} min={0}
-                                              onChange={e => dispatchSetField("numberOfFloors", e.target.value)}/>
-                            </Col>
-                        </div> : null}
-                        <Col sm="7">
+                        <Col sm="6">
+                            {buildingType === "multistorey" ? <div className="d-flex flex-row-reverse">
+                                <div style={{width: "50px"}} className="ml-2 mr-3">
+                                    <Form.Control disabled={inputsDisabled} className="input-style"
+                                                  size="sm" type="text" placeholder="0"/>
+                                </div>
+                                <Form.Label className="pr-0 pt-0">
+                                    Num of Floors
+                                </Form.Label>
+                            </div> : null}
+                        </Col>
+                        <Col sm="6">
                             <div className="d-flex flex-row-reverse">
                                 <div style={{width: "50px"}} className="ml-2">
-                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    <Form.Control disabled={true} className="input-style" size="sm" type="text"
+                                                  value={volume || ""}/>
                                 </div>
                                 <Form.Label className="pr-0 pt-0">
                                     Vol
                                 </Form.Label>
                                 <div style={{width: "50px"}} className="ml-2 mr-3">
-                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    <Form.Control disabled={true} className="input-style" size="sm" type="text"
+                                                  value={shape || ""}/>
                                 </div>
                                 <Form.Label className="pr-0 pt-0">
                                     Shape

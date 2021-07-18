@@ -46,6 +46,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                 dispatch(prefixUpdateAction(prefix, {
                     data: preReducerCallback ? preReducerCallback(result.data) : result.data
                 }))
+            return result
         })
             .catch(error => {
                     if (error.response.status === 401) {
@@ -55,16 +56,18 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                             return fetchHelper(r.data["access"])
                         }).catch(error => {
                             if (error.response.status === 401) {
-                                return dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                                dispatch(keyValueUpdateAction("refreshTokensFailed", true))
                             }
                         })
                     } else if (dispatch && prefix) {
-                        return dispatch(prefixUpdateAction(prefix, {isError: true, error: error}))
+                        dispatch(prefixUpdateAction(prefix, {isError: true, error: error}))
                     }
+                    return error
                 }
             )
-            .then(() => {
-                if (dispatch && prefix) return dispatch(prefixUpdateAction(prefix, {isLoading: false}))
+            .then(r => {
+                if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: false}))
+                return r
             })
     }
 

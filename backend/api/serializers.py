@@ -37,8 +37,8 @@ class ConstantsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Constants
-        fields = ['id', 'file', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows', 'heating_dhw', 'other_thermal_data',
-                  'variable_costs', 'default_uncertainty', 'uncertain_variables']
+        fields = ['id', 'file', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows', 'heating_dhw',
+                  'other_thermal_data', 'variable_costs', 'default_uncertainty', 'uncertain_variables']
 
 
 class CaseSerializer(serializers.ModelSerializer):
