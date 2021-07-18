@@ -9,6 +9,8 @@ import {fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
+import {addCase} from "./Services/Case";
+import Button from "react-bootstrap/Button";
 
 let columns = [
     {
@@ -88,9 +90,18 @@ const customStyles = {
 function Project(props) {
     const prefix = "Project_"
     const id = props.match.params.id;
-    const cases = {...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
-        return {...c, table_index: i + 1}
-    })}
+    const cases = {
+        ...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
+            return {...c, table_index: i + 1}
+        })
+    }
+
+    const [emptyCaseID, setEmptyCaseID] = useState(null)
+
+    const actions = (
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}>Add
+            Case</Button>
+    );
 
     function fetchCases() {
         return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
@@ -105,8 +116,20 @@ function Project(props) {
         fetchCases()
     }
 
+    function addEmptyCase() {
+        addCase(id, {}).then(r => {
+            if (!r.error) {
+                setEmptyCaseID(r.response.data.id)
+            }
+        }).then(() => fetchCases())
+    }
+
     function onSelectedRowsChange(o) {
         const {allSelected, selectedCount, selectedRows} = o;
+        console.log(selectedRows, emptyCaseID)
+        if (!(selectedRows.filter(r => r.id === emptyCaseID).length)) {
+            setEmptyCaseID(null);
+        }
         props.dispatch(prefixUpdateAction(prefix + "cases", {
             allSelected: allSelected,
             selectedCount: selectedCount,
@@ -127,14 +150,19 @@ function Project(props) {
                             <Table
                                 onSelectedRowsChange={onSelectedRowsChange}
                                 data={cases.data} columns={columns}
-                                actions=""
+                                actions={actions}
                                 title={"Project" + id}
                                 customStyles={customStyles}
+                                selectableRowSelected={r => r.id === emptyCaseID ||
+                                    cases.selected.filter(c => c.id === r.id).length}
+                                selectableRows={true}
+                                selectableRowsOnClick={true}
                                 theme="solarized"
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase dispatch={props.dispatch} state={props.state}
+                                    <EditCase caseID={cases.selected.length === 1 ? cases.selected[0].id : null}
+                                              dispatch={props.dispatch} state={props.state}
                                               prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
                                 </Col>
                                 <Col sm="7">
