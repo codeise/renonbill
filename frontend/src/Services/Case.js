@@ -16,7 +16,7 @@ function validateCase(caseObj) {
 
 function addCase(caseObj) {
     return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
-        project_id: props.project_id,
+        project_id: 1,
         params: caseObj
     })
 }
