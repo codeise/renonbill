@@ -67,11 +67,20 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             )
             .then(r => {
                 if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: false}))
-                return r
+                if (!r.status) {
+                    return {error: r.toString(), response: r.response};
+                } else {
+                    return {error: null, response: r};
+                }
             })
     }
 
     return fetchHelper(access_token);
 }
 
-export {fetch, login, getRefreshedTokens}
+function getErrorsHTML(errors) {
+    return Object.keys(errors).reduce((acc, key) =>
+        acc + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
+}
+
+export {fetch, login, getRefreshedTokens, getErrorsHTML}

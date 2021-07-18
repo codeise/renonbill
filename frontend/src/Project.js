@@ -6,23 +6,22 @@ import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import {fetch} from "./commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {prefixUpdateAction} from "./actions";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
-import Button from "react-bootstrap/Button";
 
 let columns = [
     {
         name: 'n',
-        selector: 'common_params.n'
+        selector: 'table_index'
     },
     {
         name: 'n dw',
-        selector: 'common_params.ndw'
+        selector: 'common_params.numberOfApartments'
     },
     {
         name: 'n flo',
-        selector: 'common_params.nflo'
+        selector: 'common_params.numberOfFloors'
     }, {
 
         name: 'Country',
@@ -33,66 +32,17 @@ let columns = [
         selector: 'common_params.city'
     },
     {
-        name: 'Bild. Type',
-        selector: 'common_params.buildType'
+        name: 'Build. Type',
+        selector: 'common_params.buildingType'
     },
     {
         name: 'Year',
-        selector: 'common_params.year'
+        selector: 'common_params.buildingYear'
     },
     {
-        name: 'Floor(Plt) Area',
-        selector: 'common_params.floorArea'
+        name: 'Floor(Pl t) Area',
+        selector: 'common_params.floorPlantArea'
     },
-    {
-        name: 'n',
-        selector: 'n',
-        style: "table-column"
-    },
-    {
-        name: 'n dw',
-        selector: 'ndw'
-    },
-    {
-        name: 'n flo',
-        selector: 'nflo'
-    },
-    {
-        name: 'Invest.',
-        selector: 'common_params.invest'
-    },
-    {
-        name: 'Net Inv.',
-        selector: 'common_params.netInv'
-    },
-    {
-        name: 'NPV',
-        selector: 'common_params.npv'
-    },
-    {
-        name: 'NPV/m2',
-        selector: 'common_params.npvM2'
-    },
-    {
-        name: 'IRR',
-        selector: 'common_params.irr'
-    },
-    {
-        name: 'IRR-DRate',
-        selector: 'common_params.irrDRate'
-    },
-    {
-        name: 'DRate',
-        selector: 'common_params.dRate'
-    },
-    {
-        name: 'PI',
-        selector: 'common_params.pi'
-    },
-    {
-        name: 'DPBack',
-        selector: 'common_params.dpBack'
-    }
 ];
 
 const customStyles = {
@@ -138,7 +88,9 @@ const customStyles = {
 function Project(props) {
     const prefix = "Project_"
     const id = props.match.params.id;
-    const cases = props.state[prefix + "cases"];
+    const cases = {...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
+        return {...c, table_index: i + 1}
+    })}
 
     function fetchCases() {
         return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
@@ -149,9 +101,9 @@ function Project(props) {
         if (props.dispatch) fetchCases()
     }, [props.dispatch])
 
-    useEffect(() => {
-        // console.log(cases)
-    }, [cases])
+    function handleAddCase() {
+        fetchCases()
+    }
 
     function onSelectedRowsChange(o) {
         const {allSelected, selectedCount, selectedRows} = o;
@@ -173,16 +125,17 @@ function Project(props) {
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
-                                   onSelectedRowsChange={onSelectedRowsChange}
-                                   data={cases.data} columns={columns}
-                                   actions=""
-                                   title={"Project" + id}
-                                   customStyles={customStyles}
-                                   theme="solarized"
+                                onSelectedRowsChange={onSelectedRowsChange}
+                                data={cases.data} columns={columns}
+                                actions=""
+                                title={"Project" + id}
+                                customStyles={customStyles}
+                                theme="solarized"
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                    <EditCase dispatch={props.dispatch} state={props.state}
+                                              prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup prefix={prefix}/>
