@@ -75,14 +75,14 @@ function EquipmentSetup() {
     }
     return (
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
-            <Card.Header className="my-card-header">
+            <Card.Header className="my-card-header bold-headers">
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">
                 <Row style={{marginBottom:"8px"}}>
-                    <Col sm={4} className="font-size-95" style={{paddingLeft:"50px"}}>Current</Col>
-                    <Col sm={4} className="font-size-95" style={{paddingLeft:"46px"}}>Planned</Col>
-                    <Col sm={4} className="font-size-09" style={{paddingLeft:"32px"}}>Extended Setup</Col>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"50px"}}>Current</Col>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"46px"}}>Planned</Col>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"32px"}}>Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                     button="heating" handleShow={handleShow}/>

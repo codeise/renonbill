@@ -12,7 +12,7 @@ function EquipmentCheckboxBox(props) {
     return (
         <Form>
             <fieldset>
-                <div className="">
+                <div className="font-size-95">
                     <Form.Group className="equipment-border">
                         <Row>
                             <Col sm={4}>
@@ -21,15 +21,12 @@ function EquipmentCheckboxBox(props) {
                                                 checkbox={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
-                                                className="our-form-label"
-
                                     />
                                 ) : null}
                                 <Form.Check
                                     checkbox="test"
                                     id="test1"
                                     label="multi glazed - 1"
-                                    className="our-form-label"
                                     checked
                                 />
                             </Col>
@@ -39,14 +36,12 @@ function EquipmentCheckboxBox(props) {
                                                 name={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
-                                                className="our-form-label"
                                     />
                                 ) : null}
                                 <Form.Check
                                     checkbox="test"
                                     id="test1"
                                     label="multi glazed - 4.9"
-                                    className="our-form-label"
                                 />
                             </Col>
                             <Col sm={4} className="m-auto">

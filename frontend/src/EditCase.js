@@ -8,7 +8,7 @@ import ComboBox from "./ComboBox";
 function EditCase() {
     return (
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
-            <Card.Header className="my-card-header">
+            <Card.Header className="my-card-header bold-headers">
                 Case details
             </Card.Header>
             <Card.Body>
