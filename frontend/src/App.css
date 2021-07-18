@@ -207,3 +207,6 @@ body{
   margin-left: 2.4rem !important;
   width: 50px !important;
 }
+.card {
+  background-color: #fffffff2 !important;
+}

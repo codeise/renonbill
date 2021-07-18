@@ -109,8 +109,14 @@ const items = [
     }
 ]
 const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
     rows: {
         style: {
+            backgroundColor: "transparent",
             minHeight: '40px',
         }
     },
@@ -126,7 +132,7 @@ const customStyles = {
             minHeight: '45px',
         },
     },
-    header:{
+    header: {
         style: {
             fontSize: '16px',
             minHeight: '48px',
@@ -134,6 +140,7 @@ const customStyles = {
     },
     cells: {
         style: {
+            backgroundColor: "transparent",
             fontSize: '12px',
             /* paddingLeft: '8px', // override the cell padding for data cells
              paddingRight: '8px',*/
@@ -149,18 +156,20 @@ function Project() {
         setShow(true)
     };
     const actions = (
-        <Button variant="primary"size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Case</Button>
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Case</Button>
     );
     return (
 
         <Container className="pt-3">
             <Card>
-                <Card.Body className="h-100" style={{backgroundColor:'rgb(243 243 243)'}}>
+                <Card.Body className="h-100"
+                           style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
-                        <Tab eventKey="caseDefinition" title="Case Definition"  tabClassName="tab-text-color" >
+                        <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table items={items} columns={columns} actions={actions} customStyles={customStyles}
                                    title="Project 1"
-                                   handleShow={handleShow} theme="solarized"/>
+                                   handleShow={handleShow} theme="solarized"
+                            />
                             <Row className="mt-3">
                                 <Col sm="5">
                                     <EditCase/>

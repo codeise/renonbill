@@ -74,7 +74,7 @@ function EquipmentSetup() {
         setShowEnvelope(true)
     }
     return (
-        <Card style={{width: '100%'}} className="small-border-radius">
+        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
             <Card.Header className="my-card-header">
                 Equipment Setup
             </Card.Header>

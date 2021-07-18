@@ -7,7 +7,7 @@ import ComboBox from "./ComboBox";
 
 function EditCase() {
     return (
-        <Card style={{width: '100%'}} className="small-border-radius">
+        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
             <Card.Body>
                 <Form className="font-size-95">
                     <Form.Group as={Row} controlId="formBasicEmail">
