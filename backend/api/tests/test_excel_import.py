@@ -46,5 +46,8 @@ class TestExcelImport(unittest.TestCase):
                 'methane gas   [€/Smc]': 'methane_gas',
                 'pellet [€/kg]': 'pellet',
             },
+            "repeat_column_value": {
+                "country": ""
+            }
         }
         self.convert_and_print('Variable Costs', config)
