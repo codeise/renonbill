@@ -1,9 +1,12 @@
-import React, {useEffect, useState} from "react"
+import React, {useState} from "react"
+import Container from "react-bootstrap/Container";
 import Button from "react-bootstrap/Button";
-import Table from "./Table";
 import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
-import {fetch} from "./commonFunctions"
+import Card from "react-bootstrap/Card";
+import {Tab, Tabs} from "react-bootstrap";
+import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
+import UsersTable from "./UsersTable";
 
 const columns = [
     {
@@ -26,18 +29,20 @@ const columns = [
         button: true,
         width: '56px', // custom width for icon button
     }];
+const items = [
+    {id: 1, name: 'Project1'},
+    {id: 2, name: 'Project2'},
+    {id: 3, name: 'Project3'},
+    {id: 4, name: 'Project4'},
+    {id: 5, name: 'Project5'},
+]
 
-function Projects(props) {
-    const prefix = props.prefix + "Projects_";
+function Projects() {
     const [show, setShow] = useState(false);
-    const projects = props.state ? props.state[prefix + "projects"] : null;
 
     const handleClose = () => {
         setShow(false)
     };
-    const handleSave = () => {
-        fetchProjects().then(() => handleClose())
-    }
     const handleShow = () => {
         setShow(true)
     };
@@ -45,27 +50,25 @@ function Projects(props) {
         <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
     );
 
-    function fetchProjects() {
-        return fetch('http://127.0.0.1:8000/api/projects/', "GET", {}, props.dispatch,
-            prefix + "projects")
-    }
-
-    useEffect(() => {
-        if (props.dispatch) fetchProjects()
-    }, [props.dispatch])
-
     return (
-        (projects && !projects.isLoading) ?
-            <div>
-                <div className="row">
-                    {show ? <AddProjectModal dispatch={props.dispatch}
-                                             handleClose={handleClose} handleSave={handleSave}/> : null}
-                </div>
-
-                <Table items={projects.data} columns={columns} actions={actions} title="Projects"
-                       handleShow={handleShow}/>
+        <Container className="pt-3">
+            <div className="row">
+                {show ? <AddProjectModal handleClose={handleClose}/> : null}
             </div>
-            : null
+            <Card>
+                <Card.Body className="h-100">
+                    <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom mb-3">
+                        <Tab eventKey="projects" title="Projects">
+                            <Table items={items} columns={columns} actions={actions} title="Projects"
+                                   handleShow={handleShow} useZebraStyles />
+                        </Tab>
+                        <Tab eventKey="users" title="UsersTable">
+                            {/*<UsersTable/>*/}
+                        </Tab>
+                    </Tabs>
+                </Card.Body>
+            </Card>
+        </Container>
     )
 }
 

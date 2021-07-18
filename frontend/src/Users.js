@@ -7,7 +7,7 @@ import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
 import {fetch} from "./commonFunctions";
 
-function Users(props) {
+function UsersTable(props) {
     const prefix = props.prefix + "Users_"
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
@@ -104,7 +104,7 @@ function Users(props) {
                 </Card>
                 <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
                     <DataTable
-                        title="Users"
+                        title="UsersTable"
                         data={users.data}
                         columns={columns}
                         highlightOnHover
@@ -118,4 +118,4 @@ function Users(props) {
 
 }
 
-export default Users
+export default UsersTable

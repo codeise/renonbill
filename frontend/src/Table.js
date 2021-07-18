@@ -1,11 +1,17 @@
 import React from "react"
 import Card from "react-bootstrap/Card";
-import DataTable from 'react-data-table-component';
+import DataTable, {createTheme} from 'react-data-table-component';
 
 function Table(props) {
+    createTheme('solarized', {
+        striped: {
+            default:  '#e5eaf945'// ENTER YOU NEW COLOR HERE
+        },
+    })
     return (
-        <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
+        <Card style={{height: '100%'}} className="MuiPaper-elevation1">
             <DataTable
+                striped={true}
                 {...props}
                 highlightOnHover
                 theme="solarized"

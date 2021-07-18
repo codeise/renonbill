@@ -57,12 +57,12 @@ function EditCase(props) {
     }
 
     return (
-        <Card style={{width: '30rem'}}>
-            <Card.Header>
-                <ToggleButtonGroup/>
+        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+            <Card.Header className="my-card-header">
+                Case details
             </Card.Header>
             <Card.Body>
-                <Form>
+                <Form className="font-size-95">
                     <Form.Group as={Row}>
                         <Form.Label column sm="4" className="pr-0 pt-0">
                             Country
@@ -144,66 +144,81 @@ function EditCase(props) {
                                           size="sm" type="number" min={0} placeholder="Area"/>
                         </Col>
                     </Form.Group>
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="5" className="pr-0 pt-0">
-                            Thermal Transmittance
+                    <Form.Group as={Row} controlId="formBasicEmail">
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Num of floors
                         </Form.Label>
+                        <Col sm="1">
+                            <label></label>
+                        </Col>
                         <Col sm="7">
-                            <Form.Check checked={thermalTransmittanceOn}
-                                        onChange={e => setThermalTransmittanceOn(e.target.checked)}
-                                        disabled={inputsDisabled}/>
+                            <div className="d-flex flex-row-reverse">
+                                <div style={{width: "50px"}} className="ml-2">
+                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                </div>
+                                <Form.Label className="pr-0 pt-0">
+                                    Vol
+                                </Form.Label>
+                                <div style={{width: "50px"}} className="ml-2 mr-3">
+                                    <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                </div>
+                                <Form.Label className="pr-0 pt-0">
+                                    Shape
+                                </Form.Label>
+                            </div>
                         </Col>
                     </Form.Group>
-                    {thermalTransmittanceOn ? <div>
-                        <Form.Group as={Row}>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Wall trans
-                            </Form.Label>
-                            <Col sm="2">
-                                <Form.Control disabled={inputsDisabled} value={bareWallTrans}
-                                              onChange={e => dispatchSetField("bareWallTrans", e.target.value)}
-                                              size="sm" type="number" step={0.01} min={0}/>
-                            </Col>
-
-                            <Form.Label column sm="4" className="pr-0 pt-0">
+                    <Form.Group as={Row} controlId="formBasicEmail">
+                        <Col sm="7" className="mt-2">
+                            <Form.Check aria-label="option 1" label=" Thermal Transmittance"/>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Wall trans
+                        </Form.Label>
+                        <Col sm="2">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                        </Col>
+                        <Col sm="6" className="d-flex flex-row-reverse">
+                            <div style={{width: "50px"}} className="ml-4">
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                            <Form.Label className="pr-0 pt-0">
                                 S/V ratio
                             </Form.Label>
-                            <Col sm="2">
-                                <Form.Control disabled={inputsDisabled} value={svRatio}
-                                              onChange={e => dispatchSetField("svRatio", e.target.value)}
-                                              size="sm" type="number" step={0.01} min={0}/>
-                            </Col>
-                        </Form.Group>
-                        <Form.Group as={Row}>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Roof trans
-                            </Form.Label>
-                            <Col sm="2">
-                                <Form.Control disabled={inputsDisabled} value={bareRoofTrans}
-                                              onChange={e => dispatchSetField("bareRoofTrans", e.target.value)}
-                                              size="sm" type="number" step={0.01} min={0}/>
-                            </Col>
-
-                            <Form.Label column sm="4" className="pr-0 pt-0">
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Roof trans
+                        </Form.Label>
+                        <Col sm="2">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                        </Col>
+                        <Col sm="6" className="d-flex flex-row-reverse">
+                            <div style={{width: "50px"}} className="ml-4">
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                            <Form.Label className="pr-0 pt-0">
                                 h
                             </Form.Label>
-                            <Col sm="2">
-                                <Form.Control disabled={inputsDisabled} value={height}
-                                              onChange={e => dispatchSetField("height", e.target.value)}
-                                              size="sm" type="number" step={0.01} min={0}/>
-                            </Col>
-                        </Form.Group>
-                        <Form.Group as={Row}>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Floor trans
-                            </Form.Label>
-                            <Col sm="2">
-                                <Form.Control disabled={inputsDisabled} value={bareFloorTrans}
-                                              onChange={e => dispatchSetField("bareFloorTrans", e.target.value)}
-                                              size="sm" type="number" step={0.01} min={0}/>
-                            </Col>
-                        </Form.Group>
-                    </div> : null}
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Floor trans
+                        </Form.Label>
+                        <Col sm="8">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                        </Col>
+                    </Form.Group>
                 </Form>
                 <div>
                     {

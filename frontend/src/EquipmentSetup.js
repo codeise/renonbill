@@ -4,7 +4,6 @@ import EquipmentRadiosBox from "./EquipmentRadiosBox";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
-import Form from "react-bootstrap/Form";
 import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
@@ -16,10 +15,10 @@ const heatingCurrentRadios = [
     }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
-    {id: "heatingPlannedRadios1", name: "heatingPlannedRadios"}, {
+    {id: "heatingPlannedRadios1", name: "heatingPlannedRadios", label: "burner"}, {
         id: "heatingPlannedRadios2",
-        name: "heatingPlannedRadios"
-    }, {id: "heatingPlannedRadios3", name: "heatingPlannedRadios"}
+        name: "heatingPlannedRadios", label: "pallet stove"
+    }, {id: "heatingPlannedRadios3", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>}
 ]
 const DHWCurrentRadios = [
     {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device"}, {
@@ -30,11 +29,11 @@ const DHWCurrentRadios = [
 
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios"}, {
+    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device"}, {
         id: "DHWPlannedRadios2",
-        name: "DHWPlannedRadios"
-    }, {id: "DHWPlannedRadios3", name: "DHWPlannedRadios"},
-    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios"}
+        name: "DHWPlannedRadios", label: "electric boiler"
+    }, {id: "DHWPlannedRadios3", name: "DHWPlannedRadios", label: "gas burner"},
+    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios", label: "heat pump"}
 ]
 const envelopeCurrentCheckbox = [
     {id: "envelopCurrentCheckbox1", name: "envelopeCurrentCheckbox1", label: "insul. walls"},
@@ -42,57 +41,56 @@ const envelopeCurrentCheckbox = [
     {id: "envelopeCurrentCheckbox3", name: "envelopeCurrentCheckbox3", label: "insul. floor"}
 ]
 const envelopePlannedCheckbox = [
-    {id: "envelopePlannedCheckbox1", name: "envelopePlannedCheckbox1"},
-    {id: "envelopePlannedCheckbox2", name: "envelopePlannedCheckbox2"},
-    {id: "envelopePlannedCheckbox3", name: "envelopePlannedCheckbox3"}
+    {id: "envelopePlannedCheckbox1", name: "envelopePlannedCheckbox1", label: "insul. walls"},
+    {id: "envelopePlannedCheckbox2", name: "envelopePlannedCheckbox2", label: "insul. roof"},
+    {id: "envelopePlannedCheckbox3", name: "envelopePlannedCheckbox3", label: "insul. floor"}
 ]
 
 function EquipmentSetup() {
     const [show, setShow] = useState(false);
-    const handleClose = () => {setShow(false)}
-    const handleShow= () => {console.log("clicked");setShow(true)}
+    const handleClose = () => {
+        setShow(false)
+    }
+    const handleShow = () => {
+        console.log("clicked");
+        setShow(true)
+    }
 
     const [showDhW, setShowDHW] = useState(false);
-    const handleDHWClose = () => {setShowDHW(false)}
-    const handleDHWShow= () => {console.log("clicked DHW");setShowDHW(true)}
+    const handleDHWClose = () => {
+        setShowDHW(false)
+    }
+    const handleDHWShow = () => {
+        console.log("clicked DHW");
+        setShowDHW(true)
+    }
 
     const [showEnvelope, setShowEnvelope] = useState(false);
-    const handleEnvelopeClose = () => {setShowEnvelope(false)}
-    const handleEnvelopeShow= () => {console.log("clicked Envelope");setShowEnvelope(true)}
+    const handleEnvelopeClose = () => {
+        setShowEnvelope(false)
+    }
+    const handleEnvelopeShow = () => {
+        console.log("clicked Envelope");
+        setShowEnvelope(true)
+    }
     return (
-        <Card style={{width: '35rem'}}>
-            <Card.Header>
+        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+            <Card.Header className="my-card-header">
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">
-                <Row className="ml-2 mb-3">
-                    <Col sm={2}><Row></Row></Col>
-                    <Col sm={3} className="center">Current</Col>
-                    <Col sm={3} className="center">Planned</Col>
-                    <Col sm={4} className="center">Extended Setup</Col>
+                <Row style={{marginBottom:"8px"}}>
+                    <Col sm={4} className="font-size-95" style={{paddingLeft:"50px"}}>Current</Col>
+                    <Col sm={4} className="font-size-95" style={{paddingLeft:"46px"}}>Planned</Col>
+                    <Col sm={4} className="font-size-09" style={{paddingLeft:"32px"}}>Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                     button="heating" handleShow={handleShow}/>
-                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW" handleShow={handleDHWShow}/>
+                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW"
+                                    handleShow={handleDHWShow}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
-                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins" handleShow={handleEnvelopeShow}/>
-                <Form.Group as={Row} className="ml-2">
-                    <Col sm={3} className="small-text">
-                        <Row> multi glazed</Row>
-                    </Col>
-                    <Col sm={3}>
-                        <div><i>No</i>
-                            <div className="windows-num">4.9</div>
-                        </div>
-                    </Col>
-                    <Col sm={3}>
-                        <div><i>No</i>
-                            <div className="windows-num">4.9</div>
-                        </div>
-                    </Col>
-                    <Col sm={3}>
-                    </Col>
-                </Form.Group>
+                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
+                                      handleShow={handleEnvelopeShow}/>
                 <div className="row">
                     {show ? <EquipmentHeatingModal handleClose={handleClose}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}

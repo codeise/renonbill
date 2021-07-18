@@ -64,11 +64,22 @@ body{
   margin-top: 20px;
 }
 .equipment-modal-button{
-  width: 100px;
-  height: 35px;
-  font-size: 0.9em !important;
-  transform: rotate(270deg);
-  margin-top: 35px;
+  width: 135px;
+}
+.rb-button{
+  border-radius: 2px !important;
+  padding: 4px 15px !important;
+  border: 1px solid transparent;
+  color: #fff !important;
+  background: #1890ff !important;
+  border-color: #1890ff !important;
+  text-shadow: 0 -1px 0 rgba(0,0,0,.12) !important;
+  box-shadow: 0 2px #0000000b !important;
+  font-size: 0.85em !important;
+}
+.rb-green-button{
+  background: #00ac69!important;
+  border-color: #00ac69 !important;
 }
 .equipment-envelope-modal-button{
   width: 140px;
@@ -84,10 +95,10 @@ body{
   background-color: #f3f3f3;
 }
 .windows-num{
-  margin-left: 31px;
-  /* position: absolute; */
-  margin-top: -15px;
-  font-size: 0.8em;
+  margin-left: 4px;
+  margin-top: 12px;
+  font-size: 0.55em;
+  padding-right: 5px;
 }
 
 .small-text{
@@ -107,7 +118,7 @@ body{
   flex-grow: 4;
 }
 .label-width{
-  width: 150px;
+  width: 100px;
 }
 .solar-heating-small-text{
   position: absolute;
@@ -141,4 +152,85 @@ input::-webkit-inner-spin-button {
 
 input[type=number] {
     -moz-appearance:textfield; /* Firefox */
+}
+.form-check-label {
+  margin-bottom: 5px !important;
+  padding-left: 5px;
+}
+.body{
+  background: rgba(203,203,210,.15);
+}
+.my-background-color{
+  background-color: #dedede;
+}
+.table-column{
+  font-weight: bold;
+}
+.tab-text-color{
+  color: red;
+}
+
+.nav-tabs .nav-link{
+  color: #3c4e98;
+}
+.my-card-header {
+  background-color: white !important;
+  border-bottom: 0px !important;
+}
+.small-border-radius{
+  border-radius: .1rem !important;
+}
+body{
+  font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
+}
+.our-form-label{
+  line-height: 1.4em;
+  font-size: 0.85em;
+}
+.equipment-padding{
+  padding-left: 50px !important;
+}
+.equipment-buttons-padding{
+  padding-left: 25px !important;
+}
+.equipment-border{
+  border: 1px solid #e8e8e8;
+  padding-top: 10px;
+  padding-left: 10px;
+  padding-bottom: 5px;
+}
+.our-form-padding {
+  padding-left: 1.5rem !important;
+}
+.font-size-95{
+  font-size: 0.95em;
+}
+.modal-input{
+  font-size: .75rem !important;
+  border-radius: .12rem !important;
+  width: 190px !important;
+}
+.input-style{
+  font-size: .75rem !important;
+  border-radius: .12rem !important;
+}
+.envelope-input{
+  margin-left: 2.4rem !important;
+  width: 50px !important;
+}
+.card {
+  background-color: #fffffff2 !important;
+}
+
+.bgi {
+  position: absolute;
+  left: 20px;
+  right: 0;
+  z-index: 1;
+  display: block;
+  -webkit-filter: blur(5px);
+  -moz-filter: blur(5px);
+  -o-filter: blur(5px);
+  -ms-filter: blur(5px);
+  filter: blur(5px);
 }

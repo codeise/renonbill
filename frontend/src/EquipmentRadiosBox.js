@@ -8,38 +8,37 @@ function EquipmentRadiosBox(props) {
     return (
         <Form>
             <fieldset>
-                <div className="">
-                    <Form.Group as={Row} className="ml-2">
-                        <Col sm={3} className="small-text">
-                            {props.currentRadios ? props.currentRadios.map((radio, i) =>
-                                <Row key={i} className="small-padding"> {radio.label}</Row>
-                            ) : null}
-
-                        </Col>
-                        <Col sm={3}>
+                <Form.Group className="equipment-border mb-3">
+                    <Row>
+                        <Col sm={4}>
                             {props.currentRadios ? props.currentRadios.map((radio, i) =>
                                 <Form.Check key={i}
                                             type="radio"
                                             name={radio.name}
                                             id={radio.id}
+                                            label={radio.label}
+                                            className="our-form-label"
                                 />
                             ) : null}
 
                         </Col>
-                        <Col sm={3}>
+                        <Col sm={4}>
                             {props.plannedRadios ? props.plannedRadios.map((radio, i) =>
                                 <Form.Check key={i}
                                             type="radio"
                                             name={radio.name}
                                             id={radio.id}
+                                            label={radio.label}
+                                            className="our-form-label"
                                 />
                             ) : null}
                         </Col>
-                        <Col sm={3}>
-                            <Button variant="warning" className="equipment-modal-button" onClick={props.handleShow}>{props.button}</Button>
+                        <Col sm={4} className="m-auto">
+                            <Button className="equipment-modal-button rb-button"
+                                    onClick={props.handleShow}>{props.button}</Button>
                         </Col>
-                    </Form.Group>
-                </div>
+                    </Row>
+                </Form.Group>
             </fieldset>
         </Form>
     )

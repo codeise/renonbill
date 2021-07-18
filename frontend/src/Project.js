@@ -7,6 +7,9 @@ import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import {fetch} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import Card from "react-bootstrap/Card";
+import {Tab, Tabs} from "react-bootstrap";
+import Button from "react-bootstrap/Button";
 
 let columns = [
     {
@@ -40,6 +43,19 @@ let columns = [
     {
         name: 'Floor(Plt) Area',
         selector: 'common_params.floorArea'
+    },
+    {
+        name: 'n',
+        selector: 'n',
+        style: "table-column"
+    },
+    {
+        name: 'n dw',
+        selector: 'ndw'
+    },
+    {
+        name: 'n flo',
+        selector: 'nflo'
     },
     {
         name: 'Invest.',
@@ -79,6 +95,46 @@ let columns = [
     }
 ];
 
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /* paddingLeft: '8px', // override the cell padding for data cells
+             paddingRight: '8px',*/
+        },
+    }
+};
+
 function Project(props) {
     const prefix = "Project_"
     const id = props.match.params.id;
@@ -107,20 +163,59 @@ function Project(props) {
     }
 
     return (
-        <div>
-            <Container>
-                {!cases.isLoading ?
-                    <Table onSelectedRowsChange={onSelectedRowsChange} data={cases.data} columns={columns} actions="" title={"Project" + id}/> : null}
-                <Row className="mt-3">
-                    <Col>
-                        <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
-                    </Col>
-                    <Col>
-                        <EquipmentSetup prefix={prefix}/>
-                    </Col>
-                </Row>
-            </Container>
-        </div>
+        <Container className="pt-3">
+            <Card>
+                <Card.Body className="h-100 bgi"
+                           style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
+                </Card.Body>
+                <Card.Body className="h-100"
+                           style={{backgroundColor: 'transparent', zIndex: 999}}>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                        <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
+                            <Table
+                                   onSelectedRowsChange={onSelectedRowsChange}
+                                   data={cases.data} columns={columns}
+                                   actions=""
+                                   title={"Project" + id}
+                                   customStyles={customStyles}
+                                   theme="solarized"
+                            />
+                            <Row className="mt-3">
+                                <Col sm="5">
+                                    <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                </Col>
+                                <Col sm="7">
+                                    <EquipmentSetup prefix={prefix}/>
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="financialAnalysis" title="Financial Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                    </Tabs>
+
+                </Card.Body>
+            </Card>
+        </Container>
     )
 }
 
