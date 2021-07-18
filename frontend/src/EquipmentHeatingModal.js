@@ -13,11 +13,15 @@ function EquipmentHeatingModal(props) {
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-2 mt-2">
-                    <Col sm={3}>
-                        <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
-                    </Col>
-                    <Col sm={3}>
-                        <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
+                    <Col sm={7}>
+                        <Row>
+                            <Col sm={6}>
+                                <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
+                            </Col>
+                            <Col sm={6}>
+                                <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
+                            </Col>
+                        </Row>
                     </Col>
                 </Row>
                 <Row className="ml-1">
@@ -45,13 +49,13 @@ function EquipmentHeatingModal(props) {
                                     className="mt-2"
                                 />
 
-                                <div style={{marginTop: "125px"}}>heat emission
+                                <div style={{marginTop: "115px"}}>heat emission
                                     <ComboBox className="mt-1 modal-input"/>
                                 </div>
-                                <div className="mt-5 d-flex">
+                                <div className="mt-4 d-flex">
 
                                     <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
+                                    <div className="ml-2">solar heating<br/>(integration)</div>
                                     <div className="ml-4 mt-1 " style={{width: "50px"}}>
                                         <Form.Control className="input-style" size="sm" type="text"
                                                       placeholder="0...1"/>
@@ -81,12 +85,12 @@ function EquipmentHeatingModal(props) {
                                     id="test1"
                                     label="heat pump" className="mt-2"
                                 />
-                                <div style={{marginTop: "125px"}}>heat emission
+                                <div style={{marginTop: "115px"}}>heat emission
                                     <ComboBox className="mt-1 modal-input"/>
                                 </div>
-                                <div className="mt-5 d-flex">
+                                <div className="mt-4 d-flex">
                                     <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
+                                    <div className="ml-2">solar heating<br/>(integration)</div>
                                     <div className="ml-4 mt-1" style={{width: "50px"}}>
                                         <Form.Control className="input-style" size="sm" type="text"
                                                       placeholder="0...1"/>
