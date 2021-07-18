@@ -162,8 +162,11 @@ function Project() {
 
         <Container className="pt-3">
             <Card>
-                <Card.Body className="h-100"
+                <Card.Body className="h-100 bgi"
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
+                </Card.Body>
+                <Card.Body className="h-100"
+                           style={{backgroundColor: 'transparent', zIndex: 999}}>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table items={items} columns={columns} actions={actions} customStyles={customStyles}
