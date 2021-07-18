@@ -6,7 +6,7 @@ import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import Table from "./Table";
 import AddProjectModal from "./AddProjectModal";
-import UsersTable from "./UsersTable";
+import Users from "./Users";
 
 const columns = [
     {
@@ -62,8 +62,8 @@ function Projects() {
                             <Table items={items} columns={columns} actions={actions} title="Projects"
                                    handleShow={handleShow} useZebraStyles />
                         </Tab>
-                        <Tab eventKey="users" title="UsersTable">
-                            {/*<UsersTable/>*/}
+                        <Tab eventKey="users" title="Users">
+                            {/*<Users/>*/}
                         </Tab>
                     </Tabs>
                 </Card.Body>

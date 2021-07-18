@@ -2,7 +2,7 @@ import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
 import {Tab, Tabs} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
-import UsersTable from "./UsersTable";
+import Users from "./Users";
 import Projects from "./Projects";
 
 function Home(props) {
@@ -17,8 +17,8 @@ function Home(props) {
                             <Tab eventKey="projects" title="Projects">
                                 <Projects prefix={prefix} {...props}/>
                             </Tab>
-                            <Tab eventKey="users" title="UsersTable">
-                                <UsersTable prefix={prefix} {...props}/>
+                            <Tab eventKey="users" title="Users">
+                                <Users prefix={prefix} {...props}/>
                             </Tab>
                         </Tabs>
                     </Card.Body>
