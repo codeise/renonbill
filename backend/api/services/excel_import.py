@@ -1,4 +1,3 @@
-import json
 from itertools import islice
 import re
 from collections import OrderedDict
@@ -7,6 +6,8 @@ from collections import OrderedDict
 def clean(s):
     if s is None:
         return None
+    if isinstance(s, int):
+        s = "p" + str(s)
     s = s.lower()
     # Remove invalid characters
     s = re.sub('[^0-9a-zA-Z_]', '', s)
@@ -15,16 +16,32 @@ def clean(s):
     return s
 
 
-def import_city_list(work_sheet):
-    city_climate_list = []
+def header_name(s, key_replacements):
+    if key_replacements and (s in key_replacements):
+        s = key_replacements[s]
+    s = clean(s)
+    return s
+
+
+def value(s, value_replacements, nulls_to_empty):
+    if s is None and nulls_to_empty:
+        s = ''
+    if value_replacements and (s in value_replacements):
+        s = value_replacements[s]
+    return s
+
+
+def import_standard_table(work_sheet, config):
+    json_list = []
     headers = list(map(lambda x: x.value, work_sheet[1]))
     for row in islice(work_sheet.values, 1, work_sheet.max_row):
-        city_climate_row = OrderedDict()
+        json_row = OrderedDict()
         i = 0
         for header in headers:
-            city_climate_row[clean(header)] = row[i]
+            if header is None:
+                continue
+            json_row[header_name(header, config.get("key_replacements"))] = \
+                value(row[i], config.get("value_replacements"), config.get("nulls_to_empty", True))
             i += 1
-            city_climate_list.append(city_climate_row)
-    # Serialize the list of dicts to JSON
-    j = json.dumps(city_climate_list)
-    return j
+        json_list.append(json_row)
+    return json_list
