@@ -5,13 +5,13 @@ import DataTable, {createTheme} from 'react-data-table-component';
 function Table(props) {
     createTheme('solarized', {
         striped: {
-            default:  '#eaeaea'// ENTER YOU NEW COLOR HERE
+            default:  '#e5eaf945'// ENTER YOU NEW COLOR HERE
         },
     })
     return (
         <Card style={{height: '100%'}} className="MuiPaper-elevation1">
             <DataTable
-                /*striped={true}*/
+                striped={true}
                 title={props.title}
                 data={props.items}
                 columns={props.columns}
