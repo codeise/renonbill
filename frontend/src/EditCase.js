@@ -63,11 +63,54 @@ function EditCase() {
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row} controlId="formBasicEmail">
-                        <Form.Label column sm="5" className="pr-0 pt-0">
-                            Thermal Transmittance
+                        <Col sm="7" className="mt-2">
+                            <Form.Check aria-label="option 1" label=" Thermal Transmittance"/>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Wall trans
                         </Form.Label>
-                        <Col sm="7">
-                            <Form.Check aria-label="option 1"/>
+                        <Col sm="2">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                        </Col>
+                        <Col sm="6" className="d-flex flex-row-reverse">
+                            <div style={{width: "50px"}} className="ml-4">
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                            <Form.Label  className="pr-0 pt-0">
+                                S/V ratio
+                            </Form.Label>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Roof trans
+                        </Form.Label>
+                        <Col sm="2">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                        </Col>
+                        <Col sm="6" className="d-flex flex-row-reverse">
+                            <div style={{width: "50px"}} className="ml-4">
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
+                            <Form.Label  className="pr-0 pt-0">
+                                h
+                            </Form.Label>
+                        </Col>
+                    </Form.Group>
+                    <Form.Group as={Row}>
+                        <Form.Label column sm="4" className="pr-0 pt-0">
+                            Bare Floor trans
+                        </Form.Label>
+                        <Col sm="8">
+                            <div style={{width: "50px"}}>
+                                <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                            </div>
                         </Col>
                     </Form.Group>
                 </Form>
