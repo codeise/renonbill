@@ -162,6 +162,7 @@ function Project(props) {
                             <Row className="mt-3">
                                 <Col sm="5">
                                     <EditCase caseID={cases.selected.length === 1 ? cases.selected[0].id : null}
+                                              disabled={cases.selectedCount !== 1}
                                               dispatch={props.dispatch} state={props.state}
                                               prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
                                 </Col>
