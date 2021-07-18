@@ -11,6 +11,36 @@ function init(a) {
             isLoading: false,
             isError: false
         },
+        Project_cases: {
+            data: [],
+            isLoading: false,
+            isError: false,
+            allSelected: false,
+            selectedCount: 0,
+            selected: []
+        },
+        Project_EditCase_caseInfoConstants: {
+            data: [],
+            isLoading: false,
+            isError: false
+        },
+        Project_EditCase_temporaryCase: {
+            country: "",
+            city: "",
+            buildingType: "",
+            numberOfFloors: 1,
+            numberOfApartments: 1,
+            floorPosition: "mid",
+            buildingYear: "",
+            floorPlantArea: 0,
+            bareWallTrans: 0,
+            bareRoofTrans: 0,
+            bareFloorTrans: 0,
+            svRatio: 0,
+            height: 0,
+            shape: null,
+            volume: null,
+        }
     };
 }
 
@@ -20,9 +50,9 @@ function reducer(state, action) {
     }
 
     switch (action.type) {
-        case 'fetchUpdate':
+        case 'prefixUpdate':
             return {...state, [action.prefix]: {...state[action.prefix], ...action.payload}};
-        case 'generalUpdate':
+        case 'keyValueUpdate':
             return {...state, [action.key]: action.value};
         default:
             throw new Error();

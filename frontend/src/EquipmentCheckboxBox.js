@@ -9,30 +9,50 @@ function EquipmentCheckboxBox(props) {
         <Form>
             <fieldset>
                 <div className="">
-                <Form.Group as={Row} className="ml-2 mt-2 ">
-                    <Col sm={4} >
-                        {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
-                            <Form.Check key={i}
-                                        checkbox={checkbox.name}
-                                        id={checkbox.id}
-                                        label={checkbox.label}
-                            />
-                        ) : null}
+                    <Form.Group className="equipment-border">
+                        <Row>
+                            <Col sm={4}>
+                                {props.currentCheckbox ? props.currentCheckbox.map((checkbox, i) =>
+                                    <Form.Check key={i}
+                                                checkbox={checkbox.name}
+                                                id={checkbox.id}
+                                                label={checkbox.label}
+                                                className="our-form-label"
+                                    />
+                                ) : null}
+                                <div className="d-flex">
+                                    <div style={{fontSize: "0.8em"}}>
+                                        No
+                                    </div>
+                                    <div className="windows-num">4.9</div>
+                                    <div className="our-form-label">multi glazed</div>
+                                </div>
 
-                    </Col>
-                    <Col sm={4}>
-                        {props.plannedCheckbox ? props.plannedCheckbox.map((checkbox, i) =>
-                            <Form.Check key={i}
-                                        name={checkbox.name}
-                                        id={checkbox.id}
-                                        label={checkbox.label}
-                            />
-                        ) : null}
-                    </Col>
-                    <Col sm={3}>
-                        <Button variant="warning" className="equipment-envelope-modal-button" onClick={props.handleShow}>{props.button}</Button>
-                    </Col>
-                </Form.Group>
+                            </Col>
+                            <Col sm={4}>
+                                {props.plannedCheckbox ? props.plannedCheckbox.map((checkbox, i) =>
+                                    <Form.Check key={i}
+                                                name={checkbox.name}
+                                                id={checkbox.id}
+                                                label={checkbox.label}
+                                                className="our-form-label"
+                                    />
+                                ) : null}
+                                <div className="d-flex">
+                                    <div style={{fontSize: "0.8em"}}>
+                                        No
+                                    </div>
+                                    <div className="windows-num">4.9</div>
+                                    <div className="our-form-label">multi glazed</div>
+                                </div>
+                            </Col>
+                            <Col sm={4} className="m-auto">
+                                <Button className="equipment-modal-button rb-button"
+                                        onClick={props.handleShow}>{props.button}</Button>
+                            </Col>
+
+                        </Row>
+                    </Form.Group>
                 </div>
             </fieldset>
         </Form>

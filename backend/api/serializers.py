@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from rest_framework import serializers
 from rest_framework.fields import JSONField
 from rest_framework.relations import PrimaryKeyRelatedField
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenRefreshSerializer
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 from .models import Project, Case, Constants
 
@@ -14,9 +14,19 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return data
 
 
+class ProjectSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    params = JSONField()
+
+    class Meta:
+        model = Project
+        fields = ['id', 'name', 'user_id', 'params']
+
+
 class ConstantsSerializer(serializers.ModelSerializer):
     file = serializers.FileField(read_only=True)
     user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    city_climate = JSONField()
     thermal_data = JSONField()
     envelope_windows = JSONField()
     heating_dhw = JSONField()
@@ -27,13 +37,15 @@ class ConstantsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Constants
-        fields = ['id', 'file', 'user_id', 'thermal_data', 'envelope_windows', 'heating_dhw', 'other_thermal_data',
-                  'variable_costs', 'default_uncertainty', 'uncertain_variables']
+        fields = ['id', 'file', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows', 'heating_dhw',
+                  'other_thermal_data', 'variable_costs', 'default_uncertainty', 'uncertain_variables']
 
 
 class CaseSerializer(serializers.ModelSerializer):
     project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
-    params = JSONField()
+    common_params = JSONField()
+    current_params = JSONField()
+    planned_params = JSONField()
 
     # def validate_params(self, params):
     #     errors = {}
@@ -52,13 +64,5 @@ class CaseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Case
-        fields = ['id', 'project_id', 'params']
+        fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
 
-
-class ProjectSerializer(serializers.ModelSerializer):
-    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
-    params = JSONField()
-
-    class Meta:
-        model = Project
-        fields = ['id', 'name', 'user_id', 'params']

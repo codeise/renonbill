@@ -12,95 +12,103 @@ function EquipmentHeatingModal(props) {
                 <Modal.Title>Heating Means Setup</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-                <Row className="mb-3">
+                <Row className="mb-2 mt-2">
                     <Col sm={3}>
-                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>current</div>
+                        <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
                     </Col>
                     <Col sm={3}>
-                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>planned</div>
+                        <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
                     </Col>
                 </Row>
-                <Row>
-                    <Col sm={3} className="border-top border-right pl-4">
-                        <div className="d-flex mt-4">
-                            <div className="label-width">burner</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div className="mt-1 mb-3" style={{width: "200px"}}><ComboBox/></div>
-                        <div className="d-flex">
-                            <div className="label-width">pellet stove</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div className="d-flex mt-2">
-                            <div className="label-width">heat pump</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div style={{marginTop: "75px"}}>heat emission
-                            <div className="mt-1" style={{width: "200px"}}><ComboBox/></div>
-                        </div>
-                        <div className="mt-5 d-flex">
-                            <div>solar heating<br/>(integration)</div>
-                            <div className="ml-3 mt-2"><Form.Check type="checkbox"/></div>
-                            <div className="solar-heating-small-text">0...1</div>
-                            <div className="ml-4 " style={{width: "50px"}}>
-                                <Form.Control size="sm" type="text" placeholder="0"/>
-                            </div>
-                        </div>
+                <Row className="ml-1">
+                    <Col sm={6} className="border-top border">
+                        <Row>
+                            <Col sm={6} className="font-size-95 pl-4">
 
+                                <div className="d-flex mt-4">
+                                    <Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="burner"
+                                    />
+                                </div>
+                                <ComboBox className="mb-3 modal-input"/>
+
+                                <div className="d-flex">
+                                    <div><Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="pellet stove"
+                                    /></div>
+                                </div>
+                                <div className="d-flex mt-2">
+                                    <div><Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="heat pump"
+                                    /></div>
+                                </div>
+                                <div style={{marginTop: "75px"}}>heat emission
+                                    <ComboBox className="mt-1 modal-input"/>
+                                </div>
+                                <div className="mt-5 d-flex">
+
+                                    <div className="mt-2"><Form.Check type="checkbox"/></div>
+                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
+                                    <div className="solar-heating-small-text">0...1</div>
+                                    <div className="ml-4 " style={{width: "50px"}}>
+                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    </div>
+                                </div>
+                            </Col>
+                            <Col sm={6} className="font-size-95 pl-4">
+                                <div className="d-flex mt-4">
+                                    <div><Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="burner"
+                                    /></div>
+                                </div>
+                                <ComboBox className="mt-1 mb-3 modal-input"/>
+
+                                <div className="d-flex">
+                                    <div><Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="pellet stove"
+                                    /></div>
+                                </div>
+                                <div className="d-flex mt-2">
+                                    <div><Form.Check
+                                        type="radio"
+                                        name="test"
+                                        id="test1"
+                                        label="heat pump"
+                                    /></div>
+                                </div>
+                                <div style={{marginTop: "75px"}}>heat emission
+                                    <ComboBox className="mt-1 modal-input"/>
+                                </div>
+                                <div className="mt-5 d-flex">
+                                    <div className="mt-2"><Form.Check type="checkbox"/></div>
+                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
+                                    <div className="solar-heating-small-text">0...1</div>
+                                    <div className="ml-4 " style={{width: "50px"}}>
+                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
 
                     </Col>
-                    <Col sm={3} className="border-top pl-4">
-                        <div className="d-flex mt-4">
-                            <div className="label-width">burner</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div className="mt-1 mb-3" style={{width: "200px"}}><ComboBox/></div>
-                        <div className="d-flex">
-                            <div className="label-width">pellet stove</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div className="d-flex mt-2">
-                            <div className="label-width">heat pump</div>
-                            <div><Form.Check
-                                type="radio"
-                                name="test"
-                                id="test1"
-                            /></div>
-                        </div>
-                        <div style={{marginTop: "75px"}}>heat emission
-                            <div className="mt-1" style={{width: "200px"}}><ComboBox/></div>
-                        </div>
-                        <div className="mt-5 d-flex">
-                            <div>solar heating<br/>(integration)</div>
-                            <div className="ml-3 mt-2"><Form.Check type="checkbox"/></div>
-                            <div className="solar-heating-small-text">0...1</div>
-                            <div className="ml-4 " style={{width: "50px"}}>
-                                <Form.Control size="sm" type="text" placeholder="0"/>
-                            </div>
-                        </div>
-                    </Col>
+
                     <Col sm={6}>
-                        <div style={{fontSize: "0.9em",backgroundColor:"#f9fddc"}} className="border p-3">
+                        <div style={{fontSize: "0.9em", backgroundColor: "#f9fddc"}} className="border p-3">
                             1- Type B open chamber heat generators <br/>
                             2- Type C sealed chamber heat generators <br/>
                             3- Gas or diesel heat generators with air blown or premixed modulating burner <br/>
@@ -109,7 +117,7 @@ function EquipmentHeatingModal(props) {
                             6- Air-cooled gas hot air generators with sealed chamber with fan in type B or C combustion
                             circuit, on-off operation <br/>
                         </div>
-                        <div style={{fontSize: "0.9em",backgroundColor:"#f9fddc"}} className="border p-3 mt-4">
+                        <div style={{fontSize: "0.9em", backgroundColor: "#f9fddc"}} className="border p-3 mt-4">
                             1- Radiators <br/>
                             2- Radiators w ThermoStat. Valve <br/>
                             3- Fan coil units <br/>
@@ -121,7 +129,7 @@ function EquipmentHeatingModal(props) {
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-                <div className="float-right mt-2"> <Button variant="success">Done</Button></div>
+                <div className="float-right mt-2"><Button className="rb-button rb-green-button">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );

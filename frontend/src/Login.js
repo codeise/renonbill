@@ -6,7 +6,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
 import {login} from "./commonFunctions";
-import {generalUpdateAction} from "./actions";
+import {keyValueUpdateAction} from "./actions";
 import axios from "axios";
 import {home_route} from "./constants";
 
@@ -18,7 +18,7 @@ function Login(props) {
     function onSubmit(e) {
         e.preventDefault()
         login(username, password).then(r => {
-            props.dispatch(generalUpdateAction("refreshTokensFailed", false))
+            props.dispatch(keyValueUpdateAction("refreshTokensFailed", false))
             localStorage.setItem("user_id", r.user_id)
             setAuthRedirect(true)
         }).catch(error => {

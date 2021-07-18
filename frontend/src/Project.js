@@ -1,16 +1,53 @@
-import React, {useState} from "react"
+import React, {useEffect, useState} from "react"
 import Container from "react-bootstrap/Container";
 import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import {fetch} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import Card from "react-bootstrap/Card";
+import {Tab, Tabs} from "react-bootstrap";
+import Button from "react-bootstrap/Button";
 
-const columns = [
+let columns = [
     {
         name: 'n',
-        selector: 'n'
+        selector: 'common_params.n'
+    },
+    {
+        name: 'n dw',
+        selector: 'common_params.ndw'
+    },
+    {
+        name: 'n flo',
+        selector: 'common_params.nflo'
+    }, {
+
+        name: 'Country',
+        selector: 'common_params.country'
+    },
+    {
+        name: 'City',
+        selector: 'common_params.city'
+    },
+    {
+        name: 'Bild. Type',
+        selector: 'common_params.buildType'
+    },
+    {
+        name: 'Year',
+        selector: 'common_params.year'
+    },
+    {
+        name: 'Floor(Plt) Area',
+        selector: 'common_params.floorArea'
+    },
+    {
+        name: 'n',
+        selector: 'n',
+        style: "table-column"
     },
     {
         name: 'n dw',
@@ -19,110 +56,163 @@ const columns = [
     {
         name: 'n flo',
         selector: 'nflo'
-    }, {
-
-        name: 'Country',
-        selector: 'country'
-    },
-    {
-        name: 'City',
-        selector: 'city'
-    },
-    {
-        name: 'Bild. Type',
-        selector: 'buildType'
-    },
-    {
-        name: 'Year',
-        selector: 'year'
-    },
-    {
-        name: 'Floor(Plt) Area',
-        selector: 'floorArea'
     },
     {
         name: 'Invest.',
-        selector: 'invest'
+        selector: 'common_params.invest'
     },
     {
         name: 'Net Inv.',
-        selector: 'netInv'
+        selector: 'common_params.netInv'
     },
     {
         name: 'NPV',
-        selector: 'npv'
+        selector: 'common_params.npv'
     },
     {
         name: 'NPV/m2',
-        selector: 'npvM2'
+        selector: 'common_params.npvM2'
     },
     {
         name: 'IRR',
-        selector: 'irr'
+        selector: 'common_params.irr'
     },
     {
         name: 'IRR-DRate',
-        selector: 'irrDRate'
+        selector: 'common_params.irrDRate'
     },
     {
         name: 'DRate',
-        selector: 'dRate'
+        selector: 'common_params.dRate'
     },
     {
         name: 'PI',
-        selector: 'pi'
+        selector: 'common_params.pi'
     },
     {
         name: 'DPBack',
-        selector: 'dpBack'
-    },
-    /*{
-        cell: row => <div className="dots"></div>,
-        allowOverflow: true,
-        button: true,
-        width: '56px', // custom width for icon button
-        width: '56px', // custom width for icon button
-    },*/];
-
-const items = [
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Muhchen", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
-    },
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Berlin", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
-    },
-    {
-        n: 1, ndw: 1, nflo: 1, country: "Germany", city: "Hamburg", buildType: "apartment",
-        year: "1991-2005", floorArea: 120, invest: 355135.8, netInv: 355135.8, npv: -11623.1,
-        npvM2: -83.02, irr: 3.4, irrDRate: -4.6, dRate: 8.0, pi: .67, dpBack: 38.0
+        selector: 'common_params.dpBack'
     }
-]
+];
 
-function Project() {
-    const [show, setShow] = useState(false);
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /* paddingLeft: '8px', // override the cell padding for data cells
+             paddingRight: '8px',*/
+        },
+    }
+};
 
-    const handleShow = () => {
-        setShow(true)
-    };
+function Project(props) {
+    const prefix = "Project_"
+    const id = props.match.params.id;
+    const cases = props.state[prefix + "cases"];
+
+    function fetchCases() {
+        return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
+            prefix + "cases")
+    }
+
+    useEffect(() => {
+        if (props.dispatch) fetchCases()
+    }, [props.dispatch])
+
+    useEffect(() => {
+        // console.log(cases)
+    }, [cases])
+
+    function onSelectedRowsChange(o) {
+        const {allSelected, selectedCount, selectedRows} = o;
+        props.dispatch(prefixUpdateAction(prefix + "cases", {
+            allSelected: allSelected,
+            selectedCount: selectedCount,
+            selected: selectedRows
+        }))
+    }
 
     return (
-
         <Container className="pt-3">
             <Card>
-                <Card.Body className="h-100">
-                    <Table items={items} columns={columns} actions="" title="Project 1" handleShow={handleShow}/>
-                    <Row className="mt-3">
-                        <Col sm="5">
-                            <EditCase/>
-                        </Col>
-                        <Col sm="7">
-                            <EquipmentSetup/>
-                        </Col>
-                    </Row>
+                <Card.Body className="h-100 bgi"
+                           style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
+                </Card.Body>
+                <Card.Body className="h-100"
+                           style={{backgroundColor: 'transparent', zIndex: 999}}>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                        <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
+                            <Table
+                                   onSelectedRowsChange={onSelectedRowsChange}
+                                   data={cases.data} columns={columns}
+                                   actions=""
+                                   title={"Project" + id}
+                                   customStyles={customStyles}
+                                   theme="solarized"
+                            />
+                            <Row className="mt-3">
+                                <Col sm="5">
+                                    <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                </Col>
+                                <Col sm="7">
+                                    <EquipmentSetup prefix={prefix}/>
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="financialAnalysis" title="Financial Analysis">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                    </Tabs>
+
                 </Card.Body>
             </Card>
         </Container>

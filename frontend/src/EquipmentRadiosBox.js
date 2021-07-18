@@ -8,8 +8,8 @@ function EquipmentRadiosBox(props) {
     return (
         <Form>
             <fieldset>
-                <div className="mb-3">
-                    <Form.Group as={Row} className="ml-2">
+                <Form.Group className="equipment-border mb-3">
+                    <Row>
                         <Col sm={4}>
                             {props.currentRadios ? props.currentRadios.map((radio, i) =>
                                 <Form.Check key={i}
@@ -17,6 +17,7 @@ function EquipmentRadiosBox(props) {
                                             name={radio.name}
                                             id={radio.id}
                                             label={radio.label}
+                                            className="our-form-label"
                                 />
                             ) : null}
 
@@ -28,14 +29,16 @@ function EquipmentRadiosBox(props) {
                                             name={radio.name}
                                             id={radio.id}
                                             label={radio.label}
+                                            className="our-form-label"
                                 />
                             ) : null}
                         </Col>
-                        <Col sm={3}>
-                            <Button variant="warning" className="equipment-modal-button" onClick={props.handleShow}>{props.button}</Button>
+                        <Col sm={4} className="m-auto">
+                            <Button className="equipment-modal-button rb-button"
+                                    onClick={props.handleShow}>{props.button}</Button>
                         </Col>
-                    </Form.Group>
-                </div>
+                    </Row>
+                </Form.Group>
             </fieldset>
         </Form>
     )
