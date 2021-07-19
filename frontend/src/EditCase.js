@@ -7,7 +7,7 @@ import ComboBox from "./ComboBox";
 import {fetch, getErrorsHTML} from "./commonFunctions";
 import Button from "react-bootstrap/Button";
 import {prefixUpdateAction} from "./actions";
-import {editCase, validateCase} from "./Services/Case";
+import {editCase, loadDefaultInput, onChangeCountry, validateCase} from "./Services/Case";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
@@ -49,7 +49,7 @@ function EditCase(props) {
         return props.dispatch(prefixUpdateAction(prefix + "temporaryCase", {[field_name]: value}))
     }
 
-    function loadCaseToEditToInput() {
+    function loadCaseToEditInput() {
         if (caseToEdit) {
             props.dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
         }
@@ -61,24 +61,11 @@ function EditCase(props) {
 
     useEffect(() => {
         console.log("caseToEdit", caseToEdit)
-        loadCaseToEditToInput()
+        loadCaseToEditInput()
     }, [caseToEdit])
 
-    function onChangeCountry(country) {
-        if (caseInfoConstants.data[country]) {
-            props.dispatch(prefixUpdateAction(prefix + "temporaryCase", {
-                country: country,
-                city: caseInfoConstants.data[country]['cities'][0],
-                buildingType: caseInfoConstants.data[country]['building_types'][0],
-                buildingYear: caseInfoConstants.data[country]['building_years'][0],
-            }))
-        }
-    }
-
     useEffect(() => {
-        if (caseInfoConstants.data) {
-            onChangeCountry(Object.keys(caseInfoConstants.data)[0])
-        }
+        loadDefaultInput(props.state, props.dispatch)
     }, [caseInfoConstants])
 
     function onClickSave(e) {
@@ -101,7 +88,9 @@ function EditCase(props) {
     }
 
     function onClickCancel(e) {
-        loadCaseToEditToInput()
+        props.dispatch(prefixUpdateAction("Project_cases",
+            {selected: [], allSelected: false, selectedCount: 0}))
+        loadDefaultInput(props.state, props.dispatch)
     }
 
     return (
@@ -117,7 +106,7 @@ function EditCase(props) {
                         </Form.Label>
                         <Col sm="8">
                             <ComboBox disabled={inputsDisabled}
-                                      onChange={e => onChangeCountry(e.target.value)}
+                                      onChange={e => onChangeCountry(e.target.value, props.state, props.dispatch)}
                                       value={country}
                                       options={caseInfoConstants.data ? Object.keys(caseInfoConstants.data) : []}/>
 

@@ -1,4 +1,5 @@
 import {fetch} from "../commonFunctions";
+import {prefixUpdateAction} from "../actions";
 
 function validateCase(caseObj) {
     let {numberOfApartments, floorPlantArea} = caseObj;
@@ -31,4 +32,23 @@ function editCase(case_id, project_id, data) {
     })
 }
 
-export {validateCase, addCase, editCase}
+function onChangeCountry(country, state, dispatch) {
+    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+    if (caseInfoConstants.data[country]) {
+        dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+            country: country,
+            city: caseInfoConstants.data[country]['cities'][0],
+            buildingType: caseInfoConstants.data[country]['building_types'][0],
+            buildingYear: caseInfoConstants.data[country]['building_years'][0],
+        }))
+    }
+}
+
+function loadDefaultInput(state, dispatch) {
+    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+    if (caseInfoConstants.data) {
+        onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
+    }
+}
+
+export {validateCase, addCase, editCase, loadDefaultInput, onChangeCountry}

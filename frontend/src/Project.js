@@ -4,7 +4,7 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {fetch} from "./commonFunctions";
+import {fetch, getErrorsHTML} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
@@ -12,6 +12,8 @@ import {Tab, Tabs} from "react-bootstrap";
 import {addCase} from "./Services/Case";
 import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 let columns = [
     {
@@ -89,6 +91,8 @@ const customStyles = {
 };
 
 function Project(props) {
+    const MySwal = withReactContent(Swal)
+
     const prefix = "Project_"
     const id = props.match.params.id;
     const cases = {
@@ -130,11 +134,30 @@ function Project(props) {
         if (!(selectedRows.filter(r => r.id === emptyCaseID).length)) {
             setEmptyCaseID(null);
         }
-        props.dispatch(prefixUpdateAction(prefix + "cases", {
-            allSelected: allSelected,
-            selectedCount: selectedCount,
-            selected: selectedRows
-        }))
+
+        function updateSelected(allSelected, selectedCount, selectedRows) {
+            props.dispatch(prefixUpdateAction(prefix + "cases", {
+                allSelected: allSelected,
+                selectedCount: selectedCount,
+                selected: selectedRows
+            }));
+        }
+
+        if (cases.selected.length === 1 && o.selectedRows.length !== 1) {
+            MySwal.fire({
+                title: "This action will discard unsaved changes!",
+                text: "Are you sure you want to discard the editing changes?",
+                showCancelButton: true,
+            }).then(result => {
+                if (result.isConfirmed) {
+                    updateSelected(allSelected, selectedCount, selectedRows);
+                } else {
+                    updateSelected(cases.allSelected, cases.selectedCount, cases.selected);
+                }
+            })
+        } else {
+            updateSelected(allSelected, selectedCount, selectedRows);
+        }
     }
 
     return (
@@ -184,7 +207,7 @@ function Project(props) {
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0]: null}
                                               dispatch={props.dispatch} state={props.state}
                                               prefix={prefix} handleAddCase={handleAddCase}/>
                                 </Col>
