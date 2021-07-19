@@ -7,13 +7,15 @@ function DeleteUserModal(props) {
     function onDelete(e) {
         e.preventDefault()
         fetch('http://127.0.0.1:8000/api/users/' + props.deleteID, "DELETE")
-            .then(() => {props.handleDelete()})
+            .then(r => {
+                props.handleDelete(r)
+            })
     }
 
     return (
         <Modal show={true} onHide={props.handleClose}>
             <Modal.Header closeButton>
-                <Modal.Title>Delete <b>User1</b> account</Modal.Title>
+                <Modal.Title>Delete account</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <div className="alert alert-danger">

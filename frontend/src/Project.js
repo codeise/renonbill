@@ -102,9 +102,8 @@ function Project(props) {
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
 
     const actions = (
-        <Button variant="primary" size="sm" className="rb-button rb-green-button" disabled={tableDisabled}
-                onClick={addEmptyCase}>Add
-            Case</Button>
+        !tableDisabled ? <Button variant="primary" size="sm"
+                                className="rb-button rb-green-button" onClick={addEmptyCase}>Add Case</Button> : null
     );
 
     useEffect(() => {

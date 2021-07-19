@@ -79,7 +79,6 @@ function EditCase(props) {
     }, [props.dispatch])
 
     useEffect(() => {
-        console.log("caseToEdit", caseToEdit)
         loadCaseToEditInput()
     }, [caseToEdit])
 

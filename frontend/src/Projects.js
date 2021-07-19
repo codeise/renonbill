@@ -50,8 +50,8 @@ function Projects(props) {
     );
 
     function fetchProjects() {
-        return fetch('http://127.0.0.1:8000/api/projects/', "GET", {}, props.dispatch,
-            prefix + "projects")
+        return fetch('http://127.0.0.1:8000/api/user_projects/' + localStorage.getItem("user_id"),
+            "GET", {}, props.dispatch, prefix + "projects")
     }
 
     useEffect(() => {

@@ -1,14 +1,17 @@
 import React, {useEffect, useState} from "react"
 import Card from "react-bootstrap/Card";
-import DataTable from 'react-data-table-component';
 import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
 import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
 import {fetch} from "./commonFunctions";
 import Table from "./Table";
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
 
 function Users(props) {
+    const MySwal = withReactContent(Swal)
+
     const prefix = props.prefix + "Users_"
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
@@ -21,8 +24,16 @@ function Users(props) {
     const handleDeleteShow = (id) => {
         setDeleteID(id)
     };
-    const handleDelete = () => {
-        fetchUsers().then(() => handleDeleteClose())
+    const handleDelete = (r) => {
+        console.log(r)
+        if (r.status !== 500) {
+            fetchUsers().then(() => handleDeleteClose())
+        } else {
+            MySwal.fire({
+                title: "Invalid Operation!",
+                text: "The user has projects related to it and it can't be deleted!"
+            })
+        }
     }
     const handleAddClose = () => {
         setAddShow(false)
