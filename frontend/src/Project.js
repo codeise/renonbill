@@ -250,9 +250,7 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
-
                     </Tabs>
-
                 </Card.Body>
             </Card>
         </Container>
