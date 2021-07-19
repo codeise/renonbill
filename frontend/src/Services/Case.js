@@ -2,7 +2,6 @@ import {fetch} from "../commonFunctions";
 
 function validateCase(caseObj) {
     let {numberOfApartments, floorPlantArea} = caseObj;
-    console.log(numberOfApartments, floorPlantArea)
     let errors = {};
     if (numberOfApartments <= 0) {
         errors.numberOfApartments = "Number of apartments must be positive"
@@ -14,14 +13,22 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(project_id, caseObj) {
-    console.log(project_id, caseObj)
+function addCase(project_id, data) {
     return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
         project_id: project_id,
-        common_params: caseObj,
+        common_params: data,
         current_params: {},
         planned_params: {}
     })
 }
 
-export {validateCase, addCase}
+function editCase(project_id, case_id, data) {
+    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
+        project_id: project_id,
+        common_params: data,
+        current_params: {},
+        planned_params: {}
+    })
+}
+
+export {validateCase, addCase, editCase}

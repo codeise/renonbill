@@ -67,10 +67,10 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             )
             .then(r => {
                 if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: false}))
-                if (!r.status) {
-                    return {error: r.toString(), response: r.response};
+                if(r.response){
+                    return r.response;
                 } else {
-                    return {error: null, response: r};
+                    return r;
                 }
             })
     }
@@ -80,7 +80,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
 
 function getErrorsHTML(errors) {
     return Object.keys(errors).reduce((acc, key) =>
-        acc + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
+        acc + key + ": " + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
 }
 
 export {fetch, login, getRefreshedTokens, getErrorsHTML}

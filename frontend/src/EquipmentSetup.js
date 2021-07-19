@@ -52,7 +52,6 @@ function EquipmentSetup() {
         setShow(false)
     }
     const handleShow = () => {
-        console.log("clicked");
         setShow(true)
     }
 
@@ -61,7 +60,6 @@ function EquipmentSetup() {
         setShowDHW(false)
     }
     const handleDHWShow = () => {
-        console.log("clicked DHW");
         setShowDHW(true)
     }
 
@@ -70,7 +68,6 @@ function EquipmentSetup() {
         setShowEnvelope(false)
     }
     const handleEnvelopeShow = () => {
-        console.log("clicked Envelope");
         setShowEnvelope(true)
     }
     return (

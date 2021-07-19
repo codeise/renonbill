@@ -127,7 +127,6 @@ function Project(props) {
 
     function onSelectedRowsChange(o) {
         const {allSelected, selectedCount, selectedRows} = o;
-        console.log(selectedRows, emptyCaseID)
         if (!(selectedRows.filter(r => r.id === emptyCaseID).length)) {
             setEmptyCaseID(null);
         }
@@ -186,7 +185,6 @@ function Project(props) {
                             <Row className="mt-3">
                                 <Col sm="5">
                                     <EditCase caseID={cases.selected.length === 1 ? cases.selected[0].id : null}
-                                              disabled={cases.selectedCount !== 1}
                                               dispatch={props.dispatch} state={props.state}
                                               prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
                                 </Col>
