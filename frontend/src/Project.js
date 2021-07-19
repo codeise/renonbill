@@ -105,8 +105,18 @@ function Project(props) {
     const [emptyCaseID, setEmptyCaseID] = useState(null)
 
     const actions = (
-        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}>Add
-            Case</Button>
+        <div>
+           {/* <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+                    style={{zIndex: "1000"}}>Add
+                Case</Button>*/}
+
+            <Button /*disabled={inputsDisabled} onClick={onClickSave}*/
+                className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button>
+            <Button /*disabled={inputsDisabled} onClick={onClickCancel} */
+                className="rb-button rb-red-button">Cancel</Button>
+        </div>
+
+
     );
 
     function fetchCases() {
@@ -170,8 +180,8 @@ function Project(props) {
 
                 <Card.Body className="h-100"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                  <Header comboboxVisible={true}/>
-                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                    <Header comboboxVisible={true}/>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
                                 onSelectedRowsChange={onSelectedRowsChange}
@@ -187,7 +197,7 @@ function Project(props) {
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0]: null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
                                               dispatch={props.dispatch} state={props.state}
                                               prefix={prefix} handleAddCase={handleAddCase}/>
                                 </Col>

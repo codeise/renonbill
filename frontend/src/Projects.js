@@ -60,18 +60,19 @@ function Projects(props) {
             selector: 'name'
         },
         {
-            cell: row => <Button variant="success" size="sm" onClick={() => setRedirectProjectID(row.id)}>
+            name: 'Open',
+            cell: row => <Button variant="success" size="sm" className="rb-icon" onClick={() => setRedirectProjectID(row.id)}>
                 <FolderSymlink/>
             </Button>,
             allowOverflow: true,
             button: true,
-            width: '56px', // custom width for icon button
+
         },
         {
-            cell: row => <Button variant="warning" size="sm"><BoxArrowUp/></Button>,
+            name: 'Export',
+            cell: row => <Button variant="warning" size="sm" className="rb-icon"><BoxArrowUp/></Button>,
             allowOverflow: true,
             button: true,
-            width: '56px', // custom width for icon button
         }];
 
     const handleClose = () => {

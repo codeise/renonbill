@@ -278,9 +278,6 @@ function EditCase(props) {
                         Object.keys(errors).map((key, index) => <p>{key}: {errors[key]}</p>)
                     }
                 </div>
-
-                <Button disabled={inputsDisabled} onClick={onClickCancel} variant="danger">Cancel</Button>
-                <Button disabled={inputsDisabled} onClick={onClickSave} variant="success">Save</Button>
             </Card.Body>
         </Card>
     )

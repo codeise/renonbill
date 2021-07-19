@@ -32,7 +32,7 @@ function EquipmentRadiosBox(props) {
                             ) : null}
                         </Col>
                         <Col sm={4} className="m-auto">
-                            <Button className="equipment-modal-button rb-button"
+                            <Button className="equipment-modal-button rb-button rb-purple-button"
                                     onClick={props.handleShow}>{props.button}</Button>
                         </Col>
                     </Row>
