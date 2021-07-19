@@ -14,6 +14,7 @@ import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import Header from "./Header";
 
 let columns = [
     {
@@ -169,28 +170,7 @@ function Project(props) {
 
                 <Card.Body className="h-100"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Row className="mb-1">
-                        <Col>
-                            <div className="small-combobox">
-                                <ComboBox
-                                    options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>
-                            </div>
-                        </Col>
-                        <Col>
-                            <Row> <Col sm="3"></Col>
-                                <Col sm="5">
-                                    {/*<div className="mb-2"><ComboBox
-                                        options={["all dwellings", "selected dws."]}/></div>*/}
-                                    {/*  <ComboBox
-                                        options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>*/}
-                                </Col>
-                                <Col sm="4" className="center"> <Image src="/renonbill_logo.png"
-                                                                       className="rb-logo"/></Col>
-
-                            </Row>
-                        </Col>
-
-                    </Row>
+                  <Header comboboxVisible={true}/>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table

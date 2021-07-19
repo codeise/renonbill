@@ -94,6 +94,11 @@ body {
     background: #00ac69 !important;
     border-color: #00ac69 !important;
 }
+.rb-yellow-button{
+    background-color: #e2c31e !important ;
+    border-color: #e2c31e !important;
+
+}
 
 .equipment-envelope-modal-button {
     width: 140px;
@@ -318,4 +323,7 @@ body {
     height: 35px;
     background: #312f47 !important;
     border-color: #312f47 !important;
+}
+.card-min-height{
+    min-height: 600px !important;
 }
