@@ -32,23 +32,24 @@ function editCase(case_id, project_id, data) {
     })
 }
 
-function onChangeCountry(country, state, dispatch) {
-    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
-    if (caseInfoConstants.data[country]) {
-        dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
-            country: country,
-            city: caseInfoConstants.data[country]['cities'][0],
-            buildingType: caseInfoConstants.data[country]['building_types'][0],
-            buildingYear: caseInfoConstants.data[country]['building_years'][0],
-        }))
-    }
+function deleteCase(case_id){
+    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "DELETE")
 }
 
-function loadDefaultInput(state, dispatch) {
-    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
-    if (caseInfoConstants.data) {
-        onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
-    }
+function updateSelectedCases(dispatch, selectedCount, selectedRows) {
+    dispatch(prefixUpdateAction("Project_cases", {
+        selectedCount: selectedCount,
+        selected: selectedRows
+    }));
 }
 
-export {validateCase, addCase, editCase, loadDefaultInput, onChangeCountry}
+function deselectAllCases(dispatch) {
+    updateSelectedCases(dispatch, 0, [])
+}
+
+function fetchCases(project_id, dispatch) {
+    return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
+        "Project_cases")
+}
+
+export {validateCase, addCase, editCase, deleteCase, deselectAllCases, fetchCases, updateSelectedCases}

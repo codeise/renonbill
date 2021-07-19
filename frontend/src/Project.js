@@ -4,16 +4,15 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {fetch, getErrorsHTML} from "./commonFunctions";
-import {prefixUpdateAction} from "./actions";
+import {fetch} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
-import {addCase} from "./Services/Case";
+import {addCase, fetchCases, updateSelectedCases} from "./Services/Case";
 import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
-import withReactContent from "sweetalert2-react-content";
-import Swal from "sweetalert2";
+import _ from "lodash";
 
 let columns = [
     {
@@ -91,8 +90,6 @@ const customStyles = {
 };
 
 function Project(props) {
-    const MySwal = withReactContent(Swal)
-
     const prefix = "Project_"
     const id = props.match.params.id;
     const cases = {
@@ -101,63 +98,34 @@ function Project(props) {
         })
     }
 
-    const [emptyCaseID, setEmptyCaseID] = useState(null)
+    const [tableDisabled, setTableDisabled] = useState(false)
+    const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
 
     const actions = (
-        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}>Add
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" disabled={tableDisabled}
+                onClick={addEmptyCase}>Add
             Case</Button>
     );
 
-    function fetchCases() {
-        return fetch('http://127.0.0.1:8000/api/project_cases/' + id, "GET", {}, props.dispatch,
-            prefix + "cases")
-    }
-
     useEffect(() => {
-        if (props.dispatch) fetchCases()
+        if (props.dispatch) fetchCases(id, props.dispatch)
     }, [props.dispatch])
 
-    function handleAddCase() {
-        fetchCases()
-    }
+    useEffect(() => {
+        setTableDisabled(cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase))
+    }, [cases.selected, temporaryCase])
 
     function addEmptyCase() {
         addCase(id, {}).then(r => {
-            if (r.status !== 200) {
-                setEmptyCaseID(r.data.id)
+            if (r.status === 201) {
+                updateSelectedCases(props.dispatch, cases.selectedCount + 1, cases.selected.concat(r.data))
+                props.dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
             }
-        }).then(() => fetchCases())
+        }).then(() => fetchCases(id, props.dispatch))
     }
 
     function onSelectedRowsChange(o) {
-        const {allSelected, selectedCount, selectedRows} = o;
-        if (!(selectedRows.filter(r => r.id === emptyCaseID).length)) {
-            setEmptyCaseID(null);
-        }
-
-        function updateSelected(allSelected, selectedCount, selectedRows) {
-            props.dispatch(prefixUpdateAction(prefix + "cases", {
-                allSelected: allSelected,
-                selectedCount: selectedCount,
-                selected: selectedRows
-            }));
-        }
-
-        if (cases.selected.length === 1 && o.selectedRows.length !== 1) {
-            MySwal.fire({
-                title: "This action will discard unsaved changes!",
-                text: "Are you sure you want to discard the editing changes?",
-                showCancelButton: true,
-            }).then(result => {
-                if (result.isConfirmed) {
-                    updateSelected(allSelected, selectedCount, selectedRows);
-                } else {
-                    updateSelected(cases.allSelected, cases.selectedCount, cases.selected);
-                }
-            })
-        } else {
-            updateSelected(allSelected, selectedCount, selectedRows);
-        }
+        updateSelectedCases(props.dispatch, o.selectedCount, o.selectedRows)
     }
 
     return (
@@ -194,22 +162,23 @@ function Project(props) {
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
+                                disabled={tableDisabled}
                                 onSelectedRowsChange={onSelectedRowsChange}
-                                data={cases.data} columns={columns}
+                                data={cases.data}
+                                columns={columns}
                                 actions={actions}
                                 title={"Project" + id}
                                 customStyles={customStyles}
-                                selectableRowSelected={r => r.id === emptyCaseID ||
-                                    cases.selected.filter(c => c.id === r.id).length}
+                                selectableRowSelected={r => cases.selected.filter(c => c.id === r.id).length > 0}
                                 selectableRows={true}
                                 selectableRowsOnClick={true}
                                 theme="solarized"
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0]: null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
                                               dispatch={props.dispatch} state={props.state}
-                                              prefix={prefix} handleAddCase={handleAddCase}/>
+                                              prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup prefix={prefix}/>

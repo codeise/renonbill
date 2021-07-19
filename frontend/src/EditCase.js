@@ -6,8 +6,8 @@ import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import {fetch, getErrorsHTML} from "./commonFunctions";
 import Button from "react-bootstrap/Button";
-import {prefixUpdateAction} from "./actions";
-import {editCase, loadDefaultInput, onChangeCountry, validateCase} from "./Services/Case";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {deleteCase, deselectAllCases, editCase, fetchCases, validateCase} from "./Services/Case";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 
@@ -55,6 +55,25 @@ function EditCase(props) {
         }
     }
 
+    function onChangeCountry(country, state, dispatch) {
+        const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+        if (caseInfoConstants.data[country]) {
+            dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+                country: country,
+                city: caseInfoConstants.data[country]['cities'][0],
+                buildingType: caseInfoConstants.data[country]['building_types'][0],
+                buildingYear: caseInfoConstants.data[country]['building_years'][0],
+            }))
+        }
+    }
+
+    function loadDefaultInput(state, dispatch) {
+        const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+        if (caseInfoConstants.data) {
+            onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
+        }
+    }
+
     useEffect(() => {
         if (props.dispatch) fetchCaseConstants()
     }, [props.dispatch])
@@ -79,7 +98,12 @@ function EditCase(props) {
                         html: getErrorsHTML(r.data)
                     })
                 } else {
-                    props.handleAddCase()
+                    fetchCases(caseToEdit.project_id, props.dispatch)
+                        .then(() => {
+                            deselectAllCases(props.dispatch)
+                            loadDefaultInput(props.state, props.dispatch)
+                            props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                        })
                 }
             })
         } else {
@@ -88,9 +112,15 @@ function EditCase(props) {
     }
 
     function onClickCancel(e) {
-        props.dispatch(prefixUpdateAction("Project_cases",
-            {selected: [], allSelected: false, selectedCount: 0}))
+        deselectAllCases(props.dispatch)
         loadDefaultInput(props.state, props.dispatch)
+        const lastAddedCaseID = props.state["Project_lastAddedCaseID"];
+        if (lastAddedCaseID) {
+            deleteCase(lastAddedCaseID).then(r => {
+                props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                fetchCases(caseToEdit.project_id, props.dispatch)
+            })
+        }
     }
 
     return (

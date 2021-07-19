@@ -15,7 +15,6 @@ function init(a) {
             data: [],
             isLoading: false,
             isError: false,
-            allSelected: false,
             selectedCount: 0,
             selected: []
         },
@@ -40,7 +39,8 @@ function init(a) {
             height: 0,
             shape: null,
             volume: null,
-        }
+        },
+        Project_lastAddedCaseID: null,
     };
 }
 
