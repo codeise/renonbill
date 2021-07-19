@@ -4,13 +4,14 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
 import {fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
+import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import {addCase} from "./Services/Case";
 import Button from "react-bootstrap/Button";
+import ComboBox from "./ComboBox";
 
 let columns = [
     {
@@ -143,8 +144,31 @@ function Project(props) {
                 <Card.Body className="h-100 bgi"
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
+
                 <Card.Body className="h-100"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
+                    <Row className="mb-1">
+                        <Col>
+                            <div className="small-combobox">
+                                <ComboBox
+                                    options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>
+                            </div>
+                        </Col>
+                        <Col>
+                            <Row> <Col sm="3"></Col>
+                                <Col sm="5">
+                                    {/*<div className="mb-2"><ComboBox
+                                        options={["all dwellings", "selected dws."]}/></div>*/}
+                                    {/*  <ComboBox
+                                        options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>*/}
+                                </Col>
+                                <Col sm="4" className="center"> <Image src="renonbill_logo.png"
+                                                                       className="rb-logo"/></Col>
+
+                            </Row>
+                        </Col>
+
+                    </Row>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
@@ -193,6 +217,40 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
+                        <Tab eventKey="projectRating" title="Project Rating">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="report" title="Report">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+
                     </Tabs>
 
                 </Card.Body>

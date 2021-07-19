@@ -13,93 +13,87 @@ function EquipmentHeatingModal(props) {
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-2 mt-2">
-                    <Col sm={3}>
-                        <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
-                    </Col>
-                    <Col sm={3}>
-                        <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
+                    <Col sm={7}>
+                        <Row>
+                            <Col sm={6}>
+                                <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
+                            </Col>
+                            <Col sm={6}>
+                                <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
+                            </Col>
+                        </Row>
                     </Col>
                 </Row>
-                <Row className="ml-1">
-                    <Col sm={6} className="border-top border">
-                        <Row>
-                            <Col sm={6} className="font-size-95 pl-4">
-
-                                <div className="d-flex mt-4">
-                                    <Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="burner"
-                                    />
-                                </div>
+                <Row className="ml-0">
+                    <Col sm={7} className="border-top border">
+                        <Row >
+                            <Col sm={6} className="font-size-95 pl-4 mt-3">
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="burner" className="mt-4"
+                                />
                                 <ComboBox className="mb-3 modal-input"/>
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="pellet stove"
+                                />
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="heat pump"
+                                    className="mt-2"
+                                />
 
-                                <div className="d-flex">
-                                    <div><Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="pellet stove"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-2">
-                                    <div><Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="heat pump"
-                                    /></div>
-                                </div>
-                                <div style={{marginTop: "75px"}}>heat emission
+                                <div style={{marginTop: "115px"}}>heat emission
                                     <ComboBox className="mt-1 modal-input"/>
                                 </div>
-                                <div className="mt-5 d-flex">
+                                <div className="mt-4 d-flex">
 
                                     <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
-                                    <div className="solar-heating-small-text">0...1</div>
-                                    <div className="ml-4 " style={{width: "50px"}}>
-                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    <div className="ml-2">solar heating<br/>(integration)</div>
+                                    <div className="ml-4 mt-1 " style={{width: "50px"}}>
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      placeholder="0...1"/>
                                     </div>
                                 </div>
                             </Col>
-                            <Col sm={6} className="font-size-95 pl-4">
-                                <div className="d-flex mt-4">
-                                    <div><Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="burner"
-                                    /></div>
-                                </div>
-                                <ComboBox className="mt-1 mb-3 modal-input"/>
+                            <Col sm={6} className="font-size-95 pl-4 mt-3">
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="burner"
+                                    className="mt-4"
+                                />
 
-                                <div className="d-flex">
-                                    <div><Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="pellet stove"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-2">
-                                    <div><Form.Check
-                                        type="radio"
-                                        name="test"
-                                        id="test1"
-                                        label="heat pump"
-                                    /></div>
-                                </div>
-                                <div style={{marginTop: "75px"}}>heat emission
+                                <ComboBox className="mb-3 modal-input"/>
+
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="pellet stove"
+                                />
+                                <Form.Check
+                                    type="radio"
+                                    name="test"
+                                    id="test1"
+                                    label="heat pump" className="mt-2"
+                                />
+                                <div style={{marginTop: "115px"}}>heat emission
                                     <ComboBox className="mt-1 modal-input"/>
                                 </div>
-                                <div className="mt-5 d-flex">
+                                <div className="mt-4 d-flex">
                                     <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="mt-2 ml-2">solar heating<br/>(integration)</div>
-                                    <div className="solar-heating-small-text">0...1</div>
-                                    <div className="ml-4 " style={{width: "50px"}}>
-                                        <Form.Control className="input-style" size="sm" type="text" placeholder="0"/>
+                                    <div className="ml-2">solar heating<br/>(integration)</div>
+                                    <div className="ml-4 mt-1" style={{width: "50px"}}>
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      placeholder="0...1"/>
                                     </div>
                                 </div>
                             </Col>
@@ -107,7 +101,7 @@ function EquipmentHeatingModal(props) {
 
                     </Col>
 
-                    <Col sm={6}>
+                    <Col sm={5}>
                         <div style={{fontSize: "0.9em", backgroundColor: "#f9fddc"}} className="border p-3">
                             1- Type B open chamber heat generators <br/>
                             2- Type C sealed chamber heat generators <br/>
