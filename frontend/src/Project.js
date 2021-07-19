@@ -105,15 +105,15 @@ function Project(props) {
     const [emptyCaseID, setEmptyCaseID] = useState(null)
 
     const actions = (
-        <div>
+        <div style={{zIndex: 1000}}>
            {/* <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
                     style={{zIndex: "1000"}}>Add
                 Case</Button>*/}
 
             <Button /*disabled={inputsDisabled} onClick={onClickSave}*/
-                className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button>
+                className="rb-button rb-green-button mr-3" style={{zIndex: 1000}}>&nbsp;&nbsp;Save&nbsp;&nbsp;</Button>
             <Button /*disabled={inputsDisabled} onClick={onClickCancel} */
-                className="rb-button rb-red-button">Cancel</Button>
+                className="rb-button rb-red-button" style={{zIndex: 1000}}>Cancel</Button>
         </div>
 
 
@@ -246,7 +246,6 @@ function Project(props) {
                         <Tab eventKey="report" title="Report">
                             <Row>
                                 <Col sm="5">
-                                   
                                 </Col>
                                 <Col sm="5">
                                 </Col>

@@ -339,3 +339,10 @@ body {
 .card-min-height{
     min-height: 680px !important;
 }
+.logOut-label{
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    color: #3c4e98!important;
+    font-size: 0.8em !important;
+}
