@@ -14,10 +14,13 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(caseObj) {
+function addCase(project_id, caseObj) {
+    console.log(project_id, caseObj)
     return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
-        project_id: 1,
-        params: caseObj
+        project_id: project_id,
+        common_params: caseObj,
+        current_params: {},
+        planned_params: {}
     })
 }
 

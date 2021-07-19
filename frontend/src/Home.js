@@ -1,30 +1,29 @@
-import React, {useEffect} from "react"
+import React from "react"
 import Container from "react-bootstrap/Container";
-import {Tab, Tabs} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
+import {Tab, Tabs} from "react-bootstrap";
 import Users from "./Users";
 import Projects from "./Projects";
 
+
 function Home(props) {
-    const prefix = "Home_";
+    const prefix = "Home_"
 
     return (
-        <div className="gray-background vh-100">
-            <Container>
-                <Card className="mt-3">
-                    <Card.Body className="h-100">
-                        <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom">
-                            <Tab eventKey="projects" title="Projects">
-                                <Projects prefix={prefix} {...props}/>
-                            </Tab>
-                            <Tab eventKey="users" title="Users">
-                                <Users prefix={prefix} {...props}/>
-                            </Tab>
-                        </Tabs>
-                    </Card.Body>
-                </Card>
-            </Container>
-        </div>
+        <Container className="pt-3">
+            <Card>
+                <Card.Body className="h-100">
+                    <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom mb-3">
+                        <Tab eventKey="projects" title="Projects">
+                            <Projects prefix={prefix} state={props.state} dispatch={props.dispatch}/>
+                        </Tab>
+                        <Tab eventKey="users" title="Users">
+                            <Users prefix={prefix} state={props.state} dispatch={props.dispatch}/>
+                        </Tab>
+                    </Tabs>
+                </Card.Body>
+            </Card>
+        </Container>
     )
 }
 

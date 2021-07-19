@@ -6,6 +6,7 @@ import {XSquare} from "react-bootstrap-icons";
 import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
 import {fetch} from "./commonFunctions";
+import Table from "./Table";
 
 function Users(props) {
     const prefix = props.prefix + "Users_"
@@ -102,17 +103,16 @@ function Users(props) {
 
                     </Card.Body>
                 </Card>
-                <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
-                    <DataTable
-                        title="Users"
-                        data={users.data}
-                        columns={columns}
-                        highlightOnHover
-                        theme="solarized"
-                        actions={actions}
-                        selectableRowsHighlight
-                    />
-                </Card>
+                <Table
+                    className="mt-4"
+                    title="Users"
+                    data={users.data}
+                    columns={columns}
+                    highlightOnHover
+                    selectableRows={false}
+                    theme="solarized"
+                    actions={actions}
+                />
             </div> : null
     )
 

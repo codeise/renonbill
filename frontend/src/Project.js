@@ -4,25 +4,27 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
 import {fetch} from "./commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {prefixUpdateAction} from "./actions";
+import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
+import {addCase} from "./Services/Case";
 import Button from "react-bootstrap/Button";
+import ComboBox from "./ComboBox";
 
 let columns = [
     {
         name: 'n',
-        selector: 'common_params.n'
+        selector: 'table_index'
     },
     {
         name: 'n dw',
-        selector: 'common_params.ndw'
+        selector: 'common_params.numberOfApartments'
     },
     {
         name: 'n flo',
-        selector: 'common_params.nflo'
+        selector: 'common_params.numberOfFloors'
     }, {
 
         name: 'Country',
@@ -33,66 +35,17 @@ let columns = [
         selector: 'common_params.city'
     },
     {
-        name: 'Bild. Type',
-        selector: 'common_params.buildType'
+        name: 'Build. Type',
+        selector: 'common_params.buildingType'
     },
     {
         name: 'Year',
-        selector: 'common_params.year'
+        selector: 'common_params.buildingYear'
     },
     {
-        name: 'Floor(Plt) Area',
-        selector: 'common_params.floorArea'
+        name: 'Floor(Pl t) Area',
+        selector: 'common_params.floorPlantArea'
     },
-    {
-        name: 'n',
-        selector: 'n',
-        style: "table-column"
-    },
-    {
-        name: 'n dw',
-        selector: 'ndw'
-    },
-    {
-        name: 'n flo',
-        selector: 'nflo'
-    },
-    {
-        name: 'Invest.',
-        selector: 'common_params.invest'
-    },
-    {
-        name: 'Net Inv.',
-        selector: 'common_params.netInv'
-    },
-    {
-        name: 'NPV',
-        selector: 'common_params.npv'
-    },
-    {
-        name: 'NPV/m2',
-        selector: 'common_params.npvM2'
-    },
-    {
-        name: 'IRR',
-        selector: 'common_params.irr'
-    },
-    {
-        name: 'IRR-DRate',
-        selector: 'common_params.irrDRate'
-    },
-    {
-        name: 'DRate',
-        selector: 'common_params.dRate'
-    },
-    {
-        name: 'PI',
-        selector: 'common_params.pi'
-    },
-    {
-        name: 'DPBack',
-        selector: 'common_params.dpBack'
-    }
 ];
 
 const customStyles = {
@@ -138,7 +91,18 @@ const customStyles = {
 function Project(props) {
     const prefix = "Project_"
     const id = props.match.params.id;
-    const cases = props.state[prefix + "cases"];
+    const cases = {
+        ...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
+            return {...c, table_index: i + 1}
+        })
+    }
+
+    const [emptyCaseID, setEmptyCaseID] = useState(null)
+
+    const actions = (
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}>Add
+            Case</Button>
+    );
 
     function fetchCases() {
         return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
@@ -149,12 +113,24 @@ function Project(props) {
         if (props.dispatch) fetchCases()
     }, [props.dispatch])
 
-    useEffect(() => {
-        // console.log(cases)
-    }, [cases])
+    function handleAddCase() {
+        fetchCases()
+    }
+
+    function addEmptyCase() {
+        addCase(id, {}).then(r => {
+            if (!r.error) {
+                setEmptyCaseID(r.response.data.id)
+            }
+        }).then(() => fetchCases())
+    }
 
     function onSelectedRowsChange(o) {
         const {allSelected, selectedCount, selectedRows} = o;
+        console.log(selectedRows, emptyCaseID)
+        if (!(selectedRows.filter(r => r.id === emptyCaseID).length)) {
+            setEmptyCaseID(null);
+        }
         props.dispatch(prefixUpdateAction(prefix + "cases", {
             allSelected: allSelected,
             selectedCount: selectedCount,
@@ -168,21 +144,51 @@ function Project(props) {
                 <Card.Body className="h-100 bgi"
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
+
                 <Card.Body className="h-100"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
+                    <Row className="mb-1">
+                        <Col>
+                            <div className="small-combobox">
+                                <ComboBox
+                                    options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>
+                            </div>
+                        </Col>
+                        <Col>
+                            <Row> <Col sm="3"></Col>
+                                <Col sm="5">
+                                    {/*<div className="mb-2"><ComboBox
+                                        options={["all dwellings", "selected dws."]}/></div>*/}
+                                    {/*  <ComboBox
+                                        options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>*/}
+                                </Col>
+                                <Col sm="4" className="center"> <Image src="renonbill_logo.png"
+                                                                       className="rb-logo"/></Col>
+
+                            </Row>
+                        </Col>
+
+                    </Row>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
-                                   onSelectedRowsChange={onSelectedRowsChange}
-                                   data={cases.data} columns={columns}
-                                   actions=""
-                                   title={"Project" + id}
-                                   customStyles={customStyles}
-                                   theme="solarized"
+                                onSelectedRowsChange={onSelectedRowsChange}
+                                data={cases.data} columns={columns}
+                                actions={actions}
+                                title={"Project" + id}
+                                customStyles={customStyles}
+                                selectableRowSelected={r => r.id === emptyCaseID ||
+                                    cases.selected.filter(c => c.id === r.id).length}
+                                selectableRows={true}
+                                selectableRowsOnClick={true}
+                                theme="solarized"
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                    <EditCase caseID={cases.selected.length === 1 ? cases.selected[0].id : null}
+                                              disabled={cases.selectedCount !== 1}
+                                              dispatch={props.dispatch} state={props.state}
+                                              prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup prefix={prefix}/>
@@ -211,8 +217,40 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
+                        <Tab eventKey="projectRating" title="Project Rating">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="report" title="Report">
+                            <Row>
+                                <Col sm="5">
+                                    <Card>
+                                        <Card.Body>Test</Card.Body>
+                                    </Card>
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
                     </Tabs>
-
                 </Card.Body>
             </Card>
         </Container>
