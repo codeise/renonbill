@@ -81,8 +81,10 @@ body {
     padding: 4px 15px !important;
     border: 1px solid transparent;
     color: #fff !important;
-    background: #1890ff !important;
-    border-color: #1890ff !important;
+    /*background: #1890ff !important;
+    border-color: #1890ff !important;*/
+    background: #312f47 !important;
+    border-color: #312f47 !important;
     text-shadow: 0 -1px 0 rgba(0, 0, 0, .12) !important;
     box-shadow: 0 2px #0000000b !important;
     font-size: 0.85em !important;
@@ -298,8 +300,11 @@ body {
     filter: drop-shadow(2px 2px 40px rgba(255, 255, 255, 0.41));
 }
 .login-background{
-    background-color: #090929;
+    background-color: #303046;
+
 }
 .login-button{
     height: 35px;
+    background: #312f47 !important;
+    border-color: #312f47 !important;
 }
