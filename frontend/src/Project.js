@@ -11,7 +11,7 @@ import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import {addCase, fetchCases, updateSelectedCases} from "./Services/Case";
 import Button from "react-bootstrap/Button";
-import ComboBox from "./ComboBox";
+import Header from "./Header";
 import _ from "lodash";
 
 let columns = [
@@ -44,7 +44,7 @@ let columns = [
         selector: 'common_params.buildingYear'
     },
     {
-        name: 'Floor(Pl t) Area',
+        name: 'Floor Area',
         selector: 'common_params.floorPlantArea'
     },
 ];
@@ -102,8 +102,18 @@ function Project(props) {
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
 
     const actions = (
-        !tableDisabled ? <Button variant="primary" size="sm"
-                                className="rb-button rb-green-button" onClick={addEmptyCase}>Add Case</Button> : null
+        <div>
+           {!tableDisabled ?<Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+                    style={{zIndex: "1000"}}>Add
+                Case</Button> : null}
+
+            <Button /*disabled={inputsDisabled} onClick={onClickSave}*/
+                className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button>
+            <Button /*disabled={inputsDisabled} onClick={onClickCancel} */
+                className="rb-button rb-red-button">Cancel</Button>
+        </div>
+
+
     );
 
     useEffect(() => {
@@ -134,31 +144,10 @@ function Project(props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
 
-                <Card.Body className="h-100"
+                <Card.Body className="h-100 card-min-height"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Row className="mb-1">
-                        <Col>
-                            <div className="small-combobox">
-                                <ComboBox
-                                    options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>
-                            </div>
-                        </Col>
-                        <Col>
-                            <Row> <Col sm="3"></Col>
-                                <Col sm="5">
-                                    {/*<div className="mb-2"><ComboBox
-                                        options={["all dwellings", "selected dws."]}/></div>*/}
-                                    {/*  <ComboBox
-                                        options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>*/}
-                                </Col>
-                                <Col sm="4" className="center"> <Image src="/renonbill_logo.png"
-                                                                       className="rb-logo"/></Col>
-
-                            </Row>
-                        </Col>
-
-                    </Row>
-                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                    <Header comboboxVisible={true}/>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
                                 disabled={tableDisabled}
@@ -175,7 +164,7 @@ function Project(props) {
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0]: null}
                                               dispatch={props.dispatch} state={props.state}
                                               prefix={prefix}/>
                                 </Col>
@@ -187,9 +176,8 @@ function Project(props) {
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -198,9 +186,7 @@ function Project(props) {
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -209,9 +195,7 @@ function Project(props) {
                         <Tab eventKey="projectRating" title="Project Rating">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -220,9 +204,7 @@ function Project(props) {
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -231,9 +213,7 @@ function Project(props) {
                         <Tab eventKey="report" title="Report">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>

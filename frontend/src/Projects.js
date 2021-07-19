@@ -6,6 +6,44 @@ import {fetch} from "./commonFunctions"
 import AddProjectModal from "./AddProjectModal";
 import {Redirect} from "react-router-dom";
 
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+        },
+    }
+};
+
 function Projects(props) {
     const prefix = props.prefix + "Projects_";
     const [show, setShow] = useState(false);
@@ -22,18 +60,19 @@ function Projects(props) {
             selector: 'name'
         },
         {
-            cell: row => <Button variant="success" size="sm" onClick={() => setRedirectProjectID(row.id)}>
+            name: 'Open',
+            cell: row => <Button variant="success" size="sm" className="rb-icon" onClick={() => setRedirectProjectID(row.id)}>
                 <FolderSymlink/>
             </Button>,
             allowOverflow: true,
             button: true,
-            width: '56px', // custom width for icon button
+
         },
         {
-            cell: row => <Button variant="warning" size="sm"><BoxArrowUp/></Button>,
+            name: 'Export',
+            cell: row => <Button variant="warning" size="sm" className="rb-icon"><BoxArrowUp/></Button>,
             allowOverflow: true,
             button: true,
-            width: '56px', // custom width for icon button
         }];
 
     const handleClose = () => {
@@ -46,7 +85,7 @@ function Projects(props) {
         setShow(true)
     };
     const actions = (
-        <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Project</Button>
     );
 
     function fetchProjects() {
@@ -69,7 +108,9 @@ function Projects(props) {
 
                     <Table selectableRows={false} data={projects.data} columns={columns} actions={actions}
                            title="Projects"
-                           handleShow={handleShow}/>
+                           handleShow={handleShow}
+                           customStyles={customStyles}
+                    />
                 </div>
                 : null)
     )

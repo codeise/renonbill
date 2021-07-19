@@ -53,7 +53,7 @@ function Login(props) {
                                         <Form.Control type="password" name="password" placeholder="Enter password"
                                                       onChange={e => setPassword(e.target.value)} value={password}/>
                                     </Form.Group>
-                                    <Button variant="primary" className="rb-button w-100 mt-3 login-button" type="submit">
+                                    <Button variant="primary" className="rb-button rb-purple-button w-100 mt-3 login-button" type="submit">
                                         Submit
                                     </Button>
                                 </Form>
