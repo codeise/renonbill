@@ -37,7 +37,7 @@ function Login(props) {
                         <Card style={{width: '25rem'}} className="login-padding">
                             <Card.Body>
                                 <div className="center">
-                                <Image src="renonbill_logo.png"
+                                <Image src="/renonbill_logo.png"
                                        className="rb-login-logo "/>
                                 </div>
 

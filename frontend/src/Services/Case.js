@@ -22,7 +22,7 @@ function addCase(project_id, data) {
     })
 }
 
-function editCase(project_id, case_id, data) {
+function editCase(case_id, project_id, data) {
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
         project_id: project_id,
         common_params: data,

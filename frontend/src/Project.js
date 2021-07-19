@@ -119,8 +119,8 @@ function Project(props) {
 
     function addEmptyCase() {
         addCase(id, {}).then(r => {
-            if (!r.error) {
-                setEmptyCaseID(r.response.data.id)
+            if (r.status !== 200) {
+                setEmptyCaseID(r.data.id)
             }
         }).then(() => fetchCases())
     }
@@ -161,7 +161,7 @@ function Project(props) {
                                     {/*  <ComboBox
                                         options={["MJ/m2", "MJ", "kWh/m2", "kWh"]}/>*/}
                                 </Col>
-                                <Col sm="4" className="center"> <Image src="renonbill_logo.png"
+                                <Col sm="4" className="center"> <Image src="/renonbill_logo.png"
                                                                        className="rb-logo"/></Col>
 
                             </Row>
