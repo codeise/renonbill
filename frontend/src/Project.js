@@ -105,7 +105,7 @@ function Project(props) {
     );
 
     function fetchCases() {
-        return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
+        return fetch('http://127.0.0.1:8000/api/project_cases/' + id, "GET", {}, props.dispatch,
             prefix + "cases")
     }
 
@@ -184,9 +184,9 @@ function Project(props) {
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseID={cases.selected.length === 1 ? cases.selected[0].id : null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
                                               dispatch={props.dispatch} state={props.state}
-                                              prefix={prefix} handleAddCase={handleAddCase} project_id={id}/>
+                                              prefix={prefix} handleAddCase={handleAddCase}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup prefix={prefix}/>

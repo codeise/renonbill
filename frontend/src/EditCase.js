@@ -34,8 +34,8 @@ function EditCase(props) {
         shape,
         volume
     } = temporaryCase;
-    const caseID = props.caseID;
-    const inputsDisabled = caseID === null;
+    const caseToEdit = props.caseToEdit;
+    const inputsDisabled = caseToEdit === null;
 
     const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
     const [errors, setErrors] = useState({});
@@ -49,9 +49,20 @@ function EditCase(props) {
         return props.dispatch(prefixUpdateAction(prefix + "temporaryCase", {[field_name]: value}))
     }
 
+    function loadCaseToEditToInput() {
+        if (caseToEdit) {
+            props.dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
+        }
+    }
+
     useEffect(() => {
         if (props.dispatch) fetchCaseConstants()
     }, [props.dispatch])
+
+    useEffect(() => {
+        console.log("caseToEdit", caseToEdit)
+        loadCaseToEditToInput()
+    }, [caseToEdit])
 
     function onChangeCountry(country) {
         if (caseInfoConstants.data[country]) {
@@ -74,7 +85,7 @@ function EditCase(props) {
         const errors = validateCase(temporaryCase)
         if (Object.keys(errors).length === 0) {
             setErrors({})
-            editCase(props.project_id, caseID, temporaryCase).then(r => {
+            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
                         title: "Errors occurred!",
@@ -90,7 +101,7 @@ function EditCase(props) {
     }
 
     function onClickCancel(e) {
-
+        loadCaseToEditToInput()
     }
 
     return (

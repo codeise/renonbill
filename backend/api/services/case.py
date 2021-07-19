@@ -1,0 +1,5 @@
+from api.repositories import case as case_repository
+
+
+def get_by_project_id(project_id):
+    return case_repository.get_by_project_id(project_id)
