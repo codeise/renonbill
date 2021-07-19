@@ -46,7 +46,7 @@ let columns = [
         selector: 'common_params.buildingYear'
     },
     {
-        name: 'Floor(Pl t) Area',
+        name: 'Floor Area',
         selector: 'common_params.floorPlantArea'
     },
 ];
@@ -178,7 +178,7 @@ function Project(props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
 
-                <Card.Body className="h-100"
+                <Card.Body className="h-100 card-min-height"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
                     <Header comboboxVisible={true}/>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
@@ -209,9 +209,8 @@ function Project(props) {
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -220,9 +219,7 @@ function Project(props) {
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -231,9 +228,7 @@ function Project(props) {
                         <Tab eventKey="projectRating" title="Project Rating">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -242,9 +237,7 @@ function Project(props) {
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -253,9 +246,7 @@ function Project(props) {
                         <Tab eventKey="report" title="Report">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+                                   
                                 </Col>
                                 <Col sm="5">
                                 </Col>
