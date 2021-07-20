@@ -8,16 +8,16 @@ import Button from "react-bootstrap/Button";
 function EquipmentDHWModal(props) {
     return (
         <Modal show={true} animation={false} size="lg" onHide={props.handleClose}>
-            <Modal.Header closeButton>
-                <Modal.Title>DHW Setup</Modal.Title>
+            <Modal.Header closeButton className="rb-modal-header">
+                <Modal.Title className="rb-modal-header-title">DHW Setup</Modal.Title>
             </Modal.Header>
             <Modal.Body className="modal-background">
                 <Row className="mb-3">
                     <Col sm={6}>
-                        <div className="center font-weight-bold" style={{marginLeft: "-35px"}}>current</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "-35px"}}>Current</div>
                     </Col>
                     <Col sm={6}>
-                        <div className="center font-weight-bold" style={{marginLeft: "-35px"}}>planned</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "-35px"}}>Planned</div>
                     </Col>
                 </Row>
                 <Row>

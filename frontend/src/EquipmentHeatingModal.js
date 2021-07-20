@@ -8,8 +8,8 @@ import ComboBox from "./ComboBox";
 function EquipmentHeatingModal(props) {
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
-            <Modal.Header closeButton>
-                <Modal.Title>Heating Means Setup</Modal.Title>
+            <Modal.Header closeButton className="rb-modal-header">
+                <Modal.Title className="rb-modal-header-title">Heating Means Setup</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-2 mt-2">

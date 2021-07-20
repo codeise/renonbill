@@ -19,35 +19,43 @@ import Header from "./Header";
 let columns = [
     {
         name: 'n',
-        selector: 'table_index'
+        selector: 'table_index',
+        sortable: true
     },
     {
         name: 'n dw',
-        selector: 'common_params.numberOfApartments'
+        selector: 'common_params.numberOfApartments',
+        sortable: true
     },
     {
         name: 'n flo',
-        selector: 'common_params.numberOfFloors'
-    }, {
-
+        selector: 'common_params.numberOfFloors',
+        sortable: true
+    },
+    {
         name: 'Country',
-        selector: 'common_params.country'
+        selector: 'common_params.country',
+        sortable: true
     },
     {
         name: 'City',
-        selector: 'common_params.city'
+        selector: 'common_params.city',
+        sortable: true
     },
     {
         name: 'Build. Type',
-        selector: 'common_params.buildingType'
+        selector: 'common_params.buildingType',
+        sortable: true
     },
     {
         name: 'Year',
-        selector: 'common_params.buildingYear'
+        selector: 'common_params.buildingYear',
+        sortable: true
     },
     {
         name: 'Floor Area',
-        selector: 'common_params.floorPlantArea'
+        selector: 'common_params.floorPlantArea',
+        sortable: true
     },
 ];
 
@@ -106,7 +114,7 @@ function Project(props) {
 
     const actions = (
         <div style={{zIndex: 1000}}>
-           {/* <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+            {/* <Button variant= "primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
                     style={{zIndex: "1000"}}>Add
                 Case</Button>*/}
 
@@ -194,6 +202,8 @@ function Project(props) {
                                 selectableRows={true}
                                 selectableRowsOnClick={true}
                                 theme="solarized"
+                                fixedHeader={true}
+                                fixedHeaderScrollHeight={"30vh"}
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
