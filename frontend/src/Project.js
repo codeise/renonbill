@@ -217,7 +217,7 @@ function Project(props) {
                                 data={cases.data}
                                 columns={columns}
                                 actions={actions}
-                                title={"Project" + id}
+                                title={""}
                                 customStyles={customStyles}
                                 selectableRowSelected={r => cases.selected.filter(c => c.id === r.id).length > 0}
                                 selectableRows={true}
