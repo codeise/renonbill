@@ -26,6 +26,8 @@ class TestExcelImport(unittest.TestCase):
     def test_import_thermal_data(self):
         config = {
             "key_replacements": {
+                'building type': 'building_type',
+                'age': 'building_year',
                 'Wall thermal transmittance [W/(m2K)': 'wall_trans',
                 'Roof thermal transmittance [W/(m2K)': 'roof_trans',
                 'Floor thermal transmittance [W/(m2K)': 'floor_trans',
