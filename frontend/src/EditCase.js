@@ -243,7 +243,7 @@ function EditCase(props) {
                 </Form>
                 <div>
                     {
-                        Object.keys(validationErrors).map((key, index) => <p>{key}: {validationErrors[key]}</p>)
+                        Object.keys(validationErrors).map((key, index) => <p key={index}>{key}: {validationErrors[key]}</p>)
                     }
                 </div>
             </Card.Body>

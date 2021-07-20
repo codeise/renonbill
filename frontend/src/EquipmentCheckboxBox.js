@@ -27,7 +27,8 @@ function EquipmentCheckboxBox(props) {
                                     checkbox="test"
                                     id="test1"
                                     label="multi glazed - 1"
-                                    checked
+                                    checked={true}
+                                    onChange={() => {}}
                                 />
                             </Col>
                             <Col sm={4}>
