@@ -4,15 +4,25 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {fetch} from "./commonFunctions";
+import {fetch, getErrorsHTML} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
-import {addCase, fetchCases, updateSelectedCases} from "./Services/Case";
+import {
+    addCase,
+    deleteCase,
+    deselectAllCases,
+    editCase,
+    fetchCases, loadDefaultInput,
+    updateSelectedCases,
+    validateCase
+} from "./Services/Case";
 import Button from "react-bootstrap/Button";
 import Header from "./Header";
 import _ from "lodash";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 let columns = [
     {
@@ -90,6 +100,8 @@ const customStyles = {
 };
 
 function Project(props) {
+    const MySwal = withReactContent(Swal)
+
     const prefix = "Project_"
     const id = props.match.params.id;
     const cases = {
@@ -100,17 +112,59 @@ function Project(props) {
 
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
+    const editCaseInputsDisabled = cases.selected.length !== 1;
+
+    function onClickSave(e) {
+        const errors = validateCase(temporaryCase)
+        const caseToEdit = cases.selected[0];
+        if (Object.keys(errors).length === 0) {
+            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase).then(r => {
+                if (r.status !== 200) {
+                    MySwal.fire({
+                        title: "Errors occurred!",
+                        html: getErrorsHTML(r.data)
+                    })
+                } else {
+                    fetchCases(caseToEdit.project_id, props.dispatch)
+                        .then(() => {
+                            deselectAllCases(props.dispatch)
+                            loadDefaultInput(props.state, props.dispatch)
+                            props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                        })
+                }
+            })
+        } else {
+            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", errors))
+        }
+    }
+
+    function onClickCancel(e) {
+        const caseToEdit = cases.selected[0];
+        deselectAllCases(props.dispatch)
+        loadDefaultInput(props.state, props.dispatch)
+        const lastAddedCaseID = props.state["Project_lastAddedCaseID"];
+        if (lastAddedCaseID) {
+            deleteCase(lastAddedCaseID).then(r => {
+                props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+                fetchCases(caseToEdit.project_id, props.dispatch)
+            })
+        }
+    }
 
     const actions = (
-        <div>
-           {!tableDisabled ?<Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
-                    style={{zIndex: "1000"}}>Add
-                Case</Button> : null}
-
-            <Button /*disabled={inputsDisabled} onClick={onClickSave}*/
-                className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button>
-            <Button /*disabled={inputsDisabled} onClick={onClickCancel} */
-                className="rb-button rb-red-button">Cancel</Button>
+        <div style={{zIndex: 1000}}>
+            {!editCaseInputsDisabled ?
+                <Button onClick={onClickSave} style={{zIndex: 1000}}
+                        className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
+            {!editCaseInputsDisabled ?
+                <Button onClick={onClickCancel} style={{zIndex: 1000}}
+                        className="rb-button rb-red-button">Cancel</Button> : null}
+            {editCaseInputsDisabled ?
+                <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+                        style={{zIndex: 1000}}>Add
+                    Case</Button> : null}
         </div>
 
 
@@ -164,8 +218,9 @@ function Project(props) {
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0]: null}
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
                                               dispatch={props.dispatch} state={props.state}
+                                              inputsDisabled={editCaseInputsDisabled}
                                               prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">

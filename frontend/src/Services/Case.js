@@ -32,7 +32,7 @@ function editCase(case_id, project_id, data) {
     })
 }
 
-function deleteCase(case_id){
+function deleteCase(case_id) {
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "DELETE")
 }
 
@@ -52,4 +52,33 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-export {validateCase, addCase, editCase, deleteCase, deselectAllCases, fetchCases, updateSelectedCases}
+function onChangeCountry(country, state, dispatch) {
+    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+    if (caseInfoConstants.data[country]) {
+        dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+            country: country,
+            city: caseInfoConstants.data[country]['cities'][0],
+            buildingType: caseInfoConstants.data[country]['building_types'][0],
+            buildingYear: caseInfoConstants.data[country]['building_years'][0],
+        }))
+    }
+}
+
+function loadDefaultInput(state, dispatch) {
+    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+    if (caseInfoConstants.data) {
+        onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
+    }
+}
+
+export {
+    validateCase,
+    addCase,
+    editCase,
+    deleteCase,
+    deselectAllCases,
+    fetchCases,
+    updateSelectedCases,
+    onChangeCountry,
+    loadDefaultInput
+}

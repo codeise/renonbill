@@ -4,16 +4,11 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {fetch, getErrorsHTML} from "./commonFunctions";
-import Button from "react-bootstrap/Button";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {deleteCase, deselectAllCases, editCase, fetchCases, validateCase} from "./Services/Case";
-import Swal from 'sweetalert2'
-import withReactContent from 'sweetalert2-react-content'
+import {fetch} from "./commonFunctions";
+import {prefixUpdateAction} from "./actions";
+import {loadDefaultInput, onChangeCountry,} from "./Services/Case";
 
 function EditCase(props) {
-    const MySwal = withReactContent(Swal)
-
     const prefix = props.prefix + "EditCase_";
     const caseInfoConstants = props.state[prefix + "caseInfoConstants"];
     const temporaryCase = props.state[prefix + "temporaryCase"];
@@ -35,10 +30,9 @@ function EditCase(props) {
         volume
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
-    const inputsDisabled = caseToEdit === null;
 
     const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
-    const [errors, setErrors] = useState({});
+    const validationErrors = props.state[prefix + "validationErrors"]
 
     function fetchCaseConstants() {
         return fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"),
@@ -55,25 +49,6 @@ function EditCase(props) {
         }
     }
 
-    function onChangeCountry(country, state, dispatch) {
-        const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
-        if (caseInfoConstants.data[country]) {
-            dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
-                country: country,
-                city: caseInfoConstants.data[country]['cities'][0],
-                buildingType: caseInfoConstants.data[country]['building_types'][0],
-                buildingYear: caseInfoConstants.data[country]['building_years'][0],
-            }))
-        }
-    }
-
-    function loadDefaultInput(state, dispatch) {
-        const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
-        if (caseInfoConstants.data) {
-            onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
-        }
-    }
-
     useEffect(() => {
         if (props.dispatch) fetchCaseConstants()
     }, [props.dispatch])
@@ -85,42 +60,6 @@ function EditCase(props) {
     useEffect(() => {
         loadDefaultInput(props.state, props.dispatch)
     }, [caseInfoConstants])
-
-    function onClickSave(e) {
-        const errors = validateCase(temporaryCase)
-        if (Object.keys(errors).length === 0) {
-            setErrors({})
-            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase).then(r => {
-                if (r.status !== 200) {
-                    MySwal.fire({
-                        title: "Errors occurred!",
-                        html: getErrorsHTML(r.data)
-                    })
-                } else {
-                    fetchCases(caseToEdit.project_id, props.dispatch)
-                        .then(() => {
-                            deselectAllCases(props.dispatch)
-                            loadDefaultInput(props.state, props.dispatch)
-                            props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
-                        })
-                }
-            })
-        } else {
-            setErrors(errors)
-        }
-    }
-
-    function onClickCancel(e) {
-        deselectAllCases(props.dispatch)
-        loadDefaultInput(props.state, props.dispatch)
-        const lastAddedCaseID = props.state["Project_lastAddedCaseID"];
-        if (lastAddedCaseID) {
-            deleteCase(lastAddedCaseID).then(r => {
-                props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
-                fetchCases(caseToEdit.project_id, props.dispatch)
-            })
-        }
-    }
 
     return (
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
@@ -134,7 +73,7 @@ function EditCase(props) {
                             Country
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled}
+                            <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => onChangeCountry(e.target.value, props.state, props.dispatch)}
                                       value={country}
                                       options={caseInfoConstants.data ? Object.keys(caseInfoConstants.data) : []}/>
@@ -146,7 +85,7 @@ function EditCase(props) {
                             City
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled}
+                            <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField("city", e.target.value)}
                                       value={city}
                                       options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].cities : []}/>
@@ -157,14 +96,14 @@ function EditCase(props) {
                             Building Type
                         </Form.Label>
                         <Col sm="5">
-                            <ComboBox disabled={inputsDisabled}
+                            <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField("buildingType", e.target.value)}
                                       value={buildingType}
                                       options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_types : []}/>
                         </Col>
 
                         <Col sm="3">
-                            <Form.Control disabled={inputsDisabled} value={numberOfApartments}
+                            <Form.Control disabled={props.inputsDisabled} value={numberOfApartments}
                                           onChange={e => dispatchSetField("numberOfApartments", e.target.value)}
                                           size="sm" type="number" min={0} placeholder="Num"/>
                         </Col>
@@ -174,7 +113,7 @@ function EditCase(props) {
                             Floor Position
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled}
+                            <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField("floorPosition", e.target.value)}
                                       value={floorPosition} options={["mid", "top", "ground"]}/>
                         </Col>
@@ -185,7 +124,7 @@ function EditCase(props) {
                             Building Year
                         </Form.Label>
                         <Col sm="8">
-                            <ComboBox disabled={inputsDisabled}
+                            <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField("buildingYear", e.target.value)}
                                       value={buildingYear}
                                       options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_years : []}/>
@@ -196,7 +135,7 @@ function EditCase(props) {
                             Floor(plant) Area
                         </Form.Label>
                         <Col sm="8">
-                            <Form.Control disabled={inputsDisabled} value={floorPlantArea}
+                            <Form.Control disabled={props.inputsDisabled} value={floorPlantArea}
                                           onChange={e => dispatchSetField("floorPlantArea", e.target.value)}
                                           size="sm" type="number" min={0} placeholder="Area"/>
                         </Col>
@@ -206,7 +145,7 @@ function EditCase(props) {
                         <Col sm="6">
                             {buildingType === "multistorey" ? <div className="d-flex flex-row-reverse">
                                 <div style={{width: "50px"}} className="ml-2 mr-3">
-                                    <Form.Control disabled={inputsDisabled} value={numberOfFloors}
+                                    <Form.Control disabled={props.inputsDisabled} value={numberOfFloors}
                                                   onChange={e => dispatchSetField("numberOfFloors", e.target.value)}
                                                   className="input-style"
                                                   size="sm" type="text" placeholder="0"/>
@@ -239,7 +178,7 @@ function EditCase(props) {
                         <Col sm="7" className="mt-2">
                             <Form.Check checked={thermalTransmittanceOn}
                                         onChange={e => setThermalTransmittanceOn(e.target.checked)}
-                                        disabled={inputsDisabled}
+                                        disabled={props.inputsDisabled}
                                         label="Thermal Transmittance"/>
                         </Col>
                     </Form.Group>
@@ -250,14 +189,14 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control disabled={inputsDisabled} value={bareWallTrans}
+                                    <Form.Control disabled={props.inputsDisabled} value={bareWallTrans}
                                                   onChange={e => dispatchSetField("bareWallTrans", e.target.value)}
                                                   className="input-style" size="sm" type="number" step={0.01} min={0}/>
                                 </div>
                             </Col>
                             <Col sm="6" className="d-flex flex-row-reverse">
                                 <div style={{width: "50px"}} className="ml-4">
-                                    <Form.Control disabled={inputsDisabled} value={svRatio}
+                                    <Form.Control disabled={props.inputsDisabled} value={svRatio}
                                                   onChange={e => dispatchSetField("svRatio", e.target.value)}
                                                   className="input-style" size="sm" type="number" step={0.01} min={0}/>
                                 </div>
@@ -272,14 +211,14 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control disabled={inputsDisabled} value={bareRoofTrans}
+                                    <Form.Control disabled={props.inputsDisabled} value={bareRoofTrans}
                                                   onChange={e => dispatchSetField("bareRoofTrans", e.target.value)}
                                                   className="input-style" size="sm" type="number" step={0.01} min={0}/>
                                 </div>
                             </Col>
                             <Col sm="6" className="d-flex flex-row-reverse">
                                 <div style={{width: "50px"}} className="ml-4">
-                                    <Form.Control disabled={inputsDisabled} value={height}
+                                    <Form.Control disabled={props.inputsDisabled} value={height}
                                                   onChange={e => dispatchSetField("height", e.target.value)}
                                                   className="input-style" size="sm" type="number" step={0.01} min={0}/>
                                 </div>
@@ -294,7 +233,7 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control disabled={inputsDisabled} value={bareFloorTrans}
+                                    <Form.Control disabled={props.inputsDisabled} value={bareFloorTrans}
                                                   onChange={e => dispatchSetField("bareFloorTrans", e.target.value)}
                                                   className="input-style" size="sm" type="number" step={0.01} min={0}/>
                                 </div>
@@ -304,7 +243,7 @@ function EditCase(props) {
                 </Form>
                 <div>
                     {
-                        Object.keys(errors).map((key, index) => <p>{key}: {errors[key]}</p>)
+                        Object.keys(validationErrors).map((key, index) => <p>{key}: {validationErrors[key]}</p>)
                     }
                 </div>
             </Card.Body>

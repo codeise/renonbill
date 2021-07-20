@@ -67,7 +67,6 @@ function Users(props) {
         setDeleteID(id)
     };
     const handleDelete = (r) => {
-        console.log(r)
         if (r.status !== 500) {
             fetchUsers().then(() => handleDeleteClose())
         } else {

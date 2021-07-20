@@ -41,6 +41,9 @@ function init(a) {
             volume: null,
         },
         Project_lastAddedCaseID: null,
+        Project_EditCase_validationErrors: {
+
+        }
     };
 }
 
