@@ -85,11 +85,13 @@ body {
     box-shadow: 0 2px #0000000b !important;
     font-size: 0.85em !important;
 }
-.rb-purple-button{
+
+.rb-purple-button {
     background: #312f47 !important;
     border-color: #312f47 !important;
 }
-.rb-icon{
+
+.rb-icon {
     border-radius: 2px !important;
     border: 1px solid transparent;
     color: #fff !important;
@@ -101,12 +103,14 @@ body {
     background: #00ac69 !important;
     border-color: #00ac69 !important;
 }
+
 .rb-red-button {
     background: #d62d39 !important;
     border-color: #d62d39 !important;
 }
-.rb-yellow-button{
-    background-color: #e2c31e !important ;
+
+.rb-yellow-button {
+    background-color: #e2c31e !important;
     border-color: #e2c31e !important;
 
 }
@@ -193,8 +197,9 @@ input::-webkit-inner-spin-button {
 }
 
 input[type=number] {
-    -moz-appearance:textfield; /* Firefox */
+    -moz-appearance: textfield; /* Firefox */
 }
+
 .form-check-label {
     margin-bottom: 5px !important;
     padding-left: 5px;
@@ -315,7 +320,8 @@ body {
 .rb-logo {
     width: 70%;
 }
-.rb-login-logo{
+
+.rb-login-logo {
     width: 60%;
     padding-bottom: 60px;
 }
@@ -323,19 +329,39 @@ body {
 .small-combobox {
     width: 90px;
 }
-.login-padding{
+
+.login-padding {
     padding: 2em;
     filter: drop-shadow(2px 2px 40px rgba(255, 255, 255, 0.41));
 }
-.login-background{
+
+.login-background {
     background-color: #303046;
 
 }
-.login-button{
+
+.login-button {
     height: 35px;
     background: #312f47 !important;
     border-color: #312f47 !important;
 }
-.card-min-height{
+
+.card-min-height {
     min-height: 680px !important;
+}
+
+.logOut-label {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    color: #3c4e98 !important;
+    font-size: 0.8em !important;
+}
+
+.rb-modal-header {
+    background-color: #e6ebff;
+}
+
+.rb-modal-header-title {
+    font-size: 18px !important;
 }

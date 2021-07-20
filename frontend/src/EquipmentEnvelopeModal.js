@@ -8,13 +8,13 @@ import ComboBox from "./ComboBox";
 function EquipmentEnvelopeModal(props) {
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
-            <Modal.Header closeButton>
-                <Modal.Title>Envelope properties</Modal.Title>
+            <Modal.Header closeButton className="rb-modal-header">
+                <Modal.Title className="rb-modal-header-title">Envelope properties</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-3">
                     <Col sm={5}>
-                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>current</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "85px"}}>Current</div>
                     </Col>
                     <Col sm={7} className="d-flex">
                         <div style={{marginLeft:"15px"}}>
@@ -24,7 +24,7 @@ function EquipmentEnvelopeModal(props) {
                                 label="default"
                             />
                         </div>
-                        <div className="center font-weight-bold" style={{marginLeft: "135px"}}>planned</div>
+                        <div className="center font-weight-bold" style={{marginLeft: "135px"}}>Planned</div>
                     </Col>
                 </Row>
                 <Row>
