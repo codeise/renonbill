@@ -87,21 +87,22 @@ function Users(props) {
     }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
-        actions.push(<Button variant="primary" className="rb-button rb-green-button" size="sm" onClick={handleAddShow}>Add
+        actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm" onClick={handleAddShow}>Add
             User</Button>);
     }
     const columns = [
         {
             name: 'ID',
-            selector: 'id'
+            selector: 'id',
         },
         {
             name: 'User Name',
-            selector: 'username'
+            selector: 'username',
         },
         {
             name: 'Email',
-            selector: 'email'
+            selector: 'email',
+
         },
         {
             cell: row => {
@@ -140,7 +141,7 @@ function Users(props) {
                 <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
 
                     <Card.Body>
-                        <Row style={{paddingLeft:"10px",paddingRight:"10px"}}>
+                        <Row style={{paddingLeft: "10px", paddingRight: "10px"}}>
                             <Col sm="8"> <Row>
                                 <div className="d-flex mt-1">
                                     <div style={{width: "115px", fontWeight: "600"}}>Constants file:</div>

@@ -6,7 +6,7 @@ import ComboBox from "./ComboBox";
 function Header(props) {
     return (
         <Row className="mb-1">
-            <Button variant="link" className="logOut-label">Log out</Button>
+            <Button variant="link" className="logOut-label" onClick={() => window.location.href="/logout"}>Log out</Button>
 
             <Col>
                 <div className="d-flex">
@@ -28,7 +28,6 @@ function Header(props) {
                     </Col>
                 </Row>
             </Col>
-
         </Row>
     )
 }
