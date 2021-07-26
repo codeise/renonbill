@@ -4,95 +4,67 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
-import {fetch} from "./commonFunctions";
+import {fetch, getErrorsHTML} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
+import {
+    addCase,
+    deleteCase,
+    deselectAllCases,
+    editCase,
+    fetchCases, loadDefaultInput,
+    updateSelectedCases,
+    validateCase
+} from "./Services/Case";
 import Button from "react-bootstrap/Button";
+import Header from "./Header";
+import _ from "lodash";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 let columns = [
     {
         name: 'n',
-        selector: 'common_params.n'
+        selector: 'table_index',
+        sortable: true
     },
     {
         name: 'n dw',
-        selector: 'common_params.ndw'
+        selector: 'common_params.numberOfApartments',
+        sortable: true
     },
     {
         name: 'n flo',
-        selector: 'common_params.nflo'
-    }, {
-
+        selector: 'common_params.numberOfFloors',
+        sortable: true
+    },
+    {
         name: 'Country',
-        selector: 'common_params.country'
+        selector: 'common_params.country',
+        sortable: true
     },
     {
         name: 'City',
-        selector: 'common_params.city'
+        selector: 'common_params.city',
+        sortable: true
     },
     {
-        name: 'Bild. Type',
-        selector: 'common_params.buildType'
+        name: 'Build. Type',
+        selector: 'common_params.buildingType',
+        sortable: true
     },
     {
         name: 'Year',
-        selector: 'common_params.year'
+        selector: 'common_params.buildingYear',
+        sortable: true
     },
     {
-        name: 'Floor(Plt) Area',
-        selector: 'common_params.floorArea'
+        name: 'Floor Area',
+        selector: 'common_params.floorPlantArea',
+        sortable: true
     },
-    {
-        name: 'n',
-        selector: 'n',
-        style: "table-column"
-    },
-    {
-        name: 'n dw',
-        selector: 'ndw'
-    },
-    {
-        name: 'n flo',
-        selector: 'nflo'
-    },
-    {
-        name: 'Invest.',
-        selector: 'common_params.invest'
-    },
-    {
-        name: 'Net Inv.',
-        selector: 'common_params.netInv'
-    },
-    {
-        name: 'NPV',
-        selector: 'common_params.npv'
-    },
-    {
-        name: 'NPV/m2',
-        selector: 'common_params.npvM2'
-    },
-    {
-        name: 'IRR',
-        selector: 'common_params.irr'
-    },
-    {
-        name: 'IRR-DRate',
-        selector: 'common_params.irrDRate'
-    },
-    {
-        name: 'DRate',
-        selector: 'common_params.dRate'
-    },
-    {
-        name: 'PI',
-        selector: 'common_params.pi'
-    },
-    {
-        name: 'DPBack',
-        selector: 'common_params.dpBack'
-    }
 ];
 
 const customStyles = {
@@ -136,30 +108,95 @@ const customStyles = {
 };
 
 function Project(props) {
+    const MySwal = withReactContent(Swal)
+
     const prefix = "Project_"
     const id = props.match.params.id;
-    const cases = props.state[prefix + "cases"];
-
-    function fetchCases() {
-        return fetch('http://127.0.0.1:8000/api/cases/', "GET", {}, props.dispatch,
-            prefix + "cases")
+    const cases = {
+        ...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
+            return {...c, table_index: i + 1}
+        })
     }
 
+    const [tableDisabled, setTableDisabled] = useState(false)
+    const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
+    const editCaseInputsDisabled = cases.selected.length !== 1;
+
+    function onClickSave(e) {
+        const errors = validateCase(temporaryCase)
+        const caseToEdit = cases.selected[0];
+        if (Object.keys(errors).length === 0) {
+            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase).then(r => {
+                if (r.status !== 200) {
+                    MySwal.fire({
+                        title: "Errors occurred!",
+                        html: getErrorsHTML(r.data)
+                    })
+                } else {
+                    fetchCases(caseToEdit.project_id, props.dispatch)
+                        .then(() => {
+                            deselectAllCases(props.dispatch)
+                            loadDefaultInput(props.state, props.dispatch)
+                            props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                        })
+                }
+            })
+        } else {
+            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", errors))
+        }
+    }
+
+    function onClickCancel(e) {
+        const caseToEdit = cases.selected[0];
+        deselectAllCases(props.dispatch)
+        loadDefaultInput(props.state, props.dispatch)
+        const lastAddedCaseID = props.state["Project_lastAddedCaseID"];
+        if (lastAddedCaseID) {
+            deleteCase(lastAddedCaseID).then(r => {
+                props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+                fetchCases(caseToEdit.project_id, props.dispatch)
+            })
+        }
+    }
+
+    const actions = (
+        <div style={{zIndex: 1000}}>
+            {!editCaseInputsDisabled ?
+                <Button onClick={onClickSave} style={{zIndex: 1000}}
+                        className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
+            {!editCaseInputsDisabled ?
+                <Button onClick={onClickCancel} style={{zIndex: 1000}}
+                        className="rb-button rb-red-button">Cancel</Button> : null}
+            {editCaseInputsDisabled ?
+                <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+                        style={{zIndex: 1000}}>Add
+                    Case</Button> : null}
+        </div>
+
+
+    );
+
     useEffect(() => {
-        if (props.dispatch) fetchCases()
+        if (props.dispatch) fetchCases(id, props.dispatch)
     }, [props.dispatch])
 
     useEffect(() => {
-        // console.log(cases)
-    }, [cases])
+        setTableDisabled(cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase))
+    }, [cases.selected, temporaryCase])
+
+    function addEmptyCase() {
+        addCase(id, {}).then(r => {
+            if (r.status === 201) {
+                updateSelectedCases(props.dispatch, cases.selectedCount + 1, cases.selected.concat(r.data))
+                props.dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
+            }
+        }).then(() => fetchCases(id, props.dispatch))
+    }
 
     function onSelectedRowsChange(o) {
-        const {allSelected, selectedCount, selectedRows} = o;
-        props.dispatch(prefixUpdateAction(prefix + "cases", {
-            allSelected: allSelected,
-            selectedCount: selectedCount,
-            selected: selectedRows
-        }))
+        updateSelectedCases(props.dispatch, o.selectedCount, o.selectedRows)
     }
 
     return (
@@ -168,21 +205,33 @@ function Project(props) {
                 <Card.Body className="h-100 bgi"
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
-                <Card.Body className="h-100"
+
+                <Card.Body className="h-100 card-min-height"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3">
+                    <Header comboboxVisible={true}/>
+                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <Table
-                                   onSelectedRowsChange={onSelectedRowsChange}
-                                   data={cases.data} columns={columns}
-                                   actions=""
-                                   title={"Project" + id}
-                                   customStyles={customStyles}
-                                   theme="solarized"
+                                disabled={tableDisabled}
+                                onSelectedRowsChange={onSelectedRowsChange}
+                                data={cases.data}
+                                columns={columns}
+                                actions={actions}
+                                title={""}
+                                customStyles={customStyles}
+                                selectableRowSelected={r => cases.selected.filter(c => c.id === r.id).length > 0}
+                                selectableRows={true}
+                                selectableRowsOnClick={true}
+                                theme="solarized"
+                                fixedHeader={true}
+                                fixedHeaderScrollHeight={"30vh"}
                             />
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
+                                              dispatch={props.dispatch} state={props.state}
+                                              inputsDisabled={editCaseInputsDisabled}
+                                              prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup prefix={prefix}/>
@@ -192,9 +241,8 @@ function Project(props) {
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
@@ -203,16 +251,40 @@ function Project(props) {
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
                                 <Col sm="5">
-                                    <Card>
-                                        <Card.Body>Test</Card.Body>
-                                    </Card>
+
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="projectRating" title="Project Rating">
+                            <Row>
+                                <Col sm="5">
+
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
+                            <Row>
+                                <Col sm="5">
+
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
+                        </Tab>
+                        <Tab eventKey="report" title="Report">
+                            <Row>
+                                <Col sm="5">
+
                                 </Col>
                                 <Col sm="5">
                                 </Col>
                             </Row>
                         </Tab>
                     </Tabs>
-
                 </Card.Body>
             </Card>
         </Container>

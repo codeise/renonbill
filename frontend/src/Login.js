@@ -9,6 +9,7 @@ import {login} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import axios from "axios";
 import {home_route} from "./constants";
+import {Image} from "react-bootstrap";
 
 function Login(props) {
     const [username, setUsername] = useState("")
@@ -22,7 +23,6 @@ function Login(props) {
             localStorage.setItem("user_id", r.user_id)
             setAuthRedirect(true)
         }).catch(error => {
-            console.log(error)
             if (error.response && error.response.status === 401) {
                 window.location.reload()
             }
@@ -31,25 +31,29 @@ function Login(props) {
 
     return (
         !authRedirect ? <Fragment>
-            <div className="gray-background">
+            <div className="login-background font-size-95">
                 <Container className="d-flex vh-100">
                     <Row className="m-auto">
-                        <Card style={{width: '25rem'}}>
+                        <Card style={{width: '25rem'}} className="login-padding">
                             <Card.Body>
-                                <Card.Title>Login</Card.Title>
+                                <div className="center">
+                                <Image src="/renonbill_logo.png"
+                                       className="rb-login-logo "/>
+                                </div>
+
                                 <Form onSubmit={onSubmit}>
                                     <Form.Group controlId="formBasicEmail">
                                         <Form.Label>Email address</Form.Label>
-                                        <Form.Control type="text" name="username" placeholder="Enter username"
+                                        <Form.Control type="text" name="username" placeholder="Enter email"
                                                       onChange={e => setUsername(e.target.value)} value={username}/>
                                     </Form.Group>
 
                                     <Form.Group controlId="formBasicPassword">
                                         <Form.Label>Password</Form.Label>
-                                        <Form.Control type="password" name="password" placeholder="Password"
+                                        <Form.Control type="password" name="password" placeholder="Enter password"
                                                       onChange={e => setPassword(e.target.value)} value={password}/>
                                     </Form.Group>
-                                    <Button variant="primary" type="submit">
+                                    <Button variant="primary" className="rb-button rb-purple-button w-100 mt-3 login-button" type="submit">
                                         Submit
                                     </Button>
                                 </Form>

@@ -1,74 +1,118 @@
-import React, {useState} from "react"
-import Container from "react-bootstrap/Container";
+import React, {useEffect, useState} from "react"
 import Button from "react-bootstrap/Button";
-import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
-import Card from "react-bootstrap/Card";
-import {Tab, Tabs} from "react-bootstrap";
 import Table from "./Table";
+import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
+import {fetch} from "./commonFunctions"
 import AddProjectModal from "./AddProjectModal";
-import Users from "./Users";
+import {Redirect} from "react-router-dom";
 
-const columns = [
-    {
-        name: 'ID',
-        selector: 'id'
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
     },
-    {
-        name: 'Project Name',
-        selector: 'name'
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
     },
-    {
-        cell: row => <Button variant="success" size="sm"><FolderSymlink/></Button>,
-        allowOverflow: true,
-        button: true,
-        width: '56px', // custom width for icon button
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
     },
-    {
-        cell: row => <Button variant="warning" size="sm"><BoxArrowUp/></Button>,
-        allowOverflow: true,
-        button: true,
-        width: '56px', // custom width for icon button
-    }];
-const items = [
-    {id: 1, name: 'Project1'},
-    {id: 2, name: 'Project2'},
-    {id: 3, name: 'Project3'},
-    {id: 4, name: 'Project4'},
-    {id: 5, name: 'Project5'},
-]
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+        },
+    }
+};
 
-function Projects() {
+function Projects(props) {
+    const prefix = props.prefix + "Projects_";
     const [show, setShow] = useState(false);
+    const projects = props.state[prefix + "projects"];
+    const [redirectProjectID, setRedirectProjectID] = useState(null)
+
+    const columns = [
+        {
+            name: 'ID',
+            selector: 'id'
+        },
+        {
+            name: 'Project Name',
+            selector: 'name'
+        },
+        {
+            name: 'Open',
+            cell: row => <Button variant="success" size="sm" className="rb-icon" onClick={() => setRedirectProjectID(row.id)}>
+                <FolderSymlink/>
+            </Button>,
+            allowOverflow: true,
+            button: true,
+
+        },
+        {
+            name: 'Export',
+            cell: row => <Button variant="warning" size="sm" className="rb-icon"><BoxArrowUp/></Button>,
+            allowOverflow: true,
+            button: true,
+        }];
 
     const handleClose = () => {
         setShow(false)
     };
+    const handleSave = () => {
+        fetchProjects().then(() => handleClose())
+    }
     const handleShow = () => {
         setShow(true)
     };
     const actions = (
-        <Button variant="primary" className="mt-add-button" size="sm" onClick={handleShow}>Add Project</Button>
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Project</Button>
     );
 
+    function fetchProjects() {
+        return fetch('http://127.0.0.1:8000/api/user_projects/' + localStorage.getItem("user_id"),
+            "GET", {}, props.dispatch, prefix + "projects")
+    }
+
+    useEffect(() => {
+        if (props.dispatch) fetchProjects()
+    }, [props.dispatch])
+
     return (
-        <Container className="pt-3">
-            <div className="row">
-                {show ? <AddProjectModal handleClose={handleClose}/> : null}
-            </div>
-            <Card>
-                <Card.Body className="h-100">
-                    <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom mb-3">
-                        <Tab eventKey="projects" title="Projects">
-                            <Table items={items} columns={columns} actions={actions} title="Projects"
-                                   handleShow={handleShow} useZebraStyles />
-                        </Tab>
-                        <Tab eventKey="users" title="Users">
-                            {/*<Users/>*/}
-                        </Tab>
-                    </Tabs>
-                </Card.Body>
-            </Card>
-        </Container>
+        redirectProjectID ? <Redirect to={"/project/" + redirectProjectID}/> : (
+            (projects && !projects.isLoading) ?
+                <div>
+                    <div className="row">
+                        {show ? <AddProjectModal dispatch={props.dispatch}
+                                                 handleClose={handleClose} handleSave={handleSave}/> : null}
+                    </div>
+
+                    <Table selectableRows={false} data={projects.data} columns={columns} actions={actions}
+                           title="Projects"
+                           handleShow={handleShow}
+                           customStyles={customStyles}
+                    />
+                </div>
+                : null)
     )
 }
 

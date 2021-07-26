@@ -6,7 +6,7 @@ import Button from "react-bootstrap/Button";
 
 function EquipmentRadiosBox(props) {
     return (
-        <Form>
+        <Form className="font-size-95">
             <fieldset>
                 <Form.Group className="equipment-border mb-3">
                     <Row>
@@ -17,7 +17,6 @@ function EquipmentRadiosBox(props) {
                                             name={radio.name}
                                             id={radio.id}
                                             label={radio.label}
-                                            className="our-form-label"
                                 />
                             ) : null}
 
@@ -29,12 +28,11 @@ function EquipmentRadiosBox(props) {
                                             name={radio.name}
                                             id={radio.id}
                                             label={radio.label}
-                                            className="our-form-label"
                                 />
                             ) : null}
                         </Col>
                         <Col sm={4} className="m-auto">
-                            <Button className="equipment-modal-button rb-button"
+                            <Button className="equipment-modal-button rb-button rb-purple-button"
                                     onClick={props.handleShow}>{props.button}</Button>
                         </Col>
                     </Row>

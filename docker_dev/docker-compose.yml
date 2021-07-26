@@ -18,7 +18,7 @@ services:
     volumes:
       - db-data:/var/lib/mysql
     networks:
-      - backendrenonbill-network
+      - backend-network
     secrets:
       - db-password
     ports:
@@ -29,15 +29,15 @@ services:
       - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
 
   backend:
-    build: backendrenonbill
+    build: backend
     tty: true
     secrets:
       - db-password
     networks:
-      - backendrenonbill-network
+      - backend-network
       - frontend-network
     volumes:
-      - ../backendrenonbill/:/code
+      - ../backend/:/code
   frontend:
     build: frontend
     tty: true

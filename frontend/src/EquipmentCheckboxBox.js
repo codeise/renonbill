@@ -5,10 +5,14 @@ import {Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 
 function EquipmentCheckboxBox(props) {
+
+    /*const style = {
+        base: {  color: "#ea1111"},
+    };*/
     return (
         <Form>
             <fieldset>
-                <div className="">
+                <div className="font-size-95">
                     <Form.Group className="equipment-border">
                         <Row>
                             <Col sm={4}>
@@ -17,17 +21,15 @@ function EquipmentCheckboxBox(props) {
                                                 checkbox={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
-                                                className="our-form-label"
                                     />
                                 ) : null}
-                                <div className="d-flex">
-                                    <div style={{fontSize: "0.8em"}}>
-                                        No
-                                    </div>
-                                    <div className="windows-num">4.9</div>
-                                    <div className="our-form-label">multi glazed</div>
-                                </div>
-
+                                <Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                    label="multi glazed - 1"
+                                    checked={true}
+                                    onChange={() => {}}
+                                />
                             </Col>
                             <Col sm={4}>
                                 {props.plannedCheckbox ? props.plannedCheckbox.map((checkbox, i) =>
@@ -35,19 +37,16 @@ function EquipmentCheckboxBox(props) {
                                                 name={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
-                                                className="our-form-label"
                                     />
                                 ) : null}
-                                <div className="d-flex">
-                                    <div style={{fontSize: "0.8em"}}>
-                                        No
-                                    </div>
-                                    <div className="windows-num">4.9</div>
-                                    <div className="our-form-label">multi glazed</div>
-                                </div>
+                                <Form.Check
+                                    checkbox="test"
+                                    id="test1"
+                                    label="multi glazed - 4.9"
+                                />
                             </Col>
                             <Col sm={4} className="m-auto">
-                                <Button className="equipment-modal-button rb-button"
+                                <Button className="equipment-modal-button rb-button rb-purple-button"
                                         onClick={props.handleShow}>{props.button}</Button>
                             </Col>
 

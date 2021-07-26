@@ -55,7 +55,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                             localStorage.setItem("refresh_token", r.data["refresh"])
                             return fetchHelper(r.data["access"])
                         }).catch(error => {
-                            if (error.response.status === 401) {
+                            if (error.response.status === 401 || error.response.status === 400) {
                                 dispatch(keyValueUpdateAction("refreshTokensFailed", true))
                             }
                         })
@@ -67,11 +67,23 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             )
             .then(r => {
                 if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: false}))
-                return r
+                if (r === undefined || r === null) {
+                    return false;
+                }
+                if (r.response) {
+                    return r.response;
+                } else {
+                    return r;
+                }
             })
     }
 
     return fetchHelper(access_token);
 }
 
-export {fetch, login, getRefreshedTokens}
+function getErrorsHTML(errors) {
+    return Object.keys(errors).reduce((acc, key) =>
+        acc + key + ": " + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
+}
+
+export {fetch, login, getRefreshedTokens, getErrorsHTML}

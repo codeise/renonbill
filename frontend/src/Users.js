@@ -1,13 +1,59 @@
 import React, {useEffect, useState} from "react"
 import Card from "react-bootstrap/Card";
-import DataTable from 'react-data-table-component';
 import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
 import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
 import {fetch} from "./commonFunctions";
+import Table from "./Table";
+import Swal from 'sweetalert2'
+import withReactContent from 'sweetalert2-react-content'
+import Row from "react-bootstrap/Row";
+import {Col} from "react-bootstrap";
+
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /* paddingLeft: '8px', // override the cell padding for data cells
+             paddingRight: '8px',*/
+        },
+    }
+};
 
 function Users(props) {
+    const MySwal = withReactContent(Swal)
+
     const prefix = props.prefix + "Users_"
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
@@ -20,8 +66,15 @@ function Users(props) {
     const handleDeleteShow = (id) => {
         setDeleteID(id)
     };
-    const handleDelete = () => {
-        fetchUsers().then(() => handleDeleteClose())
+    const handleDelete = (r) => {
+        if (r.status !== 500) {
+            fetchUsers().then(() => handleDeleteClose())
+        } else {
+            MySwal.fire({
+                title: "Invalid Operation!",
+                text: "The user has projects related to it and it can't be deleted!"
+            })
+        }
     }
     const handleAddClose = () => {
         setAddShow(false)
@@ -34,21 +87,22 @@ function Users(props) {
     }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
-        actions.push(<Button variant="primary" className="mt-add-button" size="sm" onClick={handleAddShow}>Add
+        actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm" onClick={handleAddShow}>Add
             User</Button>);
     }
     const columns = [
         {
             name: 'ID',
-            selector: 'id'
+            selector: 'id',
         },
         {
             name: 'User Name',
-            selector: 'username'
+            selector: 'username',
         },
         {
             name: 'Email',
-            selector: 'email'
+            selector: 'email',
+
         },
         {
             cell: row => {
@@ -87,32 +141,42 @@ function Users(props) {
                 <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
 
                     <Card.Body>
-                        <div className="d-flex">
-                            <div style={{width: "110px"}}>Current user:</div>
-                            <div className="ml-3">{current_user.data.username}</div>
-                        </div>
-                        <div className="mt-4 d-flex">
-                            <div style={{width: "110px"}}>Constants file:</div>
-                            <div className="ml-3">constants1.xlsx</div>
-                            <Button variant="warning" size="sm" className="constants-button">Upload new constants
-                                file</Button>
-                            <Button variant="warning" size="sm" className="constants-button">Download constants
-                                file</Button>
-                        </div>
+                        <Row style={{paddingLeft: "10px", paddingRight: "10px"}}>
+                            <Col sm="8"> <Row>
+                                <div className="d-flex mt-1">
+                                    <div style={{width: "115px", fontWeight: "600"}}>Constants file:</div>
+                                    <div className="ml-1 mr-3">constants1.xlsx</div>
+                                </div>
+                                <Button variant="warning" size="sm" className="rb-button rb-yellow-button ml-3">Upload
+                                    new
+                                    constants
+                                    file</Button>
+                                <Button variant="warning" size="sm" className="rb-button rb-yellow-button ml-3">Download
+                                    constants
+                                    file</Button>
+                            </Row></Col>
+                            <Col sm="4">
+                                <Row className="float-right mt-1">
+                                    <div style={{width: "105px", fontWeight: "600"}}>Current user:</div>
+                                    <div className="ml-1">{current_user.data.username}</div>
+                                </Row>
+
+                            </Col>
+                        </Row>
+
 
                     </Card.Body>
                 </Card>
-                <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
-                    <DataTable
-                        title="Users"
-                        data={users.data}
-                        columns={columns}
-                        highlightOnHover
-                        theme="solarized"
-                        actions={actions}
-                        selectableRowsHighlight
-                    />
-                </Card>
+                <Table
+                    title="Users"
+                    data={users.data}
+                    columns={columns}
+                    highlightOnHover
+                    selectableRows={false}
+                    theme="solarized"
+                    actions={actions}
+                    customStyles={customStyles}
+                />
             </div> : null
     )
 
