@@ -43,14 +43,21 @@ def all_empty(row):
 def import_standard_table(work_sheet, config):
     json_list = []
     headers = list(map(lambda x: x.value, work_sheet[1]))
+    last_non_empty_column_value = {}
     for row in islice(work_sheet.values, 1, work_sheet.max_row):
         json_row = OrderedDict()
         i = 0
         for header in headers:
             if header is None:
                 continue
-            json_row[header_name(header, config.get("key_replacements"))] = \
-                value(row[i], config.get("value_replacements"), config.get("nulls_to_empty", True))
+            header_name_v = header_name(header, config.get("key_replacements"))
+            value_v = value(row[i], config.get("value_replacements"), config.get("nulls_to_empty", True))
+            if value_v is not None and value_v != "":
+                last_non_empty_column_value[header_name_v] = value_v
+            else:
+                if config.get("repeat_column_value").get(header_name_v) is not None:
+                    value_v = last_non_empty_column_value[header_name_v]
+            json_row[header_name_v] = value_v
             i += 1
         if not all_empty(json_row):
             json_list.append(json_row)
