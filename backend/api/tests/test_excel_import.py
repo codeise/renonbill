@@ -51,3 +51,4 @@ class TestExcelImport(unittest.TestCase):
             }
         }
         self.convert_and_print('Variable Costs', config)
+

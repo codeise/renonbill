@@ -31,6 +31,15 @@ def value(s, value_replacements, nulls_to_empty):
     return s
 
 
+def all_empty(row):
+    all_empty_values = True
+    for row_key in row:
+        if row[row_key] is not None and row[row_key] != "":
+            all_empty_values = False
+            break
+    return all_empty_values
+
+
 def import_standard_table(work_sheet, config):
     json_list = []
     headers = list(map(lambda x: x.value, work_sheet[1]))
@@ -43,5 +52,6 @@ def import_standard_table(work_sheet, config):
             json_row[header_name(header, config.get("key_replacements"))] = \
                 value(row[i], config.get("value_replacements"), config.get("nulls_to_empty", True))
             i += 1
-        json_list.append(json_row)
+        if not all_empty(json_row):
+            json_list.append(json_row)
     return json_list
