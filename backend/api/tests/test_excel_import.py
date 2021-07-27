@@ -124,7 +124,36 @@ class TestExcelImport(unittest.TestCase):
         }
         table2 = import_standard_table(sheet, config)
 
-        complete = {"table1": table1, "table2": table2}
+        config = {
+            "key_replacements": {
+                'HEATING (plant type)': 'heating',
+                'cost €/kW': 'cost',
+                'installation cost €/kW': 'installation_cost',
+            },
+            "range": {
+                "row_start": 1,
+                "row_end": 7,
+                "column_start": 5,
+                "column_end": 8
+            }
+        }
+        table3 = import_standard_table(sheet, config)
+
+        config = {
+            "key_replacements": {
+                'regulation: mean efficiency': 'regulation_mean_efficiency',
+                'distribution: mean efficiency': 'distribution_mean_efficiency',
+            },
+            "range": {
+                "row_start": 1,
+                "row_end": 2,
+                "column_start": 9,
+                "column_end": 10
+            }
+        }
+        table4 = import_standard_table(sheet, config)
+
+        complete = {"table1": table1, "table2": table2, "table3": table3, "table4": table4}
         j = json.dumps(complete)
         print(j)
 
