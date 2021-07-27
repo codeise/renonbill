@@ -157,3 +157,8 @@ class TestExcelImport(unittest.TestCase):
         j = json.dumps(complete)
         print(j)
 
+    def test_import_other_thermal_data(self):
+        config = {
+            "custom_headers": ["description", "value", None, "note"],
+        }
+        self.convert_and_print('Other Thermal Data', config)

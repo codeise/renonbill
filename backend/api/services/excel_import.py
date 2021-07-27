@@ -44,7 +44,7 @@ def import_standard_table(work_sheet, config):
     json_list = []
     row_start = 1
     row_end = None
-    column_start = 1
+    column_start = 0
     column_end = None
     if config.get("range"):
         range_v = config.get("range")
