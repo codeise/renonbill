@@ -54,3 +54,77 @@ class TestExcelImport(unittest.TestCase):
         }
         self.convert_and_print('Variable Costs', config)
 
+    def test_import_envelope_windows(self):
+        sheet_name = 'Envelope & Windows'
+        sheet = self.wb[sheet_name]
+        config = {
+            "key_replacements": {
+                'EXTERNAL INSULATION': 'external_insulation',
+                'thermal conductivity': 'thermal_conductivity',
+                'material cost €/m2': 'material_cost',
+                'installation cost € /m2': 'installation_cost',
+            },
+            "range": {
+                "row_start": 1,
+                "row_end": 4,
+            }
+        }
+        table1 = import_standard_table(sheet, config)
+        config = {
+            "value_replacements": {
+                'single grazed cost, €/m2 (all inclusive)': 'single_grazed_cost',
+                'double glazed cost, €/m2 (all inclusive)': 'double_grazed_cost',
+            },
+            "range": {
+                "row_start": 6,
+                "row_end": 7,
+            },
+            "custom_headers": ["cost", None, None, "value"]
+        }
+        table2 = import_standard_table(sheet, config)
+
+        complete = {"table1": table1, "table2": table2}
+        j = json.dumps(complete)
+        print(j)
+
+    def test_import_heating_dhw(self):
+        sheet_name = 'Heating & DHW'
+        sheet = self.wb[sheet_name]
+        config = {
+            "key_replacements": {
+                'HEATING (plant type)': 'heating',
+                'cost €/kW': 'cost',
+                'installation cost €/kW': 'installation_cost',
+            },
+            "value_replacements": {
+                'solar heating (€/m2)': 'solar_heating',
+            },
+            "range": {
+                "row_start": 1,
+                "row_end": 13,
+                "column_start": 1,
+                "column_end": 4
+            }
+        }
+        table1 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["plant_type", "efficiency", "cost", "installation_cost"],
+            "value_replacements": {
+                'electric boiler (€/l)': 'electric_boiler',
+                'heat pump  (€/l)': 'heat_pump',
+                'solar heater (€/m2)': 'solar_heater',
+            },
+            "range": {
+                "row_start": 15,
+                "row_end": 21,
+                "column_start": 1,
+                "column_end": 4
+            }
+        }
+        table2 = import_standard_table(sheet, config)
+
+        complete = {"table1": table1, "table2": table2}
+        j = json.dumps(complete)
+        print(j)
+
