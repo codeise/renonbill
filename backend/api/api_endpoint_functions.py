@@ -2,6 +2,8 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from api.forms import ConstantsForm
+from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer
 from api.services.constants import get_case_data
 from api.services import case as case_service
@@ -30,3 +32,14 @@ def get_projects_by_user_id(request, user_id):
     projects = project_service.get_by_user_id(user_id)
     project_serializer = ProjectSerializer(projects, many=True)
     return Response(project_serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def upload_constants(request):
+    form = ConstantsForm(request.POST, request.FILES)
+    if form.is_valid():
+        constants = Constants(user_id=request.user.id, docfile=request.FILES['constants_file'])
+        constants.save()
+
+        # Redirect to the document list after POST
+        return Response(constants, status=status.HTTP_200_OK)

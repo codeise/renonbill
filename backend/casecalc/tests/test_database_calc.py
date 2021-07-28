@@ -5,13 +5,12 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
 django.setup()
 
 from api.services.constants import import_constants
-from api.models import Project, Case, Constants
-from api.services.excel_import import get_all_constants
+from api.models import Project, Case
 from django.contrib.auth.models import User
 from django.test import TestCase
 
 
-class TestDatabeseCalc(TestCase):
+class TestDatabaseCalc(TestCase):
     databases = {'default'}
     user = None
     project = None
@@ -20,8 +19,9 @@ class TestDatabeseCalc(TestCase):
 
     @classmethod
     def setUp(cls):
-        cls.user = User.objects.create(username='admin', email='admin@admin.com', password='Renon303',
-                                       is_superuser=True)
+        cls.user = User(username='admin', email='admin@admin.com', is_superuser=True)
+        cls.user.set_password('Renon303')
+        cls.user.save()
         cls.constants = import_constants(cls.user.id, '../../../stuff/excel_app/tools_default_data.xlsx')
         cls.project = Project.objects.create(name='TestProject', params={}, user_id=cls.user.id)
         cls.cases.append(
@@ -47,4 +47,4 @@ class TestDatabeseCalc(TestCase):
 
 
 if __name__ == '__main__':
-    TestDatabeseCalc.main()
+    TestDatabaseCalc.main()

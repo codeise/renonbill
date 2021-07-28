@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useEffect, useRef, useState} from "react"
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
@@ -59,6 +59,12 @@ function Users(props) {
     const [deleteID, setDeleteID] = useState(null)
     const users = props.state ? props.state[prefix + "users"] : null;
     const current_user = props.state ? props.state[prefix + "current_user"] : null;
+    const [constantsFile, setConstantsFile] = useState(null);
+    const browseFileRef = useRef(null);
+
+    const handleUpload = () => {
+        browseFileRef.current?.click();
+    };
 
     const handleDeleteClose = () => {
         setDeleteID(null)
@@ -85,9 +91,13 @@ function Users(props) {
     const handleAdd = () => {
         fetchUsers().then(() => handleAddClose())
     }
+    const handleFileChange = (file) => {
+        setConstantsFile(file)
+    }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
-        actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm" onClick={handleAddShow}>Add
+        actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm"
+                             onClick={handleAddShow}>Add
             User</Button>);
     }
     const columns = [
@@ -128,6 +138,8 @@ function Users(props) {
         }
     }, [props.dispatch])
 
+    
+
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
             <div>
@@ -145,12 +157,13 @@ function Users(props) {
                             <Col sm="8"> <Row>
                                 <div className="d-flex mt-1">
                                     <div style={{width: "115px", fontWeight: "600"}}>Constants file:</div>
-                                    <div className="ml-1 mr-3">constants1.xlsx</div>
+                                    <div className="ml-1 mr-3">{constantsFile ? constantsFile.name : ""}</div>
                                 </div>
-                                <Button variant="warning" size="sm" className="rb-button rb-yellow-button ml-3">Upload
-                                    new
-                                    constants
-                                    file</Button>
+                                <input ref={browseFileRef} onChange={e => handleFileChange(e.target.files[0])}
+                                       className="d-none" type="file"/>
+                                <Button onClick={handleUpload} variant="warning" size="sm"
+                                        className="rb-button rb-yellow-button ml-3">Upload new constants file
+                                </Button>
                                 <Button variant="warning" size="sm" className="rb-button rb-yellow-button ml-3">Download
                                     constants
                                     file</Button>

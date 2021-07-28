@@ -7,7 +7,6 @@ import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
 import {login} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
-import axios from "axios";
 import {home_route} from "./constants";
 import {Image} from "react-bootstrap";
 
@@ -24,7 +23,8 @@ function Login(props) {
             setAuthRedirect(true)
         }).catch(error => {
             if (error.response && error.response.status === 401) {
-                window.location.reload()
+                console.log(error)
+                // window.location.reload()
             }
         })
     }
