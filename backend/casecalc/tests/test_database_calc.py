@@ -1,8 +1,10 @@
 import os
 import django
+
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
 django.setup()
 
+from api.services.constants import import_constants
 from api.models import Project, Case, Constants
 from api.services.excel_import import get_all_constants
 from django.contrib.auth.models import User
@@ -20,24 +22,28 @@ class TestDatabeseCalc(TestCase):
     def setUp(cls):
         cls.user = User.objects.create(username='admin', email='admin@admin.com', password='Renon303',
                                        is_superuser=True)
-        constants = get_all_constants()
-        cls.constants = Constants.objects.create(user_id=cls.user.id, city_climate=constants['city_climate'],
-                                                 thermal_data=constants['thermal_data'],
-                                                 variable_costs=constants['variable_costs'])
+        cls.constants = import_constants(cls.user.id, '../../../stuff/excel_app/tools_default_data.xlsx')
         cls.project = Project.objects.create(name='TestProject', params={}, user_id=cls.user.id)
         cls.cases.append(
-            Case.objects.create(project=cls.project, current_params={"current_heating_type": "something1"}))
+            Case.objects.create(project_id=cls.project.id, common_params={},
+                                planned_params={},
+                                current_params={"current_heating_type": "something1"}))
         cls.cases.append(
-            Case.objects.create(project=cls.project, current_params={"current_heating_type": "something2"}))
+            Case.objects.create(project_id=cls.project.id, common_params={},
+                                planned_params={},
+                                current_params={"current_heating_type": "something2"}))
         cls.cases.append(
-            Case.objects.create(project=cls.project, current_params={"current_heating_type": "something3"}))
+            Case.objects.create(project_id=cls.project.id, common_params={},
+                                planned_params={},
+                                current_params={"current_heating_type": "something3"}))
 
     @classmethod
     def tearDown(cls):
         pass
 
     def test_validate_value(self):
-        self.assertEqual(User.objects.get(id=2).username, 'admin', "Name does not match!")
+        self.assertEqual(self.user.username, 'admin', "Admin name check")
+        self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
 
 
 if __name__ == '__main__':
