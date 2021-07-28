@@ -1,6 +1,7 @@
 from itertools import islice
 import re
 from collections import OrderedDict
+from openpyxl import load_workbook
 
 
 def clean(s):
@@ -62,3 +63,42 @@ def import_standard_table(work_sheet, config):
         if not all_empty(json_row):
             json_list.append(json_row)
     return json_list
+
+
+def get_all_constants():
+    wb = load_workbook(filename='../../../stuff/excel_app/tools_default_data.xlsx', data_only=True)
+    cc_config = {
+        "key_replacements": {
+            'average daily Solar rad [MJ/m^2] South vert. Wall': 'average_daily'
+        }
+    }
+    td_config = {
+        "key_replacements": {
+            'building type': 'building_type',
+            'age': 'building_year',
+            'Wall thermal transmittance [W/(m2K)': 'wall_trans',
+            'Roof thermal transmittance [W/(m2K)': 'roof_trans',
+            'Floor thermal transmittance [W/(m2K)': 'floor_trans',
+            'Windows thermal transmittance [W/(m2K)': 'windows_trans',
+            'S disp/V': 'disp_v_ratio',
+            'Swin/Sfloor': 'win_floor_ratio',
+        },
+    }
+    vc_config = {
+        "key_replacements": {
+            'variation rate \\  year': 'variation_rate_per_year',
+        },
+        "value_replacements": {
+            'electric energy [€/kWh]': 'electric_energy',
+            'methane gas   [€/Smc]': 'methane_gas',
+            'pellet [€/kg]': 'pellet',
+        },
+        "repeat_column_value": {
+            "country": ""
+        }
+    }
+    return {
+        "city_climate": import_standard_table(wb['City Climate'], cc_config),
+        "thermal_data": import_standard_table(wb['Thermal Data'], td_config),
+        "variable_costs": import_standard_table(wb['Variable Costs'], vc_config),
+    }
