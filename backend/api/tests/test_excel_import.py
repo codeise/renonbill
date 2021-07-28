@@ -162,3 +162,69 @@ class TestExcelImport(unittest.TestCase):
             "custom_headers": ["description", "value", None, "note"],
         }
         self.convert_and_print('Other Thermal Data', config)
+
+    def test_import_default_uncertainty(self):
+        sheet_name = 'Default Uncertainty'
+        sheet = self.wb[sheet_name]
+        config = {
+            "custom_headers": ["simplified_manager", "check", "conf_today", "conf_year"],
+            "range": {
+                "row_start": 3,
+                "row_end": 9,
+                "column_start": 1,
+                "column_end": 4
+            }
+        }
+        table1 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["advanced_manager", "desc", "check", "conf_today"],
+            "range": {
+                "row_start": 3,
+                "row_end": 20,
+                "column_start": 7,
+                "column_end": 11
+            },
+            "repeat_column_value": {
+                "advanced_manager": ""
+            }
+        }
+        table2 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["advanced_manager1", "desc", "check", "conf_today", "conf_year"],
+            "range": {
+                "row_start": 3,
+                "row_end": 28,
+                "column_start": 12,
+                "column_end": 17
+            },
+            "repeat_column_value": {
+                "advanced_manager1": ""
+            }
+        }
+        table3 = import_standard_table(sheet, config)
+
+        config = {
+            "range": {
+                "row_start": 13,
+                "row_end": 14,
+                "column_start": 1,
+                "column_end": 1
+            }
+        }
+        table4 = import_standard_table(sheet, config)
+
+        config = {
+            "range": {
+                "row_start": 13,
+                "row_end": 14,
+                "column_start": 4,
+                "column_end": 4
+            }
+        }
+        table5 = import_standard_table(sheet, config)
+
+        complete = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5}
+        j = json.dumps(complete)
+        print(j)
