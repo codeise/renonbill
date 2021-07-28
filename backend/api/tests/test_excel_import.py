@@ -13,6 +13,7 @@ class TestExcelImport(unittest.TestCase):
         sheet = self.wb[sheet_name]
         table = import_standard_table(sheet, config)
         j = json.dumps(table)
+        print("-----------------------------------------------")
         print(j)
 
     def test_import_city_climate(self):
@@ -85,6 +86,7 @@ class TestExcelImport(unittest.TestCase):
 
         complete = {"table1": table1, "table2": table2}
         j = json.dumps(complete)
+        print("-----------------------------------------------")
         print(j)
 
     def test_import_heating_dhw(self):
@@ -155,6 +157,7 @@ class TestExcelImport(unittest.TestCase):
 
         complete = {"table1": table1, "table2": table2, "table3": table3, "table4": table4}
         j = json.dumps(complete)
+        print("-----------------------------------------------")
         print(j)
 
     def test_import_other_thermal_data(self):
@@ -227,4 +230,5 @@ class TestExcelImport(unittest.TestCase):
 
         complete = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5}
         j = json.dumps(complete)
+        print("-----------------------------------------------")
         print(j)
