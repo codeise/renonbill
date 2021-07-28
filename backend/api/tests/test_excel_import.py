@@ -232,3 +232,66 @@ class TestExcelImport(unittest.TestCase):
         j = json.dumps(complete)
         print("-----------------------------------------------")
         print(j)
+
+    def test_import_uncertain_variables(self):
+        sheet_name = 'uncertain variables'
+        sheet = self.wb[sheet_name]
+        config = {
+            "custom_headers": ["geometric", "value"],
+            "range": {
+                "row_start": 4,
+                "row_end": 7,
+                "column_start": 2,
+                "column_end": 3
+            }
+        }
+        table1 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["thermophysical", "value"],
+            "range": {
+                "row_start": 4,
+                "row_end": 15,
+                "column_start": 4,
+                "column_end": 5
+            }
+        }
+        table2 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["heating_equipment", "value"],
+            "range": {
+                "row_start": 4,
+                "row_end": 16,
+                "column_start": 6,
+                "column_end": 7
+            }
+        }
+        table3 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["external_environment", "value"],
+            "range": {
+                "row_start": 4,
+                "row_end": 9,
+                "column_start": 8,
+                "column_end": 9
+            }
+        }
+        table4 = import_standard_table(sheet, config)
+
+        config = {
+            "custom_headers": ["economic", "value"],
+            "range": {
+                "row_start": 4,
+                "row_end": 8,
+                "column_start": 10,
+                "column_end": 11
+            }
+        }
+        table5 = import_standard_table(sheet, config)
+
+        complete = {"table1": table1, "table2": table2, "table3": table3, "table4": table4, "table5": table5}
+        j = json.dumps(complete)
+        print("-----------------------------------------------")
+        print(j)
