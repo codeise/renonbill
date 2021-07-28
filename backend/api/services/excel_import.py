@@ -43,20 +43,42 @@ def all_empty(row):
 
 def import_standard_table(work_sheet, config):
     json_list = []
-    headers = list(map(lambda x: x.value, work_sheet[1]))
+    row_start = 1
+    row_end = None
+    column_start = 0
+    column_end = None
+    custom_headers = None
+    if config.get("range"):
+        range_v = config.get("range")
+        row_start = range_v.get("row_start")
+        row_end = range_v.get("row_end")
+        column_start = range_v.get("column_start", 1)-1
+        column_end = range_v.get("column_end")
+        # if column_end:
+        #     column_end -= 1
+    if config.get("custom_headers"):
+        headers = config.get("custom_headers")
+        custom_headers = True
+        row_start -= 1
+    else:
+        headers = list(map(lambda x: x.value, work_sheet[row_start]))
     last_non_empty_column_value = {}
-    for row in islice(work_sheet.values, 1, work_sheet.max_row):
+    for row in islice(work_sheet.values, row_start, row_end if row_end else work_sheet.max_row):
         json_row = OrderedDict()
         i = 0
+        column_end = column_end if column_end else len(headers)
         for header in headers:
-            if header is None:
+            if header is None or (not custom_headers and (i < column_start or i > column_end)):
+                i += 1
                 continue
             header_name_v = header_name(header, config.get("key_replacements"))
-            value_v = value(row[i], config.get("value_replacements"), config.get("nulls_to_empty", True))
+            index = i+column_start if custom_headers else i
+            value_v = value(row[index], config.get("value_replacements"), config.get("nulls_to_empty", True))
             if value_v is not None and value_v != "":
                 last_non_empty_column_value[header_name_v] = value_v
             else:
-                if config.get("repeat_column_value").get(header_name_v) is not None:
+                if config.get("repeat_column_value") and \
+                        config.get("repeat_column_value").get(header_name_v) is not None:
                     value_v = last_non_empty_column_value[header_name_v]
             json_row[header_name_v] = value_v
             i += 1
