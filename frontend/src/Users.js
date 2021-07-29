@@ -10,6 +10,7 @@ import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import axios from "axios";
 
 const customStyles = {
     table: {
@@ -92,7 +93,12 @@ function Users(props) {
         fetchUsers().then(() => handleAddClose())
     }
     const handleFileChange = (file) => {
+        console.log("file: ", file)
         setConstantsFile(file)
+        const formData = new FormData();
+        formData.append("constants_file", file, file.name);
+        fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData)
+            .then(r => console.log(r))
     }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
@@ -138,7 +144,6 @@ function Users(props) {
         }
     }, [props.dispatch])
 
-    
 
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading) ?

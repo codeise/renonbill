@@ -26,14 +26,14 @@ class Case(models.Model):
 class Constants(models.Model):
     file = models.FileField(upload_to='constants/')
     user = models.OneToOneField(User, related_name='constants', on_delete=models.CASCADE)
-    city_climate = models.JSONField()
-    thermal_data = models.JSONField()
-    envelope_windows = models.JSONField()
-    heating_dhw = models.JSONField()
-    other_thermal_data = models.JSONField()
-    variable_costs = models.JSONField()
-    default_uncertainty = models.JSONField()
-    uncertain_variables = models.JSONField()
+    city_climate = models.JSONField(default=dict)
+    thermal_data = models.JSONField(default=dict)
+    envelope_windows = models.JSONField(default=dict)
+    heating_dhw = models.JSONField(default=dict)
+    other_thermal_data = models.JSONField(default=dict)
+    variable_costs = models.JSONField(default=dict)
+    default_uncertainty = models.JSONField(default=dict)
+    uncertain_variables = models.JSONField(default=dict)
 
     class Meta:
         db_table = "constants"

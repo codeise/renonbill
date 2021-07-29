@@ -1,11 +1,12 @@
 import os
 import django
+from django.core.files import File
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
 django.setup()
 
 from api.services.constants import import_constants
-from api.models import Project, Case
+from api.models import Project, Case, Constants
 from django.contrib.auth.models import User
 from django.test import TestCase
 
@@ -22,7 +23,10 @@ class TestDatabaseCalc(TestCase):
         cls.user = User(username='admin', email='admin@admin.com', is_superuser=True)
         cls.user.set_password('Renon303')
         cls.user.save()
-        cls.constants = import_constants(cls.user.id, '../../../stuff/excel_app/tools_default_data.xlsx')
+        file = File(import_constants('../../../stuff/excel_app/tools_default_data.xlsx'))
+        cls.constants = Constants(user_id=cls.user.id, file=file)
+        cls.constants.save()
+        import_constants(cls.constants)
         cls.project = Project.objects.create(name='TestProject', params={}, user_id=cls.user.id)
         cls.cases.append(
             Case.objects.create(project_id=cls.project.id, common_params={},

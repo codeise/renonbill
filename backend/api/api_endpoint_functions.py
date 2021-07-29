@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -5,9 +6,10 @@ from rest_framework.response import Response
 from api.forms import ConstantsForm
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer
-from api.services.constants import get_case_data
+from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
+import os.path
 
 
 @api_view(['POST'])
@@ -36,10 +38,20 @@ def get_projects_by_user_id(request, user_id):
 
 @api_view(['POST'])
 def upload_constants(request):
-    form = ConstantsForm(request.POST, request.FILES)
-    if form.is_valid():
-        constants = Constants(user_id=request.user.id, docfile=request.FILES['constants_file'])
-        constants.save()
+    # form = ConstantsForm(request.POST, request.FILES)
+    # if form.is_valid():
+    user_id = request.user.id
+    file = request.FILES['constants_file']
+    extension = os.path.splitext(file.name)[1]
+    file.name = str(user_id) + str(extension)
+    try:
+        constants = Constants.objects.get(user_id=user_id)
+        constants.file = file
+    except Constants.DoesNotExist:
+        constants = Constants(user_id=user_id, file=file)
 
-        # Redirect to the document list after POST
-        return Response(constants, status=status.HTTP_200_OK)
+    constants.save()
+    import_constants(constants)
+
+    # Redirect to the document list after POST
+    return HttpResponse(constants, status=status.HTTP_200_OK)

@@ -1,4 +1,5 @@
 from api.helper_functions import safe_append
+from api.models import Constants
 from api.repositories import constants as constants_repo
 from openpyxl import load_workbook
 import json
@@ -24,11 +25,11 @@ def get_case_data(user_id):
     return countries
 
 
-def import_constants(user_id, path):
-    wb = load_workbook(filename=path, data_only=True)
-    return constants_repo.create(user_id, get_city_climate(wb), get_thermal_data(wb), get_envelope_windows(wb),
-                                 get_heating_dhw(wb), get_other_thermal_data(wb), get_variable_costs(wb),
-                                 get_default_uncertainty(wb), {})
+def import_constants(constants):
+    wb = load_workbook(filename=constants.file.path, data_only=True)
+    return constants_repo.edit_params(constants.id, get_city_climate(wb), get_thermal_data(wb),
+                                      get_envelope_windows(wb), get_heating_dhw(wb), get_other_thermal_data(wb),
+                                      get_variable_costs(wb), get_default_uncertainty(wb), {})
 
 
 def get_city_climate(wb):
