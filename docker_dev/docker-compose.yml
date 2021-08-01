@@ -10,8 +10,6 @@ volumes:
 secrets:
   db-password:
     file: db/password.txt
-  db-testing-password:
-    file: db/testing_password.txt
 
 services:
   db:
@@ -29,20 +27,6 @@ services:
       - POSTGRES_DATABASE=renonbill
       - POSTGRES_USER=renonbill
       - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
-
-  db-testing:
-    image: postgres:13.2
-    tty: true
-    networks:
-      - backend-network
-    secrets:
-      - db-testing-password
-    ports:
-      - "54322:5432"
-    environment:
-      - POSTGRES_DATABASE=renonbill
-      - POSTGRES_USER=renonbill
-      - POSTGRES_PASSWORD_FILE=/run/secrets/db-testing-password
 
   backend:
     build: backend

@@ -1,18 +1,14 @@
 import os
-import django
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "backend.settings")
-django.setup()
-
+from django.test import SimpleTestCase
 from django.core.files import File
 from api.services.constants import import_constants
 from api.models import Project, Case, Constants
 from django.contrib.auth.models import User
-from unittest import TestCase
 
 
-class TestDatabaseCalc(TestCase):
-    databases = {'testing'}
+class TestDatabaseCalc(SimpleTestCase):
+    databases = {'default'}
     user = None
     project = None
     cases = []
@@ -27,7 +23,7 @@ class TestDatabaseCalc(TestCase):
             file = File(fi, name=os.path.basename(fi.name))
             cls.constants = Constants(user_id=cls.user.id, file=file)
             cls.constants.save()
-            import_constants(cls.constants)
+            cls.constants = import_constants(cls.constants)
         cls.project = Project.objects.create(name='TestProject', params={}, user_id=cls.user.id)
         cls.cases.append(
             Case.objects.create(project_id=cls.project.id, common_params={},
@@ -42,8 +38,11 @@ class TestDatabaseCalc(TestCase):
                                 planned_params={},
                                 current_params={"current_heating_type": "something3"}))
 
+    def tearDown(self) -> None:
+        pass
+
     @classmethod
-    def tearDown(cls):
+    def tearDownClass(cls):
         pass
 
     def test_validate_value(self):

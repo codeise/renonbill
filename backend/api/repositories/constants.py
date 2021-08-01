@@ -15,7 +15,7 @@ def edit_params(pk, cc, td, ew, hdhw, otd, vc, du, uv):
     try:
         constants = Constants.objects.get(pk=pk)
     except Constants.DoesNotExist:
-        return False
+        return None
     constants.city_climate = cc
     constants.thermal_data = td
     constants.envelope_windows = ew
@@ -25,4 +25,4 @@ def edit_params(pk, cc, td, ew, hdhw, otd, vc, du, uv):
     constants.default_uncertainty = du
     constants.uncertain_variables = uv
     constants.save()
-    return True
+    return constants
