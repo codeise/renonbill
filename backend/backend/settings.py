@@ -88,6 +88,15 @@ DATABASES = {
         'PASSWORD': 'Renonbill303@',
         'CHARSET': 'utf8'
     },
+    "testing": {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'renonbill',
+        'USER': 'renonbill',
+        'HOST': 'localhost',
+        'PORT': '54322',
+        'PASSWORD': 'Renonbill303@T',
+        'CHARSET': 'utf8'
+    }
 }
 
 # Password validation
