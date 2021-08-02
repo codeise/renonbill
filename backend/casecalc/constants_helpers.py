@@ -24,3 +24,4 @@ def caluculate_rad(city_climate_sheet):
     for row in city_climate_sheet:
         heating_on_off = row['heatingonoff']
         january_value = row['january']
+        print(heating_on_off, january_value)
