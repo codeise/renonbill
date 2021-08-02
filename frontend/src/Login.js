@@ -19,12 +19,12 @@ function Login(props) {
         e.preventDefault()
         login(username, password).then(r => {
             props.dispatch(keyValueUpdateAction("refreshTokensFailed", false))
+            console.log("login success response", r)
             localStorage.setItem("user_id", r.user_id)
             setAuthRedirect(true)
         }).catch(error => {
             if (error.response && error.response.status === 401) {
-                console.log(error)
-                // window.location.reload()
+                window.location.reload() //TODO: display an error message that the login failed instead of refreshing the page
             }
         })
     }
@@ -37,8 +37,8 @@ function Login(props) {
                         <Card style={{width: '25rem'}} className="login-padding">
                             <Card.Body>
                                 <div className="center">
-                                <Image src="/renonbill_logo.png"
-                                       className="rb-login-logo "/>
+                                    <Image src="/renonbill_logo.png"
+                                           className="rb-login-logo "/>
                                 </div>
 
                                 <Form onSubmit={onSubmit}>
@@ -53,7 +53,9 @@ function Login(props) {
                                         <Form.Control type="password" name="password" placeholder="Enter password"
                                                       onChange={e => setPassword(e.target.value)} value={password}/>
                                     </Form.Group>
-                                    <Button variant="primary" className="rb-button rb-purple-button w-100 mt-3 login-button" type="submit">
+                                    <Button variant="primary"
+                                            className="rb-button rb-purple-button w-100 mt-3 login-button"
+                                            type="submit">
                                         Submit
                                     </Button>
                                 </Form>

@@ -6,6 +6,10 @@ import json
 from api.services.excel_import import import_standard_table
 
 
+def get_by_user_id(user_id):
+    return constants_repo.get_by_user_id(user_id)
+
+
 def get_case_data(user_id):
     constants = constants_repo.get_by_user_id(user_id)
     countries = {}

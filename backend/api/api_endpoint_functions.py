@@ -1,3 +1,5 @@
+import stat
+
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
@@ -5,10 +7,11 @@ from rest_framework.response import Response
 
 from api.forms import ConstantsForm
 from api.models import Constants
-from api.serializers import CaseSerializer, ProjectSerializer
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
+from api.services import constants as constants_service
 import os.path
 
 
@@ -34,6 +37,16 @@ def get_projects_by_user_id(request, user_id):
     projects = project_service.get_by_user_id(user_id)
     project_serializer = ProjectSerializer(projects, many=True)
     return Response(project_serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_constants_by_user_id(request, user_id):
+    try:
+        constants = constants_service.get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return Response({}, status=status.HTTP_204_NO_CONTENT)
+    constants_serializer = ConstantsSerializer(constants, many=False)
+    return Response(constants_serializer.data, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
