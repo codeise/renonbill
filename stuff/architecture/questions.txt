@@ -1,0 +1,1 @@
+manuel_cost_check, manual_inserted_costs, Epsav values(minEpsav, maxEpsav, weightEpsav) and "end analysis data" are empty why?
