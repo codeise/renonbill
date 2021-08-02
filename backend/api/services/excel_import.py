@@ -21,6 +21,8 @@ def header_name(s, key_replacements):
     if key_replacements and (s in key_replacements):
         s = key_replacements[s]
     s = clean(s)
+    if isinstance(s, str):
+        s = s.strip()
     return s
 
 
@@ -29,6 +31,8 @@ def value(s, value_replacements, nulls_to_empty):
         s = ''
     if value_replacements and (s in value_replacements):
         s = value_replacements[s]
+    if isinstance(s, str):
+        s = s.strip()
     return s
 
 

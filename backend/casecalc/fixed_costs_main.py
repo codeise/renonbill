@@ -1,7 +1,11 @@
-def fixed_costs_main(user, project, cases):
+from casecalc.constants_helpers import get_value_from_constants_sheet, get_value_from_constants_sheet_by_indices, \
+    caluculate_rad
+
+
+def fixed_costs_main(user, project, cases, constants):
     report = {}
     pp = project.params
-    # this code is to be moved to UI/React, here is only for reference
+    # start this code is to be moved to UI/React, here is only for reference (except report assignments)
     if bool(int(pp["loan_check"])):
         loan_amount = min(int(pp["loan_amount_%"]) / 100, 1)
     else:
@@ -14,4 +18,49 @@ def fixed_costs_main(user, project, cases):
     else:
         bonus = 0
     report["incentives_check"] = int(pp["incentives_check"])
-    
+    # end this code is to be moved to UI/React, here is only for reference (except report assignments)
+
+    for case in cases:
+        # Call CountryCity(irecord, country_index, city_index), we don't need this as we will pull from db
+        # Call writeparam(irecord)
+        write_param(case, constants)
+
+
+def write_param(case, constants):
+    # todo:
+    # if global variable irun is 0 reset all arrays related to monte carlo
+    # sensitivity is nonsense and can be ignored
+    # If sensitivity <> 1 And irun = 0 Then
+    # here we need to reset variaboles related to MC based on irun, which we need to pass as argument if
+    # we don't resolve this better by isolating monte carlo from this code
+    abs_min = 0.000001
+    abs_max = 1000000
+    for params in ["current_params", "planned_params"]:
+        params_object = getattr(case, params)
+        if not bool(int(params_object["wall_insulation_check"])):
+            params_object["wall_thermal_conductivity"] = abs_max
+            params_object["wall_thickness"] = abs_min
+        if not bool(int(params_object["roof_insulation_check"])):
+            params_object["roof_thermal_conductivity"] = abs_max
+            params_object["roof_thickness"] = abs_min
+        if not bool(int(params_object["floor_insulation_check"])):
+            params_object["floor_thermal_conductivity"] = abs_max
+            params_object["floor_thickness"] = abs_min
+        if bool(int(params_object["solar_check"])):
+            params_object["solar_perc"] = max(min(float(params_object["solar_perc"]), 1 - abs_min), abs_min)
+        else:
+            params_object["solar_perc"] = abs_min
+        if bool(int(params_object["DHW_solar_check"])):
+            params_object["DHW_solar_perc"] = max(min(float(params_object["DHW_solar_perc"]), 1 - abs_min), abs_min)
+        else:
+            params_object["DHW_solar_perc"] = abs_min
+        windows_transmittance_value = float(params_object["window_transmittance_value"])
+        params_object["sunfactor"] = windows_transmittance_value ** 3.5 + 10 / windows_transmittance_value ** 3.5 + 25
+    # example of taking variable from constants
+    # shadow = get_value_from_constants_sheet(constants.other_thermal_data, "description", "shadow", "value")
+    hard_coded = {"common_params": {}}  # todo: add fixed constants to Constants table and use that JSON param here
+    hard_coded["common_params"]["he"] = 23
+    hard_coded["common_params"]["eta_conv"] = 0.5
+    # example of taking variable from constants by indices
+    # heating_dhw = get_value_from_constants_sheet_by_indices(constants.heating_dhw["table3"], 2, 2)
+    caluculate_rad(constants.city_climate)
