@@ -29,22 +29,32 @@ def fixed_costs_main(user, project, cases, constants):
         write_param(case, constants)
         for params in ["current_params", "planned_params"]:
             params_object = getattr(case, params)
-            dispersed_heat(params_object, case.common_params, constants)
+            dispersed_heat_params = dispersed_heat(params, params_object, case.common_params, constants)
+            x = 1
 
 
-def dispersed_heat(params, common_params, constants):
+def dispersed_heat(params_name, params, common_params, constants):
+    country = common_params["country"]
+    city = common_params["city"]
     dispersed_heat_params = {}
-    # HDD_ = parMATHDD(year, curflag) + parMATHDD(year, curflag + 2)
-    # RAD_ = parMATRAD(year, curflag) + parMATRAD(year, curflag + 2)
-    # TDAY_ = parMATDAY(year, curflag) + parMATDAY(year, curflag + 2)
     rads = calculate_rad(constants.city_climate)
-    dispersed_heat_params["rad"] = get_by_city_country(rads["rads"], "Italy", "Roma", "rad")
-    dispersed_heat_params["rad_total"] = get_by_city_country(rads["rad_totals"], "Italy", "Roma", "rad_total")
-    x = 1
-    # Uw_ = 1 / (1 / max(Uw_, 0.001) + thw / kw)
-    # Uroof_ = 1 / (1 / max(Uroof_, 0.001) + thr / kr)
-    # Ufloor_ = 1 / (1 / max(Ufloor_, 0.001) + thf / kf)
-
+    dispersed_heat_params["country"] = country
+    dispersed_heat_params["city"] = city
+    dispersed_heat_params["params_type"] = params_name
+    dispersed_heat_params["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd")
+    dispersed_heat_params["tday"] = sum(get_by_city_country(rads, country, city, "rad_days"))
+    dispersed_heat_params["rad"] = get_by_city_country(rads, country, city, "rad")
+    dispersed_heat_params["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
+    dispersed_heat_params["uwall"] = 1 / (
+                1 / max(float(common_params["wall_thermal_transmittance"]), 0.001) + float(params["wall_thickness"]) /
+                float(params["wall_envelope_thermal_conductivity"]))
+    dispersed_heat_params["uroof"] = 1 / (
+                1 / max(float(common_params["roof_thermal_transmittance"]), 0.001) + float(params["roof_thickness"]) /
+                float(params["roof_envelope_thermal_conductivity"]))
+    dispersed_heat_params["ufloor"] = 1 / (
+                1 / max(float(common_params["floor_thermal_transmittance"]), 0.001) + float(params["floor_thickness"]) /
+                float(params["floor_envelope_thermal_conductivity"]))
+    return dispersed_heat_params
 
 def write_param(case, constants):
     # todo:

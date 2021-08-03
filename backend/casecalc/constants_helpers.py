@@ -5,6 +5,7 @@ def get_by_city_country(sheet, country, city, field):
         field
     )
 
+
 def get_value_from_constants_sheet(sheet, search_name, search_value, find_name):
     for row in sheet:
         if row[search_name] == search_value:
@@ -67,7 +68,6 @@ def get_rad_days(row, days):
 
 def calculate_rad(city_climate_sheet):
     rad_values = []  # RAD array in VB code
-    rad_values_total = []  # RAD0 array in VB code
     days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     for row in city_climate_sheet:
         rad_monthly = [row['january'], row['february'], row['march'], row['april'], row['may'], row['june'],
@@ -79,6 +79,13 @@ def calculate_rad(city_climate_sheet):
         for i in range(12):
             rad_tmp = round(rad_tmp + rad_days[i] * rad_monthly[i], 4)
             rad_tmp_total = round(rad_tmp_total + days[i] * rad_monthly[i], 4)
-        rad_values.append({"country": row["country"], "city": row["city"], "rad": rad_tmp})
-        rad_values_total.append({"country": row["country"], "city": row["city"], "rad_total": rad_tmp_total})
-    return {"rads": rad_values, "rad_totals": rad_values_total}
+        rad_values.append(
+            {
+                "country": row["country"],
+                "city": row["city"],
+                "rad": rad_tmp,
+                "rad_total": rad_tmp_total,
+                "rad_days": rad_days
+            }
+        )
+    return rad_values
