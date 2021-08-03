@@ -5,7 +5,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from api.forms import ConstantsForm
+from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
@@ -56,13 +56,18 @@ def upload_constants(request):
     user_id = request.user.id
     file = request.FILES['constants_file']
     extension = os.path.splitext(file.name)[1]
+    file_name = str(file.name)
     file.name = str(user_id) + str(extension)
+    file_path = os.path.join(MEDIA_ROOT, "constants", file.name)
+    if os.path.exists(file_path):
+        os.remove(file_path)
     try:
         constants = Constants.objects.get(user_id=user_id)
         constants.file = file
     except Constants.DoesNotExist:
         constants = Constants(user_id=user_id, file=file)
 
+    constants.file_name = file_name
     constants.save()
     import_constants(constants)
 

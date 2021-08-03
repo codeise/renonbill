@@ -60,8 +60,6 @@ function Users(props) {
     const [deleteID, setDeleteID] = useState(null)
     const users = props.state ? props.state[prefix + "users"] : null;
     const current_user = props.state ? props.state[prefix + "current_user"] : null;
-    const current_user_constants = props.state ? props.state[prefix + "current_user_constants"] : null;
-    const [constantsFile, setConstantsFile] = useState(null);
     const [constantsFileName, setConstantsFileName] = useState(null);
 
     const browseFileRef = useRef(null);
@@ -97,7 +95,6 @@ function Users(props) {
     }
     const handleFileChange = (file) => {
         console.log("file: ", file)
-        setConstantsFile(file)
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
@@ -150,7 +147,7 @@ function Users(props) {
                         props.dispatch, prefix + "current_user_constants")
                         .then(r => {
                             if (r.status === 200) {
-                                setConstantsFileName(r.data.file.replace(/^.*[\\\/]/, '')) //the regex is to get only the filename without the path
+                                setConstantsFileName(r.data.file_name) //the regex is to get only the filename without the path
                             } else if (r.status === 204) {
                                 setConstantsFileName("No file uploaded")
                             }
