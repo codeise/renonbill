@@ -20,8 +20,47 @@ def get_value_from_constants_sheet_by_indices(sheet, row_index, column_index):
 
 
 # calculate RAD and ROD0 values according to original code
+def get_rad_days(row, days):
+
+    rad_days = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+    tmp = row['heatingonoff'].split("/")
+    stmp = tmp[0].split(".")
+    start_day = int(stmp[0])
+    start_month = int(stmp[1])
+
+    etmp = tmp[1].split(".")
+    end_day = int(etmp[0])
+    end_month = int(etmp[1])
+
+    for i in range(start_month, len(days) + 1):
+        if i == start_month:
+            rad_days[i - 1] = days[i - 1] - start_day + 1
+        else:
+            rad_days[i - 1] = days[i - 1]
+
+    for i in range(1, end_month + 1):
+        if i == end_month:
+            rad_days[i - 1] = end_day
+        else:
+            rad_days[i - 1] = days[i - 1]
+
+    return rad_days
+
+
 def caluculate_rad(city_climate_sheet):
+    rad_values = []  # RAD array in VB code
+    rad_values_total = []  # RAD0 array in VB code
+    days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     for row in city_climate_sheet:
-        heating_on_off = row['heatingonoff']
-        january_value = row['january']
-        print(heating_on_off, january_value)
+        rad_monthly = [row['january'], row['february'], row['march'], row['april'], row['may'], row['june'],
+                       row['july'], row['august'], row['september'], row['october'], row['november'], row['december']]
+
+        rad_days = get_rad_days(row, days)
+        rad_tmp = 0
+
+        for i in range(12):
+            rad_tmp = rad_tmp + rad_days[i] * rad_monthly[i]
+
+        rad_values.append(rad_tmp)
+    print(rad_values)
