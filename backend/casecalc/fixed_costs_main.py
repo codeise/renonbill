@@ -29,11 +29,28 @@ def fixed_costs_main(user, project, cases, constants):
         write_param(case, constants)
         for params in ["current_params", "planned_params"]:
             params_object = getattr(case, params)
-            dispersed_heat_params = dispersed_heat(params, params_object, case.common_params, constants)
+            dispersed_heat_result = dispersed_heat(params, params_object, case.common_params, constants)
             x = 1
 
 
+def dispersed_heat_lateral():
+    x = 1
+    return []
+
+
 def dispersed_heat(params_name, params, common_params, constants):
+    dispersed_heat_params = dispersed_heat_get_params(params, params, common_params, constants)
+    s_roof = common_params["floor_area"]
+    vol = common_params["floor_area"] * common_params["wall_height"] * common_params["floor_count"]
+    vol_risc = vol
+    s_netta = common_params["floor_area"] * 0.85
+    v_netto = s_netta * (common_params["wall_height"] - 0.3)
+    s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
+    lateral_params = dispersed_heat_lateral()
+    return []
+
+
+def dispersed_heat_get_params(params_name, params, common_params, constants):
     country = common_params["country"]
     city = common_params["city"]
     dispersed_heat_params = {}
