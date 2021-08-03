@@ -10,6 +10,7 @@ import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import {JsonToTable} from "react-json-to-table";
 import axios from "axios";
 
 const customStyles = {
@@ -58,8 +59,9 @@ function Users(props) {
     const prefix = props.prefix + "Users_"
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
-    const users = props.state ? props.state[prefix + "users"] : null;
-    const current_user = props.state ? props.state[prefix + "current_user"] : null;
+    const users = props.state[prefix + "users"];
+    const current_user = props.state[prefix + "current_user"]
+    const current_user_constants = props.state[prefix + "current_user_constants"]
     const [constantsFileName, setConstantsFileName] = useState(null);
 
     const browseFileRef = useRef(null);
@@ -207,6 +209,10 @@ function Users(props) {
                     actions={actions}
                     customStyles={customStyles}
                 />
+                <br/>
+                <br/>
+                {current_user_constants && current_user_constants.data ?
+                    <JsonToTable json={current_user_constants.data}/> : null}
             </div> : null
     )
 
