@@ -28,7 +28,9 @@ class TestDatabaseCalc(SimpleTestCase):
         # first validate some of the imported data
         self.assertEqual(self.user.username, 'admin', "Admin name check")
         self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
+        vc = self.constants.variable_costs
         fixed_costs_main(self.user, self.project, self.cases, self.constants)
+
 
 if __name__ == '__main__':
     TestDatabaseCalc.main()

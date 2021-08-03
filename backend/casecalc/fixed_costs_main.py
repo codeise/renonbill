@@ -1,5 +1,4 @@
-from casecalc.constants_helpers import get_value_from_constants_sheet, get_value_from_constants_sheet_by_indices, \
-    caluculate_rad
+from casecalc.constants_helpers import get_value_from_constants_sheet_multi, calculate_rad, get_by_city_country
 
 
 def fixed_costs_main(user, project, cases, constants):
@@ -19,11 +18,32 @@ def fixed_costs_main(user, project, cases, constants):
         bonus = 0
     report["incentives_check"] = int(pp["incentives_check"])
     # end this code is to be moved to UI/React, here is only for reference (except report assignments)
-
+    value = get_value_from_constants_sheet_multi(
+        constants.city_climate,
+        [("country", "Italy"), ("city", "Roma")],
+        "hdd"
+    )
     for case in cases:
         # Call CountryCity(irecord, country_index, city_index), we don't need this as we will pull from db
         # Call writeparam(irecord)
         write_param(case, constants)
+        for params in ["current_params", "planned_params"]:
+            params_object = getattr(case, params)
+            dispersed_heat(params_object, case.common_params, constants)
+
+
+def dispersed_heat(params, common_params, constants):
+    dispersed_heat_params = {}
+    # HDD_ = parMATHDD(year, curflag) + parMATHDD(year, curflag + 2)
+    # RAD_ = parMATRAD(year, curflag) + parMATRAD(year, curflag + 2)
+    # TDAY_ = parMATDAY(year, curflag) + parMATDAY(year, curflag + 2)
+    rads = calculate_rad(constants.city_climate)
+    dispersed_heat_params["rad"] = get_by_city_country(rads["rads"], "Italy", "Roma", "rad")
+    dispersed_heat_params["rad_total"] = get_by_city_country(rads["rad_totals"], "Italy", "Roma", "rad_total")
+    x = 1
+    # Uw_ = 1 / (1 / max(Uw_, 0.001) + thw / kw)
+    # Uroof_ = 1 / (1 / max(Uroof_, 0.001) + thr / kr)
+    # Ufloor_ = 1 / (1 / max(Ufloor_, 0.001) + thf / kf)
 
 
 def write_param(case, constants):
@@ -63,4 +83,3 @@ def write_param(case, constants):
     hard_coded["common_params"]["eta_conv"] = 0.5
     # example of taking variable from constants by indices
     # heating_dhw = get_value_from_constants_sheet_by_indices(constants.heating_dhw["table3"], 2, 2)
-    caluculate_rad(constants.city_climate)
