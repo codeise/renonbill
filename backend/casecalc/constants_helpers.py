@@ -58,9 +58,10 @@ def caluculate_rad(city_climate_sheet):
 
         rad_days = get_rad_days(row, days)
         rad_tmp = 0
-
+        rad_tmp_total = 0
         for i in range(12):
-            rad_tmp = rad_tmp + rad_days[i] * rad_monthly[i]
-
+            rad_tmp = round(rad_tmp + rad_days[i] * rad_monthly[i], 4)
+            rad_tmp_total = round(rad_tmp_total + days[i] * rad_monthly[i], 4)
         rad_values.append(rad_tmp)
-    print(rad_values)
+        rad_values_total.append(rad_tmp_total)
+    print(rad_values_total)
