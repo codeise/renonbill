@@ -76,7 +76,7 @@ def dispersed_heat(params_name, params, common_params, constants):
     tday = dispersed_heat_params["tday"]
     rad = dispersed_heat_params["rad"]
     u_win = params["window_transmittance_value"]
-    u_w = common_params["wall_thermal_transmittance"]
+    u_w = dispersed_heat_params["uwall"]
     fixed_constants = get_fixed_constants(constants)
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
@@ -88,8 +88,8 @@ def dispersed_heat(params_name, params, common_params, constants):
     q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
     qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
     q_win = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
-    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000  # * 0.000001 'throug wins
-    q_s = shadow * alfa * s_wall * rad * ndw * 1000000  # * 0.000001
+    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001  # 'throug wins
+    q_s = shadow * alfa * s_wall * rad * ndw * 1000000 * 0.000001
     q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
     u_floor = common_params["floor_thermal_transmittance"]
     u_roof = common_params["roof_thermal_transmittance"]
@@ -175,13 +175,13 @@ def write_param(params_object):
     abs_min = 0.000001
     abs_max = 1000000
     if not bool(params_object["wall_insulation_check"]):
-        params_object["wall_thermal_conductivity"] = abs_max
+        params_object["wall_envelope_thermal_conductivity"] = abs_max
         params_object["wall_thickness"] = abs_min
     if not bool(params_object["roof_insulation_check"]):
-        params_object["roof_thermal_conductivity"] = abs_max
+        params_object["roof_envelope_thermal_conductivity"] = abs_max
         params_object["roof_thickness"] = abs_min
     if not bool(params_object["floor_insulation_check"]):
-        params_object["floor_thermal_conductivity"] = abs_max
+        params_object["floor_envelope_thermal_conductivity"] = abs_max
         params_object["floor_thickness"] = abs_min
     if bool(params_object["solar_check"]):
         params_object["solar_perc"] = max(min(params_object["solar_perc"], 1 - abs_min), abs_min)
@@ -192,4 +192,4 @@ def write_param(params_object):
     else:
         params_object["DHW_solar_perc"] = abs_min
     windows_transmittance_value = params_object["window_transmittance_value"]
-    params_object["sun_factor"] = windows_transmittance_value ** 3.5 + 10 / windows_transmittance_value ** 3.5 + 25
+    params_object["sun_factor"] = (windows_transmittance_value ** 3.5 + 10) / (windows_transmittance_value ** 3.5 + 25)
