@@ -1,4 +1,5 @@
-from casecalc.constants_helpers import get_value_from_constants_sheet_multi, calculate_rad, get_by_city_country
+from casecalc.constants_helpers import get_value_from_constants_sheet_multi, calculate_rad, get_by_city_country, \
+    get_value_from_constants_sheet
 
 
 def fixed_costs_main(user, project, cases, constants):
@@ -57,6 +58,14 @@ def dispersed_heat(params_name, params, common_params, constants):
     v_netto = s_netta * (common_params["wall_height"] - 0.3)
     s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
     lateral_params = dispersed_heat_lateral(common_params, s_tot)
+    s_win = min(params["window_to_surface_area_ratio"] * common_params["floor_area"], lateral_params["lateral_area"])
+    s_wall = lateral_params["lateral_area"] - s_win * common_params["floor_count"]
+    s_floor_area = common_params["floor_area"] * common_params["dwelling_count"] * common_params["floor_count"]
+    g_v = 0.011 * (0.04 * common_params["floor_area"]) * 3600
+    affcoef = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'Airchangecoeff   [1/h]',
+                                             'value')
+    g_v_2 = affcoef * v_netto
+    
     return []
 
 
@@ -73,15 +82,16 @@ def dispersed_heat_get_params(params_name, params, common_params, constants):
     dispersed_heat_params["rad"] = get_by_city_country(rads, country, city, "rad")
     dispersed_heat_params["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
     dispersed_heat_params["uwall"] = 1 / (
-                1 / max(float(common_params["wall_thermal_transmittance"]), 0.001) + float(params["wall_thickness"]) /
-                float(params["wall_envelope_thermal_conductivity"]))
+            1 / max(common_params["wall_thermal_transmittance"], 0.001) + params["wall_thickness"] /
+            params["wall_envelope_thermal_conductivity"])
     dispersed_heat_params["uroof"] = 1 / (
-                1 / max(float(common_params["roof_thermal_transmittance"]), 0.001) + float(params["roof_thickness"]) /
-                float(params["roof_envelope_thermal_conductivity"]))
+            1 / max(common_params["roof_thermal_transmittance"], 0.001) + params["roof_thickness"] /
+            params["roof_envelope_thermal_conductivity"])
     dispersed_heat_params["ufloor"] = 1 / (
-                1 / max(float(common_params["floor_thermal_transmittance"]), 0.001) + float(params["floor_thickness"]) /
-                float(params["floor_envelope_thermal_conductivity"]))
+            1 / max(common_params["floor_thermal_transmittance"], 0.001) + params["floor_thickness"] /
+            params["floor_envelope_thermal_conductivity"])
     return dispersed_heat_params
+
 
 def write_param(case, constants):
     # todo:
@@ -94,24 +104,24 @@ def write_param(case, constants):
     abs_max = 1000000
     for params in ["current_params", "planned_params"]:
         params_object = getattr(case, params)
-        if not bool(int(params_object["wall_insulation_check"])):
+        if not bool(params_object["wall_insulation_check"]):
             params_object["wall_thermal_conductivity"] = abs_max
             params_object["wall_thickness"] = abs_min
-        if not bool(int(params_object["roof_insulation_check"])):
+        if not bool(params_object["roof_insulation_check"]):
             params_object["roof_thermal_conductivity"] = abs_max
             params_object["roof_thickness"] = abs_min
-        if not bool(int(params_object["floor_insulation_check"])):
+        if not bool(params_object["floor_insulation_check"]):
             params_object["floor_thermal_conductivity"] = abs_max
             params_object["floor_thickness"] = abs_min
-        if bool(int(params_object["solar_check"])):
-            params_object["solar_perc"] = max(min(float(params_object["solar_perc"]), 1 - abs_min), abs_min)
+        if bool(params_object["solar_check"]):
+            params_object["solar_perc"] = max(min(params_object["solar_perc"], 1 - abs_min), abs_min)
         else:
             params_object["solar_perc"] = abs_min
-        if bool(int(params_object["DHW_solar_check"])):
-            params_object["DHW_solar_perc"] = max(min(float(params_object["DHW_solar_perc"]), 1 - abs_min), abs_min)
+        if bool(params_object["DHW_solar_check"]):
+            params_object["DHW_solar_perc"] = max(min(params_object["DHW_solar_perc"], 1 - abs_min), abs_min)
         else:
             params_object["DHW_solar_perc"] = abs_min
-        windows_transmittance_value = float(params_object["window_transmittance_value"])
+        windows_transmittance_value = params_object["window_transmittance_value"]
         params_object["sunfactor"] = windows_transmittance_value ** 3.5 + 10 / windows_transmittance_value ** 3.5 + 25
     # example of taking variable from constants
     # shadow = get_value_from_constants_sheet(constants.other_thermal_data, "description", "shadow", "value")

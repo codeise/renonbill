@@ -56,7 +56,7 @@ def import_standard_table(work_sheet, config):
         range_v = config.get("range")
         row_start = range_v.get("row_start")
         row_end = range_v.get("row_end")
-        column_start = range_v.get("column_start", 1)-1
+        column_start = range_v.get("column_start", 1) - 1
         column_end = range_v.get("column_end")
         # if column_end:
         #     column_end -= 1
@@ -76,7 +76,7 @@ def import_standard_table(work_sheet, config):
                 i += 1
                 continue
             header_name_v = header_name(header, config.get("key_replacements"))
-            index = i+column_start if custom_headers else i
+            index = i + column_start if custom_headers else i
             value_v = value(row[index], config.get("value_replacements"), config.get("nulls_to_empty", True))
             if value_v is not None and value_v != "":
                 last_non_empty_column_value[header_name_v] = value_v
