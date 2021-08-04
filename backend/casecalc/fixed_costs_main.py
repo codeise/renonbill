@@ -33,9 +33,19 @@ def fixed_costs_main(user, project, cases, constants):
             x = 1
 
 
-def dispersed_heat_lateral():
-    x = 1
-    return []
+def dispersed_heat_lateral(common_params, s_tot):
+    dispersed_lateral = {}
+    if common_params["building_type"] == "multistorey":
+        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+    elif common_params["building_type"] == "detached house":
+        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+    elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
+        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+    elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
+        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+    elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "mid":
+        dispersed_lateral["lateral_area"] = s_tot
+    return dispersed_lateral
 
 
 def dispersed_heat(params_name, params, common_params, constants):
@@ -46,7 +56,7 @@ def dispersed_heat(params_name, params, common_params, constants):
     s_netta = common_params["floor_area"] * 0.85
     v_netto = s_netta * (common_params["wall_height"] - 0.3)
     s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
-    lateral_params = dispersed_heat_lateral()
+    lateral_params = dispersed_heat_lateral(common_params, s_tot)
     return []
 
 
