@@ -13,6 +13,7 @@ function init(a) {
         },
         Home_Users_current_user: null,
         Home_Users_current_user_constants: null,
+        Home_Users_constants_file_name: "",
         Project_cases: {
             data: [],
             isLoading: false,

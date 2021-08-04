@@ -1,14 +1,37 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import Users from "./Users";
 import Projects from "./Projects";
 import Header from "./Header";
+import {fetch} from "./commonFunctions";
+import {keyValueUpdateAction} from "./actions";
+import CityClimate from "./CityClimate";
+import ThermalData from "./ThermalData";
+import EnvelopeWindows from "./EnvelopeWindows";
 
 
 function Home(props) {
     const prefix = "Home_"
+    const current_user_constants = props.state[prefix + "current_user_constants"]
+    const setUsersConstantsFileName = name => props.dispatch(keyValueUpdateAction(prefix + "Users_constants_file_name", name))
+
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
+            props.dispatch, prefix + "current_user_constants")
+            .then(r => {
+                if (r.status === 200) {
+                    setUsersConstantsFileName(r.data.file_name)
+                } else if (r.status === 204) {
+                    setUsersConstantsFileName("No file uploaded")
+                }
+            })
+    }, [props.dispatch])
+
+    useEffect(() => {
+        console.log(current_user_constants)
+    }, [current_user_constants])
 
     return (
         <Container className="pt-3">
@@ -24,6 +47,22 @@ function Home(props) {
                         </Tab>
                         <Tab eventKey="users" title="Users">
                             <Users prefix={prefix} state={props.state} dispatch={props.dispatch}/>
+                        </Tab>
+
+                        <Tab eventKey="city_climate" title="City Climate">
+                            <CityClimate
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.city_climate : []}/>
+                        </Tab>
+                        <Tab eventKey="thermal_data" title="Thermal Data">
+                            <ThermalData
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.thermal_data : []}/>
+                        </Tab>
+                        <Tab eventKey="envelope_windows" title="Envelope Windows">
+                            <EnvelopeWindows
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.envelope_windows : []}/>
                         </Tab>
                     </Tabs>
                 </Card.Body>
