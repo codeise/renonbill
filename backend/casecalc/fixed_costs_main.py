@@ -27,9 +27,9 @@ def fixed_costs_main(user, project, cases, constants):
     for case in cases:
         # Call CountryCity(irecord, country_index, city_index), we don't need this as we will pull from db
         # Call writeparam(irecord)
-        write_param(case, constants)
         for params in ["current_params", "planned_params"]:
             params_object = getattr(case, params)
+            write_param(params_object)
             dispersed_heat_result = dispersed_heat(params, params_object, case.common_params, constants)
             x = 1
 
@@ -50,22 +50,48 @@ def dispersed_heat_lateral(common_params, s_tot):
 
 
 def dispersed_heat(params_name, params, common_params, constants):
+    nfloor = common_params["floor_count"]
+    ndw = common_params["dwelling_count"]
+    s_floor = common_params["floor_area"]
+    wh = common_params["wall_height"]
+
     dispersed_heat_params = dispersed_heat_get_params(params, params, common_params, constants)
-    s_roof = common_params["floor_area"]
-    vol = common_params["floor_area"] * common_params["wall_height"] * common_params["floor_count"]
+    s_roof = s_floor
+    vol = s_floor * wh * nfloor
     vol_risc = vol
-    s_netta = common_params["floor_area"] * 0.85
-    v_netto = s_netta * (common_params["wall_height"] - 0.3)
+    s_netta = s_floor * 0.85
+    v_netto = s_netta * (wh - 0.3)
     s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
     lateral_params = dispersed_heat_lateral(common_params, s_tot)
-    s_win = min(params["window_to_surface_area_ratio"] * common_params["floor_area"], lateral_params["lateral_area"])
-    s_wall = lateral_params["lateral_area"] - s_win * common_params["floor_count"]
-    s_floor_area = common_params["floor_area"] * common_params["dwelling_count"] * common_params["floor_count"]
-    g_v = 0.011 * (0.04 * common_params["floor_area"]) * 3600
-    affcoef = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'Airchangecoeff   [1/h]',
-                                             'value')
-    g_v_2 = affcoef * v_netto
-    
+    s_win = min(params["window_to_surface_area_ratio"] * s_floor, lateral_params["lateral_area"])
+    s_wall = lateral_params["lateral_area"] - s_win * nfloor
+    s_floor_area = s_floor * ndw * nfloor
+    g_v = 0.011 * (0.04 * s_floor) * 3600
+    airchangecoeff = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
+                                                    'Airchangecoeff   [1/h]',
+                                                    'value')
+    sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
+    g_v_2 = airchangecoeff * v_netto
+    hdd = dispersed_heat_params["hdd"]
+    tday = dispersed_heat_params["tday"]
+    rad = dispersed_heat_params["rad"]
+    u_win = params["window_transmittance_value"]
+    u_w = common_params["wall_thermal_transmittance"]
+    fixed_constants = get_fixed_constants(constants)
+    shadow = fixed_constants["shadow"]
+    rho_air = fixed_constants["rho_air"]
+    cp_air = fixed_constants["cp_air"]
+    alfa = fixed_constants["alfa"]
+    he = fixed_constants["he"]
+
+    qv2 = nfloor * ndw * g_v * rho_air * cp_air * hdd * 24 * 0.000001
+    qv = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
+    qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
+    qwin = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
+    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000  # * 0.000001 'throug wins
+    qs = shadow * alfa * s_wall * rad * ndw * 1000000  # * 0.000001
+    qw = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * qs
+
     return []
 
 
@@ -93,7 +119,29 @@ def dispersed_heat_get_params(params_name, params, common_params, constants):
     return dispersed_heat_params
 
 
-def write_param(case, constants):
+def get_fixed_constants(constants):
+    # example of taking variable from constants
+    # shadow = get_value_from_constants_sheet(constants.other_thermal_data, "description", "shadow", "value")
+    # example of taking variable from constants by indices
+    # heating_dhw = get_value_from_constants_sheet_by_indices(constants.heating_dhw["table3"], 2, 2)
+
+    alfa = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'alfa (plaster)', 'value')
+    shadow = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'shadow', 'value')
+    sun_factor = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
+                                                'sun factor (glass transmission coeff.)', 'value')
+    fixed_constants = {
+        "rho_air": 1.188,
+        "cp_air": 1007,
+        "he": 23,
+        "eta_conv": 0.5,
+        "alfa": alfa,
+        "shadow": shadow,
+        "sun_factor": sun_factor
+    }  # todo: add fixed constants to Constants table and use that JSON param here
+    return fixed_constants
+
+
+def write_param(params_object):
     # todo:
     # if global variable irun is 0 reset all arrays related to monte carlo
     # sensitivity is nonsense and can be ignored
@@ -102,31 +150,22 @@ def write_param(case, constants):
     # we don't resolve this better by isolating monte carlo from this code
     abs_min = 0.000001
     abs_max = 1000000
-    for params in ["current_params", "planned_params"]:
-        params_object = getattr(case, params)
-        if not bool(params_object["wall_insulation_check"]):
-            params_object["wall_thermal_conductivity"] = abs_max
-            params_object["wall_thickness"] = abs_min
-        if not bool(params_object["roof_insulation_check"]):
-            params_object["roof_thermal_conductivity"] = abs_max
-            params_object["roof_thickness"] = abs_min
-        if not bool(params_object["floor_insulation_check"]):
-            params_object["floor_thermal_conductivity"] = abs_max
-            params_object["floor_thickness"] = abs_min
-        if bool(params_object["solar_check"]):
-            params_object["solar_perc"] = max(min(params_object["solar_perc"], 1 - abs_min), abs_min)
-        else:
-            params_object["solar_perc"] = abs_min
-        if bool(params_object["DHW_solar_check"]):
-            params_object["DHW_solar_perc"] = max(min(params_object["DHW_solar_perc"], 1 - abs_min), abs_min)
-        else:
-            params_object["DHW_solar_perc"] = abs_min
-        windows_transmittance_value = params_object["window_transmittance_value"]
-        params_object["sunfactor"] = windows_transmittance_value ** 3.5 + 10 / windows_transmittance_value ** 3.5 + 25
-    # example of taking variable from constants
-    # shadow = get_value_from_constants_sheet(constants.other_thermal_data, "description", "shadow", "value")
-    hard_coded = {"common_params": {}}  # todo: add fixed constants to Constants table and use that JSON param here
-    hard_coded["common_params"]["he"] = 23
-    hard_coded["common_params"]["eta_conv"] = 0.5
-    # example of taking variable from constants by indices
-    # heating_dhw = get_value_from_constants_sheet_by_indices(constants.heating_dhw["table3"], 2, 2)
+    if not bool(params_object["wall_insulation_check"]):
+        params_object["wall_thermal_conductivity"] = abs_max
+        params_object["wall_thickness"] = abs_min
+    if not bool(params_object["roof_insulation_check"]):
+        params_object["roof_thermal_conductivity"] = abs_max
+        params_object["roof_thickness"] = abs_min
+    if not bool(params_object["floor_insulation_check"]):
+        params_object["floor_thermal_conductivity"] = abs_max
+        params_object["floor_thickness"] = abs_min
+    if bool(params_object["solar_check"]):
+        params_object["solar_perc"] = max(min(params_object["solar_perc"], 1 - abs_min), abs_min)
+    else:
+        params_object["solar_perc"] = abs_min
+    if bool(params_object["DHW_solar_check"]):
+        params_object["DHW_solar_perc"] = max(min(params_object["DHW_solar_perc"], 1 - abs_min), abs_min)
+    else:
+        params_object["DHW_solar_perc"] = abs_min
+    windows_transmittance_value = params_object["window_transmittance_value"]
+    params_object["sun_factor"] = windows_transmittance_value ** 3.5 + 10 / windows_transmittance_value ** 3.5 + 25
