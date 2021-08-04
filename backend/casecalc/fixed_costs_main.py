@@ -84,13 +84,33 @@ def dispersed_heat(params_name, params, common_params, constants):
     alfa = fixed_constants["alfa"]
     he = fixed_constants["he"]
 
-    qv2 = nfloor * ndw * g_v * rho_air * cp_air * hdd * 24 * 0.000001
-    qv = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
+    q_v_2 = nfloor * ndw * g_v * rho_air * cp_air * hdd * 24 * 0.000001
+    q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
     qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
-    qwin = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
+    q_win = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
     qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000  # * 0.000001 'throug wins
-    qs = shadow * alfa * s_wall * rad * ndw * 1000000  # * 0.000001
-    qw = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * qs
+    q_s = shadow * alfa * s_wall * rad * ndw * 1000000  # * 0.000001
+    q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
+    u_floor = common_params["floor_thermal_transmittance"]
+    u_roof = common_params["roof_thermal_transmittance"]
+
+    if common_params["building_type"] == "multistorey" or common_params["building_type"] == "detached house":
+        qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
+    elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
+    elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
+        qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
+
+    dhw_load = fixed_constants["dhw_load"]
+    cp_water = fixed_constants["cp_water"]
+    h_w = q_w * 1000000 / (hdd * ndw * 3600 * 24)
+    h_win = q_win * 1000000 / (hdd * ndw * 3600 * 24)
+    h_v = q_v * 1000000 / (hdd * ndw * 3600 * 24)
+    h_v_2 = q_v_2 * 1000000 / (hdd * ndw * 3600 * 24)
+    q_dhw = nfloor * ndw * (0.04 * s_floor) * dhw_load * cp_water * (45 - 15) * 365 * 0.000001
 
     return []
 
@@ -127,12 +147,16 @@ def get_fixed_constants(constants):
 
     alfa = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'alfa (plaster)', 'value')
     shadow = get_value_from_constants_sheet(constants.other_thermal_data, 'description', 'shadow', 'value')
+    dhw_load = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
+                                              'DHWload  [kg/person /day]   1 person=25 m2', 'value')
     sun_factor = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
                                                 'sun factor (glass transmission coeff.)', 'value')
     fixed_constants = {
         "rho_air": 1.188,
         "cp_air": 1007,
         "he": 23,
+        "dhw_load": dhw_load,
+        "cp_water": 4182,
         "eta_conv": 0.5,
         "alfa": alfa,
         "shadow": shadow,
