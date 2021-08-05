@@ -1,0 +1,5 @@
+manuel_cost_check, manual_inserted_costs, Epsav values(minEpsav, maxEpsav, weightEpsav) and "end analysis data" are empty why?
+What is jsel in consumi?
+What is the difference between consumi and costifissi.
+Consumi calls all functions called by costifissi with some extra calculations. So, why do we need costifissi at all?
+In consumi, why we are filling selection array with jsel? Isn't jsel integer?

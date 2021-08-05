@@ -1,0 +1,91 @@
+def get_by_city_country(sheet, country, city, field):
+    return get_value_from_constants_sheet_multi(
+        sheet,
+        [("country", country), ("city", city)],
+        field
+    )
+
+
+def get_value_from_constants_sheet(sheet, search_name, search_value, find_name):
+    for row in sheet:
+        if row[search_name] == search_value:
+            return row[find_name]
+    return None
+
+
+def get_value_from_constants_sheet_multi(sheet, search_columns, find_column):
+    for row in sheet:
+        matches = 0
+        for search_column in search_columns:
+            if row[search_column[0]] == search_column[1]:
+                matches += 1
+        if matches == len(search_columns):
+            return row[find_column]
+    return None
+
+
+# row and column are 1-based not 0-based
+def get_value_from_constants_sheet_by_indices(sheet, row_index, column_index):
+    ri = 1
+    for row in sheet:
+        if ri == row_index:
+            ci = 1
+            for column in row:
+                if ci == column_index:
+                    return row[column]
+                ci += 1
+        ri += 1
+    return None
+
+
+# calculate RAD and ROD0 values according to original code
+def get_rad_days(row, days):
+    rad_days = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+    tmp = row['heatingonoff'].split("/")
+    stmp = tmp[0].split(".")
+    start_day = int(stmp[0])
+    start_month = int(stmp[1])
+
+    etmp = tmp[1].split(".")
+    end_day = int(etmp[0])
+    end_month = int(etmp[1])
+
+    for i in range(start_month, len(days) + 1):
+        if i == start_month:
+            rad_days[i - 1] = days[i - 1] - start_day + 1
+        else:
+            rad_days[i - 1] = days[i - 1]
+
+    for i in range(1, end_month + 1):
+        if i == end_month:
+            rad_days[i - 1] = end_day
+        else:
+            rad_days[i - 1] = days[i - 1]
+
+    return rad_days
+
+
+def calculate_rad(city_climate_sheet):
+    rad_values = []  # RAD array in VB code
+    days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    for row in city_climate_sheet:
+        rad_monthly = [row['january'], row['february'], row['march'], row['april'], row['may'], row['june'],
+                       row['july'], row['august'], row['september'], row['october'], row['november'], row['december']]
+
+        rad_days = get_rad_days(row, days)
+        rad_tmp = 0
+        rad_tmp_total = 0
+        for i in range(12):
+            rad_tmp = round(rad_tmp + rad_days[i] * rad_monthly[i], 4)
+            rad_tmp_total = round(rad_tmp_total + days[i] * rad_monthly[i], 4)
+        rad_values.append(
+            {
+                "country": row["country"],
+                "city": row["city"],
+                "rad": rad_tmp,
+                "rad_total": rad_tmp_total,
+                "rad_days": rad_days
+            }
+        )
+    return rad_values
