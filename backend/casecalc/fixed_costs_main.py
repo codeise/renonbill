@@ -1,5 +1,5 @@
 from casecalc.constants_helpers import get_value_from_constants_sheet_multi, calculate_rad, get_by_city_country, \
-    get_value_from_constants_sheet
+    get_value_from_constants_sheet, get_value_from_constants_sheet_by_indices
 
 
 def fixed_costs_main(user, project, cases, constants):
@@ -31,7 +31,22 @@ def fixed_costs_main(user, project, cases, constants):
             params_object = getattr(case, params)
             write_param(params_object)
             dispersed_heat_result = dispersed_heat(params, params_object, case.common_params, constants)
+            read_param_eff_result = read_param_eff(params, params_object, case.common_params, constants)
             x = 1
+
+
+def read_param_eff(params_name, params, common_params, constants):
+    fixed_constants = get_fixed_constants(constants)
+    conversion = fixed_constants["eta_conv"]
+    regulation_eff = fixed_constants["regul_eff"]
+    distribution_eff = fixed_constants["distr_eff"]
+    emitter_eff = get_value_from_constants_sheet_by_indices(constants.heating_dhw, params["emitter_type"] + 1, 6)
+    solar_fraction = params["solar_perc"]
+    generator_eff = get_value_from_constants_sheet_by_indices(constants.heating_dhw, params["burner_type"] + 1, 2)
+    pellet_eff = fixed_constants["pellet_eff"]
+    heat_pump_eff = fixed_constants["hp_eff"]
+    heat_pump_dhw_eff = fixed_constants["hp_dff_eff"]
+    t_med = fixed_constants["t_base"] - get_by_city_country(constants.city_climate, country, city, "hdd") / sum(get_by_city_country(rads, country, city, "rad_days"))
 
 
 def dispersed_heat_lateral(common_params, s_tot):
@@ -151,6 +166,15 @@ def get_fixed_constants(constants):
                                               'DHWload  [kg/person /day]   1 person=25 m2', 'value')
     sun_factor = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
                                                 'sun factor (glass transmission coeff.)', 'value')
+    regul_eff = get_value_from_constants_sheet(constants.heating_dhw, 'description',
+                                               'regulation: mean efficiency', 'value')
+    distr_eff = get_value_from_constants_sheet(constants.heating_dhw, 'description',
+                                               'distribution: mean efficiency', 'value')
+    pellet_eff = get_value_from_constants_sheet(constants.heating_dhw, 'description', 'pellet stove', 'value')
+    hp_eff = get_value_from_constants_sheet(constants.heating_dhw, 'description', 'heat pump', 'value')
+    hp_dhw_eff = get_value_from_constants_sheet(constants.heating_dhw, 'description', 'heat pump (€/l)', 'value')
+    t_base = get_value_from_constants_sheet(constants.heating_dhw, 'description',
+                                               'Tb-base temperature for HDD [°C]', 'value')
     fixed_constants = {
         "rho_air": 1.188,
         "cp_air": 1007,
@@ -160,7 +184,13 @@ def get_fixed_constants(constants):
         "eta_conv": 0.5,
         "alfa": alfa,
         "shadow": shadow,
-        "sun_factor": sun_factor
+        "sun_factor": sun_factor,
+        "regul_eff": regul_eff,
+        "distr_eff": distr_eff,
+        "pellet_eff": pellet_eff,
+        "hp_eff": hp_eff,
+        "hp_dhw_eff": hp_dhw_eff,
+        "t_base": t_base
     }  # todo: add fixed constants to Constants table and use that JSON param here
     return fixed_constants
 
