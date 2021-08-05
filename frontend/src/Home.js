@@ -10,6 +10,10 @@ import {keyValueUpdateAction} from "./actions";
 import CityClimate from "./CityClimate";
 import ThermalData from "./ThermalData";
 import EnvelopeWindows from "./EnvelopeWindows";
+import HeatingDHW from "./HeatingDHW";
+import OtherThermalData from "./OtherThermalData";
+import VariableCosts from "./VariableCosts";
+import DefaultUncertainty from "./DefaultUncertainty";
 
 
 function Home(props) {
@@ -64,6 +68,31 @@ function Home(props) {
                                 data={current_user_constants && current_user_constants.data ?
                                     current_user_constants.data.envelope_windows : []}/>
                         </Tab>
+                        <Tab eventKey="heating_dhw" title="Heating & DHW">
+                            <HeatingDHW
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.heating_dhw : []}/>
+                        </Tab>
+                        <Tab eventKey="other_thermal_data" title="Other Thermal Data">
+                            <OtherThermalData
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.other_thermal_data : []}/>
+                        </Tab>
+                        <Tab eventKey="variable_costs" title="Variable Costs">
+                            <VariableCosts
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.variable_costs : []}/>
+                        </Tab>
+                        <Tab eventKey="default_uncertainty" title="Default Uncertainty">
+                            <DefaultUncertainty
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.default_uncertainty : []}/>
+                        </Tab>
+                        {/*<Tab eventKey="uncertain_variables" title="Uncertain Variables">*/}
+                        {/*    <DefaultUncertainty*/}
+                        {/*        data={current_user_constants && current_user_constants.data ?*/}
+                        {/*            current_user_constants.data.uncertain_variables : []}/>*/}
+                        {/*</Tab>*/}
                     </Tabs>
                 </Card.Body>
             </Card>
