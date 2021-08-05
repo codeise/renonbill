@@ -1,8 +1,8 @@
-from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_value_from_constants_sheet
+from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_value_from_sheet
 from casecalc.coefficients_constants import get_coefficients
 
 
-def dispersed_heat_lateral(common_params, s_tot):
+def lateral(common_params, s_tot):
     dispersed_lateral = {}
     if common_params["building_type"] == "multistorey":
         dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
@@ -17,34 +17,35 @@ def dispersed_heat_lateral(common_params, s_tot):
     return dispersed_lateral
 
 
-def dispersed_heat(params_name, params, common_params, constants):
+def calculate(params, common_params, constants):
     nfloor = common_params["floor_count"]
     ndw = common_params["dwelling_count"]
     s_floor = common_params["floor_area"]
     wh = common_params["wall_height"]
 
-    dispersed_heat_params = dispersed_heat_get_params(params, params, common_params, constants)
+    transmittance_params = get_transmittance(params, common_params)
+    hdd_rad_params = get_hdd_rad(common_params, constants)
     s_roof = s_floor
     vol = s_floor * wh * nfloor
     vol_risc = vol
     s_netta = s_floor * 0.85
     v_netto = s_netta * (wh - 0.3)
     s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
-    lateral_params = dispersed_heat_lateral(common_params, s_tot)
+    lateral_params = lateral(common_params, s_tot)
     s_win = min(params["window_to_surface_area_ratio"] * s_floor, lateral_params["lateral_area"])
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
-    airchangecoeff = get_value_from_constants_sheet(constants.other_thermal_data, 'description',
+    airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
                                                     'Airchangecoeff   [1/h]',
                                                     'value')
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
-    hdd = dispersed_heat_params["hdd"]
-    tday = dispersed_heat_params["tday"]
-    rad = dispersed_heat_params["rad"]
+    hdd = hdd_rad_params["hdd"]
+    tday = hdd_rad_params["tday"]
+    rad = hdd_rad_params["rad"]
     u_win = params["window_transmittance_value"]
-    u_w = dispersed_heat_params["uwall"]
+    u_w = transmittance_params["uwall"]
     fixed_constants = get_coefficients(constants)
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
@@ -83,25 +84,25 @@ def dispersed_heat(params_name, params, common_params, constants):
     return []
 
 
-def dispersed_heat_get_params(params_name, params, common_params, constants):
+def get_hdd_rad(common_params, constants):
+    p = {}
     country = common_params["country"]
     city = common_params["city"]
-    dispersed_heat_params = {}
     rads = calculate_rad(constants.city_climate)
-    dispersed_heat_params["country"] = country
-    dispersed_heat_params["city"] = city
-    dispersed_heat_params["params_type"] = params_name
-    dispersed_heat_params["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd")
-    dispersed_heat_params["tday"] = sum(get_by_city_country(rads, country, city, "rad_days"))
-    dispersed_heat_params["rad"] = get_by_city_country(rads, country, city, "rad")
-    dispersed_heat_params["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
-    dispersed_heat_params["uwall"] = 1 / (
-            1 / max(common_params["wall_thermal_transmittance"], 0.001) + params["wall_thickness"] /
-            params["wall_envelope_thermal_conductivity"])
-    dispersed_heat_params["uroof"] = 1 / (
-            1 / max(common_params["roof_thermal_transmittance"], 0.001) + params["roof_thickness"] /
-            params["roof_envelope_thermal_conductivity"])
-    dispersed_heat_params["ufloor"] = 1 / (
-            1 / max(common_params["floor_thermal_transmittance"], 0.001) + params["floor_thickness"] /
-            params["floor_envelope_thermal_conductivity"])
-    return dispersed_heat_params
+    p["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd")
+    p["tday"] = sum(get_by_city_country(rads, country, city, "rad_days"))
+    p["rad"] = get_by_city_country(rads, country, city, "rad")
+    p["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
+    return p
+
+
+def get_transmittance(params, common_params):
+    p = {
+        "uwall": 1 / (1 / max(common_params["wall_thermal_transmittance"], 0.001) + params["wall_thickness"] /
+                      params["wall_envelope_thermal_conductivity"]),
+        "uroof": 1 / (1 / max(common_params["roof_thermal_transmittance"], 0.001) + params["roof_thickness"] /
+                      params["roof_envelope_thermal_conductivity"]),
+        "ufloor": 1 / (1 / max(common_params["floor_thermal_transmittance"], 0.001) + params["floor_thickness"] /
+                       params["floor_envelope_thermal_conductivity"])
+    }
+    return p

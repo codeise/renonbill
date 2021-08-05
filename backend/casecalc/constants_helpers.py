@@ -1,19 +1,26 @@
 def get_by_city_country(sheet, country, city, field):
-    return get_value_from_constants_sheet_multi(
+    return get_value_from_sheet_multi(
         sheet,
         [("country", country), ("city", city)],
         field
     )
 
 
-def get_value_from_constants_sheet(sheet, search_name, search_value, find_name):
+def get_value_from_sheet_no_header(sheet, search_name):
+    for row in sheet:
+        if row[search_name]:
+            return row[search_name]
+    return None
+
+
+def get_value_from_sheet(sheet, search_name, search_value, find_name):
     for row in sheet:
         if row[search_name] == search_value:
             return row[find_name]
     return None
 
 
-def get_value_from_constants_sheet_multi(sheet, search_columns, find_column):
+def get_value_from_sheet_multi(sheet, search_columns, find_column):
     for row in sheet:
         matches = 0
         for search_column in search_columns:
@@ -25,7 +32,7 @@ def get_value_from_constants_sheet_multi(sheet, search_columns, find_column):
 
 
 # row and column are 1-based not 0-based
-def get_value_from_constants_sheet_by_indices(sheet, row_index, column_index):
+def get_value_from_sheet_by_indices(sheet, row_index, column_index):
     ri = 1
     for row in sheet:
         if ri == row_index:

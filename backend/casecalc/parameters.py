@@ -1,7 +1,8 @@
-from casecalc.constants_helpers import get_value_from_constants_sheet_multi
+from casecalc.constants_helpers import get_value_from_sheet_multi
 
 
-def validate_case_parameters(params_object):
+# modifies params
+def validate_case_parameters(params):
     # todo:
     # if global variable irun is 0 reset all arrays related to monte carlo
     # sensitivity is nonsense and can be ignored
@@ -10,25 +11,25 @@ def validate_case_parameters(params_object):
     # we don't resolve this better by isolating monte carlo from this code
     abs_min = 0.000001
     abs_max = 1000000
-    if not bool(params_object["wall_insulation_check"]):
-        params_object["wall_envelope_thermal_conductivity"] = abs_max
-        params_object["wall_thickness"] = abs_min
-    if not bool(params_object["roof_insulation_check"]):
-        params_object["roof_envelope_thermal_conductivity"] = abs_max
-        params_object["roof_thickness"] = abs_min
-    if not bool(params_object["floor_insulation_check"]):
-        params_object["floor_envelope_thermal_conductivity"] = abs_max
-        params_object["floor_thickness"] = abs_min
-    if bool(params_object["solar_check"]):
-        params_object["solar_perc"] = max(min(params_object["solar_perc"], 1 - abs_min), abs_min)
+    if not bool(params["wall_insulation_check"]):
+        params["wall_envelope_thermal_conductivity"] = abs_max
+        params["wall_thickness"] = abs_min
+    if not bool(params["roof_insulation_check"]):
+        params["roof_envelope_thermal_conductivity"] = abs_max
+        params["roof_thickness"] = abs_min
+    if not bool(params["floor_insulation_check"]):
+        params["floor_envelope_thermal_conductivity"] = abs_max
+        params["floor_thickness"] = abs_min
+    if bool(params["solar_check"]):
+        params["solar_perc"] = max(min(params["solar_perc"], 1 - abs_min), abs_min)
     else:
-        params_object["solar_perc"] = abs_min
-    if bool(params_object["DHW_solar_check"]):
-        params_object["DHW_solar_perc"] = max(min(params_object["DHW_solar_perc"], 1 - abs_min), abs_min)
+        params["solar_perc"] = abs_min
+    if bool(params["DHW_solar_check"]):
+        params["DHW_solar_perc"] = max(min(params["DHW_solar_perc"], 1 - abs_min), abs_min)
     else:
-        params_object["DHW_solar_perc"] = abs_min
-    windows_transmittance_value = params_object["window_transmittance_value"]
-    params_object["sun_factor"] = (windows_transmittance_value ** 3.5 + 10) / (windows_transmittance_value ** 3.5 + 25)
+        params["DHW_solar_perc"] = abs_min
+    windows_transmittance_value = params["window_transmittance_value"]
+    params["sun_factor"] = (windows_transmittance_value ** 3.5 + 10) / (windows_transmittance_value ** 3.5 + 25)
 
 
 def prepare_pp(constants, pp, report):
@@ -45,7 +46,7 @@ def prepare_pp(constants, pp, report):
         bonus = 0
     report["incentives_check"] = int(pp["incentives_check"])
     # end this code is to be moved to UI/React, here is only for reference (except report assignments)
-    hdd = get_value_from_constants_sheet_multi(
+    hdd = get_value_from_sheet_multi(
         constants.city_climate,
         [("country", "Italy"), ("city", "Roma")],
         "hdd"

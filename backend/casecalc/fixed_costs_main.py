@@ -1,4 +1,4 @@
-from casecalc.dispersed_heat import dispersed_heat
+from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import read_param_eff
 from casecalc.parameters import validate_case_parameters, prepare_pp
 
@@ -13,7 +13,7 @@ def fixed_costs_main(user, project, cases, constants):
         # Call writeparam(irecord)
         for params_type in ["current_params", "planned_params"]:
             params = getattr(case, params_type)
-            validate_case_parameters(params)
-            dispersed_heat_result = dispersed_heat(params_type, params, case.common_params, constants)
-            read_param_eff_result = read_param_eff(params_type, params, case.common_params, constants)
+            validate_case_parameters(params)  # modifies params
+            dispersed_heat_result = calculate(params, case.common_params, constants)
+            read_param_eff_result = read_param_eff(params, case.common_params, constants)
             x = 1
