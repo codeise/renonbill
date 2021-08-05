@@ -1,6 +1,6 @@
-from casecalc.constants_helpers import get_value_from_sheet_by_indices, get_by_city_country, \
-    get_value_from_sheet, get_value_from_sheet_no_header
 from casecalc.coefficients_constants import get_coefficients
+from casecalc.constants_helpers import get_value_from_sheet_by_indices, get_value_from_sheet, \
+    get_value_from_sheet_no_header
 from casecalc.dispersed_heat import get_hdd_rad
 
 
@@ -21,7 +21,79 @@ def read_param_eff(params, common_params, constants):
     heat_pump_eff = efficiency_coefficients["hp_eff"]
     heat_pump_dhw_eff = efficiency_coefficients["hp_dhw_eff"]
     hdd_rad_params = get_hdd_rad(common_params, constants)
-    t_med = efficiency_coefficients["t_base"] - hdd_rad_params["hdd"] / hdd_rad_params["tday"]
+    t_base = efficiency_coefficients["t_base"]
+    t_med = t_base - hdd_rad_params["hdd"] / hdd_rad_params["tday"]
+    etac = 0.6
+    chi = min(0.75 * heat_pump_eff / 3.5, 1 / etac)
+    dhw_chi = min(0.75 * heat_pump_dhw_eff / 3.5, 1 / etac)
+    dteva = 10
+    dtcond = 15
+    dhw_dteva = 12
+    dhw_dtcond = 6
+    heat_pump_copr = chi * etac * (t_med + 273 + dteva) / (t_base - t_med + dteva + dtcond)
+    heat_pump_dhw_copr = dhw_chi * etac * (t_med + 273 + dhw_dteva) / (50 - t_med + dhw_dteva + dhw_dtcond)
+    if params['heating_type'] == 1:  # burner
+        eta_genp = generator_eff
+        eta_genf = generator_eff
+        eta_gene = 1000000000000  #
+    elif params['heating_type'] == 2:  # pellet
+        eta_genp = pellet_eff
+        eta_genf = pellet_eff
+        eta_gene = 1000000000000  #
+    elif params['heating_type'] == 3:  # heat pump
+        eta_genp = heat_pump_copr * conversion
+        eta_genf = 1000000000000  #
+        eta_gene = heat_pump_copr
+    else:
+        raise Exception("Invalid heating type")
+    eta_p = regulation_eff * distribution_eff * eta_genp * emitter_eff / (1 - solar_fraction)
+    eta_f = regulation_eff * distribution_eff * eta_genf * emitter_eff / (1 - solar_fraction)
+    eta_e = regulation_eff * distribution_eff * eta_gene * emitter_eff / (1 - solar_fraction)
+    eta_s = distribution_eff * emitter_eff / solar_fraction
+
+    electric_boiler_dhw_eff = get_value_from_sheet_by_indices(
+        constants.heating_dhw["table2"], 1, 2
+    )
+    emitter_dhw_eff = get_value_from_sheet_by_indices(
+        constants.heating_dhw["table2"], params["DHW_burner_type"]+1, 2
+    )
+    solar_dhw_fraction = params["DHW_solar_perc"]
+
+    if params['DHW_type'] == 0:  # no specific device, uses heating gen
+        eta_dhw_genp = eta_genp
+        eta_dhw_genf = eta_genf
+        eta_dhw_gene = eta_gene
+        solar_dhw_fraction = solar_fraction
+    elif params['DHW_type'] == 1:  # electic boiler
+        eta_dhw_genp = electric_boiler_dhw_eff * conversion
+        eta_dhw_genf = 1000000000000  #
+        eta_dhw_gene = electric_boiler_dhw_eff
+    elif params['DHW_type'] == 2:  # gas burner
+        eta_dhw_genp = emitter_dhw_eff
+        eta_dhw_genf = emitter_dhw_eff
+        eta_dhw_gene = 1000000000000  #
+    elif params['DHW_type'] == 3:  # heat pump
+        eta_dhw_genp = heat_pump_dhw_copr * conversion
+        eta_dhw_genf = 1000000000000  #
+        eta_dhw_gene = heat_pump_dhw_copr
+    else:
+        raise Exception("Invalid dhw type")
+
+    eta_dhw_p = distribution_eff * eta_dhw_genp / (1 - solar_dhw_fraction)
+    eta_dhw_f = distribution_eff * eta_dhw_genf / (1 - solar_dhw_fraction)
+    eta_dhw_e = distribution_eff * eta_dhw_gene / (1 - solar_dhw_fraction)
+    eta_dhw_s = distribution_eff / solar_dhw_fraction
+
+    return {
+        "eta_p": eta_p,
+        "eta_f": eta_f,
+        "eta_e": eta_e,
+        "eta_s": eta_s,
+        "eta_dhw_p": eta_dhw_p,
+        "eta_dhw_f": eta_dhw_f,
+        "eta_dhw_e": eta_dhw_e,
+        "eta_dhw_s": eta_dhw_s,
+    }
 
 
 def get_effitiency_coefs(constants):
