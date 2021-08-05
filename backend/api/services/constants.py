@@ -33,7 +33,8 @@ def import_constants(constants):
     wb = load_workbook(filename=constants.file.path, data_only=True)
     return constants_repo.edit_params(constants.id, get_city_climate(wb), get_thermal_data(wb),
                                       get_envelope_windows(wb), get_heating_dhw(wb), get_other_thermal_data(wb),
-                                      get_variable_costs(wb), get_default_uncertainty(wb), {})
+                                      get_variable_costs(wb), get_default_uncertainty(wb),
+                                      import_uncertain_variables(wb))
 
 
 def get_city_climate(wb):

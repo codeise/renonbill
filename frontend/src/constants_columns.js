@@ -434,9 +434,59 @@ const du_table_5_columns = [
         format: (row, index) => row.resconfidence + "%"
     }
 ]
+const uv_table_1_columns = [
+    {
+        name: 'Geometric',
+        selector: 'geometric',
+    },
+    {
+        name: '',
+        selector: 'value',
+    }
+]
+const uv_table_2_columns = [
+    {
+        name: 'Thermophysical',
+        selector: 'thermophysical',
+    },
+    {
+        name: '',
+        selector: 'value',
+    }
+]
+const uv_table_3_columns = [
+    {
+        name: 'Heating Equipment',
+        selector: 'heating_equipment',
+    },
+    {
+        name: '',
+        selector: 'value',
+    }
+]
+const uv_table_4_columns = [
+    {
+        name: 'External Environment',
+        selector: 'external_environment',
+    },
+    {
+        name: '',
+        selector: 'value',
+    }
+]
+const uv_table_5_columns = [
+    {
+        name: 'Economic',
+        selector: 'economic',
+    },
+    {
+        name: '',
+        selector: 'value',
+    }
+]
 export {
-    cc_columns, td_columns, ew_table_1_columns, ew_table_2_columns,
-    hdhw_table_1_columns, hdhw_table_2_columns, hdhw_table_3_columns, hdhw_table_4_columns,
-    otd_columns, vc_columns,
-    du_table_1_columns, du_table_2_columns, du_table_3_columns, du_table_4_columns, du_table_5_columns
+    cc_columns, td_columns, ew_table_1_columns, ew_table_2_columns, hdhw_table_1_columns, hdhw_table_2_columns,
+    hdhw_table_3_columns, hdhw_table_4_columns, otd_columns, vc_columns, du_table_1_columns, du_table_2_columns,
+    du_table_3_columns, du_table_4_columns, du_table_5_columns, uv_table_1_columns, uv_table_2_columns,
+    uv_table_3_columns, uv_table_4_columns, uv_table_5_columns
 }

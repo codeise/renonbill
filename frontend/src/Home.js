@@ -14,6 +14,7 @@ import HeatingDHW from "./HeatingDHW";
 import OtherThermalData from "./OtherThermalData";
 import VariableCosts from "./VariableCosts";
 import DefaultUncertainty from "./DefaultUncertainty";
+import UncertainVariables from "./UncertainVariables";
 
 
 function Home(props) {
@@ -88,11 +89,11 @@ function Home(props) {
                                 data={current_user_constants && current_user_constants.data ?
                                     current_user_constants.data.default_uncertainty : []}/>
                         </Tab>
-                        {/*<Tab eventKey="uncertain_variables" title="Uncertain Variables">*/}
-                        {/*    <DefaultUncertainty*/}
-                        {/*        data={current_user_constants && current_user_constants.data ?*/}
-                        {/*            current_user_constants.data.uncertain_variables : []}/>*/}
-                        {/*</Tab>*/}
+                        <Tab eventKey="uncertain_variables" title="Uncertain Variables">
+                            <UncertainVariables
+                                data={current_user_constants && current_user_constants.data ?
+                                    current_user_constants.data.uncertain_variables : []}/>
+                        </Tab>
                     </Tabs>
                 </Card.Body>
             </Card>

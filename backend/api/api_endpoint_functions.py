@@ -69,7 +69,9 @@ def upload_constants(request):
 
     constants.file_name = file_name
     constants.save()
-    import_constants(constants)
-
+    try:
+        import_constants(constants)
+    except KeyError:
+        return HttpResponse([], status=status.HTTP_500_INTERNAL_SERVER_ERROR)
     # Redirect to the document list after POST
     return HttpResponse(constants, status=status.HTTP_200_OK)
