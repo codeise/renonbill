@@ -1,5 +1,6 @@
 from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import read_param_eff
+from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters, prepare_pp
 
 
@@ -20,8 +21,9 @@ def fixed_costs_main(user, project, cases, constants):
             dispersed_heat_result = calculate(params, case.common_params, constants)
             read_param_eff_result = read_param_eff(params, case.common_params, constants)
             ccalcs["selq_d"] = dispersed_heat_result["q_v"] + dispersed_heat_result["q_w"] + \
-                dispersed_heat_result["q_floor"] + dispersed_heat_result["q_roof"] + dispersed_heat_result["q_win"] - \
-                dispersed_heat_result["qsg"] - dispersed_heat_result["q_is"]
+                               dispersed_heat_result["q_floor"] + dispersed_heat_result["q_roof"] + \
+                               dispersed_heat_result["q_win"] - \
+                               dispersed_heat_result["qsg"] - dispersed_heat_result["q_is"]
             ccalcs["selq_p"] = ccalcs["selq_d"] / read_param_eff_result["eta_p"]
             ccalcs["selq_f"] = ccalcs["selq_d"] / read_param_eff_result["eta_f"]
             ccalcs["selq_e"] = ccalcs["selq_d"] / read_param_eff_result["eta_e"]
@@ -32,3 +34,6 @@ def fixed_costs_main(user, project, cases, constants):
             ccalcs["selqDHW_e"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_e"]
             ccalcs["selqDHW_s"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_s"]
             x = 1
+        fixed_costs = calculate_costs(
+            case.planned_params, case.common_params, constants, calcs["planned_params"]["selq_d"]
+        )

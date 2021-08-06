@@ -39,8 +39,8 @@ def calculate(params, common_params, constants):
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
     airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
-                                                    'Airchangecoeff   [1/h]',
-                                                    'value')
+                                          'Airchangecoeff   [1/h]',
+                                          'value')
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
@@ -106,6 +106,21 @@ def get_hdd_rad(common_params, constants):
     p["rad"] = get_by_city_country(rads, country, city, "rad")
     p["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
     return p
+
+
+def get_hhours(hdd):
+    if hdd < 600:
+        return 6
+    elif 600 <= hdd <= 900:
+        return 8
+    elif 900.1 <= hdd <= 1400:
+        return 10
+    elif 1400.1 <= hdd <= 2100:
+        return 12
+    elif 2100.1 <= hdd <= 3000:
+        return 14
+    else:
+        return 18
 
 
 def get_transmittance(params, common_params):
