@@ -18,6 +18,8 @@ def lateral(common_params, s_tot):
 
 
 def calculate(params, common_params, constants):
+    qfloor = 0
+    qroof = 0
     nfloor = common_params["floor_count"]
     ndw = common_params["dwelling_count"]
     s_floor = common_params["floor_area"]
@@ -81,7 +83,17 @@ def calculate(params, common_params, constants):
     h_v_2 = q_v_2 * 1000000 / (hdd * ndw * 3600 * 24)
     q_dhw = nfloor * ndw * (0.04 * s_floor) * dhw_load * cp_water * (45 - 15) * 365 * 0.000001
 
-    return []
+    return {
+        "q_win": q_win,
+        "qsg": qsg,
+        "q_floor": qfloor,
+        "q_roof": qroof,
+        "q_v": q_v,
+        "q_w": q_w,
+        "q_is": qis,
+        "q_dhw": q_dhw,
+        "s_floor_area": s_floor_area
+    }
 
 
 def get_hdd_rad(common_params, constants):

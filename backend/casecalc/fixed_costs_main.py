@@ -19,5 +19,16 @@ def fixed_costs_main(user, project, cases, constants):
             validate_case_parameters(params)  # modifies params
             dispersed_heat_result = calculate(params, case.common_params, constants)
             read_param_eff_result = read_param_eff(params, case.common_params, constants)
-            ccalcs["x"] = 1
+            ccalcs["selq_d"] = dispersed_heat_result["q_v"] + dispersed_heat_result["q_w"] + \
+                dispersed_heat_result["q_floor"] + dispersed_heat_result["q_roof"] + dispersed_heat_result["q_win"] - \
+                dispersed_heat_result["qsg"] - dispersed_heat_result["q_is"]
+            ccalcs["selq_p"] = ccalcs["selq_d"] / read_param_eff_result["eta_p"]
+            ccalcs["selq_f"] = ccalcs["selq_d"] / read_param_eff_result["eta_f"]
+            ccalcs["selq_e"] = ccalcs["selq_d"] / read_param_eff_result["eta_e"]
+            ccalcs["selq_s"] = ccalcs["selq_d"] / read_param_eff_result["eta_s"]
+
+            ccalcs["selqDHW_p"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_p"]
+            ccalcs["selqDHW_f"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_f"]
+            ccalcs["selqDHW_e"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_e"]
+            ccalcs["selqDHW_s"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_s"]
             x = 1
