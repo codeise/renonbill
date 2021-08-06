@@ -10,47 +10,8 @@ import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
-import axios from "axios";
-
-const customStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '40px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '14px',
-            fontWeight: 600,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '45px',
-        },
-    },
-    header: {
-        style: {
-            fontSize: '16px',
-            minHeight: '48px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-            /* paddingLeft: '8px', // override the cell padding for data cells
-             paddingRight: '8px',*/
-        },
-    }
-};
+import {tableStyles} from "./common_styles";
+import {keyValueUpdateAction} from "./actions";
 
 function Users(props) {
     const MySwal = withReactContent(Swal)
@@ -58,9 +19,11 @@ function Users(props) {
     const prefix = props.prefix + "Users_"
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
-    const users = props.state ? props.state[prefix + "users"] : null;
-    const current_user = props.state ? props.state[prefix + "current_user"] : null;
-    const [constantsFile, setConstantsFile] = useState(null);
+    const users = props.state[prefix + "users"];
+    const current_user = props.state[prefix + "current_user"]
+    const constantsFileName = props.state[prefix + "constants_file_name"];
+    const setConstantsFileName = name => props.dispatch(keyValueUpdateAction(prefix + "constants_file_name", name))
+
     const browseFileRef = useRef(null);
 
     const handleUpload = () => {
@@ -94,7 +57,7 @@ function Users(props) {
     }
     const handleFileChange = (file) => {
         console.log("file: ", file)
-        setConstantsFile(file)
+        setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
         fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData)
@@ -138,12 +101,9 @@ function Users(props) {
     }
 
     useEffect(() => {
-        if (props.dispatch) {
-            fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
-                props.dispatch, prefix + "current_user").then(() => fetchUsers())
-        }
+        fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
+            props.dispatch, prefix + "current_user").then(() => fetchUsers())
     }, [props.dispatch])
-
 
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
@@ -162,7 +122,7 @@ function Users(props) {
                             <Col sm="8"> <Row>
                                 <div className="d-flex mt-1">
                                     <div style={{width: "115px", fontWeight: "600"}}>Constants file:</div>
-                                    <div className="ml-1 mr-3">{constantsFile ? constantsFile.name : ""}</div>
+                                    <div className="ml-1 mr-3">{constantsFileName}</div>
                                 </div>
                                 <input ref={browseFileRef} onChange={e => handleFileChange(e.target.files[0])}
                                        className="d-none" type="file"/>
@@ -193,7 +153,7 @@ function Users(props) {
                     selectableRows={false}
                     theme="solarized"
                     actions={actions}
-                    customStyles={customStyles}
+                    customStyles={tableStyles}
                 />
             </div> : null
     )

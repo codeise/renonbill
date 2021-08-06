@@ -25,6 +25,7 @@ class Case(models.Model):
 
 class Constants(models.Model):
     file = models.FileField(upload_to='constants/')
+    file_name = models.CharField(default="", max_length=100)
     user = models.OneToOneField(User, related_name='constants', on_delete=models.CASCADE)
     city_climate = models.JSONField(default=dict)
     thermal_data = models.JSONField(default=dict)

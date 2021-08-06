@@ -25,6 +25,7 @@ class ProjectSerializer(serializers.ModelSerializer):
 
 class ConstantsSerializer(serializers.ModelSerializer):
     file = serializers.FileField(read_only=True)
+    file_name = serializers.CharField()
     user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
     city_climate = JSONField()
     thermal_data = JSONField()
@@ -37,8 +38,8 @@ class ConstantsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Constants
-        fields = ['id', 'file', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows', 'heating_dhw',
-                  'other_thermal_data', 'variable_costs', 'default_uncertainty', 'uncertain_variables']
+        fields = ['id', 'file', 'file_name', 'user_id', 'city_climate', 'thermal_data', 'envelope_windows',
+                  'heating_dhw', 'other_thermal_data', 'variable_costs', 'default_uncertainty', 'uncertain_variables']
 
 
 class CaseSerializer(serializers.ModelSerializer):
@@ -65,4 +66,3 @@ class CaseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Case
         fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
-

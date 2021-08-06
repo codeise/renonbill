@@ -1,14 +1,17 @@
+import stat
+
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from api.forms import ConstantsForm
+from backend.settings import MEDIA_ROOT
 from api.models import Constants
-from api.serializers import CaseSerializer, ProjectSerializer
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
+from api.services import constants as constants_service
 import os.path
 
 
@@ -36,6 +39,16 @@ def get_projects_by_user_id(request, user_id):
     return Response(project_serializer.data, status=status.HTTP_200_OK)
 
 
+@api_view(['GET'])
+def get_constants_by_user_id(request, user_id):
+    try:
+        constants = constants_service.get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return Response({}, status=status.HTTP_204_NO_CONTENT)
+    constants_serializer = ConstantsSerializer(constants, many=False)
+    return Response(constants_serializer.data, status=status.HTTP_200_OK)
+
+
 @api_view(['POST'])
 def upload_constants(request):
     # form = ConstantsForm(request.POST, request.FILES)
@@ -43,15 +56,22 @@ def upload_constants(request):
     user_id = request.user.id
     file = request.FILES['constants_file']
     extension = os.path.splitext(file.name)[1]
+    file_name = str(file.name)
     file.name = str(user_id) + str(extension)
+    file_path = os.path.join(MEDIA_ROOT, "constants", file.name)
+    if os.path.exists(file_path):
+        os.remove(file_path)
     try:
         constants = Constants.objects.get(user_id=user_id)
         constants.file = file
     except Constants.DoesNotExist:
         constants = Constants(user_id=user_id, file=file)
 
+    constants.file_name = file_name
     constants.save()
-    import_constants(constants)
-
+    try:
+        import_constants(constants)
+    except KeyError:
+        return HttpResponse([], status=status.HTTP_500_INTERNAL_SERVER_ERROR)
     # Redirect to the document list after POST
     return HttpResponse(constants, status=status.HTTP_200_OK)
