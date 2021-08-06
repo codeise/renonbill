@@ -1,3 +1,25 @@
+def is_number(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+
+def get_fixed_cost_from_sheet(sheet, row):
+    cost1 = get_value_from_sheet_by_indices(sheet, row, 3)
+    cost2 = get_value_from_sheet_by_indices(sheet, row, 4)
+    if not is_number(cost2):
+        cost2 = 0
+    return cost1 + cost2
+
+
+def get_fixed_cost_by_key_from_sheet(sheet, search_name, search_value):
+    cost1 = get_value_from_sheet(sheet, search_name, search_value, 'cost')
+    cost2 = get_value_from_sheet(sheet, search_name, search_value, 'installation_cost')
+    return cost1 + cost2
+
+
 def get_by_city_country(sheet, country, city, field):
     return get_value_from_sheet_multi(
         sheet,

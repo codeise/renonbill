@@ -35,5 +35,9 @@ def fixed_costs_main(user, project, cases, constants):
             ccalcs["selqDHW_s"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_s"]
             x = 1
         fixed_costs = calculate_costs(
-            case.planned_params, case.common_params, constants, calcs["planned_params"]["selq_d"]
+            case.current_params,
+            case.planned_params,
+            case.common_params,
+            constants,
+            calcs["planned_params"]["selq_d"]
         )
