@@ -59,7 +59,7 @@ def calculate(params, common_params, constants):
     q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
     qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
     q_win = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
-    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001  # 'throug wins
+    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001
     q_s = shadow * alfa * s_wall * rad * ndw * 1000000 * 0.000001
     q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
     u_floor = common_params["floor_thermal_transmittance"]
@@ -67,10 +67,10 @@ def calculate(params, common_params, constants):
 
     if common_params["building_type"] == "multistorey" or common_params["building_type"] == "detached house":
         qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
         qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
         qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
         qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001

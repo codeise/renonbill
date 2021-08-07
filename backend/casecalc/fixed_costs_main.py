@@ -9,6 +9,7 @@ def fixed_costs_main(user, project, cases, constants):
     pp = project.params
     # start this code is to be moved to UI/React, here is only for reference (except report assignments)
     pp_params = prepare_pp(constants, pp, report)
+    total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     for case in cases:
         # Call CountryCity(irecord, country_index, city_index), we don't need this as we will pull from db
         # Call writeparam(irecord)
@@ -20,10 +21,9 @@ def fixed_costs_main(user, project, cases, constants):
             validate_case_parameters(params)  # modifies params
             dispersed_heat_result = calculate(params, case.common_params, constants)
             read_param_eff_result = read_param_eff(params, case.common_params, constants)
-            ccalcs["selq_d"] = dispersed_heat_result["q_v"] + dispersed_heat_result["q_w"] + \
-                               dispersed_heat_result["q_floor"] + dispersed_heat_result["q_roof"] + \
-                               dispersed_heat_result["q_win"] - \
-                               dispersed_heat_result["qsg"] - dispersed_heat_result["q_is"]
+            ccalcs["selq_d"] = dispersed_heat_result["q_v"] + dispersed_heat_result["q_w"] + dispersed_heat_result[
+                "q_floor"] + dispersed_heat_result["q_roof"] + dispersed_heat_result["q_win"] - dispersed_heat_result[
+                                   "qsg"] - dispersed_heat_result["q_is"]
             ccalcs["selq_p"] = ccalcs["selq_d"] / read_param_eff_result["eta_p"]
             ccalcs["selq_f"] = ccalcs["selq_d"] / read_param_eff_result["eta_f"]
             ccalcs["selq_e"] = ccalcs["selq_d"] / read_param_eff_result["eta_e"]
@@ -42,9 +42,10 @@ def fixed_costs_main(user, project, cases, constants):
             calcs["planned_params"]["selq_d"],
             report
         )
-        case.common_params["heating_cost"] = fixed_costs["heating_cost"]
-        case.common_params["dhw_cost"] = fixed_costs["dhw_cost"]
-        case.common_params["total_case_cost"] = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
-        project.params["total_heating_cost"] = project.params["total_heating_cost"] + fixed_costs["heating_cost"]
-        project.params["total_dhw_cost"] = project.params["total_dhw_cost"] + fixed_costs["dhw_cost"]
+        case_total_costs = {"case_id": case.id, "heating_cost": fixed_costs["heating_cost"],
+                            "dhw_cost": fixed_costs["dhw_cost"],
+                            "total_case_cost": fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]}
+        total_costs["cases"].append(case_total_costs)
+        total_costs["total_heating_cost"] = total_costs["total_heating_cost"] + fixed_costs["heating_cost"]
+        total_costs["total_dhw_cost"] = total_costs["total_dhw_cost"] + fixed_costs["dhw_cost"]
         x = 1
