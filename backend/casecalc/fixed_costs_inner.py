@@ -1,12 +1,13 @@
 from casecalc.coefficients_constants import get_coefficients
-from casecalc.constants_helpers import get_fixed_cost_from_sheet, get_fixed_cost_by_key_from_sheet, is_number
+from casecalc.constants_helpers import get_fixed_cost_from_sheet, get_fixed_cost_by_key_from_sheet, is_number, \
+    get_value_from_sheet_by_indices
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
 from casecalc.efficiency import get_effitiency_coefs
 
 
-def calculate_costs(current_params, planned_params, common_params, constants, e_disp):
+def calculate_costs(current_params, planned_params, common_params, constants, e_disp, report):
     hdd_rad_params = get_hdd_rad(common_params, constants)
     coefficients = get_coefficients(constants)
     efficiency_coefficients = get_effitiency_coefs(constants)
@@ -46,6 +47,8 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     swin_ = min(s_floor * s_winratio * nfloor, s_lat)
     sw_ = s_lat
 
+    cost, cost1, cost2, cost3, cost4, cost5, cost6, cost7, cost8 = 0, 0, 0, 0, 0, 0, 0, 0, 0
+
     if current_params["heating_type"] != planned_params["heating_type"] or \
             current_params["burner_type"] != planned_params["burner_type"]:
         if planned_params["heating_type"] == 1:
@@ -53,10 +56,10 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
             cost = get_fixed_cost_from_sheet(constants.heating_dhw["table1"], burner_type) * max(15, pgen)
         elif planned_params["heating_type"] == 2:
             cost = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "pellet stove") \
-                   * max(15, pgen)
+                   * max(10, pgen)
         elif planned_params["heating_type"] == 3:
             cost = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "heat pump") \
-                   * max(15, pgen_hp)
+                   * max(10, pgen_hp)
 
     if current_params["emitter_type"] != planned_params["emitter_type"]:
         if planned_params["emitter_type"] == 2 and current_params["emitter_type"] == 1:
@@ -73,3 +76,75 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     if bool(planned_params["solar_check"]):
         cost2 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "solar_heating") \
                 * ssun * max(0, (planned_params["solar_perc"] - solar_perc))
+
+    if current_params["DHW_type"] != planned_params["DHW_type"] or \
+            current_params["DHW_burner_type"] != planned_params["DHW_burner_type"]:
+        if planned_params["DHW_type"] == 1:
+            cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "electric_boiler") \
+                    * max(50, dhw_vol)
+        elif planned_params["DHW_type"] == 2:
+            cost3 = get_fixed_cost_from_sheet(constants.heating_dhw["table2"], planned_params["DHW_burner_type"]) \
+                    * max(19, pgen_dhw)
+        elif planned_params["DHW_type"] == 3:
+            cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "heat_pump") \
+                    * max(50, dhw_vol)
+
+    dhw_solar_perc = current_params["DHW_solar_perc"]
+    if is_number(dhw_solar_perc):
+        dhw_solar_perc = 0
+    if bool(planned_params["DHW_solar_check"]):
+        cost4 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "solar_heater") * \
+                s_sun_dhw * max(0, (planned_params["DHW_solar_perc"] - dhw_solar_perc))
+
+    if current_params["wall_insulation_check"] != planned_params["wall_insulation_check"]:
+        wall_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 1, 4)
+        wall_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 1, 5)
+        cost5 = (wall_mat_cost *
+                 (planned_params["wall_thickness"] /
+                  planned_params["wall_envelope_thermal_conductivity"]
+                  * 0.03 / 0.1) +
+                 wall_ins_cost) * sw_
+
+    if current_params["roof_insulation_check"] != planned_params["roof_insulation_check"]:
+        roof_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 2, 4)
+        roof_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 2, 5)
+        cost6 = (roof_mat_cost *
+                 (planned_params["roof_thickness"] /
+                  planned_params["roof_envelope_thermal_conductivity"]
+                  * 0.03 / 0.1) +
+                 roof_ins_cost) * sr_
+
+    if current_params["floor_insulation_check"] != planned_params["floor_insulation_check"]:
+        floor_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 3, 4)
+        floor_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 3, 5)
+        cost7 = (floor_mat_cost *
+                 (planned_params["floor_thickness"] /
+                  planned_params["floor_envelope_thermal_conductivity"]
+                  * 0.03 / 0.1) +
+                 floor_ins_cost) * sf_
+
+    if current_params["window_transmittance_value"] != planned_params["window_transmittance_value"] or \
+            current_params["window_to_surface_area_ratio"] != planned_params["window_to_surface_area_ratio"]:
+        if planned_params["window_transmittance_value"] >= 4:  # single glazed
+            cost8 = get_value_from_sheet_by_indices(constants.envelope_windows["table2"], 1, 2) * swin_
+        if planned_params["window_transmittance_value"] < 4:  # double glazed
+            cost8 = get_value_from_sheet_by_indices(constants.envelope_windows["table2"], 2, 2) * swin_
+
+    invest_heating = (cost + cost1 + cost2 + cost5 + cost6 + cost7 + cost8) * ndw
+    invest_dhw = (cost3 + cost4) * ndw
+
+    report["heating_generator_cost"] = cost * ndw
+    report["heating_emitter_cost"] = cost1 * ndw
+    report["heating_solar_cost"] = cost2 * ndw
+    report["dhw_generator_cost"] = cost3 * ndw
+    report["dhw_solar_cost"] = cost4 * ndw
+    report["window_cost"] = cost8 * ndw
+    report["wall_envelope_cost"] = cost5 * ndw
+    report["roof_envelope_cost"] = cost6 * ndw
+    report["floor_envelope_cost"] = cost7 * ndw
+    report["total_cost"] = invest_heating + invest_dhw
+
+    return {
+        "heating_cost": invest_heating,
+        "dhw_cost": invest_dhw
+    }
