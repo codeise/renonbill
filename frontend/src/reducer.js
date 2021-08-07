@@ -46,6 +46,14 @@ function init(a) {
         Project_lastAddedCaseID: null,
         Project_EditCase_validationErrors: {
 
+        },
+        Project_EquipmentSetup_heating:{
+            current: "",
+            planned: ""
+        },
+        Project_EquipmentSetup_dhw:{
+            current: "",
+            planned: ""
         }
     };
 }

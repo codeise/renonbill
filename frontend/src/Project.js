@@ -234,7 +234,7 @@ function Project(props) {
                                               prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
-                                    <EquipmentSetup prefix={prefix}/>
+                                    <EquipmentSetup dispatch={props.dispatch} state={props.state} prefix={prefix}/>
                                 </Col>
                             </Row>
                         </Tab>

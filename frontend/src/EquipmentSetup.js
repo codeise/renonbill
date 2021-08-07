@@ -7,33 +7,29 @@ import Row from "react-bootstrap/Row";
 import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
+import {prefixUpdateAction} from "./actions";
 
 const heatingCurrentRadios = [
-    {id: "heatingCurrentRadios1", name: "heatingCurrentRadios", label: "burner"}, {
-        id: "heatingCurrentRadios2",
-        name: "heatingCurrentRadios", label: "pallet stove"
-    }, {id: "heatingCurrentRadios3", name: "heatingCurrentRadios", label: <>heat pump<br/>(splitter)</>}
+    {id: "burner", name: "heatingCurrentRadios", label: "burner", value: "burner"},
+    {id: "pallet stove", name: "heatingCurrentRadios", label: "pallet stove", value: "pallet stove"},
+    {id: "heat pump", name: "heatingCurrentRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
 ]
 const heatingPlannedRadios = [
-    {id: "heatingPlannedRadios1", name: "heatingPlannedRadios", label: "burner"}, {
-        id: "heatingPlannedRadios2",
-        name: "heatingPlannedRadios", label: "pallet stove"
-    }, {id: "heatingPlannedRadios3", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>}
+    {id: "burner", name: "heatingPlannedRadios", label: "burner", value: "burner"},
+    {id: "pallet stove", name: "heatingPlannedRadios", label: "pallet stove", value: "pallet stove"},
+    {id: "heat pump", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
 ]
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device"}, {
-        id: "DHWCurrentRadios2",
-        name: "DHWCurrentRadios", label: "electric boiler"
-    }, {id: "DHWCurrentRadios3", name: "DHWCurrentRadios", label: "gas burner"},
-    {id: "DHWCurrentRadios4", name: "DHWCurrentRadios", label: "heat pump"}
-
+    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device", value:"no device"},
+    {id: "DHWCurrentRadios2", name: "DHWCurrentRadios", label: "electric boiler", value: "electric boiler"},
+    {id: "DHWCurrentRadios3", name: "DHWCurrentRadios", label: "gas burner", value: "gas burner"},
+    {id: "DHWCurrentRadios4", name: "DHWCurrentRadios", label: "heat pump", value: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device"}, {
-        id: "DHWPlannedRadios2",
-        name: "DHWPlannedRadios", label: "electric boiler"
-    }, {id: "DHWPlannedRadios3", name: "DHWPlannedRadios", label: "gas burner"},
-    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios", label: "heat pump"}
+    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device", value:"no device"},
+    {id: "DHWPlannedRadios2", name: "DHWPlannedRadios", label: "electric boiler", value: "electric boiler"},
+    {id: "DHWPlannedRadios3", name: "DHWPlannedRadios", label: "gas burner", value: "gas burner"},
+    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios", label: "heat pump", value: "heat pump"}
 ]
 const envelopeCurrentCheckbox = [
     {id: "envelopCurrentCheckbox1", name: "envelopeCurrentCheckbox1", label: "insul. walls"},
@@ -46,7 +42,14 @@ const envelopePlannedCheckbox = [
     {id: "envelopePlannedCheckbox3", name: "envelopePlannedCheckbox3", label: "insul. floor"}
 ]
 
-function EquipmentSetup() {
+function EquipmentSetup(props) {
+    const prefix = props.prefix + "EquipmentSetup_";
+
+    function dispatchSetField(prefix, field_name, value) {
+        return props.dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
+    }
+
+
     const [show, setShow] = useState(false);
     const handleClose = () => {
         setShow(false)
@@ -76,15 +79,17 @@ function EquipmentSetup() {
                 Equipment Setup
             </Card.Header>
             <Card.Body className="h-100">
-                <Row style={{marginBottom:"8px"}}>
-                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"50px"}}>Current</Col>
-                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"46px"}}>Planned</Col>
-                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft:"32px"}}>Extended Setup</Col>
+                <Row style={{marginBottom: "8px"}}>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "50px"}}>Current</Col>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "46px"}}>Planned</Col>
+                    <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "32px"}}>Extended Setup</Col>
                 </Row>
                 <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                    button="heating" handleShow={handleShow}/>
+                                    button="heating" handleShow={handleShow} dispatchSetField={dispatchSetField}
+                                    state={props.state} prefix={prefix + "heating"}/>
                 <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW"
-                                    handleShow={handleDHWShow}/>
+                                    handleShow={handleDHWShow} dispatchSetField={dispatchSetField} state={props.state}
+                                    prefix={prefix + "dhw"}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow}/>

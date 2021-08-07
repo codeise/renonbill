@@ -40,7 +40,7 @@ function EditCase(props) {
     }
 
     function dispatchSetField(field_name, value) {
-        return props.dispatch(prefixUpdateAction(prefix + "temporaryCase", {[field_name]: value}))
+        return props.dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
     }
 
     function loadCaseToEditInput() {
