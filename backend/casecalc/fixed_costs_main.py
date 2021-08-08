@@ -82,4 +82,4 @@ def fixed_costs_main(user, project, cases, constants):
                 vc_f[params_type] = calc_vc[params_type]["selVC_f"] + calc_vc[params_type]["selVCDHW_f"]
                 vc_e[params_type] = calc_vc[params_type]["selVC_e"] + calc_vc[params_type]["selVCDHW_e"]
             total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
-            quick_npv(year, vc_f, vc_e, total_cost)
+            quick_npv(vita, year, vc_f, vc_e, total_cost, pp_params)
