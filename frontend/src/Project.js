@@ -23,6 +23,7 @@ import Header from "./Header";
 import _ from "lodash";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import DataTable from "react-data-table-component";
 
 let columns = [
     {
@@ -107,6 +108,22 @@ const customStyles = {
     }
 };
 
+let energyColumns = [
+    {
+        name: 'Energy khw',
+        selector: 'energy',
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+
+];
+
 function Project(props) {
     const MySwal = withReactContent(Swal)
 
@@ -117,7 +134,10 @@ function Project(props) {
             return {...c, table_index: i + 1}
         })
     }
-
+    const energyData = [
+        {energy: "lost", exp: 0, confidence: 90},
+        {energy: "fuel", exp: 0, confidence: 70},
+    ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
     const editCaseInputsDisabled = cases.selected.length !== 1;
@@ -240,8 +260,15 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
-                                <Col sm="5">
-
+                                <Col sm="6">
+                                    <Card style={{height: '100%'}}>
+                                        <DataTable
+                                            data={energyData}
+                                            columns={energyColumns}
+                                            customStyles={customStyles}
+                                            noHeader={true}
+                                        />
+                                    </Card>
 
                                 </Col>
                                 <Col sm="5">
