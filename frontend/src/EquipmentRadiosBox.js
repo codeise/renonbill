@@ -6,10 +6,10 @@ import Button from "react-bootstrap/Button";
 
 function EquipmentRadiosBox(props) {
     useEffect(() => {
-        console.log(props.prefix + "current : " + props.state[props.prefix].current)
-        console.log(props.prefix + "planned : "+ props.state[props.prefix].planned)
 
-    },[props.state[props.prefix]])
+        console.log("State:" , props.state);
+
+    },[props.state])
     return (
         <Form className="font-size-95">
             <fieldset>
@@ -38,7 +38,7 @@ function EquipmentRadiosBox(props) {
                                             id={radio.id}
                                             label={radio.label}
                                             value={radio.value}
-                                            checked={radio.value===props.state[props.prefix].planned}
+                                            checked={radio.value ===props.state[props.prefix].planned}
                                             onChange={e => {props.dispatchSetField(props.prefix,"planned", e.target.value)}}
                                 />
                             ) : null}

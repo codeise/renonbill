@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
@@ -9,6 +9,11 @@ function EquipmentCheckboxBox(props) {
     /*const style = {
         base: {  color: "#ea1111"},
     };*/
+    useEffect(() => {
+        console.log(props.prefix + "_current : " + props.state[props.prefix+"current"])
+        console.log(props.prefix + "_planned : "+ props.state[props.prefix]+"panned")
+
+    },[props.state[props.prefix]])
     return (
         <Form>
             <fieldset>
@@ -37,6 +42,9 @@ function EquipmentCheckboxBox(props) {
                                                 name={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
+                                                value={}
+                                                checked={"on" === props.state[[props.prefix+"planned"]][checkbox.name]}
+                                                onChange={e => {console.log(checkbox.name);console.log(e.target.value);props.dispatchSetField(props.prefix+"planned",checkbox.name, e.target.value)}}
                                     />
                                 ) : null}
                                 <Form.Check

@@ -54,6 +54,18 @@ function init(a) {
         Project_EquipmentSetup_dhw:{
             current: "",
             planned: ""
+        },
+        Project_EquipmentSetup_envelope_current:{
+            isInsulatedWalls: false,
+            isInsulatedRoof: false,
+            isInsulatedFloor: false,
+            isMultiGlazed: false,
+        },
+        Project_EquipmentSetup_envelope_planned:{
+            isInsulatedWalls: false,
+            isInsulatedRoof: false,
+            isInsulatedFloor: false,
+            isMultiGlazed: false,
         }
     };
 }

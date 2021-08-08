@@ -20,26 +20,26 @@ const heatingPlannedRadios = [
     {id: "heat pump", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
 ]
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device", value:"no device"},
+    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device", value: "no device"},
     {id: "DHWCurrentRadios2", name: "DHWCurrentRadios", label: "electric boiler", value: "electric boiler"},
     {id: "DHWCurrentRadios3", name: "DHWCurrentRadios", label: "gas burner", value: "gas burner"},
     {id: "DHWCurrentRadios4", name: "DHWCurrentRadios", label: "heat pump", value: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device", value:"no device"},
+    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device", value: "no device"},
     {id: "DHWPlannedRadios2", name: "DHWPlannedRadios", label: "electric boiler", value: "electric boiler"},
     {id: "DHWPlannedRadios3", name: "DHWPlannedRadios", label: "gas burner", value: "gas burner"},
     {id: "DHWPlannedRadios4", name: "DHWPlannedRadios", label: "heat pump", value: "heat pump"}
 ]
 const envelopeCurrentCheckbox = [
-    {id: "envelopCurrentCheckbox1", name: "envelopeCurrentCheckbox1", label: "insul. walls"},
-    {id: "envelopeCurrentCheckbox2", name: "envelopeCurrentCheckbox2", label: "insul. roof"},
-    {id: "envelopeCurrentCheckbox3", name: "envelopeCurrentCheckbox3", label: "insul. floor"}
+    {id: "envelopCurrentCheckbox1", name: "isInsulatedWalls", label: "insul. walls"},
+    {id: "envelopeCurrentCheckbox2", name: "isInsulatedRoof", label: "insul. roof"},
+    {id: "envelopeCurrentCheckbox3", name: "isInsulatedFloor", label: "insul. floor"}
 ]
 const envelopePlannedCheckbox = [
-    {id: "envelopePlannedCheckbox1", name: "envelopePlannedCheckbox1", label: "insul. walls"},
-    {id: "envelopePlannedCheckbox2", name: "envelopePlannedCheckbox2", label: "insul. roof"},
-    {id: "envelopePlannedCheckbox3", name: "envelopePlannedCheckbox3", label: "insul. floor"}
+    {id: "envelopePlannedCheckbox1", name: "isInsulatedWalls", label: "insul. walls"},
+    {id: "envelopePlannedCheckbox2", name: "isInsulatedRoof", label: "insul. roof"},
+    {id: "envelopePlannedCheckbox3", name: "isInsulatedFloor", label: "insul. floor"}
 ]
 
 function EquipmentSetup(props) {
@@ -92,7 +92,8 @@ function EquipmentSetup(props) {
                                     prefix={prefix + "dhw"}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
-                                      handleShow={handleEnvelopeShow}/>
+                                      handleShow={handleEnvelopeShow} dispatchSetField={dispatchSetField}
+                                      state={props.state} prefix={prefix + "envelope_"}/>
                 <div className="row">
                     {show ? <EquipmentHeatingModal handleClose={handleClose}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
