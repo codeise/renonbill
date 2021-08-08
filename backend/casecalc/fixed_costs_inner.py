@@ -36,7 +36,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
 
     pgen_dhw = mh2o * coefficients["cp_water"] * (45 - 15) / 1000
     e_dhw = ndw * dhw_vol * coefficients["cp_water"] * (45 - 15) * 365 * 0.000001
-    s_sun_dhw = e_dhw / ndw / hdd_rad_params["rad_total"] / 0.4
+    s_sun_dhw = e_dhw / ndw / hdd_rad_params["rad"] / 0.4  # hdd_rad_params["rad_total"]
 
     sr_ = s_floor
     sf_ = s_floor
@@ -83,7 +83,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
             cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "electric_boiler") \
                     * max(50, dhw_vol)
         elif planned_params["DHW_type"] == 2:
-            cost3 = get_fixed_cost_from_sheet(constants.heating_dhw["table2"], planned_params["DHW_burner_type"]) \
+            cost3 = get_fixed_cost_from_sheet(constants.heating_dhw["table2"], planned_params["DHW_burner_type"] + 1) \
                     * max(19, pgen_dhw)
         elif planned_params["DHW_type"] == 3:
             cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "heat_pump") \

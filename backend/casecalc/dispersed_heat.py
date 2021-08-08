@@ -62,8 +62,8 @@ def calculate(params, common_params, constants):
     qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001
     q_s = shadow * alfa * s_wall * rad * ndw * 1000000 * 0.000001
     q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
-    u_floor = common_params["floor_thermal_transmittance"]
-    u_roof = common_params["roof_thermal_transmittance"]
+    u_floor = transmittance_params["ufloor"]
+    u_roof = transmittance_params["uroof"]
 
     if common_params["building_type"] == "multistorey" or common_params["building_type"] == "detached house":
         qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001

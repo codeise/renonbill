@@ -21,13 +21,13 @@ def validate_case_parameters(params):
         params["floor_envelope_thermal_conductivity"] = abs_max
         params["floor_thickness"] = abs_min
     if bool(params["solar_check"]):
-        params["solar_perc"] = max(min(params["solar_perc"], 1 - abs_min), abs_min)
+        params["solar_frac"] = max(min(params["solar_perc"], 1 - abs_min), abs_min)
     else:
-        params["solar_perc"] = abs_min
+        params["solar_frac"] = abs_min
     if bool(params["DHW_solar_check"]):
-        params["DHW_solar_perc"] = max(min(params["DHW_solar_perc"], 1 - abs_min), abs_min)
+        params["DHW_solar_frac"] = max(min(params["DHW_solar_perc"], 1 - abs_min), abs_min)
     else:
-        params["DHW_solar_perc"] = abs_min
+        params["DHW_solar_frac"] = abs_min
     windows_transmittance_value = params["window_transmittance_value"]
     params["sun_factor"] = (windows_transmittance_value ** 3.5 + 10) / (windows_transmittance_value ** 3.5 + 25)
 

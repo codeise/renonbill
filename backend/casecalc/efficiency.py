@@ -13,7 +13,7 @@ def read_param_eff(params, common_params, constants):
     emitter_eff = get_value_from_sheet_by_indices(
         constants.heating_dhw["table3"], params["emitter_type"], 2
     )
-    solar_fraction = params["solar_perc"]
+    solar_fraction = params["solar_frac"]
     generator_eff = get_value_from_sheet_by_indices(
         constants.heating_dhw["table1"], params["burner_type"], 2
     )
@@ -57,7 +57,7 @@ def read_param_eff(params, common_params, constants):
     emitter_dhw_eff = get_value_from_sheet_by_indices(
         constants.heating_dhw["table2"], params["DHW_burner_type"]+1, 2
     )
-    solar_dhw_fraction = params["DHW_solar_perc"]
+    solar_dhw_fraction = params["DHW_solar_frac"]
 
     if params['DHW_type'] == 0:  # no specific device, uses heating gen
         eta_dhw_genp = eta_genp
