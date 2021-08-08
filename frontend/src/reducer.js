@@ -44,29 +44,19 @@ function init(a) {
             volume: null,
         },
         Project_lastAddedCaseID: null,
-        Project_EditCase_validationErrors: {
-
+        Project_EditCase_validationErrors: {},
+        Project_EquipmentSetup_EquipmentHeating_current: {
+            type: "",
+            burner: "",
+            emission: "",
+            solar: null
         },
-        Project_EquipmentSetup_heating:{
-            current: "",
-            planned: ""
+        Project_EquipmentSetup_EquipmentHeating_planned: {
+            type: "",
+            burner: "",
+            emission: null,
+            solar: null
         },
-        Project_EquipmentSetup_dhw:{
-            current: "",
-            planned: ""
-        },
-        Project_EquipmentSetup_envelope_current:{
-            isInsulatedWalls: false,
-            isInsulatedRoof: false,
-            isInsulatedFloor: false,
-            isMultiGlazed: false,
-        },
-        Project_EquipmentSetup_envelope_planned:{
-            isInsulatedWalls: false,
-            isInsulatedRoof: false,
-            isInsulatedFloor: false,
-            isMultiGlazed: false,
-        }
     };
 }
 

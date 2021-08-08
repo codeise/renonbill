@@ -42,7 +42,6 @@ function EquipmentCheckboxBox(props) {
                                                 name={checkbox.name}
                                                 id={checkbox.id}
                                                 label={checkbox.label}
-                                                value={}
                                                 checked={"on" === props.state[[props.prefix+"planned"]][checkbox.name]}
                                                 onChange={e => {console.log(checkbox.name);console.log(e.target.value);props.dispatchSetField(props.prefix+"planned",checkbox.name, e.target.value)}}
                                     />

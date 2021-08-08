@@ -4,8 +4,13 @@ import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
+import {prefixUpdateAction} from "./actions";
+import {dispatchSetField} from "./commonFunctions";
 
 function EquipmentHeatingModal(props) {
+    const heating_prefix = "Project_EquipmentSetup_EquipmentHeating_";
+    const heating_current = props.state[heating_prefix + "current"]
+    const heating_planned = props.state[heating_prefix + "planned"]
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton className="rb-modal-header">
@@ -26,7 +31,7 @@ function EquipmentHeatingModal(props) {
                 </Row>
                 <Row className="ml-0">
                     <Col sm={7} className="border-top border">
-                        <Row >
+                        <Row>
                             <Col sm={6} className="font-size-95 pl-4 mt-3">
                                 <Form.Check
                                     type="radio"
@@ -50,7 +55,10 @@ function EquipmentHeatingModal(props) {
                                 />
 
                                 <div style={{marginTop: "115px"}}>heat emission
-                                    <ComboBox className="mt-1 modal-input"/>
+                                    <ComboBox className="mt-1 modal-input" value={heating_current.emission}
+                                              onChange={e => dispatchSetField(props.dispatch, heating_prefix + "current",
+                                                  "emission", e.target.value)}
+                                              options={["a", "b", "c"]}/>
                                 </div>
                                 <div className="mt-4 d-flex">
 

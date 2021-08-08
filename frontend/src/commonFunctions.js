@@ -86,4 +86,8 @@ function getErrorsHTML(errors) {
         acc + key + ": " + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
 }
 
-export {fetch, login, getRefreshedTokens, getErrorsHTML}
+function dispatchSetField(dispatch, prefix, field_name, value) {
+    return dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
+}
+
+export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField}

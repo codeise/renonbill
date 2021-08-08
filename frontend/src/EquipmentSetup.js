@@ -1,6 +1,6 @@
 import React, {useState} from "react"
 import Card from "react-bootstrap/Card";
-import EquipmentRadiosBox from "./EquipmentRadiosBox";
+import EquipmentHeating from "./EquipmentHeating";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
@@ -45,11 +45,6 @@ const envelopePlannedCheckbox = [
 function EquipmentSetup(props) {
     const prefix = props.prefix + "EquipmentSetup_";
 
-    function dispatchSetField(prefix, field_name, value) {
-        return props.dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
-    }
-
-
     const [show, setShow] = useState(false);
     const handleClose = () => {
         setShow(false)
@@ -84,18 +79,12 @@ function EquipmentSetup(props) {
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "46px"}}>Planned</Col>
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "32px"}}>Extended Setup</Col>
                 </Row>
-                <EquipmentRadiosBox currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                    button="heating" handleShow={handleShow} dispatchSetField={dispatchSetField}
-                                    state={props.state} prefix={prefix + "heating"}/>
-                <EquipmentRadiosBox currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios} button="DHW"
-                                    handleShow={handleDHWShow} dispatchSetField={dispatchSetField} state={props.state}
-                                    prefix={prefix + "dhw"}/>
-                <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
-                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
-                                      handleShow={handleEnvelopeShow} dispatchSetField={dispatchSetField}
-                                      state={props.state} prefix={prefix + "envelope_"}/>
+                <EquipmentHeating currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
+                                  button="heating" handleShow={handleShow} state={props.state}
+                                  dispatch={props.dispatch} prefix={prefix}/>
                 <div className="row">
-                    {show ? <EquipmentHeatingModal handleClose={handleClose}/> : null}
+                    {show ? <EquipmentHeatingModal state={props.state} dispatch={props.dispatch}
+                                                   handleClose={handleClose}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal handleClose={handleEnvelopeClose}/> : null}
                 </div>

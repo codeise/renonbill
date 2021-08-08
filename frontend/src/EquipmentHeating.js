@@ -3,13 +3,13 @@ import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
+import {dispatchSetField} from "./commonFunctions";
 
-function EquipmentRadiosBox(props) {
-    useEffect(() => {
+function EquipmentHeating(props) {
+    const prefix = props.prefix + "EquipmentHeating_";
+    const current = props.state[prefix + "current"]
+    const planned = props.state[prefix + "planned"]
 
-        console.log("State:" , props.state);
-
-    },[props.state])
     return (
         <Form className="font-size-95">
             <fieldset>
@@ -23,8 +23,11 @@ function EquipmentRadiosBox(props) {
                                             id={radio.id}
                                             label={radio.label}
                                             value={radio.value}
-                                            checked={radio.value===props.state[props.prefix].current}
-                                            onChange={e => {props.dispatchSetField(props.prefix,"current", e.target.value)}}
+                                            checked={radio.value === current.type}
+                                            onChange={e => {
+                                                dispatchSetField(props.dispatch, prefix + "current",
+                                                    "type", e.target.value)
+                                            }}
 
                                 />
                             ) : null}
@@ -38,8 +41,11 @@ function EquipmentRadiosBox(props) {
                                             id={radio.id}
                                             label={radio.label}
                                             value={radio.value}
-                                            checked={radio.value ===props.state[props.prefix].planned}
-                                            onChange={e => {props.dispatchSetField(props.prefix,"planned", e.target.value)}}
+                                            checked={radio.value === planned.type}
+                                            onChange={e => {
+                                                dispatchSetField(props.dispatch, prefix + "planned",
+                                                    "type", e.target.value)
+                                            }}
                                 />
                             ) : null}
                         </Col>
@@ -54,4 +60,4 @@ function EquipmentRadiosBox(props) {
     )
 }
 
-export default EquipmentRadiosBox
+export default EquipmentHeating
