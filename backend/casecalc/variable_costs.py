@@ -22,3 +22,9 @@ def get_pellet_cost(sheet, country, year):
 def get_vita(sheet):
     row = sheet[0]
     return len(row) - 4
+
+
+def get_discount_rate(sheet, country):
+    return get_value_from_sheet_multi(
+        sheet, [("country", country.lower()), ("source", "discount rate")], "variation_rate_per_year"
+    )
