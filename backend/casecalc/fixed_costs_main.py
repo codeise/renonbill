@@ -2,44 +2,45 @@ from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import read_param_eff
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters, prepare_pp
+from casecalc.variable_costs import get_fuel_cost, get_electric_cost, get_pellet_cost, get_vita
 
 
 def fixed_costs_main(user, project, cases, constants):
     report = {}
     pp = project.params
-    # start this code is to be moved to UI/React, here is only for reference (except report assignments)
     pp_params = prepare_pp(constants, pp, report)
     total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     for case in cases:
         # Call CountryCity(irecord, country_index, city_index), we don't need this as we will pull from db
         # Call writeparam(irecord)
-        calcs = {}
+        calc_dispersed_eff = {}
         for params_type in ["current_params", "planned_params"]:
-            calcs[params_type] = {}
-            ccalcs = calcs[params_type]
+            calc_dispersed_eff[params_type] = {}
+            # cdec = calc_dispersed_eff_current
+            cdec = calc_dispersed_eff[params_type]
             params = getattr(case, params_type)
             validate_case_parameters(params)  # modifies params
-            dispersed_heat_result = calculate(params, case.common_params, constants)
-            read_param_eff_result = read_param_eff(params, case.common_params, constants)
-            ccalcs["selq_d"] = dispersed_heat_result["q_v"] + dispersed_heat_result["q_w"] + dispersed_heat_result[
-                "q_floor"] + dispersed_heat_result["q_roof"] + dispersed_heat_result["q_win"] - dispersed_heat_result[
-                                   "qsg"] - dispersed_heat_result["q_is"]
-            ccalcs["selq_p"] = ccalcs["selq_d"] / read_param_eff_result["eta_p"]
-            ccalcs["selq_f"] = ccalcs["selq_d"] / read_param_eff_result["eta_f"]
-            ccalcs["selq_e"] = ccalcs["selq_d"] / read_param_eff_result["eta_e"]
-            ccalcs["selq_s"] = ccalcs["selq_d"] / read_param_eff_result["eta_s"]
-
-            ccalcs["selqDHW_p"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_p"]
-            ccalcs["selqDHW_f"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_f"]
-            ccalcs["selqDHW_e"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_e"]
-            ccalcs["selqDHW_s"] = dispersed_heat_result["q_dhw"] / read_param_eff_result["eta_dhw_s"]
+            # dhr = dispersed_heat_result
+            dhr = calculate(params, case.common_params, constants)
+            # rper = read_param_eff_result
+            rper = read_param_eff(params, case.common_params, constants)
+            cdec["selq_d"] = \
+                dhr["q_v"] + dhr["q_w"] + dhr["q_floor"] + dhr["q_roof"] + dhr["q_win"] - dhr["qsg"] - dhr["q_is"]
+            cdec["selq_p"] = cdec["selq_d"] / rper["eta_p"]
+            cdec["selq_f"] = cdec["selq_d"] / rper["eta_f"]
+            cdec["selq_e"] = cdec["selq_d"] / rper["eta_e"]
+            cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
+            cdec["selqDHW_p"] = dhr["q_dhw"] / rper["eta_dhw_p"]
+            cdec["selqDHW_f"] = dhr["q_dhw"] / rper["eta_dhw_f"]
+            cdec["selqDHW_e"] = dhr["q_dhw"] / rper["eta_dhw_e"]
+            cdec["selqDHW_s"] = dhr["q_dhw"] / rper["eta_dhw_s"]
 
         fixed_costs = calculate_costs(
             case.current_params,
             case.planned_params,
             case.common_params,
             constants,
-            calcs["planned_params"]["selq_d"],
+            calc_dispersed_eff["planned_params"]["selq_d"],
             report
         )
         case_total_costs = {"case_id": case.id, "heating_cost": fixed_costs["heating_cost"],
@@ -48,4 +49,28 @@ def fixed_costs_main(user, project, cases, constants):
         total_costs["cases"].append(case_total_costs)
         total_costs["total_heating_cost"] = total_costs["total_heating_cost"] + fixed_costs["heating_cost"]
         total_costs["total_dhw_cost"] = total_costs["total_dhw_cost"] + fixed_costs["dhw_cost"]
-        x = 1
+
+        vcs = constants.variable_costs
+        vita = min(project.params["time_horizon_years"], get_vita(vcs))
+        for year in range(0, vita):
+            calc_vc = {}
+            for params_type in ["current_params", "planned_params"]:
+                params = getattr(case, params_type)
+                calc_vc[params_type] = {}
+                calc_vc_cur = calc_vc[params_type]
+                heating_flag = params["heating_type"]
+                heating_dhw_flag = params["DHW_type"]
+                pellet = 0
+                if heating_flag == 2:
+                    pellet = 1
+                country = case.common_params["country"]
+                c_disp_eff_curr = calc_dispersed_eff[params_type]
+                calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_fuel_cost(vcs, country, year)
+                if pellet == 1:
+                    calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_pellet_cost(vcs, country, year)
+                calc_vc_cur["selVC_e"] = c_disp_eff_curr["selq_e"] * get_electric_cost(vcs, country, year)
+                calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * get_fuel_cost(vcs, country, year)
+                if pellet == 1 and heating_dhw_flag == 0:
+                    calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * get_pellet_cost(vcs, country, year)
+                calc_vc_cur["selVCDHW_e"] = c_disp_eff_curr["selqDHW_e"] * get_electric_cost(vcs, country, year)
+                x = 1

@@ -33,6 +33,7 @@ def validate_case_parameters(params):
 
 
 def prepare_pp(constants, pp, report):
+    # start this code is to be moved to UI/React, here is only for reference (except report assignments)
     if bool(int(pp["loan_check"])):
         loan_amount = min(int(pp["loan_amount_%"]) / 100, 1)
     else:
