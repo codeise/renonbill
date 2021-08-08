@@ -1,5 +1,7 @@
+from casecalc.constants_helpers import planned_current_fn
 from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import read_param_eff
+from casecalc.financial import quick_npv
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters, prepare_pp
 from casecalc.variable_costs import get_fuel_cost, get_electric_cost, get_pellet_cost, get_vita
@@ -74,3 +76,10 @@ def fixed_costs_main(user, project, cases, constants):
                     calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * get_pellet_cost(vcs, country, year)
                 calc_vc_cur["selVCDHW_e"] = c_disp_eff_curr["selqDHW_e"] * get_electric_cost(vcs, country, year)
                 x = 1
+            vc_f = {}
+            vc_e = {}
+            for params_type in ["current_params", "planned_params"]:
+                vc_f[params_type] = calc_vc[params_type]["selVC_f"] + calc_vc[params_type]["selVCDHW_f"]
+                vc_e[params_type] = calc_vc[params_type]["selVC_e"] + calc_vc[params_type]["selVCDHW_e"]
+            total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
+            quick_npv(year, vc_f, vc_e, total_cost)

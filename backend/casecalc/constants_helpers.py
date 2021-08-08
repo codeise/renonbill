@@ -118,3 +118,10 @@ def calculate_rad(city_climate_sheet):
             }
         )
     return rad_values
+
+
+def planned_current_fn(params, fn):
+    result = {}
+    for key in params["current_params"]:
+        result[key] = fn(params["current_params"][key], params["planned_params"][key])
+    return result
