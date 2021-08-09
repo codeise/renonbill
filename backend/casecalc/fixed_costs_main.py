@@ -22,11 +22,5 @@ def fixed_costs_main(user, project, cases, constants):
             report
         )
         total_investment_costs(case, fixed_costs, total_costs)
-        vcs = constants.variable_costs
-        vita = min(project.params["time_horizon_years"], get_vita(vcs))
-        for year in range(0, vita):
-            calc_vc = {}
-            vc_e, vc_f = selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year)
-            total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
-            # italy_discount = get_discount_rate(vcs, "Italy")
-            quick_npv(vita, year, vc_f, vc_e, total_cost, pp)
+        # italy_discount = get_discount_rate(vcs, "Italy")
+        quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp)
