@@ -127,6 +127,7 @@ let billColumns = [
     {
         name: 'Bill €',
         selector: 'bill',
+        format: (row, index) => row.bill === "Bill At Risk" ? <div style={{fontWeight: 500}}>{row.bill}</div> : row.bill
     },
     {
         name: 'exp.values',
@@ -140,8 +141,8 @@ let billColumns = [
 ];
 let investColumns = [
     {
-      name: 'Invest. €',
-      selector: 'invest'
+        name: 'Invest. €',
+        selector: 'invest'
     },
     {
         name: 'exp.values',
@@ -151,6 +152,15 @@ let investColumns = [
         name: '95% confidence',
         selector: 'confidence',
     },
+]
+let detailsColumns = [
+    {name: '', selector: 'vertical_column'},
+    {name: 'heating', selector: 'current_heating'},
+    {name: 'DHW', selector: 'current_dhw'},
+    {name: 'heating', selector: 'planned_heating'},
+    {name: 'DHW', selector: 'planned_dhw'},
+    {name: 'heating', selector: 'savings_heating'},
+    {name: 'DHW', selector: 'savings_dhw'},
 ]
 const energyStyles = {
     table: {
@@ -187,24 +197,23 @@ const energyStyles = {
 };
 const conditionalRowStyles = [
     {
-        when: row => row.bill  === "Total",
+        when: row => row.bill === "Total",
         style: {
             color: "#f15252",
         },
 
     },
     {
-        when: row => row.energy  === "Total",
+        when: row => row.energy === "Total",
         style: {
             color: "#f15252",
         },
 
     },
     {
-        when: row => row.bill  === "Bill At Risk",
+        when: row => row.bill === "Bill At Risk",
         style: {
             backgroundColor: '#f0f3fd',
-            fontWeight: 'bold'
         },
 
     }
@@ -238,6 +247,89 @@ function Project(props) {
         {invest: "intervention cost", exp: 0, confidence: "--%"},
         {invest: "VaR", exp: "0 [0]"},
         {invest: "CVaR", exp: "0 [0]"}
+    ]
+    const detailsData = [
+        {
+            vertical_column: "energy losses",
+            current_heating: -408,
+            current_dhw: 1526,
+            planned_heating: 1609,
+            planned_dhw: 1526,
+            savings_heating: -2016,
+            savings_dhw: 0
+        },
+        {
+            vertical_column: "fuel consumption",
+            current_heating: 0,
+            current_dhw: 2137,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 2137
+        },
+        {
+            vertical_column: "electric consumption",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 445,
+            planned_dhw: 377,
+            savings_heating: -445,
+            savings_dhw: -377
+        },
+        {
+            vertical_column: "solar consumption",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 0
+        },
+        {
+            vertical_column: "",
+            current_heating: "",
+            current_dhw: "",
+            planned_heating: "",
+            planned_dhw: "",
+            savings_heating: "",
+            savings_dhw: ""
+        },
+        {
+            vertical_column: "fuel energy bill",
+            current_heating: 0,
+            current_dhw: 151,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 151
+        },
+        {
+            vertical_column: "electric energy bill",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 68,
+            planned_dhw: 58,
+            savings_heating: -68,
+            savings_dhw: -58
+        },
+        {
+            vertical_column: "energy bill",
+            current_heating: 0,
+            current_dhw: 151,
+            planned_heating: 68,
+            planned_dhw: 58,
+            savings_heating: -68,
+            savings_dhw: 93
+        },
+        {
+            vertical_column: "intervention cost",
+            current_heating: "",
+            current_dhw: "",
+            planned_heating: "",
+            planned_dhw: "",
+            savings_heating: "",
+            savings_dhw: 21618
+        },
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
@@ -359,6 +451,21 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
+                        <Tab eventKey="details" title="Details">
+                            <Row>
+                                <Col sm="12">
+                                    <Card>
+                                        <DataTable
+                                            data={detailsData}
+                                            columns={detailsColumns}
+                                            customStyles={customStyles}
+                                            noHeader={true}
+                                        />
+                                    </Card>
+
+                                </Col>
+                            </Row>
+                        </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
                                 <Col sm="5">
@@ -372,13 +479,13 @@ function Project(props) {
                                         />
                                     </Card>
                                     <Card className="mt-3">
-                                            <DataTable
-                                                data={billData}
-                                                columns={billColumns}
-                                                customStyles={energyStyles}
-                                                noHeader={true}
-                                                conditionalRowStyles={conditionalRowStyles}
-                                            />
+                                        <DataTable
+                                            data={billData}
+                                            columns={billColumns}
+                                            customStyles={energyStyles}
+                                            noHeader={true}
+                                            conditionalRowStyles={conditionalRowStyles}
+                                        />
                                     </Card>
                                     <Card className="mt-3">
                                         <DataTable
