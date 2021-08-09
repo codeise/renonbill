@@ -1,3 +1,5 @@
+import EquipmentRadioBoxes from "./EquipmentRadioBoxes";
+
 function init(a) {
     return {
         refreshTokensFailed: false,
@@ -45,18 +47,38 @@ function init(a) {
         },
         Project_lastAddedCaseID: null,
         Project_EditCase_validationErrors: {},
-        Project_EquipmentSetup_EquipmentHeating_current: {
+        Project_EquipmentSetup_heating_current: {
             type: "",
             burner: "",
             emission: "",
-            solar: null
+            solar_enabled: false,
+            solar_value: 0,
         },
-        Project_EquipmentSetup_EquipmentHeating_planned: {
+        Project_EquipmentSetup_heating_planned: {
             type: "",
             burner: "",
             emission: null,
-            solar: null
+            solar_enabled: false,
+            solar_value: 0,
         },
+        Project_EquipmentSetup_dhw_current: {
+            type: "",
+        },
+        Project_EquipmentSetup_dhw_planned: {
+            type: "",
+        },
+        Project_EquipmentSetup_envelope_current: {
+            isInsulatedWalls: false,
+            isInsulatedRoof: false,
+            isInsulatedFloor: false,
+            isMultiGlazed: false,
+        },
+        Project_EquipmentSetup_envelope_planned: {
+            isInsulatedWalls: false,
+            isInsulatedRoof: false,
+            isInsulatedFloor: false,
+            isMultiGlazed: false,
+        }
     };
 }
 

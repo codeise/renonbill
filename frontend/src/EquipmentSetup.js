@@ -1,6 +1,6 @@
-import React, {useState} from "react"
+import React, {useEffect, useState} from "react"
 import Card from "react-bootstrap/Card";
-import EquipmentHeating from "./EquipmentHeating";
+import EquipmentRadioBoxes from "./EquipmentRadioBoxes";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
@@ -8,6 +8,7 @@ import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {prefixUpdateAction} from "./actions";
+import {fetch} from "./commonFunctions"
 
 const heatingCurrentRadios = [
     {id: "burner", name: "heatingCurrentRadios", label: "burner", value: "burner"},
@@ -44,8 +45,18 @@ const envelopePlannedCheckbox = [
 
 function EquipmentSetup(props) {
     const prefix = props.prefix + "EquipmentSetup_";
-
     const [show, setShow] = useState(false);
+    const heatingTypes = props.state[prefix + "heatingTypes"];
+
+    useEffect(() => {
+        fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+            props.dispatch, prefix + "heatingTypes")
+    }, [props.dispatch])
+
+    useEffect(() => {
+        console.log("heatingTypes", heatingTypes)
+    }, [heatingTypes])
+
     const handleClose = () => {
         setShow(false)
     }
@@ -79,12 +90,26 @@ function EquipmentSetup(props) {
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "46px"}}>Planned</Col>
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "32px"}}>Extended Setup</Col>
                 </Row>
-                <EquipmentHeating currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                  button="heating" handleShow={handleShow} state={props.state}
-                                  dispatch={props.dispatch} prefix={prefix}/>
+
+                <EquipmentRadioBoxes currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
+                                     button="heating" handleShow={handleShow} state={props.state}
+                                     dispatch={props.dispatch} prefix={prefix + "heating_"}
+                />
+                <EquipmentRadioBoxes currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
+                                     button="dhw" handleShow={handleEnvelopeShow} state={props.state}
+                                     dispatch={props.dispatch} prefix={prefix + "dhw_"}/>
+                <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
+                                      plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
+                                      handleShow={handleEnvelopeShow} dispatch={props.dispatch}
+                                      state={props.state} prefix={prefix + "envelope_"}/>
+
                 <div className="row">
-                    {show ? <EquipmentHeatingModal state={props.state} dispatch={props.dispatch}
-                                                   handleClose={handleClose}/> : null}
+                    {heatingTypes && heatingTypes.data && show ?
+                        <EquipmentHeatingModal state={props.state} dispatch={props.dispatch}
+                                               heating_types={heatingTypes.data.heating_types}
+                                               emitter_types={heatingTypes.data.emitter_types}
+                                               handleClose={handleClose} currentRadios={heatingCurrentRadios}
+                                               plannedRadios={heatingPlannedRadios}/> : null}
                     {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal handleClose={handleEnvelopeClose}/> : null}
                 </div>

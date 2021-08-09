@@ -3,6 +3,8 @@ from api.models import Constants
 from api.repositories import constants as constants_repo
 from openpyxl import load_workbook
 import json
+
+from api.serializers import ConstantsSerializer
 from api.services.excel_import import import_standard_table
 
 
@@ -298,4 +300,18 @@ def import_uncertain_variables(wb):
         "table3": import_standard_table(sheet, config_table_3),
         "table4": import_standard_table(sheet, config_table_4),
         "table5": import_standard_table(sheet, config_table_5)
+    }
+
+
+def get_heating_types(user_id):
+    try:
+        constants = get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return None
+    constants_serializer = ConstantsSerializer(constants, many=False)
+    table1 = constants_serializer.data['heating_dhw']['table1']
+    table3 = constants_serializer.data['heating_dhw']['table3']
+    return {
+        "heating_types": map(lambda h: h['heating'], table1),
+        "emitter_types": map(lambda h: h['heatingemittertype'], table3),
     }

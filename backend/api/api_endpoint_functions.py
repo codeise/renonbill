@@ -75,3 +75,12 @@ def upload_constants(request):
         return HttpResponse([], status=status.HTTP_500_INTERNAL_SERVER_ERROR)
     # Redirect to the document list after POST
     return HttpResponse(constants, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_heating_types(request):
+    result = constants_service.get_heating_types(request.user.id)
+    if not result:
+        return Response({}, status=status.HTTP_204_NO_CONTENT)
+
+    return Response(result, status=status.HTTP_200_OK)

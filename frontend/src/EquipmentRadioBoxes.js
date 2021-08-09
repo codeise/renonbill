@@ -5,8 +5,8 @@ import {Col} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import {dispatchSetField} from "./commonFunctions";
 
-function EquipmentHeating(props) {
-    const prefix = props.prefix + "EquipmentHeating_";
+function EquipmentRadioBoxes(props) {
+    const prefix = props.prefix;
     const current = props.state[prefix + "current"]
     const planned = props.state[prefix + "planned"]
 
@@ -28,7 +28,6 @@ function EquipmentHeating(props) {
                                                 dispatchSetField(props.dispatch, prefix + "current",
                                                     "type", e.target.value)
                                             }}
-
                                 />
                             ) : null}
 
@@ -60,4 +59,4 @@ function EquipmentHeating(props) {
     )
 }
 
-export default EquipmentHeating
+export default EquipmentRadioBoxes

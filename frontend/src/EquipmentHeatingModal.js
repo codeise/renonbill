@@ -8,9 +8,70 @@ import {prefixUpdateAction} from "./actions";
 import {dispatchSetField} from "./commonFunctions";
 
 function EquipmentHeatingModal(props) {
-    const heating_prefix = "Project_EquipmentSetup_EquipmentHeating_";
-    const heating_current = props.state[heating_prefix + "current"]
-    const heating_planned = props.state[heating_prefix + "planned"]
+    const heating_prefix = "Project_EquipmentSetup_heating_";
+
+    function getGroup(type, radios) {
+        return <Col sm={6} className="font-size-95 pl-4 mt-3">
+            {radios ? radios.map((radio, i) => {
+                    let className = "";
+                    let first_radio = i === 0;
+                    if (first_radio) {
+                        className = "mt-4";
+                    } else if (i === radios.length - 1) {
+                        className = "mt-2";
+                    }
+                    const form_jsx = <Form.Check key={i}
+                                                 type="radio"
+                                                 name={radio.name}
+                                                 id={radio.id}
+                                                 label={radio.label}
+                                                 value={radio.value}
+                                                 className={className}
+                                                 checked={radio.value === props.state[heating_prefix + type].type}
+                                                 onChange={e => {
+                                                     dispatchSetField(props.dispatch, heating_prefix + type,
+                                                         "type", e.target.value)
+                                                 }}
+                    />;
+                    return !first_radio ? form_jsx : <div>
+                        {form_jsx}
+                        <ComboBox className="mb-3 modal-input" value={props.state[heating_prefix + type].burner}
+                                  disabled={props.state[heating_prefix + type].type !== "burner"}
+                                  onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
+                                      "burner", e.target.value)}
+                                  options={props.heating_types}/>
+                    </div>
+                }
+            ) : null}
+
+            <div style={{marginTop: "115px"}}>heat emission
+                <ComboBox className="mt-1 modal-input" value={props.state[heating_prefix + type].emission}
+                          onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
+                              "emission", e.target.value)}
+                          options={props.emitter_types}/>
+            </div>
+            <div className="mt-4 d-flex">
+
+                <div className="mt-2">
+                    <Form.Check type="checkbox" onChange={e => dispatchSetField(props.dispatch,
+                        heating_prefix + type, "solar_enabled", e.target.checked)}
+                                checked={props.state[heating_prefix + type].solar_enabled}/>
+                </div>
+                <div className="ml-2">solar heating<br/>(integration)</div>
+                <div className="ml-4 mt-1 " style={{width: "50px"}}>
+                    <Form.Control className="input-style" size="sm" type="text"
+                                  onChange={e =>
+                                      dispatchSetField(props.dispatch, heating_prefix + type,
+                                          "solar_value", e.target.value)
+                                  }
+                                  value={props.state[heating_prefix + type].solar_value || ""}
+                                  disabled={!props.state[heating_prefix + type].solar_enabled}
+                                  placeholder="0...1"/>
+                </div>
+            </div>
+        </Col>
+    }
+
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton className="rb-modal-header">
@@ -32,81 +93,9 @@ function EquipmentHeatingModal(props) {
                 <Row className="ml-0">
                     <Col sm={7} className="border-top border">
                         <Row>
-                            <Col sm={6} className="font-size-95 pl-4 mt-3">
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="burner" className="mt-4"
-                                />
-                                <ComboBox className="mb-3 modal-input"/>
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="pellet stove"
-                                />
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="heat pump"
-                                    className="mt-2"
-                                />
-
-                                <div style={{marginTop: "115px"}}>heat emission
-                                    <ComboBox className="mt-1 modal-input" value={heating_current.emission}
-                                              onChange={e => dispatchSetField(props.dispatch, heating_prefix + "current",
-                                                  "emission", e.target.value)}
-                                              options={["a", "b", "c"]}/>
-                                </div>
-                                <div className="mt-4 d-flex">
-
-                                    <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="ml-2">solar heating<br/>(integration)</div>
-                                    <div className="ml-4 mt-1 " style={{width: "50px"}}>
-                                        <Form.Control className="input-style" size="sm" type="text"
-                                                      placeholder="0...1"/>
-                                    </div>
-                                </div>
-                            </Col>
-                            <Col sm={6} className="font-size-95 pl-4 mt-3">
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="burner"
-                                    className="mt-4"
-                                />
-
-                                <ComboBox className="mb-3 modal-input"/>
-
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="pellet stove"
-                                />
-                                <Form.Check
-                                    type="radio"
-                                    name="test"
-                                    id="test1"
-                                    label="heat pump" className="mt-2"
-                                />
-                                <div style={{marginTop: "115px"}}>heat emission
-                                    <ComboBox className="mt-1 modal-input"/>
-                                </div>
-                                <div className="mt-4 d-flex">
-                                    <div className="mt-2"><Form.Check type="checkbox"/></div>
-                                    <div className="ml-2">solar heating<br/>(integration)</div>
-                                    <div className="ml-4 mt-1" style={{width: "50px"}}>
-                                        <Form.Control className="input-style" size="sm" type="text"
-                                                      placeholder="0...1"/>
-                                    </div>
-                                </div>
-                            </Col>
+                            {getGroup("current", props.currentRadios)}
+                            {getGroup("planned", props.plannedRadios)}
                         </Row>
-
                     </Col>
 
                     <Col sm={5}>

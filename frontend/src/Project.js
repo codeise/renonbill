@@ -23,6 +23,7 @@ import Header from "./Header";
 import _ from "lodash";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import EngineeringAnalysis from "./EngineeringAnalysis";
 
 let columns = [
     {
@@ -239,14 +240,7 @@ function Project(props) {
                             </Row>
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
-                            <Row>
-                                <Col sm="5">
-
-
-                                </Col>
-                                <Col sm="5">
-                                </Col>
-                            </Row>
+                            <EngineeringAnalysis/>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
