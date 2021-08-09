@@ -1,7 +1,8 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_value_from_sheet_by_indices, get_value_from_sheet, \
     get_value_from_sheet_no_header
-from casecalc.dispersed_heat import get_hdd_rad
+from casecalc.dispersed_heat import get_hdd_rad, calculate
+from casecalc.parameters import validate_case_parameters
 
 
 def read_param_eff(params, common_params, constants):
@@ -113,3 +114,28 @@ def get_effitiency_coefs(constants):
         "t_base": t_base
     }  # todo: add fixed constants to Constants table and use that JSON param here
     return p
+
+
+def heating_efficiency(case, constants):
+    calc_dispersed_eff = {}
+    for params_type in ["current_params", "planned_params"]:
+        calc_dispersed_eff[params_type] = {}
+        # cdec = calc_dispersed_eff_current
+        cdec = calc_dispersed_eff[params_type]
+        params = getattr(case, params_type)
+        validate_case_parameters(params)  # modifies params
+        # dhr = dispersed_heat_result
+        dhr = calculate(params, case.common_params, constants)
+        # rper = read_param_eff_result
+        rper = read_param_eff(params, case.common_params, constants)
+        cdec["selq_d"] = \
+            dhr["q_v"] + dhr["q_w"] + dhr["q_floor"] + dhr["q_roof"] + dhr["q_win"] - dhr["qsg"] - dhr["q_is"]
+        cdec["selq_p"] = cdec["selq_d"] / rper["eta_p"]
+        cdec["selq_f"] = cdec["selq_d"] / rper["eta_f"]
+        cdec["selq_e"] = cdec["selq_d"] / rper["eta_e"]
+        cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
+        cdec["selqDHW_p"] = dhr["q_dhw"] / rper["eta_dhw_p"]
+        cdec["selqDHW_f"] = dhr["q_dhw"] / rper["eta_dhw_f"]
+        cdec["selqDHW_e"] = dhr["q_dhw"] / rper["eta_dhw_e"]
+        cdec["selqDHW_s"] = dhr["q_dhw"] / rper["eta_dhw_s"]
+    return calc_dispersed_eff

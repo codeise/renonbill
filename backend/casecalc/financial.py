@@ -58,3 +58,12 @@ def quick_npv(vita, year, vc_f, vc_e, fixc, pp_params):
         x = 1
 
     return []
+
+
+def total_investment_costs(case, fixed_costs, total_costs):
+    case_total_costs = {"case_id": case.id, "heating_cost": fixed_costs["heating_cost"],
+                        "dhw_cost": fixed_costs["dhw_cost"],
+                        "total_case_cost": fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]}
+    total_costs["cases"].append(case_total_costs)
+    total_costs["total_heating_cost"] = total_costs["total_heating_cost"] + fixed_costs["heating_cost"]
+    total_costs["total_dhw_cost"] = total_costs["total_dhw_cost"] + fixed_costs["dhw_cost"]

@@ -52,8 +52,6 @@ def prepare_pp(constants, pp, report):
         [("country", "Italy"), ("city", "Roma")],
         "hdd"
     )
-    return {
-        "loan_amount": loan_amount,
-        "bonus": bonus,
-        "hdd": hdd,
-    }
+    pp["loan_amount"] = loan_amount
+    pp["bonus"] = bonus
+    pp["hdd"] = hdd
