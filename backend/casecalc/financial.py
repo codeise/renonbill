@@ -6,15 +6,7 @@ from casecalc.variable_costs import selected_variable_costs, get_vita
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     vcs = constants.variable_costs
     vita = min(project_params["time_horizon_years"], get_vita(vcs))
-    tasso_integrale = 0
-    return_time = 0
-    rata0 = 0
-    loanyrs = 0
-    rataloan0 = 0
-    qpb = 0
-    qvan = 0
-    flagdpb = 0
-    flagpb = 0
+    tasso_integrale, return_time, rata0, loanyrs, rataloan0, qpb, qvan, flagdpb, flagpb = 0, 0, 0, 0, 0, 0, 0, 0, 0
     p = {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
     npv = {}
     qirr = {}
@@ -110,9 +102,11 @@ def irr(case, cashflow, year):
         index += 1
         xv = x
         fx0 = irr_f(xv, cashflow, year)
-        if fx0 == 0: break
+        if fx0 == 0:
+            break
         dfdx0 = irr_fdx(xv, cashflow, year)
-        if dfdx0 == 0: break
+        if dfdx0 == 0:
+            break
         x = xv - fx0 / dfdx0
         if abs(x - xv) < 0.000001 or index > 50:
             break
@@ -126,17 +120,17 @@ def irr(case, cashflow, year):
 def irr_f(x, c, n):
     xx = math.copysign(1, x) * min(abs(x), 1000000000)
     irr_sum = 0
-    for i in (1, n+1):
+    for i in range(1, n + 1):
         irr_sum += irr_sum + c[i] / (1 + xx) ** i
-    return irr_sum + c(0)
+    return irr_sum + c[0]
 
 
 def irr_fdx(x, c, n):
     xx = math.copysign(1, x) * min(abs(x), 1000000000)
     irr_sum = 0
-    for i in (1, n+1):
-        irr_sum = irr_sum  - i * c[i] / (1 + xx) ** (i+1)
-    return irr_sum + c(0)
+    for i in range(1, n + 1):
+        irr_sum = irr_sum - i * c[i] / (1 + xx) ** (i + 1)
+    return irr_sum + c[0]
 
 
 def total_investment_costs(case, fixed_costs, total_costs):
