@@ -23,4 +23,5 @@ def fixed_costs_main(user, project, cases, constants):
         )
         total_investment_costs(case, fixed_costs, total_costs)
         # italy_discount = get_discount_rate(vcs, "Italy")
-        quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp)
+        npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp)
+        
