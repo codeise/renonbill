@@ -63,9 +63,15 @@ function init(a) {
         },
         Project_EquipmentSetup_dhw_current: {
             type: "",
+            gas_burner: "",
+            solar_enabled: false,
+            solar_value: 0,
         },
         Project_EquipmentSetup_dhw_planned: {
             type: "",
+            gas_burner: "",
+            solar_enabled: false,
+            solar_value: 0,
         },
         Project_EquipmentSetup_envelope_current: {
             isInsulatedWalls: false,

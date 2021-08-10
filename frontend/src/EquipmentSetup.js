@@ -20,18 +20,20 @@ const heatingPlannedRadios = [
     {id: "pallet stove", name: "heatingPlannedRadios", label: "pallet stove", value: "pallet stove"},
     {id: "heat pump", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
 ]
+
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadios1", name: "DHWCurrentRadios", label: "no device", value: "no device"},
-    {id: "DHWCurrentRadios2", name: "DHWCurrentRadios", label: "electric boiler", value: "electric boiler"},
-    {id: "DHWCurrentRadios3", name: "DHWCurrentRadios", label: "gas burner", value: "gas burner"},
-    {id: "DHWCurrentRadios4", name: "DHWCurrentRadios", label: "heat pump", value: "heat pump"}
+    {id: "no device", name: "DHWCurrentRadios", label: "no device", value: "no device"},
+    {id: "electric boiler", name: "DHWCurrentRadios", label: "electric boiler", value: "electric boiler"},
+    {id: "gas burner", name: "DHWCurrentRadios", label: "gas burner", value: "gas burner"},
+    {id: "heat pump", name: "DHWCurrentRadios", label: "heat pump", value: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadios1", name: "DHWPlannedRadios", label: "no device", value: "no device"},
-    {id: "DHWPlannedRadios2", name: "DHWPlannedRadios", label: "electric boiler", value: "electric boiler"},
-    {id: "DHWPlannedRadios3", name: "DHWPlannedRadios", label: "gas burner", value: "gas burner"},
-    {id: "DHWPlannedRadios4", name: "DHWPlannedRadios", label: "heat pump", value: "heat pump"}
+    {id: "no device", name: "DHWPlannedRadios", label: "no device", value: "no device"},
+    {id: "electric boiler", name: "DHWPlannedRadios", label: "electric boiler", value: "electric boiler"},
+    {id: "gas burner", name: "DHWPlannedRadios", label: "gas burner", value: "gas burner"},
+    {id: "heat pump", name: "DHWPlannedRadios", label: "heat pump", value: "heat pump"}
 ]
+
 const envelopeCurrentCheckbox = [
     {id: "envelopCurrentCheckbox1", name: "isInsulatedWalls", label: "insul. walls"},
     {id: "envelopeCurrentCheckbox2", name: "isInsulatedRoof", label: "insul. roof"},
@@ -47,15 +49,18 @@ function EquipmentSetup(props) {
     const prefix = props.prefix + "EquipmentSetup_";
     const [show, setShow] = useState(false);
     const heatingTypes = props.state[prefix + "heatingTypes"];
+    const dhwTypes = props.state[prefix + "dhwTypes"];
 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-            props.dispatch, prefix + "heatingTypes")
+            props.dispatch, prefix + "heatingTypes").then(() => fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+            props.dispatch, prefix + "dhwTypes"))
+
     }, [props.dispatch])
 
     useEffect(() => {
-        console.log("heatingTypes", heatingTypes)
-    }, [heatingTypes])
+        console.log("dhwTypes", dhwTypes)
+    }, [dhwTypes])
 
     const handleClose = () => {
         setShow(false)
@@ -95,8 +100,8 @@ function EquipmentSetup(props) {
                                      button="heating" handleShow={handleShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "heating_"}
                 />
-                <EquipmentRadioBoxes currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                     button="dhw" handleShow={handleEnvelopeShow} state={props.state}
+                <EquipmentRadioBoxes currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
+                                     button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "dhw_"}/>
                 <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
@@ -110,7 +115,9 @@ function EquipmentSetup(props) {
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}
-                    {showDhW ? <EquipmentDHWModal handleClose={handleDHWClose}/> : null}
+                    {dhwTypes && dhwTypes.data && showDhW ? <EquipmentDHWModal state={props.state} dispatch={props.dispatch}
+                                                  dhw_types={dhwTypes.data.types} currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
+                                                  handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal handleClose={handleEnvelopeClose}/> : null}
                 </div>
             </Card.Body>

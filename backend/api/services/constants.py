@@ -315,3 +315,15 @@ def get_heating_types(user_id):
         "heating_types": map(lambda h: h['heating'], table1),
         "emitter_types": map(lambda h: h['heatingemittertype'], table3),
     }
+
+
+def get_dhw_types(user_id):
+    try:
+        constants = get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return None
+    constants_serializer = ConstantsSerializer(constants, many=False)
+    table2 = constants_serializer.data['heating_dhw']['table2']
+    return {
+        "types": map(lambda d: d['plant_type'], table2)
+    }

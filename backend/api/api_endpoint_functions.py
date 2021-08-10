@@ -84,3 +84,12 @@ def get_heating_types(request):
         return Response({}, status=status.HTTP_204_NO_CONTENT)
 
     return Response(result, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_dhw_types(request):
+    result = constants_service.get_dhw_types(request.user.id)
+    if not result:
+        return Response({}, status=status.HTTP_204_NO_CONTENT)
+
+    return Response(result, status=status.HTTP_200_OK)
