@@ -228,36 +228,44 @@ let detailsColumns = [
     {
         name: '',
         selector: 'vertical_column',
-        format: (row, index) => row.vertical_column ? <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column
+        format: (row, index) => row.vertical_column ? <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column,
+        minWidth: "150px"
     },
     {
         name: 'heating',
-        selector: 'current_heating'
+        selector: 'current_heating',
+        center: true
 
     },
     {
         name: 'DHW',
-        selector: 'current_dhw'
+        selector: 'current_dhw',
+        center: true
     },
     {
         name: 'heating',
-        selector: 'planned_heating'
+        selector: 'planned_heating',
+        center: true
     },
     {
         name: 'DHW',
-        selector: 'planned_dhw'
+        selector: 'planned_dhw',
+        center: true
     },
     {
         name: 'heating',
-        selector: 'savings_heating'
+        selector: 'savings_heating',
+        center: true
     },
     {
         name: 'DHW',
-        selector: 'savings_dhw'
+        selector: 'savings_dhw',
+        center: true
     },
     {
         name: '',
-        selector: 'unit'
+        selector: 'unit',
+        center: true
     },
 ]
 const conditionalRowStyles = [
@@ -279,6 +287,13 @@ const conditionalRowStyles = [
         when: row => row.bill === "Bill At Risk",
         style: {
             backgroundColor: '#f0f3fd',
+        },
+
+    },
+    {
+        when: row => row.vertical_column,
+        style: {
+            minWidth: "350px"
         },
 
     }
@@ -534,6 +549,7 @@ function Project(props) {
                                             columns={detailsColumns}
                                             customStyles={detailsStyles}
                                             noHeader={true}
+                                            conditionalRowStyles={conditionalRowStyles}
                                         />
                                     </Card>
 
