@@ -296,9 +296,10 @@ let detailsColumns = [
 let energyBalanceColumns = [
     {
         name: "", selector: "row_name",
-        format: (row, index) => row.row_name ?
-            <div style={{fontWeight: 500}}>{row.row_name}</div> : row.row_name,
+        format: (row, index) => row.row_name ==='Heating' || row.row_name === 'Hot water'?
+            <div style={{fontSize: "14px",fontWeight:500}}>{row.row_name}</div> : <div style={{fontWeight: 500}}>{row.row_name}</div>,
         minWidth: "380px"
+
     },
     {name: "current", selector: "current", center: true},
     {name: "planned", selector: "planned", center: true},
@@ -334,7 +335,14 @@ const conditionalRowStyles = [
             minWidth: "350px"
         },
 
-    }
+    },
+    {
+        when: row => row.row_name === "Heating" || row.row_name === "Hot water",
+        style: {
+            backgroundColor: '#f0f3fd',
+        },
+
+    },
 ]
 const conditionalDetailsCellStyles = [
     {
@@ -526,7 +534,64 @@ function Project(props) {
             planned: -1093,
             difference: 0,
             unit: "kWh"
-        }
+        },
+        {
+            row_name: "Heating",
+            current: "",
+            planned: "",
+            difference: "",
+            unit: ""
+        },
+        {
+            row_name: "Ed = needed thermal energy",
+            current: -408,
+            planned: 1609,
+            difference: -2016,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ef = consumed fuel energy",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eel = consumed electric energy",
+            current: 0,
+            planned: 445,
+            difference: -445,
+            unit: "kWh"
+        },
+        {
+            row_name: "Hot water",
+            current: "",
+            planned: "",
+            difference: "",
+            unit: ""
+        },
+        {
+            row_name: "DHW Ed = needed thermal energy",
+            current: 1526,
+            planned: 1526,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "DHW Ef = consumed fuel energy",
+            current: 2137,
+            planned: 0,
+            difference: 2137,
+            unit: "kWh"
+        },
+        {
+            row_name: "DHW Eel = consumed electric energy",
+            current: 0,
+            planned: 377,
+            difference: -377,
+            unit: "kWh"
+        },
+
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
@@ -660,11 +725,12 @@ function Project(props) {
                                             noHeader={true}
                                         />
                                     </Card>
-                                    <Card className="mt-3">
+                                    <Card className="mt-4">
                                         <DataTable
                                             data={energyBalanceData}
                                             columns={energyBalanceColumns}
                                             customStyles={detailsStyles}
+                                            conditionalRowStyles={conditionalRowStyles}
                                             noHeader={true}
                                         />
                                     </Card>
