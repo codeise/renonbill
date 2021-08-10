@@ -4,7 +4,7 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {fetch, getErrorsHTML} from "./commonFunctions";
+import {dispatchSetField, fetch, getErrorsHTML} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
@@ -24,6 +24,7 @@ import _ from "lodash";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import DataTable from "react-data-table-component";
+import Form from "react-bootstrap/Form";
 
 let columns = [
     {
@@ -296,8 +297,9 @@ let detailsColumns = [
 let energyBalanceColumns = [
     {
         name: "", selector: "row_name",
-        format: (row, index) => row.row_name ==='Heating' || row.row_name === 'Hot water'?
-            <div style={{fontSize: "14px",fontWeight:500}}>{row.row_name}</div> : <div style={{fontWeight: 500}}>{row.row_name}</div>,
+        format: (row, index) => row.row_name === 'Heating' || row.row_name === 'Hot water' ?
+            <div style={{fontSize: "14px", fontWeight: 500}}>{row.row_name}</div> :
+            <div style={{fontWeight: 500}}>{row.row_name}</div>,
         minWidth: "380px"
 
     },
@@ -725,7 +727,7 @@ function Project(props) {
                                             customStyles={customStyles}
                                             theme="solarized"
                                             noHeader={true}
-                                            selectableRows={ false}
+                                            selectableRows={false}
                                         />
                                     </Card>
                                     <Card className="mt-3">
@@ -753,7 +755,22 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
-                                <Col sm="5">
+                                <Col sm="2">
+                                    <Button className="equipment-modal-button rb-button rb-purple-button"
+                                            onClick={() => {
+                                                console.log("hello")
+                                            }}>Monte Carlo Analysis</Button>
+
+
+                                </Col>
+                                <Col sm="2">
+                                    <Form.Control value="" size="sm" type="number" min={0}
+                                                  placeholder="number of runs"/>
+                                </Col>
+                            </Row>
+                            <Row>
+
+                                <Col sm="5" className="mt-3">
                                     <Card>
                                         <DataTable
                                             data={energyData}
