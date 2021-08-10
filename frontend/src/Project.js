@@ -107,6 +107,77 @@ const customStyles = {
         },
     }
 };
+const energyStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '26px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '13px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '32px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /*   paddingLeft: '8px', // override the cell padding for data cells
+               paddingRight: '8px',*/
+        },
+    }
+};
+const detailsStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '33px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '35px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '40px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            textAlign: 'center'
+        },
+    }
+};
 
 let energyColumns = [
     {
@@ -154,47 +225,41 @@ let investColumns = [
     },
 ]
 let detailsColumns = [
-    {name: '', selector: 'vertical_column'},
-    {name: 'heating', selector: 'current_heating'},
-    {name: 'DHW', selector: 'current_dhw'},
-    {name: 'heating', selector: 'planned_heating'},
-    {name: 'DHW', selector: 'planned_dhw'},
-    {name: 'heating', selector: 'savings_heating'},
-    {name: 'DHW', selector: 'savings_dhw'},
+    {
+        name: '',
+        selector: 'vertical_column',
+        format: (row, index) => row.vertical_column ? <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column
+    },
+    {
+        name: 'heating',
+        selector: 'current_heating'
+
+    },
+    {
+        name: 'DHW',
+        selector: 'current_dhw'
+    },
+    {
+        name: 'heating',
+        selector: 'planned_heating'
+    },
+    {
+        name: 'DHW',
+        selector: 'planned_dhw'
+    },
+    {
+        name: 'heating',
+        selector: 'savings_heating'
+    },
+    {
+        name: 'DHW',
+        selector: 'savings_dhw'
+    },
+    {
+        name: '',
+        selector: 'unit'
+    },
 ]
-const energyStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '26px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '13px',
-            fontWeight: 500,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '32px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-            /*   paddingLeft: '8px', // override the cell padding for data cells
-               paddingRight: '8px',*/
-        },
-    }
-};
 const conditionalRowStyles = [
     {
         when: row => row.bill === "Total",
@@ -256,7 +321,8 @@ function Project(props) {
             planned_heating: 1609,
             planned_dhw: 1526,
             savings_heating: -2016,
-            savings_dhw: 0
+            savings_dhw: 0,
+            unit: "kWh"
         },
         {
             vertical_column: "fuel consumption",
@@ -265,7 +331,8 @@ function Project(props) {
             planned_heating: 0,
             planned_dhw: 0,
             savings_heating: 0,
-            savings_dhw: 2137
+            savings_dhw: 2137,
+            unit: "kWh"
         },
         {
             vertical_column: "electric consumption",
@@ -274,7 +341,8 @@ function Project(props) {
             planned_heating: 445,
             planned_dhw: 377,
             savings_heating: -445,
-            savings_dhw: -377
+            savings_dhw: -377,
+            unit: "kWh"
         },
         {
             vertical_column: "solar consumption",
@@ -283,7 +351,8 @@ function Project(props) {
             planned_heating: 0,
             planned_dhw: 0,
             savings_heating: 0,
-            savings_dhw: 0
+            savings_dhw: 0,
+            unit: "kWh"
         },
         {
             vertical_column: "",
@@ -292,7 +361,8 @@ function Project(props) {
             planned_heating: "",
             planned_dhw: "",
             savings_heating: "",
-            savings_dhw: ""
+            savings_dhw: "",
+            unit: ""
         },
         {
             vertical_column: "fuel energy bill",
@@ -301,7 +371,8 @@ function Project(props) {
             planned_heating: 0,
             planned_dhw: 0,
             savings_heating: 0,
-            savings_dhw: 151
+            savings_dhw: 151,
+            unit: "€"
         },
         {
             vertical_column: "electric energy bill",
@@ -310,7 +381,8 @@ function Project(props) {
             planned_heating: 68,
             planned_dhw: 58,
             savings_heating: -68,
-            savings_dhw: -58
+            savings_dhw: -58,
+            unit: "€"
         },
         {
             vertical_column: "energy bill",
@@ -319,7 +391,8 @@ function Project(props) {
             planned_heating: 68,
             planned_dhw: 58,
             savings_heating: -68,
-            savings_dhw: 93
+            savings_dhw: 93,
+            unit: "€"
         },
         {
             vertical_column: "intervention cost",
@@ -328,7 +401,8 @@ function Project(props) {
             planned_heating: "",
             planned_dhw: "",
             savings_heating: "",
-            savings_dhw: 21618
+            savings_dhw: "",
+            unit: 21618
         },
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
@@ -458,7 +532,7 @@ function Project(props) {
                                         <DataTable
                                             data={detailsData}
                                             columns={detailsColumns}
-                                            customStyles={customStyles}
+                                            customStyles={detailsStyles}
                                             noHeader={true}
                                         />
                                     </Card>
