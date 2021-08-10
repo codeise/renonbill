@@ -718,6 +718,18 @@ function Project(props) {
                                 <Col sm="12">
                                     <Card>
                                         <DataTable
+                                            disabled={tableDisabled}
+                                            data={cases.data}
+                                            columns={columns}
+                                            title={""}
+                                            customStyles={customStyles}
+                                            theme="solarized"
+                                            noHeader={true}
+                                            selectableRows={ false}
+                                        />
+                                    </Card>
+                                    <Card className="mt-3">
+                                        <DataTable
                                             data={detailsData}
                                             columns={detailsColumns}
                                             customStyles={detailsStyles}
