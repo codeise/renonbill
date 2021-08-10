@@ -134,8 +134,11 @@ def heating_efficiency(case, constants):
         cdec["selq_f"] = cdec["selq_d"] / rper["eta_f"]
         cdec["selq_e"] = cdec["selq_d"] / rper["eta_e"]
         cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
+        cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
+        cdec["selqDHW_d"] = dhr["q_dhw"]
         cdec["selqDHW_p"] = dhr["q_dhw"] / rper["eta_dhw_p"]
         cdec["selqDHW_f"] = dhr["q_dhw"] / rper["eta_dhw_f"]
         cdec["selqDHW_e"] = dhr["q_dhw"] / rper["eta_dhw_e"]
         cdec["selqDHW_s"] = dhr["q_dhw"] / rper["eta_dhw_s"]
+        cdec["s_floor_area"] = dhr["s_floor_area"]
     return calc_dispersed_eff

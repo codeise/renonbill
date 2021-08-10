@@ -61,4 +61,5 @@ def selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year):
     for params_type in ["current_params", "planned_params"]:
         vc_f[params_type] = calc_vc[params_type]["selVC_f"] + calc_vc[params_type]["selVCDHW_f"]
         vc_e[params_type] = calc_vc[params_type]["selVC_e"] + calc_vc[params_type]["selVCDHW_e"]
-    return vc_e, vc_f
+
+    return vc_e, vc_f, calc_vc

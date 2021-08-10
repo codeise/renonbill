@@ -5,15 +5,18 @@ from casecalc.variable_costs import selected_variable_costs, get_vita
 
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     vcs = constants.variable_costs
-    vita = min(project_params["time_horizon_years"], get_vita(vcs))
+    # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
+    vita = min(20, get_vita(vcs))
+    loan, bonus = 0, 0
     tasso_integrale, return_time, rata0, loanyrs, rataloan0, qpb, qvan, flagdpb, flagpb = 0, 0, 0, 0, 0, 0, 0, 0, 0
     p = {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
     npv = {}
     qirr = {}
+    vc_separated = {}
     iirflag = 0
     for year in range(0, vita + 1):
         calc_vc = {}
-        vc_e, vc_f = selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year)
+        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year)
         total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
         if year == 0:
             fixc0 = total_cost
@@ -88,7 +91,9 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
         "qpb": qpb,
         "qvan": qvan,
         "npv": npv,
-        "qirr": qirr
+        "qirr": qirr,
+        "vcs": vcs,
+        "vc_values": vc_separated,
     }
 
 
