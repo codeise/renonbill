@@ -228,30 +228,34 @@ let detailsColumns = [
     {
         name: '',
         selector: 'vertical_column',
-        format: (row, index) => row.vertical_column ? <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column,
+        format: (row, index) => row.vertical_column ?
+            <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column,
         minWidth: "150px",
-        style:{
+        style: {
             backgroundColor: "rgb(150 145 132 / 8%)"
         }
     },
     {
         name: 'heating',
         selector: 'current_heating',
-        format: (row, index) => row.current_heating === 'current' ? <div style={{fontWeight: 500}}>{row.current_heating}</div> : row.current_heating,
+        format: (row, index) => row.current_heating === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_heating}</div> : row.current_heating,
         center: true
 
     },
     {
         name: 'DHW',
         selector: 'current_dhw',
-        format: (row, index) => row.current_dhw === 'current' ? <div style={{fontWeight: 500}}>{row.current_dhw}</div> : row.current_dhw,
+        format: (row, index) => row.current_dhw === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_dhw}</div> : row.current_dhw,
         center: true
     },
     {
         name: 'heating',
         selector: 'planned_heating',
-        format: (row, index) => row.planned_heating === 'planned' ? <div style={{fontWeight: 500}}>{row.planned_heating}</div> : row.planned_heating,
-        style:{
+        format: (row, index) => row.planned_heating === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_heating}</div> : row.planned_heating,
+        style: {
             backgroundColor: "rgb(150 145 132 / 8%)"
         },
         center: true
@@ -259,8 +263,9 @@ let detailsColumns = [
     {
         name: 'DHW',
         selector: 'planned_dhw',
-        format: (row, index) => row.planned_dhw === 'planned' ? <div style={{fontWeight: 500}}>{row.planned_dhw}</div> : row.planned_dhw,
-        style:{
+        format: (row, index) => row.planned_dhw === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_dhw}</div> : row.planned_dhw,
+        style: {
             backgroundColor: "rgb(150 145 132 / 8%)"
         },
         center: true
@@ -268,23 +273,38 @@ let detailsColumns = [
     {
         name: 'heating',
         selector: 'savings_heating',
-        format: (row, index) => row.savings_heating === 'savings' ? <div style={{fontWeight: 500}}>{row.savings_heating}</div> : row.savings_heating,
+        format: (row, index) => row.savings_heating === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_heating}</div> : row.savings_heating,
         center: true
     },
     {
         name: 'DHW',
         selector: 'savings_dhw',
-        format: (row, index) => row.savings_dhw === 'savings' ? <div style={{fontWeight: 500}}>{row.savings_dhw}</div> : row.savings_dhw,
+        format: (row, index) => row.savings_dhw === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_dhw}</div> : row.savings_dhw,
         center: true
     },
     {
         name: '',
         selector: 'unit',
         center: true,
-        style:{
+        style: {
             backgroundColor: "rgb(150 145 132 / 8%)"
         }
     },
+]
+let energyBalanceColumns = [
+    {
+        name: "", selector: "row_name",
+        format: (row, index) => row.row_name ?
+            <div style={{fontWeight: 500}}>{row.row_name}</div> : row.row_name,
+        minWidth: "380px"
+    },
+    {name: "current", selector: "current", center: true},
+    {name: "planned", selector: "planned", center: true},
+    {name: "difference", selector: "difference", center: true},
+    {unit: "", selector: "unit", center: true},
+
 ]
 const conditionalRowStyles = [
     {
@@ -316,11 +336,11 @@ const conditionalRowStyles = [
 
     }
 ]
-const conditionalDetailsCellStyles= [
+const conditionalDetailsCellStyles = [
     {
         when: row => row.planned_heating,
         style: {
-           /* backgroundColor: 'rgba(63, 195, 128, 0.9)',*/
+            /* backgroundColor: 'rgba(63, 195, 128, 0.9)',*/
         },
 
     }
@@ -444,7 +464,7 @@ function Project(props) {
             planned_dhw: "",
             savings_heating: "",
             savings_dhw: "21618 ",
-            unit:" €"
+            unit: " €"
         },
         {
             vertical_column: "",
@@ -456,6 +476,57 @@ function Project(props) {
             savings_dhw: "savings",
             unit: ""
         },
+    ]
+    const energyBalanceData = [
+        {
+            row_name: "Ewall = outward heat transfer (external walls)",
+            current: 409,
+            planned: 2425,
+            difference: -2016,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ewin = heat transfer across windows (conduction/convection)",
+            current: 686,
+            planned: 686,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Efloor = heat transfer through the floor",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eroof = heat transfer through the roof",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ev = heat transfer due to ventilation (air exchange)",
+            current: 571,
+            planned: 571,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eis = internal heat source due to persons and equipment",
+            current: -980,
+            planned: -980,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eswin = solar radiation across the windows",
+            current: -1093,
+            planned: -1093,
+            difference: 0,
+            unit: "kWh"
+        }
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
@@ -589,6 +660,15 @@ function Project(props) {
                                             noHeader={true}
                                         />
                                     </Card>
+                                    <Card className="mt-3">
+                                        <DataTable
+                                            data={energyBalanceData}
+                                            columns={energyBalanceColumns}
+                                            customStyles={detailsStyles}
+                                            noHeader={true}
+                                        />
+                                    </Card>
+
 
                                 </Col>
                             </Row>
