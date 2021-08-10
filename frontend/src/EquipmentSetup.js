@@ -35,14 +35,14 @@ const DHWPlannedRadios = [
 ]
 
 const envelopeCurrentCheckbox = [
-    {id: "envelopCurrentCheckbox1", name: "isInsulatedWalls", label: "insul. walls"},
-    {id: "envelopeCurrentCheckbox2", name: "isInsulatedRoof", label: "insul. roof"},
-    {id: "envelopeCurrentCheckbox3", name: "isInsulatedFloor", label: "insul. floor"}
+    {id: "envelopCurrentCheckbox1", name: "isInsulatedWalls", label: "insul. walls", value: "Walls"},
+    {id: "envelopeCurrentCheckbox2", name: "isInsulatedRoof", label: "insul. roof", value: "Roof"},
+    {id: "envelopeCurrentCheckbox3", name: "isInsulatedFloor", label: "insul. floor", value: "Floor"}
 ]
 const envelopePlannedCheckbox = [
-    {id: "envelopePlannedCheckbox1", name: "isInsulatedWalls", label: "insul. walls"},
-    {id: "envelopePlannedCheckbox2", name: "isInsulatedRoof", label: "insul. roof"},
-    {id: "envelopePlannedCheckbox3", name: "isInsulatedFloor", label: "insul. floor"}
+    {id: "envelopePlannedCheckbox1", name: "isInsulatedWalls", label: "insul. walls", value: "Walls"},
+    {id: "envelopePlannedCheckbox2", name: "isInsulatedRoof", label: "insul. roof", value: "Roof"},
+    {id: "envelopePlannedCheckbox3", name: "isInsulatedFloor", label: "insul. floor", value: "Floor"}
 ]
 
 function EquipmentSetup(props) {
@@ -115,10 +115,17 @@ function EquipmentSetup(props) {
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}
-                    {dhwTypes && dhwTypes.data && showDhW ? <EquipmentDHWModal state={props.state} dispatch={props.dispatch}
-                                                  dhw_types={dhwTypes.data.types} currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
-                                                  handleClose={handleDHWClose}/> : null}
-                    {showEnvelope ? <EquipmentEnvelopeModal handleClose={handleEnvelopeClose}/> : null}
+                    {dhwTypes && dhwTypes.data && showDhW ?
+                        <EquipmentDHWModal state={props.state} dispatch={props.dispatch}
+                                           dhw_types={dhwTypes.data.types} currentRadios={DHWCurrentRadios}
+                                           plannedRadios={DHWPlannedRadios}
+                                           handleClose={handleDHWClose}/> : null}
+                    {showEnvelope ? <EquipmentEnvelopeModal
+                        state={props.state} dispatch={props.dispatch}
+                        currentRadios={envelopeCurrentCheckbox}
+                        plannedRadios={envelopePlannedCheckbox}
+                        handleClose={handleEnvelopeClose}
+                    /> : null}
                 </div>
             </Card.Body>
         </Card>

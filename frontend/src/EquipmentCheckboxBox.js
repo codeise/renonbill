@@ -20,13 +20,6 @@ function EquipmentCheckboxBox(props) {
                                 prefix + type, checkbox.name, e.target.checked)}
                 />
             ) : null}
-            <Form.Check
-                checkbox="test"
-                id="test1"
-                label="multi glazed - 1"
-                checked={true}
-                onChange={() => {}}
-            />
         </Col>
     }
 

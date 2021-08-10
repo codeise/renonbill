@@ -78,12 +78,24 @@ function init(a) {
             isInsulatedRoof: false,
             isInsulatedFloor: false,
             isMultiGlazed: false,
+            lw: 0,
+            sw: 0,
+            lr: 0,
+            sr: 0,
+            lf: 0,
+            sf: 0
         },
         Project_EquipmentSetup_envelope_planned: {
             isInsulatedWalls: false,
             isInsulatedRoof: false,
             isInsulatedFloor: false,
             isMultiGlazed: false,
+            lw: 0,
+            sw: 0,
+            lr: 0,
+            sr: 0,
+            lf: 0,
+            sf: 0
         }
     };
 }
