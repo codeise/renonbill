@@ -94,6 +94,7 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
         "qirr": qirr,
         "vcs": vcs,
         "vc_values": vc_separated,
+        "vita": vita
     }
 
 
