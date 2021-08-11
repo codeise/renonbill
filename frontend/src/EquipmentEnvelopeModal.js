@@ -5,9 +5,11 @@ import React from "react";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import {dispatchSetField} from "./commonFunctions";
+import {keyValueUpdateAction} from "./actions";
 
 function EquipmentEnvelopeModal(props) {
     const envelope_prefix = "Project_EquipmentSetup_envelope_";
+    const isDefault = props.state[envelope_prefix + "default"]
 
     function getCheckboxGroup(type, checkboxes) {
         return checkboxes ? checkboxes.map((checkbox, i) => <div className="d-flex mt-4">
@@ -25,7 +27,7 @@ function EquipmentEnvelopeModal(props) {
         ) : null
     }
 
-    function getInputBox(type, alias, placeholder, l1, l2) {
+    function getInputBox(type, alias, placeholder, l1, l2, disabled) {
         return <div className="d-flex" style={{marginTop: "18px"}}>
             <div className="mr-3">
                 <div className="lambda">{l1}</div>
@@ -36,6 +38,7 @@ function EquipmentEnvelopeModal(props) {
                     e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, e.target.value)
                 }
                               value={props.state[envelope_prefix + type][alias] || ""}
+                              disabled={disabled && isDefault}
                               placeholder={placeholder}/>
             </div>
         </div>
@@ -48,14 +51,14 @@ function EquipmentEnvelopeModal(props) {
                     {getCheckboxGroup(type, checkboxes)}
                 </Col>
                 <Col sm={4}>
-                    {getInputBox(type, "lw", "0.03", "λ", "w =")}
-                    {getInputBox(type, "lr", "0.03", "λ", "R =")}
-                    {getInputBox(type, "lf", "0.03", "λ", "F =")}
+                    {getInputBox(type, "lw", "0.03", "λ", "w =", !props.state[envelope_prefix + type]["isInsulatedWalls"])}
+                    {getInputBox(type, "lr", "0.03", "λ", "R =", !props.state[envelope_prefix + type]["isInsulatedRoof"])}
+                    {getInputBox(type, "lf", "0.03", "λ", "F =", !props.state[envelope_prefix + type]["isInsulatedFloor"])}
                 </Col>
                 <Col sm={4} className="">
-                    {getInputBox(type, "sw", "0.1", "S", "w =")}
-                    {getInputBox(type, "sr", "0.1", "S", "R =")}
-                    {getInputBox(type, "sf", "0.1", "S", "F =")}
+                    {getInputBox(type, "sw", "0.1", "S", "w =", !props.state[envelope_prefix + type]["isInsulatedWalls"])}
+                    {getInputBox(type, "sr", "0.1", "S", "R =", !props.state[envelope_prefix + type]["isInsulatedRoof"])}
+                    {getInputBox(type, "sf", "0.1", "S", "F =", !props.state[envelope_prefix + type]["isInsulatedFloor"])}
                 </Col>
             </Row>
         </Col>
@@ -74,9 +77,9 @@ function EquipmentEnvelopeModal(props) {
                     <Col sm={7} className="d-flex">
                         <div style={{marginLeft: "15px"}}>
                             <Form.Check
-                                checkbox="test"
-                                id="test1"
-                                label="default"
+                                label={"default"}
+                                checked={isDefault}
+                                onChange={e => props.dispatch(keyValueUpdateAction(envelope_prefix + "default", e.target.checked))}
                             />
                         </div>
                         <div className="center font-weight-bold" style={{marginLeft: "135px"}}>Planned</div>
