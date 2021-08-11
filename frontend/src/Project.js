@@ -25,6 +25,51 @@ import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
+import ComboBox from "./ComboBox";
+import {LineChart, Line} from 'recharts';
+
+const data = [{
+    name: 'Page A',
+    uv: 4000,
+    pv: 2400,
+    amt: 2400,
+},
+    {
+        name: 'Page B',
+        uv: 3000,
+        pv: 1398,
+        amt: 2210,
+    },
+    {
+        name: 'Page C',
+        uv: 2000,
+        pv: 9800,
+        amt: 2290,
+    },
+    {
+        name: 'Page D',
+        uv: 2780,
+        pv: 3908,
+        amt: 2000,
+    },
+    {
+        name: 'Page E',
+        uv: 1890,
+        pv: 4800,
+        amt: 2181,
+    },
+    {
+        name: 'Page F',
+        uv: 2390,
+        pv: 3800,
+        amt: 2500,
+    },
+    {
+        name: 'Page G',
+        uv: 3490,
+        pv: 4300,
+        amt: 2100,
+    }];
 
 let columns = [
     {
@@ -68,118 +113,6 @@ let columns = [
         sortable: true
     },
 ];
-
-const customStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '40px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '14px',
-            fontWeight: 600,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '45px',
-        },
-    },
-    header: {
-        style: {
-            fontSize: '16px',
-            minHeight: '48px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-            /* paddingLeft: '8px', // override the cell padding for data cells
-             paddingRight: '8px',*/
-        },
-    }
-};
-const energyStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '26px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '13px',
-            fontWeight: 500,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '32px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-            /*   paddingLeft: '8px', // override the cell padding for data cells
-               paddingRight: '8px',*/
-        },
-    }
-};
-const detailsStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '33px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '14px',
-            fontWeight: 500,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '35px',
-        },
-    },
-    header: {
-        style: {
-            fontSize: '16px',
-            minHeight: '40px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-            textAlign: 'center'
-        },
-    }
-};
-
 let energyColumns = [
     {
         name: 'Energy khw',
@@ -309,6 +242,118 @@ let energyBalanceColumns = [
     {unit: "", selector: "unit", center: true},
 
 ]
+
+const customStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /* paddingLeft: '8px', // override the cell padding for data cells
+             paddingRight: '8px',*/
+        },
+    }
+};
+const energyStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '26px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '13px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '32px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /*   paddingLeft: '8px', // override the cell padding for data cells
+               paddingRight: '8px',*/
+        },
+    }
+};
+const detailsStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '33px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '35px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '40px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            textAlign: 'center'
+        },
+    }
+};
+
 const conditionalRowStyles = [
     {
         when: row => row.bill === "Total",
@@ -759,7 +804,7 @@ function Project(props) {
                                     <Button className="equipment-modal-button rb-button rb-purple-button"
                                             onClick={() => {
                                                 console.log("hello")
-                                            }}>Monte Carlo Analysis</Button>
+                                            }}>Run Monte Carlo Analysis</Button>
 
 
                                 </Col>
@@ -767,10 +812,22 @@ function Project(props) {
                                     <Form.Control value="" size="sm" type="number" min={0}
                                                   placeholder="number of runs"/>
                                 </Col>
+                                <Col sm="2">
+                                    <div className="d-flex">
+                                        <div className="small-combobox">
+                                            <ComboBox
+                                                options={["current", "planned", "savings"]}/>
+
+                                        </div>
+                                    </div>
+                                </Col>
                             </Row>
                             <Row>
-
+                                <LineChart width={400} height={400} data={data}>
+                                    <Line type="monotone" dataKey="uv" stroke="#8884d8"/>
+                                </LineChart>
                                 <Col sm="5" className="mt-3">
+
                                     <Card>
                                         <DataTable
                                             data={energyData}
