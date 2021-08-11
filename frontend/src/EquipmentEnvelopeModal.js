@@ -12,15 +12,15 @@ function EquipmentEnvelopeModal(props) {
     const isDefault = props.state[envelope_prefix + "default"]
 
     function getCheckboxGroup(type, checkboxes) {
-        return checkboxes ? checkboxes.map((checkbox, i) => <div className="d-flex mt-4">
+        return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
                 <div className="label-width">{checkbox.value}</div>
                 <div>
-                    <Form.Check key={i}
-                                name={checkbox.name}
-                                id={checkbox.id}
-                                checked={props.state[envelope_prefix + type][checkbox.name]}
-                                onChange={e => dispatchSetField(props.dispatch,
-                                    envelope_prefix + type, checkbox.name, e.target.checked)}
+                    <Form.Check
+                        name={checkbox.name}
+                        id={checkbox.id}
+                        checked={props.state[envelope_prefix + type][checkbox.name]}
+                        onChange={e => dispatchSetField(props.dispatch,
+                            envelope_prefix + type, checkbox.name, e.target.checked)}
                     />
                 </div>
             </div>

@@ -8,7 +8,7 @@ import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {prefixUpdateAction} from "./actions";
-import {fetch} from "./commonFunctions"
+import {dispatchSetField, fetch} from "./commonFunctions"
 
 const heatingCurrentRadios = [
     {id: "burner", name: "heatingCurrentRadios", label: "burner", value: "burner"},
@@ -53,9 +53,15 @@ function EquipmentSetup(props) {
 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-            props.dispatch, prefix + "heatingTypes").then(() => fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-            props.dispatch, prefix + "dhwTypes"))
-
+            props.dispatch, prefix + "heatingTypes")
+            .then(r => {
+                dispatchSetField(props.dispatch, prefix + "heating_current", "burner", r.data.heating_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_current", "emission", r.data.emitter_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_planned", "burner", r.data.heating_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_planned", "emission", r.data.emitter_types[0])
+                fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+                    props.dispatch, prefix + "dhwTypes")
+            })
     }, [props.dispatch])
 
     useEffect(() => {
