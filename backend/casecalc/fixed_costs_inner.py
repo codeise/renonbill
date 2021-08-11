@@ -90,7 +90,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                     * max(50, dhw_vol)
 
     dhw_solar_perc = current_params["DHW_solar_perc"]
-    if is_number(dhw_solar_perc):
+    if not is_number(dhw_solar_perc):
         dhw_solar_perc = 0
     if bool(planned_params["DHW_solar_check"]):
         cost4 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "solar_heater") * \

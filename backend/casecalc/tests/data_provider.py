@@ -253,7 +253,7 @@ def create_cases(project):
                             "wall_insulation_check": 0, "roof_insulation_check": -1,
                             "floor_insulation_check": 0, "wall_envelope_thermal_conductivity": 0.05,
                             "wall_thickness": 0.07, "roof_envelope_thermal_conductivity": 0.06,
-                            "roof_thickness": 0.8, "floor_envelope_thermal_conductivity": 0.02,
+                            "roof_thickness": 0.08, "floor_envelope_thermal_conductivity": 0.02,
                             "floor_thickness": 0.13, "window_flag": "",
                             "window_transmittance_value": 4.1,
                             "window_to_surface_area_ratio": 0.08})]

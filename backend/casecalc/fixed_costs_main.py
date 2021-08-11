@@ -97,7 +97,7 @@ def fixed_costs_main(user, project, cases, constants):
             p_t["quick_pi"] = round(cos_val["quick_PI"], 3)
         else:
             p_t["quick_pi"] = cos_val["quick_PI"]
-        p_t["qpb"] = npv_values["qpb"]
+        p_t["qpb"] = round(npv_values["qpb"], 1)
 
     total_project_cost = total_costs["total_heating_cost"] + total_costs["total_dhw_cost"]
     total_project_cost_loan = total_project_cost * (1 - loan)
