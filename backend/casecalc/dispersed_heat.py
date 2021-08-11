@@ -18,6 +18,8 @@ def lateral(common_params, s_tot):
 
 
 def calculate(params, common_params, constants):
+    qfloor = 0
+    qroof = 0
     nfloor = common_params["floor_count"]
     ndw = common_params["dwelling_count"]
     s_floor = common_params["floor_area"]
@@ -37,8 +39,8 @@ def calculate(params, common_params, constants):
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
     airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
-                                                    'Airchangecoeff   [1/h]',
-                                                    'value')
+                                          'Airchangecoeff   [1/h]',
+                                          'value')
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
@@ -57,18 +59,18 @@ def calculate(params, common_params, constants):
     q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
     qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
     q_win = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
-    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001  # 'throug wins
+    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001
     q_s = shadow * alfa * s_wall * rad * ndw * 1000000 * 0.000001
     q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
-    u_floor = common_params["floor_thermal_transmittance"]
-    u_roof = common_params["roof_thermal_transmittance"]
+    u_floor = transmittance_params["ufloor"]
+    u_roof = transmittance_params["uroof"]
 
     if common_params["building_type"] == "multistorey" or common_params["building_type"] == "detached house":
         qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
         qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000  # * 0.000001 ' on the roof
+        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
         qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
         qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
@@ -81,7 +83,17 @@ def calculate(params, common_params, constants):
     h_v_2 = q_v_2 * 1000000 / (hdd * ndw * 3600 * 24)
     q_dhw = nfloor * ndw * (0.04 * s_floor) * dhw_load * cp_water * (45 - 15) * 365 * 0.000001
 
-    return []
+    return {
+        "q_win": q_win,
+        "qsg": qsg,
+        "q_floor": qfloor,
+        "q_roof": qroof,
+        "q_v": q_v,
+        "q_w": q_w,
+        "q_is": qis,
+        "q_dhw": q_dhw,
+        "s_floor_area": s_floor_area
+    }
 
 
 def get_hdd_rad(common_params, constants):
@@ -94,6 +106,21 @@ def get_hdd_rad(common_params, constants):
     p["rad"] = get_by_city_country(rads, country, city, "rad")
     p["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
     return p
+
+
+def get_hhours(hdd):
+    if hdd < 600:
+        return 6
+    elif 600 <= hdd <= 900:
+        return 8
+    elif 900.1 <= hdd <= 1400:
+        return 10
+    elif 1400.1 <= hdd <= 2100:
+        return 12
+    elif 2100.1 <= hdd <= 3000:
+        return 14
+    else:
+        return 18
 
 
 def get_transmittance(params, common_params):
