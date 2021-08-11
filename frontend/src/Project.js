@@ -4,7 +4,7 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {fetch, getErrorsHTML} from "./commonFunctions";
+import {dispatchSetField, fetch, getErrorsHTML} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Col, Image} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
@@ -23,6 +23,8 @@ import Header from "./Header";
 import _ from "lodash";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import DataTable from "react-data-table-component";
+import Form from "react-bootstrap/Form";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 
 let columns = [
@@ -107,6 +109,253 @@ const customStyles = {
         },
     }
 };
+const energyStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '26px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '13px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '32px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            /*   paddingLeft: '8px', // override the cell padding for data cells
+               paddingRight: '8px',*/
+        },
+    }
+};
+const detailsStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '33px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '35px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '40px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+            textAlign: 'center'
+        },
+    }
+};
+
+let energyColumns = [
+    {
+        name: 'Energy khw',
+        selector: 'energy',
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+
+];
+let billColumns = [
+    {
+        name: 'Bill €',
+        selector: 'bill',
+        format: (row, index) => row.bill === "Bill At Risk" ? <div style={{fontWeight: 500}}>{row.bill}</div> : row.bill
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+
+];
+let investColumns = [
+    {
+        name: 'Invest. €',
+        selector: 'invest'
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+]
+let detailsColumns = [
+    {
+        name: '',
+        selector: 'vertical_column',
+        format: (row, index) => row.vertical_column ?
+            <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column,
+        minWidth: "150px",
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        }
+    },
+    {
+        name: 'heating',
+        selector: 'current_heating',
+        format: (row, index) => row.current_heating === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_heating}</div> : row.current_heating,
+        center: true
+
+    },
+    {
+        name: 'DHW',
+        selector: 'current_dhw',
+        format: (row, index) => row.current_dhw === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_dhw}</div> : row.current_dhw,
+        center: true
+    },
+    {
+        name: 'heating',
+        selector: 'planned_heating',
+        format: (row, index) => row.planned_heating === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_heating}</div> : row.planned_heating,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        },
+        center: true
+    },
+    {
+        name: 'DHW',
+        selector: 'planned_dhw',
+        format: (row, index) => row.planned_dhw === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_dhw}</div> : row.planned_dhw,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        },
+        center: true
+    },
+    {
+        name: 'heating',
+        selector: 'savings_heating',
+        format: (row, index) => row.savings_heating === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_heating}</div> : row.savings_heating,
+        center: true
+    },
+    {
+        name: 'DHW',
+        selector: 'savings_dhw',
+        format: (row, index) => row.savings_dhw === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_dhw}</div> : row.savings_dhw,
+        center: true
+    },
+    {
+        name: '',
+        selector: 'unit',
+        center: true,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        }
+    },
+]
+let energyBalanceColumns = [
+    {
+        name: "", selector: "row_name",
+        format: (row, index) => row.row_name === 'Heating' || row.row_name === 'Hot water' ?
+            <div style={{fontSize: "14px", fontWeight: 500}}>{row.row_name}</div> :
+            <div style={{fontWeight: 500}}>{row.row_name}</div>,
+        minWidth: "380px"
+
+    },
+    {name: "current", selector: "current", center: true},
+    {name: "planned", selector: "planned", center: true},
+    {name: "difference", selector: "difference", center: true},
+    {unit: "", selector: "unit", center: true},
+
+]
+const conditionalRowStyles = [
+    {
+        when: row => row.bill === "Total",
+        style: {
+            color: "#f15252",
+        },
+
+    },
+    {
+        when: row => row.energy === "Total",
+        style: {
+            color: "#f15252",
+        },
+
+    },
+    {
+        when: row => row.bill === "Bill At Risk",
+        style: {
+            backgroundColor: '#f0f3fd',
+        },
+
+    },
+    {
+        when: row => row.vertical_column,
+        style: {
+            minWidth: "350px"
+        },
+
+    },
+    {
+        when: row => row.row_name === "Heating" || row.row_name === "Hot water",
+        style: {
+            backgroundColor: '#f0f3fd',
+        },
+
+    },
+]
+const conditionalDetailsCellStyles = [
+    {
+        when: row => row.planned_heating,
+        style: {
+            /* backgroundColor: 'rgba(63, 195, 128, 0.9)',*/
+        },
+
+    }
+]
 
 function Project(props) {
     const MySwal = withReactContent(Swal)
@@ -118,7 +367,235 @@ function Project(props) {
             return {...c, table_index: i + 1}
         })
     }
+    const energyData = [
+        {energy: "lost", exp: 0, confidence: "90%"},
+        {energy: "fuel", exp: 0, confidence: "70%"},
+        {energy: "electric", exp: 0, confidence: "70%"},
+        {energy: "Total", exp: 0, confidence: "70%"},
+    ]
+    const billData = [
+        {bill: "fuel", exp: 0, confidence: "--%"},
+        {bill: "electric", exp: 0, confidence: "--%"},
+        {bill: "Total", exp: 0, confidence: "--%"},
+        {bill: "Bill At Risk"},
+        {bill: "VaR", exp: "0 [0]"},
+        {bill: "CVaR", exp: "0 [0]"},
+    ]
+    const investData = [
+        {invest: "intervention cost", exp: 0, confidence: "--%"},
+        {invest: "VaR", exp: "0 [0]"},
+        {invest: "CVaR", exp: "0 [0]"}
+    ]
+    const detailsData = [
+        {
+            vertical_column: "energy losses",
+            current_heating: -408,
+            current_dhw: 1526,
+            planned_heating: 1609,
+            planned_dhw: 1526,
+            savings_heating: -2016,
+            savings_dhw: 0,
+            unit: "kWh"
+        },
+        {
+            vertical_column: "fuel consumption",
+            current_heating: 0,
+            current_dhw: 2137,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 2137,
+            unit: "kWh"
+        },
+        {
+            vertical_column: "electric consumption",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 445,
+            planned_dhw: 377,
+            savings_heating: -445,
+            savings_dhw: -377,
+            unit: "kWh"
+        },
+        {
+            vertical_column: "solar consumption",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 0,
+            unit: "kWh"
+        },
+        {
+            vertical_column: "",
+            current_heating: "",
+            current_dhw: "",
+            planned_heating: "",
+            planned_dhw: "",
+            savings_heating: "",
+            savings_dhw: "",
+            unit: ""
+        },
+        {
+            vertical_column: "fuel energy bill",
+            current_heating: 0,
+            current_dhw: 151,
+            planned_heating: 0,
+            planned_dhw: 0,
+            savings_heating: 0,
+            savings_dhw: 151,
+            unit: "€"
+        },
+        {
+            vertical_column: "electric energy bill",
+            current_heating: 0,
+            current_dhw: 0,
+            planned_heating: 68,
+            planned_dhw: 58,
+            savings_heating: -68,
+            savings_dhw: -58,
+            unit: "€"
+        },
+        {
+            vertical_column: "energy bill",
+            current_heating: 0,
+            current_dhw: 151,
+            planned_heating: 68,
+            planned_dhw: 58,
+            savings_heating: -68,
+            savings_dhw: 93,
+            unit: "€"
+        },
+        {
+            vertical_column: "intervention cost",
+            current_heating: "",
+            current_dhw: "",
+            planned_heating: "",
+            planned_dhw: "",
+            savings_heating: "",
+            savings_dhw: "21618 ",
+            unit: " €"
+        },
+        {
+            vertical_column: "",
+            current_heating: "current",
+            current_dhw: "current",
+            planned_heating: "planned",
+            planned_dhw: "planned",
+            savings_heating: "savings",
+            savings_dhw: "savings",
+            unit: ""
+        },
+    ]
+    const energyBalanceData = [
+        {
+            row_name: "Ewall = outward heat transfer (external walls)",
+            current: 409,
+            planned: 2425,
+            difference: -2016,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ewin = heat transfer across windows (conduction/convection)",
+            current: 686,
+            planned: 686,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Efloor = heat transfer through the floor",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eroof = heat transfer through the roof",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ev = heat transfer due to ventilation (air exchange)",
+            current: 571,
+            planned: 571,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eis = internal heat source due to persons and equipment",
+            current: -980,
+            planned: -980,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eswin = solar radiation across the windows",
+            current: -1093,
+            planned: -1093,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Heating",
+            current: "",
+            planned: "",
+            difference: "",
+            unit: ""
+        },
+        {
+            row_name: "Ed = needed thermal energy",
+            current: -408,
+            planned: 1609,
+            difference: -2016,
+            unit: "kWh"
+        },
+        {
+            row_name: "Ef = consumed fuel energy",
+            current: 0,
+            planned: 0,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "Eel = consumed electric energy",
+            current: 0,
+            planned: 445,
+            difference: -445,
+            unit: "kWh"
+        },
+        {
+            row_name: "Hot water",
+            current: "",
+            planned: "",
+            difference: "",
+            unit: ""
+        },
+        {
+            row_name: "DHW Ed = needed thermal energy",
+            current: 1526,
+            planned: 1526,
+            difference: 0,
+            unit: "kWh"
+        },
+        {
+            row_name: "DHW Ef = consumed fuel energy",
+            current: 2137,
+            planned: 0,
+            difference: 2137,
+            unit: "kWh"
+        },
+        {
+            row_name: "DHW Eel = consumed electric energy",
+            current: 0,
+            planned: 377,
+            difference: -377,
+            unit: "kWh"
+        },
 
+    ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
     const editCaseInputsDisabled = cases.selected.length !== 1;
@@ -239,8 +716,94 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
+                        <Tab eventKey="details" title="Details">
+                            <Row>
+                                <Col sm="12">
+                                    <Card>
+                                        <DataTable
+                                            disabled={tableDisabled}
+                                            data={cases.data}
+                                            columns={columns}
+                                            title={""}
+                                            customStyles={customStyles}
+                                            theme="solarized"
+                                            noHeader={true}
+                                            selectableRows={false}
+                                        />
+                                    </Card>
+                                    <Card className="mt-3">
+                                        <DataTable
+                                            data={detailsData}
+                                            columns={detailsColumns}
+                                            customStyles={detailsStyles}
+                                            conditionalRowStyles={conditionalDetailsCellStyles}
+                                            noHeader={true}
+                                        />
+                                    </Card>
+                                    <Card className="mt-4">
+                                        <DataTable
+                                            data={energyBalanceData}
+                                            columns={energyBalanceColumns}
+                                            customStyles={detailsStyles}
+                                            conditionalRowStyles={conditionalRowStyles}
+                                            noHeader={true}
+                                        />
+                                    </Card>
+
+
+                                </Col>
+                            </Row>
+                        </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
-                            <EngineeringAnalysis/>
+                            <Row>
+                                <Col sm="2">
+                                    <Button className="equipment-modal-button rb-button rb-purple-button"
+                                            onClick={() => {
+                                                console.log("hello")
+                                            }}>Monte Carlo Analysis</Button>
+
+
+                                </Col>
+                                <Col sm="2">
+                                    <Form.Control value="" size="sm" type="number" min={0}
+                                                  placeholder="number of runs"/>
+                                </Col>
+                            </Row>
+                            <Row>
+
+                                <Col sm="5" className="mt-3">
+                                    <Card>
+                                        <DataTable
+                                            data={energyData}
+                                            columns={energyColumns}
+                                            customStyles={energyStyles}
+                                            noHeader={true}
+                                            conditionalRowStyles={conditionalRowStyles}
+                                        />
+                                    </Card>
+                                    <Card className="mt-3">
+                                        <DataTable
+                                            data={billData}
+                                            columns={billColumns}
+                                            customStyles={energyStyles}
+                                            noHeader={true}
+                                            conditionalRowStyles={conditionalRowStyles}
+                                        />
+                                    </Card>
+                                    <Card className="mt-3">
+                                        <DataTable
+                                            data={investData}
+                                            columns={investColumns}
+                                            customStyles={energyStyles}
+                                            noHeader={true}
+                                            conditionalRowStyles={conditionalRowStyles}
+                                        />
+                                    </Card>
+
+                                </Col>
+                                <Col sm="5">
+                                </Col>
+                            </Row>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <Row>
