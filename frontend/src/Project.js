@@ -894,32 +894,62 @@ function Project(props) {
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 needed
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
 
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 fuel
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 electric
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                     </Row>
                                     <div className="graphs-title">Bill (Planned)</div>
@@ -928,41 +958,81 @@ function Project(props) {
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 fuel
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 electric
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
                                                 energy bill
                                             </Typography>
-                                            <Card style={{width:"100%"}}>
+                                            <Card style={{width: "100%"}}>
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                     </Row>
                                     <div className="graphs-title">Intervention costs</div>
                                     <Row>
                                         <Col sm="4">
-                                            <Card style={{width:"100%"}} className="mt-2">
+                                            <Card style={{width: "100%"}} className="mt-2">
                                                 <BarChart width={180} height={180} data={data}>
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
+                                            <div className="d-flex" >
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
                                         </Col>
                                     </Row>
                                 </Col>
