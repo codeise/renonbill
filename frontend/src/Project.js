@@ -833,62 +833,10 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
-                                <Col sm="2">
-                                    <Button className="equipment-modal-button rb-button rb-purple-button"
-                                            onClick={() => {
-                                                console.log("hello")
-                                            }}>Run Monte Carlo Analysis</Button>
 
-
-                                </Col>
-                                <Col sm="2">
-                                    <Form.Control value="" size="sm" type="number" min={0}
-                                                  placeholder="number of runs"/>
-                                </Col>
-                                <Col sm="2">
-                                    <div className="d-flex">
-                                        <div className="small-combobox">
-                                            <ComboBox
-                                                options={["current", "planned", "savings"]}/>
-
-                                        </div>
-                                    </div>
-                                </Col>
-                            </Row>
-                            <Row>
-                                <Col sm="5" className="mt-3">
-                                    <Card>
-                                        <DataTable
-                                            data={energyData}
-                                            columns={energyColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-                                    <Card className="mt-3">
-                                        <DataTable
-                                            data={billData}
-                                            columns={billColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-                                    <Card className="mt-3">
-                                        <DataTable
-                                            data={investData}
-                                            columns={investColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-
-                                </Col>
                                 <Col sm="7">
                                     <div className="graphs-title">Energy (Planned)</div>
-                                    <Row className="mb-4">
+                                    <Row>
 
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
@@ -900,7 +848,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -920,7 +868,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -940,7 +888,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -952,7 +900,7 @@ function Project(props) {
                                             </div>
                                         </Col>
                                     </Row>
-                                    <div className="graphs-title">Bill (Planned)</div>
+                                    <div className="graphs-title mt-2">Bill (Planned)</div>
                                     <Row>
                                         <Col sm="4">
                                             <Typography color="textSecondary" className="graph-small-title">
@@ -963,7 +911,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -983,7 +931,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -1003,7 +951,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -1015,7 +963,7 @@ function Project(props) {
                                             </div>
                                         </Col>
                                     </Row>
-                                    <div className="graphs-title">Intervention costs</div>
+                                    <div className="graphs-title mt-2">Intervention costs</div>
                                     <Row>
                                         <Col sm="4">
                                             <Card style={{width: "100%"}} className="mt-2">
@@ -1023,7 +971,7 @@ function Project(props) {
                                                     <Bar dataKey="uv" fill="#8884d8"/>
                                                 </BarChart>
                                             </Card>
-                                            <div className="d-flex" >
+                                            <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
@@ -1034,7 +982,60 @@ function Project(props) {
                                                 </Typography>
                                             </div>
                                         </Col>
+                                    </Row></Col>
+                                <Col sm="5">
+                                    <Row className="mt-1">
+                                        <Col sm="4">
+                                            <Button className="equipment-modal-button rb-button rb-purple-button"
+                                                    onClick={() => {
+                                                        console.log("hello")
+                                                    }}>Run Monte Carlo Analysis</Button>
+
+
+                                        </Col>
+                                        <Col sm="4">
+                                            <Form.Control value="" size="sm" type="number" min={0}
+                                                          placeholder="number of runs"/>
+                                        </Col>
+                                        <Col sm="4">
+                                            <div className="d-flex">
+                                                <div className="small-combobox">
+                                                    <ComboBox
+                                                        options={["current", "planned", "savings"]}/>
+
+                                                </div>
+                                            </div>
+                                        </Col>
                                     </Row>
+                                    <div className="mt-4">
+                                        <Card>
+                                            <DataTable
+                                                data={energyData}
+                                                columns={energyColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
+                                        <Card className="mt-4">
+                                            <DataTable
+                                                data={billData}
+                                                columns={billColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
+                                        <Card className="mt-4">
+                                            <DataTable
+                                                data={investData}
+                                                columns={investColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
+                                    </div>
                                 </Col>
 
                             </Row>
