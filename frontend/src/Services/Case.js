@@ -74,13 +74,20 @@ function loadDefaultInput(state, dispatch) {
     if (caseInfoConstants.data) {
         onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
     }
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_current", Project_EquipmentSetup_heating_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_planned", Project_EquipmentSetup_heating_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_current", Project_EquipmentSetup_dhw_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_planned", Project_EquipmentSetup_dhw_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_default", Project_EquipmentSetup_envelope_default_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", Project_EquipmentSetup_envelope_default))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", Project_EquipmentSetup_envelope_default))
+    setHeating(state, dispatch, Project_EquipmentSetup_heating_default, Project_EquipmentSetup_heating_default,
+        Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default_default,
+        Project_EquipmentSetup_envelope_default, Project_EquipmentSetup_envelope_default)
+}
+
+function setHeating(state, dispatch, heating_current, heating_planned, dhw_current,
+                    dhw_planned, envelope_default, envelope_current, envelope_planned) {
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_current", heating_current))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_planned", heating_planned))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_current", dhw_current))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_planned", dhw_planned))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_default", envelope_default))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", envelope_current))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_planned))
 }
 
 export {

@@ -650,7 +650,22 @@ function Project(props) {
         const caseToEdit = cases.selected[0];
         if (Object.keys(errors).length === 0) {
             props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase).then(r => {
+            const _temporaryCase = {
+                ...temporaryCase,
+                current: {
+                    ...props.state["Project_EquipmentSetup_heating_current"],
+                    ...props.state["Project_EquipmentSetup_dhw_current"],
+                    ...props.state["Project_EquipmentSetup_envelope_default"],
+                    ...props.state["Project_EquipmentSetup_envelope_current"],
+                },
+                planned: {
+                    ...props.state["Project_EquipmentSetup_heating_planned"],
+                    ...props.state["Project_EquipmentSetup_dhw_planned"],
+                    ...props.state["Project_EquipmentSetup_envelope_default"],
+                    ...props.state["Project_EquipmentSetup_envelope_planned"],
+                },
+            }
+            editCase(caseToEdit.id, caseToEdit.project_id, _temporaryCase).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
                         title: "Errors occurred!",
@@ -757,7 +772,8 @@ function Project(props) {
                                               prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
-                                    <EquipmentSetup dispatch={props.dispatch} state={props.state} prefix={prefix} 
+                                    <EquipmentSetup caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
+                                                    dispatch={props.dispatch} state={props.state} prefix={prefix}
                                                     inputsDisabled={inputsDisabled}/>
                                 </Col>
                             </Row>

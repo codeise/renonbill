@@ -65,6 +65,12 @@ function EquipmentSetup(props) {
     }, [props.dispatch])
 
     useEffect(() => {
+        if (props.caseToEdit) {
+            // setHeating()
+        }
+    }, [props.caseToEdit])
+
+    useEffect(() => {
         console.log("dhwTypes", dhwTypes)
     }, [dhwTypes])
 
