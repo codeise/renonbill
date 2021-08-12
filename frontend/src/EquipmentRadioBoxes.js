@@ -23,6 +23,7 @@ function EquipmentRadioBoxes(props) {
                                             id={radio.id}
                                             label={radio.label}
                                             value={radio.value}
+                                            disabled={props.inputsDisabled}
                                             checked={radio.value === current.type}
                                             onChange={e => {
                                                 dispatchSetField(props.dispatch, prefix + "current",
@@ -38,6 +39,7 @@ function EquipmentRadioBoxes(props) {
                                             type="radio"
                                             name={radio.name}
                                             id={radio.id}
+                                            disabled={props.inputsDisabled}
                                             label={radio.label}
                                             value={radio.value}
                                             checked={radio.value === planned.type}
@@ -50,6 +52,7 @@ function EquipmentRadioBoxes(props) {
                         </Col>
                         <Col sm={4} className="m-auto">
                             <Button className="equipment-modal-button rb-button rb-purple-button"
+                                    disabled={props.inputsDisabled}
                                     onClick={props.handleShow}>{props.button}</Button>
                         </Col>
                     </Row>

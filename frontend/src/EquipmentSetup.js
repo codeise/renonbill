@@ -102,14 +102,17 @@ function EquipmentSetup(props) {
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "32px"}}>Extended Setup</Col>
                 </Row>
 
-                <EquipmentRadioBoxes currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
+                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled}
+                                     currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                      button="heating" handleShow={handleShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "heating_"}
                 />
-                <EquipmentRadioBoxes currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
+                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled}
+                                     currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
                                      button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "dhw_"}/>
-                <EquipmentCheckboxBox currentCheckbox={envelopeCurrentCheckbox}
+                <EquipmentCheckboxBox inputsDisabled={props.inputsDisabled}
+                                      currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow} dispatch={props.dispatch}
                                       state={props.state} prefix={prefix + "envelope_"}/>

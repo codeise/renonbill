@@ -643,7 +643,7 @@ function Project(props) {
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
     const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
-    const editCaseInputsDisabled = cases.selected.length !== 1;
+    const inputsDisabled = cases.selected.length !== 1;
 
     function onClickSave(e) {
         const errors = validateCase(temporaryCase)
@@ -686,13 +686,13 @@ function Project(props) {
 
     const actions = (
         <div style={{zIndex: 1000}}>
-            {!editCaseInputsDisabled ?
+            {!inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
                         className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
-            {!editCaseInputsDisabled ?
+            {!inputsDisabled ?
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
                         className="rb-button rb-red-button">Cancel</Button> : null}
-            {editCaseInputsDisabled ?
+            {inputsDisabled ?
                 <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
                         style={{zIndex: 1000}}>Add
                     Case</Button> : null}
@@ -753,11 +753,12 @@ function Project(props) {
                                 <Col sm="5">
                                     <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
                                               dispatch={props.dispatch} state={props.state}
-                                              inputsDisabled={editCaseInputsDisabled}
+                                              inputsDisabled={inputsDisabled}
                                               prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
-                                    <EquipmentSetup dispatch={props.dispatch} state={props.state} prefix={prefix}/>
+                                    <EquipmentSetup dispatch={props.dispatch} state={props.state} prefix={prefix} 
+                                                    inputsDisabled={inputsDisabled}/>
                                 </Col>
                             </Row>
                         </Tab>

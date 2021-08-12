@@ -13,6 +13,7 @@ function EquipmentCheckboxBox(props) {
             {checkboxes ? checkboxes.map((checkbox, i) =>
                 <Form.Check key={i}
                             name={checkbox.name}
+                            disabled={props.inputsDisabled}
                             id={checkbox.id}
                             label={checkbox.label}
                             checked={props.state[prefix + type][checkbox.name]}
@@ -33,6 +34,7 @@ function EquipmentCheckboxBox(props) {
                             {getGroup("planned", props.plannedCheckbox)}
                             <Col sm={4} className="m-auto">
                                 <Button className="equipment-modal-button rb-button rb-purple-button"
+                                        disabled={props.inputsDisabled}
                                         onClick={props.handleShow}>{props.button}</Button>
                             </Col>
 
