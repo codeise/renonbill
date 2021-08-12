@@ -26,14 +26,16 @@ import Swal from "sweetalert2";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
-import {LineChart, Line} from 'recharts';
+import {BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer} from 'recharts';
+import Typography from "@material-ui/core/Typography";
 
-const data = [{
-    name: 'Page A',
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-},
+const data = [
+    {
+        name: 'Page A',
+        uv: 4000,
+        pv: 2400,
+        amt: 2400,
+    },
     {
         name: 'Page B',
         uv: 3000,
@@ -69,7 +71,38 @@ const data = [{
         uv: 3490,
         pv: 4300,
         amt: 2100,
-    }];
+    },
+    {
+        name: 'Page D',
+        uv: 2000,
+        pv: 4300,
+        amt: 1700,
+    },
+    {
+        name: 'Page E',
+        uv: 5500,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page F',
+        uv: 5500,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page G',
+        uv: 5000,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page H',
+        uv: 4000,
+        pv: 3000,
+        amt: 2500,
+    },
+];
 
 let columns = [
     {
@@ -823,11 +856,7 @@ function Project(props) {
                                 </Col>
                             </Row>
                             <Row>
-                                <LineChart width={400} height={400} data={data}>
-                                    <Line type="monotone" dataKey="uv" stroke="#8884d8"/>
-                                </LineChart>
                                 <Col sm="5" className="mt-3">
-
                                     <Card>
                                         <DataTable
                                             data={energyData}
@@ -857,8 +886,87 @@ function Project(props) {
                                     </Card>
 
                                 </Col>
-                                <Col sm="5">
+                                <Col sm="7">
+                                    <div className="graphs-title">Energy (Planned)</div>
+                                    <Row className="mb-4">
+
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                needed
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                fuel
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                electric
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                    </Row>
+                                    <div className="graphs-title">Bill (Planned)</div>
+                                    <Row>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                fuel
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                electric
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                energy bill
+                                            </Typography>
+                                            <Card style={{width:"100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                    </Row>
+                                    <div className="graphs-title">Intervention costs</div>
+                                    <Row>
+                                        <Col sm="4">
+                                            <Card style={{width:"100%"}} className="mt-2">
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                        </Col>
+                                    </Row>
                                 </Col>
+
                             </Row>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
@@ -900,6 +1008,7 @@ function Project(props) {
                     </Tabs>
                 </Card.Body>
             </Card>
+
         </Container>
     )
 }
