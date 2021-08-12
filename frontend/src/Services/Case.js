@@ -63,8 +63,8 @@ function onChangeCountry(country, state, dispatch) {
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: caseInfoConstants.data[country]['cities'][0],
-            buildingType: caseInfoConstants.data[country]['building_types'][0],
-            buildingYear: caseInfoConstants.data[country]['building_years'][0],
+            building_type: caseInfoConstants.data[country]['building_types'][0],
+            building_year: caseInfoConstants.data[country]['building_years'][0],
         }))
     }
 }

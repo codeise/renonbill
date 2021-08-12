@@ -648,21 +648,61 @@ function Project(props) {
     function onClickSave(e) {
         const errors = validateCase(temporaryCase)
         const caseToEdit = cases.selected[0];
+
+        const heating_current = props.state["Project_EquipmentSetup_heating_current"]
+        const heating_planned = props.state["Project_EquipmentSetup_heating_planned"]
+        const dhw_current = props.state["Project_EquipmentSetup_dhw_current"];
+        const dhw_planned = props.state["Project_EquipmentSetup_dhw_planned"];
+        const envelope_current = props.state["Project_EquipmentSetup_envelope_current"]
+        const envelope_planned = props.state["Project_EquipmentSetup_envelope_planned"]
+
+        const envelope_default_flag = props.state["Project_EquipmentSetup_envelope_default"]
+
         if (Object.keys(errors).length === 0) {
             props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
             const _temporaryCase = {
                 ...temporaryCase,
                 current: {
-                    ...props.state["Project_EquipmentSetup_heating_current"],
-                    ...props.state["Project_EquipmentSetup_dhw_current"],
-                    ...props.state["Project_EquipmentSetup_envelope_default"],
-                    ...props.state["Project_EquipmentSetup_envelope_current"],
+                    heating_type: heating_current.type,
+                    burner_type: heating_current.burner,
+                    emitter_type: heating_current.emission,
+                    solar_check: heating_current.solar_enabled,
+                    solar_perc: heating_current.solar_value,
+                    DHW_type: dhw_current.type,
+                    DHW_burner_type: dhw_current.gas_burner,
+                    DHW_solar_check: dhw_current.solar_enabled,
+                    DHW_solar_perc: dhw_current.solar_value,
+                    wall_insulation_check: envelope_current.isInsulatedWalls,
+                    roof_insulation_check: envelope_current.isInsulatedRoof,
+                    floor_insulation_check: envelope_current.isInsulatedFloor,
+                    wall_thickness: envelope_current.sw,
+                    roof_thickness: envelope_current.sr,
+                    floor_thickness: envelope_current.sf,
+                    wall_envelope_thermal_conductivity: envelope_current.lw,
+                    roof_envelope_thermal_conductivity: envelope_current.lr,
+                    floor_envelope_thermal_conductivity: envelope_current.lf,
+                    window_flag: envelope_default_flag,
                 },
                 planned: {
-                    ...props.state["Project_EquipmentSetup_heating_planned"],
-                    ...props.state["Project_EquipmentSetup_dhw_planned"],
-                    ...props.state["Project_EquipmentSetup_envelope_default"],
-                    ...props.state["Project_EquipmentSetup_envelope_planned"],
+                    heating_type: heating_planned.type,
+                    burner_type: heating_planned.burner,
+                    emitter_type: heating_planned.emission,
+                    solar_check: heating_planned.solar_enabled,
+                    solar_perc: heating_planned.solar_value,
+                    DHW_type: dhw_planned.type,
+                    DHW_burner_type: dhw_planned.gas_burner,
+                    DHW_solar_check: dhw_planned.solar_enabled,
+                    DHW_solar_perc: dhw_planned.solar_value,
+                    wall_insulation_check: envelope_planned.isInsulatedWalls,
+                    roof_insulation_check: envelope_planned.isInsulatedRoof,
+                    floor_insulation_check: envelope_planned.isInsulatedFloor,
+                    wall_thickness: envelope_planned.sw,
+                    roof_thickness: envelope_planned.sr,
+                    floor_thickness: envelope_planned.sf,
+                    wall_envelope_thermal_conductivity: envelope_planned.lw,
+                    roof_envelope_thermal_conductivity: envelope_planned.lr,
+                    floor_envelope_thermal_conductivity: envelope_planned.lf,
+                    window_flag: envelope_default_flag,
                 },
             }
             editCase(caseToEdit.id, caseToEdit.project_id, _temporaryCase).then(r => {
