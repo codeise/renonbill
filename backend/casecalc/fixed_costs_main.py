@@ -123,7 +123,7 @@ def fixed_costs_main(user, project, cases, constants):
         "planned_dhw_energy_loss": 0,
         "saved_dhw_energy_loss": 0
     }
-    for i in range(1, 4):
+    for i in range(1, len(cases) + 1):
         costifissi_total_values["current_fuel_energy"] = costifissi_total_values["current_fuel_energy"] + \
             costifissi_case_values[i]["current_fuel_energy"]
         costifissi_total_values["planned_fuel_energy"] = costifissi_total_values["planned_fuel_energy"] + \
