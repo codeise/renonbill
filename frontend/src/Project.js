@@ -833,7 +833,6 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
-
                                 <Col sm="7">
                                     <div className="graphs-title">Energy (Planned)</div>
                                     <Row>
