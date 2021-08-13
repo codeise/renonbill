@@ -2,6 +2,8 @@ from django.test import SimpleTestCase
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases
 
+from casecalc.consumi import consumi
+
 
 class TestDatabaseCalc(SimpleTestCase):
     databases = {'default'}
@@ -30,7 +32,7 @@ class TestDatabaseCalc(SimpleTestCase):
         self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
         vc = self.constants.variable_costs
         fixed_costs_main(self.user, self.project, self.cases, self.constants)
-
+        consumi(self.project, self.cases, self.constants, 0)
 
 if __name__ == '__main__':
     TestDatabaseCalc.main()
