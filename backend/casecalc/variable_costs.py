@@ -30,7 +30,8 @@ def get_discount_rate(sheet, country):
     )
 
 
-def selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year):
+def selected_variable_costs(calc_dispersed_eff, case, vcs, year):
+    calc_vc = {}
     if year == 0:
         cost_year = 1
     else:

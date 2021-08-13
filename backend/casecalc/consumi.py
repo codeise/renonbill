@@ -3,9 +3,10 @@ from casecalc.efficiency import heating_efficiency
 from casecalc.financial import total_investment_costs
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
+from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo):
+def consumi(project, cases, constants, monte_carlo, year):
     dispersed_heat_values = {}
     sel_variables = {}
     total_sel_variables = {
@@ -67,14 +68,13 @@ def consumi(project, cases, constants, monte_carlo):
             params = getattr(case, params_type)
             sel_variables[params_type] = calculate(params, case.common_params, constants)
             calc_dispersed_eff = heating_efficiency(case, constants)
-            if params_type == "current_params":
-                sel_variables["current_params"].update(calc_dispersed_eff["current_params"])
-            else:
-                sel_variables["planned_params"].update(calc_dispersed_eff["planned_params"])
-
+            sel_variables[params_type].update(calc_dispersed_eff[params_type])
             tmp_total_sel = total_sel_variables[params_type]
             for tmp in sel_variables[params_type]:
                 tmp_total_sel[tmp] = tmp_total_sel[tmp] + sel_variables[params_type][tmp]
+
+            vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, constants.variable_costs, year)
+            
 
             fixed_costs = calculate_costs(
                 case.current_params,

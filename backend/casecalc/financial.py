@@ -15,8 +15,7 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     vc_separated = {}
     iirflag = 0
     for year in range(0, vita + 1):
-        calc_vc = {}
-        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, calc_vc, case, vcs, year)
+        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, vcs, year)
         total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
         if year == 0:
             fixc0 = total_cost
