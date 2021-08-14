@@ -1,5 +1,7 @@
 import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
+import Form from "react-bootstrap/Form";
+import React from "react";
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
@@ -81,6 +83,29 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
     return fetchHelper(access_token);
 }
 
+function equipmentModalGetCheckbox(radio, i, length, dhw_prefix, state, dispatch, type, column_name) {
+    let className = "";
+    let first_radio = i === 0;
+    if (first_radio) {
+        className = "mt-4";
+    } else if (i === length - 1) {
+        className = "mt-2";
+    }
+    return <Form.Check key={i}
+                       type="radio"
+                       name={radio.name}
+                       id={radio.id}
+                       label={radio.label}
+                       value={radio.value}
+                       className={className}
+                       checked={radio.value === state[dhw_prefix + type][column_name]}
+                       onChange={e => {
+                           dispatchSetField(dispatch, dhw_prefix + type,
+                               "burner_type", e.target.value)
+                       }}
+    />;
+}
+
 function getErrorsHTML(errors) {
     return Object.keys(errors).reduce((acc, key) =>
         acc + key + ": " + errors[key] + (Object.keys(errors).pop() !== errors[key] ? "<br/>" : ""), "")
@@ -90,4 +115,4 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
     return dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
 }
 
-export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField}
+export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField, equipmentModalGetCheckbox}

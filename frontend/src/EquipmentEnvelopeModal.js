@@ -51,14 +51,14 @@ function EquipmentEnvelopeModal(props) {
                     {getCheckboxGroup(type, checkboxes)}
                 </Col>
                 <Col sm={4}>
-                    {getInputBox(type, "lw", "0.03", "λ", "w =", !props.state[envelope_prefix + type]["isInsulatedWalls"])}
-                    {getInputBox(type, "lr", "0.03", "λ", "R =", !props.state[envelope_prefix + type]["isInsulatedRoof"])}
-                    {getInputBox(type, "lf", "0.03", "λ", "F =", !props.state[envelope_prefix + type]["isInsulatedFloor"])}
+                    {getInputBox(type, "wall_envelope_thermal_conductivity", "0.03", "λ", "w =", !props.state[envelope_prefix + type]["wall_insulation_check"])}
+                    {getInputBox(type, "roof_envelope_thermal_conductivity", "0.03", "λ", "R =", !props.state[envelope_prefix + type]["roof_insulation_check"])}
+                    {getInputBox(type, "floor_envelope_thermal_conductivity", "0.03", "λ", "F =", !props.state[envelope_prefix + type]["floor_insulation_check"])}
                 </Col>
                 <Col sm={4} className="">
-                    {getInputBox(type, "sw", "0.1", "S", "w =", !props.state[envelope_prefix + type]["isInsulatedWalls"])}
-                    {getInputBox(type, "sr", "0.1", "S", "R =", !props.state[envelope_prefix + type]["isInsulatedRoof"])}
-                    {getInputBox(type, "sf", "0.1", "S", "F =", !props.state[envelope_prefix + type]["isInsulatedFloor"])}
+                    {getInputBox(type, "wall_thickness", "0.1", "S", "w =", !props.state[envelope_prefix + type]["wall_insulation_check"])}
+                    {getInputBox(type, "roof_thickness", "0.1", "S", "R =", !props.state[envelope_prefix + type]["roof_insulation_check"])}
+                    {getInputBox(type, "floor_thickness", "0.1", "S", "F =", !props.state[envelope_prefix + type]["floor_insulation_check"])}
                 </Col>
             </Row>
         </Col>

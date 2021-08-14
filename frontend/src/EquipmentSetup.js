@@ -9,6 +9,7 @@ import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {prefixUpdateAction} from "./actions";
 import {dispatchSetField, fetch} from "./commonFunctions"
+import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [
     {id: "burner", name: "heatingCurrentRadios", label: "burner", value: "burner"},
@@ -35,14 +36,14 @@ const DHWPlannedRadios = [
 ]
 
 const envelopeCurrentCheckbox = [
-    {id: "envelopCurrentCheckbox1", name: "isInsulatedWalls", label: "insul. walls", value: "Walls"},
-    {id: "envelopeCurrentCheckbox2", name: "isInsulatedRoof", label: "insul. roof", value: "Roof"},
-    {id: "envelopeCurrentCheckbox3", name: "isInsulatedFloor", label: "insul. floor", value: "Floor"}
+    {id: "envelopCurrentCheckbox1", name: "wall_insulation_check", label: "insul. walls", value: "Walls"},
+    {id: "envelopeCurrentCheckbox2", name: "roof_insulation_check", label: "insul. roof", value: "Roof"},
+    {id: "envelopeCurrentCheckbox3", name: "floor_insulation_check", label: "insul. floor", value: "Floor"}
 ]
 const envelopePlannedCheckbox = [
-    {id: "envelopePlannedCheckbox1", name: "isInsulatedWalls", label: "insul. walls", value: "Walls"},
-    {id: "envelopePlannedCheckbox2", name: "isInsulatedRoof", label: "insul. roof", value: "Roof"},
-    {id: "envelopePlannedCheckbox3", name: "isInsulatedFloor", label: "insul. floor", value: "Floor"}
+    {id: "envelopePlannedCheckbox1", name: "wall_insulation_check", label: "insul. walls", value: "Walls"},
+    {id: "envelopePlannedCheckbox2", name: "roof_insulation_check", label: "insul. roof", value: "Roof"},
+    {id: "envelopePlannedCheckbox3", name: "floor_insulation_check", label: "insul. floor", value: "Floor"}
 ]
 
 function EquipmentSetup(props) {
@@ -55,10 +56,10 @@ function EquipmentSetup(props) {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
             props.dispatch, prefix + "heatingTypes")
             .then(r => {
-                dispatchSetField(props.dispatch, prefix + "heating_current", "burner", r.data.heating_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_current", "emission", r.data.emitter_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_planned", "burner", r.data.heating_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_planned", "emission", r.data.emitter_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_current", "burner_type", r.data.heating_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_current", "emitter_type", r.data.emitter_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_planned", "burner_type", r.data.heating_types[0])
+                dispatchSetField(props.dispatch, prefix + "heating_planned", "emitter_type", r.data.emitter_types[0])
                 fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
                     props.dispatch, prefix + "dhwTypes")
             })
@@ -66,7 +67,8 @@ function EquipmentSetup(props) {
 
     useEffect(() => {
         if (props.caseToEdit) {
-            // setHeating()
+            console.log("caseToEdit useEffect EquipmentSetup: ", props.caseToEdit)
+            setHeating(props.state, props.dispatch, props.caseToEdit.current_params, props.caseToEdit.planned_params)
         }
     }, [props.caseToEdit])
 
@@ -108,12 +110,12 @@ function EquipmentSetup(props) {
                     <Col sm={4} className="font-size-95 bold-headers" style={{paddingLeft: "32px"}}>Extended Setup</Col>
                 </Row>
 
-                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled}
+                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"heating_type"}
                                      currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                      button="heating" handleShow={handleShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "heating_"}
                 />
-                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled}
+                <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"DHW_type"}
                                      currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
                                      button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={props.dispatch} prefix={prefix + "dhw_"}/>

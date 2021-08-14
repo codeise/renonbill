@@ -1,30 +1,30 @@
 const Project_EquipmentSetup_heating_default = {
-    type: "",
-    burner: "",
-    emission: "",
-    solar_enabled: false,
-    solar_value: 0,
+    heating_type: "",
+    burner_type: "",
+    emitter_type: "",
+    solar_check: false,
+    solar_perc: 0,
 }
 
 const Project_EquipmentSetup_dhw_default = {
-    type: "",
-    gas_burner: "",
-    solar_enabled: false,
-    solar_value: 0,
+    DHW_type: "",
+    DHW_burner_type: "",
+    DHW_solar_check: false,
+    DHW_solar_perc: 0,
 };
 
 const Project_EquipmentSetup_envelope_default_default = false
 
 const Project_EquipmentSetup_envelope_default = {
-    isInsulatedWalls: false,
-    isInsulatedRoof: false,
-    isInsulatedFloor: false,
-    lw: 0,
-    sw: 0,
-    lr: 0,
-    sr: 0,
-    lf: 0,
-    sf: 0
+    wall_insulation_check: false,
+    roof_insulation_check: false,
+    floor_insulation_check: false,
+    wall_thickness: 0,
+    roof_thickness: 0,
+    floor_thickness: 0,
+    wall_envelope_thermal_conductivity: 0,
+    roof_envelope_thermal_conductivity: 0,
+    floor_envelope_thermal_conductivity: 0
 }
 
 const defaultState = {

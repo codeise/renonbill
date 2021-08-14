@@ -5,7 +5,7 @@ import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
 import {prefixUpdateAction} from "./actions";
-import {dispatchSetField} from "./commonFunctions";
+import {dispatchSetField, equipmentModalGetCheckbox} from "./commonFunctions";
 
 function EquipmentHeatingModal(props) {
     const heating_prefix = "Project_EquipmentSetup_heating_";
@@ -13,59 +13,42 @@ function EquipmentHeatingModal(props) {
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 pl-4 mt-3">
             {radios ? radios.map((radio, i) => {
-                    let className = "";
                     let first_radio = i === 0;
-                    if (first_radio) {
-                        className = "mt-4";
-                    } else if (i === radios.length - 1) {
-                        className = "mt-2";
-                    }
-                    const form_jsx = <Form.Check key={i}
-                                                 type="radio"
-                                                 name={radio.name}
-                                                 id={radio.id}
-                                                 label={radio.label}
-                                                 value={radio.value}
-                                                 className={className}
-                                                 checked={radio.value === props.state[heating_prefix + type].type}
-                                                 onChange={e => {
-                                                     dispatchSetField(props.dispatch, heating_prefix + type,
-                                                         "type", e.target.value)
-                                                 }}
-                    />;
+                    const form_jsx = equipmentModalGetCheckbox(radio, i, radios.length, heating_prefix, props.state, props.dispatch, type, "heating_type");
+
                     return !first_radio ? form_jsx : <div>
                         {form_jsx}
-                        <ComboBox className="mb-3 modal-input" value={props.state[heating_prefix + type].burner}
-                                  disabled={props.state[heating_prefix + type].type !== "burner"}
+                        <ComboBox className="mb-3 modal-input" value={props.state[heating_prefix + type].burner_type}
+                                  disabled={props.state[heating_prefix + type].heating_type !== "burner"}
                                   onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
-                                      "burner", e.target.value)}
+                                      "burner_type", e.target.value)}
                                   options={props.heating_types}/>
                     </div>
                 }
             ) : null}
 
             <div style={{marginTop: "115px"}}>heat emission
-                <ComboBox className="mt-1 modal-input" value={props.state[heating_prefix + type].emission}
+                <ComboBox className="mt-1 modal-input" value={props.state[heating_prefix + type].emitter_type}
                           onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
-                              "emission", e.target.value)}
+                              "emitter_type", e.target.value)}
                           options={props.emitter_types}/>
             </div>
             <div className="mt-4 d-flex">
 
                 <div className="mt-2">
                     <Form.Check type="checkbox" onChange={e => dispatchSetField(props.dispatch,
-                        heating_prefix + type, "solar_enabled", e.target.checked)}
-                                checked={props.state[heating_prefix + type].solar_enabled}/>
+                        heating_prefix + type, "solar_check", e.target.checked)}
+                                checked={props.state[heating_prefix + type].solar_check}/>
                 </div>
                 <div className="ml-2">solar heating<br/>(integration)</div>
                 <div className="ml-4 mt-1 " style={{width: "50px"}}>
                     <Form.Control className="input-style" size="sm" type="text"
                                   onChange={e =>
                                       dispatchSetField(props.dispatch, heating_prefix + type,
-                                          "solar_value", e.target.value)
+                                          "solar_perc", e.target.value)
                                   }
-                                  value={props.state[heating_prefix + type].solar_value || ""}
-                                  disabled={!props.state[heating_prefix + type].solar_enabled}
+                                  value={props.state[heating_prefix + type].solar_perc || ""}
+                                  disabled={!props.state[heating_prefix + type].solar_check}
                                   placeholder="0...1"/>
                 </div>
             </div>

@@ -80,12 +80,12 @@ let columns = [
     },
     {
         name: 'n dw',
-        selector: 'common_params.numberOfApartments',
+        selector: 'common_params.dwelling_count',
         sortable: true
     },
     {
         name: 'n flo',
-        selector: 'common_params.numberOfFloors',
+        selector: 'common_params.floor_count',
         sortable: true
     },
     {
@@ -100,17 +100,17 @@ let columns = [
     },
     {
         name: 'Build. Type',
-        selector: 'common_params.buildingType',
+        selector: 'common_params.building_type',
         sortable: true
     },
     {
         name: 'Year',
-        selector: 'common_params.buildingYear',
+        selector: 'common_params.building_year',
         sortable: true
     },
     {
         name: 'Floor Area',
-        selector: 'common_params.floorPlantArea',
+        selector: 'common_params.floor_area',
         sortable: true
     },
 ];
@@ -660,52 +660,19 @@ function Project(props) {
 
         if (Object.keys(errors).length === 0) {
             props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-            const _temporaryCase = {
-                ...temporaryCase,
-                current: {
-                    heating_type: heating_current.type,
-                    burner_type: heating_current.burner,
-                    emitter_type: heating_current.emission,
-                    solar_check: heating_current.solar_enabled,
-                    solar_perc: heating_current.solar_value,
-                    DHW_type: dhw_current.type,
-                    DHW_burner_type: dhw_current.gas_burner,
-                    DHW_solar_check: dhw_current.solar_enabled,
-                    DHW_solar_perc: dhw_current.solar_value,
-                    wall_insulation_check: envelope_current.isInsulatedWalls,
-                    roof_insulation_check: envelope_current.isInsulatedRoof,
-                    floor_insulation_check: envelope_current.isInsulatedFloor,
-                    wall_thickness: envelope_current.sw,
-                    roof_thickness: envelope_current.sr,
-                    floor_thickness: envelope_current.sf,
-                    wall_envelope_thermal_conductivity: envelope_current.lw,
-                    roof_envelope_thermal_conductivity: envelope_current.lr,
-                    floor_envelope_thermal_conductivity: envelope_current.lf,
-                    window_flag: envelope_default_flag,
-                },
-                planned: {
-                    heating_type: heating_planned.type,
-                    burner_type: heating_planned.burner,
-                    emitter_type: heating_planned.emission,
-                    solar_check: heating_planned.solar_enabled,
-                    solar_perc: heating_planned.solar_value,
-                    DHW_type: dhw_planned.type,
-                    DHW_burner_type: dhw_planned.gas_burner,
-                    DHW_solar_check: dhw_planned.solar_enabled,
-                    DHW_solar_perc: dhw_planned.solar_value,
-                    wall_insulation_check: envelope_planned.isInsulatedWalls,
-                    roof_insulation_check: envelope_planned.isInsulatedRoof,
-                    floor_insulation_check: envelope_planned.isInsulatedFloor,
-                    wall_thickness: envelope_planned.sw,
-                    roof_thickness: envelope_planned.sr,
-                    floor_thickness: envelope_planned.sf,
-                    wall_envelope_thermal_conductivity: envelope_planned.lw,
-                    roof_envelope_thermal_conductivity: envelope_planned.lr,
-                    floor_envelope_thermal_conductivity: envelope_planned.lf,
-                    window_flag: envelope_default_flag,
-                },
+            const current = {
+                ...heating_current,
+                ...dhw_current,
+                ...envelope_current,
+                window_flag: envelope_default_flag,
             }
-            editCase(caseToEdit.id, caseToEdit.project_id, _temporaryCase).then(r => {
+            const planned = {
+                ...heating_planned,
+                ...dhw_planned,
+                ...envelope_planned,
+                window_flag: envelope_default_flag,
+            }
+            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
                         title: "Errors occurred!",
