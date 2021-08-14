@@ -4,8 +4,66 @@ import Row from "react-bootstrap/Row";
 import React from "react";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
+import {dispatchSetField} from "./commonFunctions";
+import {keyValueUpdateAction} from "./actions";
 
 function EquipmentEnvelopeModal(props) {
+    const envelope_prefix = "Project_EquipmentSetup_envelope_";
+    const isDefault = props.state[envelope_prefix + "default"]
+
+    function getCheckboxGroup(type, checkboxes) {
+        return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
+                <div className="label-width">{checkbox.value}</div>
+                <div>
+                    <Form.Check
+                        name={checkbox.name}
+                        id={checkbox.id}
+                        checked={props.state[envelope_prefix + type][checkbox.name]}
+                        onChange={e => dispatchSetField(props.dispatch,
+                            envelope_prefix + type, checkbox.name, e.target.checked)}
+                    />
+                </div>
+            </div>
+        ) : null
+    }
+
+    function getInputBox(type, alias, placeholder, l1, l2, disabled) {
+        return <div className="d-flex" style={{marginTop: "18px"}}>
+            <div className="mr-3">
+                <div className="lambda">{l1}</div>
+                <div className="small-text letter-next-lambda">{l2}</div>
+            </div>
+            <div className="envelope-input">
+                <Form.Control size="sm" type="text" onChange={
+                    e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, e.target.value)
+                }
+                              value={props.state[envelope_prefix + type][alias] || ""}
+                              disabled={disabled && isDefault}
+                              placeholder={placeholder}/>
+            </div>
+        </div>
+    }
+
+    function getGroup(type, checkboxes) {
+        return <Col sm={6} className="font-size-95">
+            <Row className="pb-4 border envelope-margins">
+                <Col sm={4} className="pl-4">
+                    {getCheckboxGroup(type, checkboxes)}
+                </Col>
+                <Col sm={4}>
+                    {getInputBox(type, "wall_envelope_thermal_conductivity", "0.03", "λ", "w =", !props.state[envelope_prefix + type]["wall_insulation_check"])}
+                    {getInputBox(type, "roof_envelope_thermal_conductivity", "0.03", "λ", "R =", !props.state[envelope_prefix + type]["roof_insulation_check"])}
+                    {getInputBox(type, "floor_envelope_thermal_conductivity", "0.03", "λ", "F =", !props.state[envelope_prefix + type]["floor_insulation_check"])}
+                </Col>
+                <Col sm={4} className="">
+                    {getInputBox(type, "wall_thickness", "0.1", "S", "w =", !props.state[envelope_prefix + type]["wall_insulation_check"])}
+                    {getInputBox(type, "roof_thickness", "0.1", "S", "R =", !props.state[envelope_prefix + type]["roof_insulation_check"])}
+                    {getInputBox(type, "floor_thickness", "0.1", "S", "F =", !props.state[envelope_prefix + type]["floor_insulation_check"])}
+                </Col>
+            </Row>
+        </Col>
+    }
+
     return (
         <Modal dialogClassName="modal-90w" show={true} animation={false} onHide={props.handleClose}>
             <Modal.Header closeButton className="rb-modal-header">
@@ -17,191 +75,19 @@ function EquipmentEnvelopeModal(props) {
                         <div className="center font-weight-bold" style={{marginLeft: "85px"}}>Current</div>
                     </Col>
                     <Col sm={7} className="d-flex">
-                        <div style={{marginLeft:"15px"}}>
+                        <div style={{marginLeft: "15px"}}>
                             <Form.Check
-                                checkbox="test"
-                                id="test1"
-                                label="default"
+                                label={"default"}
+                                checked={isDefault}
+                                onChange={e => props.dispatch(keyValueUpdateAction(envelope_prefix + "default", e.target.checked))}
                             />
                         </div>
                         <div className="center font-weight-bold" style={{marginLeft: "135px"}}>Planned</div>
                     </Col>
                 </Row>
                 <Row>
-                    <Col sm={6} className="font-size-95">
-                        <Row className="pb-4 border envelope-margins">
-                            <Col sm={4} className="pl-4">
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Walls</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Roof</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Floor</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                            </Col>
-                            <Col sm={4}>
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">w =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">R =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">F =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-                            </Col>
-                            <Col sm={4} className="">
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">w =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">R =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">F =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-                            </Col>
-                        </Row>
-                    </Col>
-                    <Col sm={6} className="font-size-95">
-                        <Row className="pb-4 border envelope-margins">
-                            <Col sm={4} className="pl-4">
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Walls</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Roof</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                                <div className="d-flex mt-4">
-                                    <div className="label-width">Floor</div>
-                                    <div><Form.Check
-                                        checkbox="test"
-                                        id="test1"
-                                    /></div>
-                                </div>
-                            </Col>
-                            <Col sm={4} className="">
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">w =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">R =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">λ</div>
-                                        <div className="small-text letter-next-lambda">F =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.03"/>
-                                    </div>
-                                </div>
-                            </Col>
-                            <Col sm={4} className="">
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">w =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">R =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-                                <div className="d-flex" style={{marginTop: "18px"}}>
-                                    <div className="mr-3">
-                                        <div className="lambda">S</div>
-                                        <div className="small-text letter-next-lambda">F =</div>
-                                    </div>
-                                    <div className="envelope-input">
-                                        <Form.Control size="sm" type="text" placeholder="0.1"/>
-                                    </div>
-                                </div>
-                            </Col>
-                        </Row>
-                    </Col>
+                    {getGroup("current", props.currentRadios)}
+                    {getGroup("planned", props.plannedRadios)}
                 </Row>
             </Modal.Body>
             <Modal.Footer>

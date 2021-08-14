@@ -1,5 +1,11 @@
 import {fetch} from "../commonFunctions";
 import {prefixUpdateAction} from "../actions";
+import {
+    defaultState,
+    Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
+    Project_EquipmentSetup_envelope_default_default,
+    Project_EquipmentSetup_heating_default
+} from "../defaultState";
 
 function validateCase(caseObj) {
     let {numberOfApartments, floorPlantArea} = caseObj;
@@ -23,12 +29,12 @@ function addCase(project_id, data) {
     })
 }
 
-function editCase(case_id, project_id, data) {
+function editCase(case_id, project_id, common, current, planned) {
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
         project_id: project_id,
-        common_params: data,
-        current_params: {},
-        planned_params: {}
+        common_params: common,
+        current_params: current,
+        planned_params: planned
     })
 }
 
@@ -58,8 +64,8 @@ function onChangeCountry(country, state, dispatch) {
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: caseInfoConstants.data[country]['cities'][0],
-            buildingType: caseInfoConstants.data[country]['building_types'][0],
-            buildingYear: caseInfoConstants.data[country]['building_years'][0],
+            building_type: caseInfoConstants.data[country]['building_types'][0],
+            building_year: caseInfoConstants.data[country]['building_years'][0],
         }))
     }
 }
@@ -69,6 +75,56 @@ function loadDefaultInput(state, dispatch) {
     if (caseInfoConstants.data) {
         onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
     }
+    const defaultHeatingState = {
+        ...Project_EquipmentSetup_heating_default,
+        ...Project_EquipmentSetup_dhw_default,
+        ...Project_EquipmentSetup_envelope_default,
+        ...Project_EquipmentSetup_envelope_default_default
+    }
+    setHeating(state, dispatch, defaultHeatingState, defaultHeatingState);
+}
+
+function setHeating(state, dispatch, current, planned) {
+    function getHeating(obj) {
+        return {
+            heating_type: obj.heating_type,
+            burner_type: obj.burner_type,
+            emitter_type: obj.emitter_type,
+            solar_check: obj.solar_check,
+            solar_perc: obj.solar_perc,
+        }
+    }
+
+    function getDHW(obj) {
+        return {
+            DHW_type: obj.DHW_type,
+            DHW_burner_type: obj.DHW_burner_type,
+            DHW_solar_check: obj.DHW_solar_check,
+            DHW_solar_perc: obj.DHW_solar_perc,
+        }
+    }
+
+    function getEnvelope(obj) {
+        return {
+            wall_insulation_check: obj.wall_insulation_check,
+            roof_insulation_check: obj.roof_insulation_check,
+            floor_insulation_check: obj.floor_insulation_check,
+            wall_thickness: obj.wall_thickness,
+            roof_thickness: obj.roof_thickness,
+            floor_thickness: obj.floor_thickness,
+            wall_envelope_thermal_conductivity: obj.wall_envelope_thermal_conductivity,
+            roof_envelope_thermal_conductivity: obj.roof_envelope_thermal_conductivity,
+            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity
+        }
+    }
+
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_current", getHeating(current)))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_planned", getHeating(planned)))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_current", getDHW(current)))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_planned", getDHW(planned)))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_default", current.window_flag))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", getEnvelope(current)))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", getEnvelope(planned)))
 }
 
 export {
@@ -80,5 +136,6 @@ export {
     fetchCases,
     updateSelectedCases,
     onChangeCountry,
-    loadDefaultInput
+    loadDefaultInput,
+    setHeating
 }

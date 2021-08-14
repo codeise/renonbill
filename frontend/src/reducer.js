@@ -1,53 +1,7 @@
-function init(a) {
-    return {
-        refreshTokensFailed: false,
-        Home_Projects_projects: {
-            data: [],
-            isLoading: false,
-            isError: false
-        },
-        Home_Users_users: {
-            data: [],
-            isLoading: false,
-            isError: false
-        },
-        Home_Users_current_user: null,
-        Home_Users_current_user_constants: null,
-        Home_Users_constants_file_name: "",
-        Project_cases: {
-            data: [],
-            isLoading: false,
-            isError: false,
-            selectedCount: 0,
-            selected: []
-        },
-        Project_EditCase_caseInfoConstants: {
-            data: [],
-            isLoading: false,
-            isError: false
-        },
-        Project_EditCase_temporaryCase: {
-            country: "",
-            city: "",
-            buildingType: "",
-            numberOfFloors: 1,
-            numberOfApartments: 1,
-            floorPosition: "mid",
-            buildingYear: "",
-            floorPlantArea: 0,
-            bareWallTrans: 0,
-            bareRoofTrans: 0,
-            bareFloorTrans: 0,
-            svRatio: 0,
-            height: 0,
-            shape: null,
-            volume: null,
-        },
-        Project_lastAddedCaseID: null,
-        Project_EditCase_validationErrors: {
+import {defaultState} from "./defaultState";
 
-        }
-    };
+function init(a) {
+    return defaultState;
 }
 
 function reducer(state, action) {
