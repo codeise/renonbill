@@ -27,14 +27,16 @@ import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import ComboBox from "./ComboBox";
-import {LineChart, Line} from 'recharts';
+import {BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer} from 'recharts';
+import Typography from "@material-ui/core/Typography";
 
-const data = [{
-    name: 'Page A',
-    uv: 4000,
-    pv: 2400,
-    amt: 2400,
-},
+const data = [
+    {
+        name: 'Page A',
+        uv: 4000,
+        pv: 2400,
+        amt: 2400,
+    },
     {
         name: 'Page B',
         uv: 3000,
@@ -70,7 +72,38 @@ const data = [{
         uv: 3490,
         pv: 4300,
         amt: 2100,
-    }];
+    },
+    {
+        name: 'Page D',
+        uv: 2000,
+        pv: 4300,
+        amt: 1700,
+    },
+    {
+        name: 'Page E',
+        uv: 5500,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page F',
+        uv: 5500,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page G',
+        uv: 5000,
+        pv: 3000,
+        amt: 2500,
+    },
+    {
+        name: 'Page H',
+        uv: 4000,
+        pv: 3000,
+        amt: 2500,
+    },
+];
 
 let columns = [
     {
@@ -825,65 +858,210 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>
-                                <Col sm="2">
-                                    <Button className="equipment-modal-button rb-button rb-purple-button"
-                                            onClick={() => {
-                                                console.log("hello")
-                                            }}>Run Monte Carlo Analysis</Button>
+                                <Col sm="7">
+                                    <div className="graphs-title">Energy (Planned)</div>
+                                    <Row>
+
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                needed
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                fuel
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                electric
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                    </Row>
+                                    <div className="graphs-title mt-2">Bill (Planned)</div>
+                                    <Row>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                fuel
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                electric
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Typography color="textSecondary" className="graph-small-title">
+                                                energy bill
+                                            </Typography>
+                                            <Card style={{width: "100%"}}>
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                    </Row>
+                                    <div className="graphs-title mt-2">Intervention costs</div>
+                                    <Row>
+                                        <Col sm="4">
+                                            <Card style={{width: "100%"}} className="mt-2">
+                                                <BarChart width={180} height={180} data={data}>
+                                                    <Bar dataKey="uv" fill="#8884d8"/>
+                                                </BarChart>
+                                            </Card>
+                                            <div className="d-flex">
+                                                <Typography color="textSecondary" className="graph-small-title">
+                                                    <div className="d-flex">
+                                                        <div className="mr-2">mean</div>
+                                                        <div className="mr-3 important-results">3132</div>
+                                                        <div className="mr-2">CB95%</div>
+                                                        <div className="important-results">3132</div>
+                                                    </div>
+                                                </Typography>
+                                            </div>
+                                        </Col>
+                                    </Row></Col>
+                                <Col sm="5">
+                                    <Row className="mt-1">
+                                        <Col sm="4">
+                                            <Button className="equipment-modal-button rb-button rb-purple-button"
+                                                    onClick={() => {
+                                                        console.log("hello")
+                                                    }}>Run Monte Carlo Analysis</Button>
 
 
-                                </Col>
-                                <Col sm="2">
-                                    <Form.Control value="" size="sm" type="number" min={0}
-                                                  placeholder="number of runs"/>
-                                </Col>
-                                <Col sm="2">
-                                    <div className="d-flex">
-                                        <div className="small-combobox">
-                                            <ComboBox
-                                                options={["current", "planned", "savings"]}/>
+                                        </Col>
+                                        <Col sm="4">
+                                            <Form.Control value="" size="sm" type="number" min={0}
+                                                          placeholder="number of runs"/>
+                                        </Col>
+                                        <Col sm="4">
+                                            <div className="d-flex">
+                                                <div className="small-combobox">
+                                                    <ComboBox
+                                                        options={["current", "planned", "savings"]}/>
 
-                                        </div>
+                                                </div>
+                                            </div>
+                                        </Col>
+                                    </Row>
+                                    <div className="mt-4">
+                                        <Card>
+                                            <DataTable
+                                                data={energyData}
+                                                columns={energyColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
+                                        <Card className="mt-4">
+                                            <DataTable
+                                                data={billData}
+                                                columns={billColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
+                                        <Card className="mt-4">
+                                            <DataTable
+                                                data={investData}
+                                                columns={investColumns}
+                                                customStyles={energyStyles}
+                                                noHeader={true}
+                                                conditionalRowStyles={conditionalRowStyles}
+                                            />
+                                        </Card>
                                     </div>
                                 </Col>
-                            </Row>
-                            <Row>
-                                <LineChart width={400} height={400} data={data}>
-                                    <Line type="monotone" dataKey="uv" stroke="#8884d8"/>
-                                </LineChart>
-                                <Col sm="5" className="mt-3">
 
-                                    <Card>
-                                        <DataTable
-                                            data={energyData}
-                                            columns={energyColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-                                    <Card className="mt-3">
-                                        <DataTable
-                                            data={billData}
-                                            columns={billColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-                                    <Card className="mt-3">
-                                        <DataTable
-                                            data={investData}
-                                            columns={investColumns}
-                                            customStyles={energyStyles}
-                                            noHeader={true}
-                                            conditionalRowStyles={conditionalRowStyles}
-                                        />
-                                    </Card>
-
-                                </Col>
-                                <Col sm="5">
-                                </Col>
                             </Row>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
@@ -925,6 +1103,7 @@ function Project(props) {
                     </Tabs>
                 </Card.Body>
             </Card>
+
         </Container>
     )
 }

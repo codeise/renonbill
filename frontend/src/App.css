@@ -365,3 +365,12 @@ body {
 .rb-modal-header-title {
     font-size: 18px !important;
 }
+.graphs-title{
+    font-size: 18px;
+}
+.graph-small-title{
+    font-size: 0.9rem !important;
+}
+.important-results{
+    color:#1e11b9
+}
