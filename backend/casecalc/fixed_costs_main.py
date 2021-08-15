@@ -1,7 +1,7 @@
 from casecalc.costifissi_report import costifissi_report_fill, costifissi_report_fill_total, costifissi_totals, \
     init_totals, costifissi_cos_val, costifissi_project_target, costifissi_report_fill_investment
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import quick_npv, total_investment_costs, get_total_case_cost
+from casecalc.financial import quick_npv, total_investment_costs
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import prepare_pp
 
