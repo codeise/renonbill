@@ -1,13 +1,13 @@
 from casecalc.dispersed_heat import calculate
 from casecalc.newvan import calculate as newvancalc
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import total_investment_costs
+from casecalc.financial import total_investment_costs, new_van
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(cases, constants, monte_carlo, year):
+def consumi(project, cases, constants, monte_carlo, year):
     dispersed_heat_values = {}
     total_sel_variables = {
         "current_params": {
@@ -121,4 +121,4 @@ def consumi(cases, constants, monte_carlo, year):
         # as in VB code Heating/DHW/Both frame is hidden and always "both" is assumed, we will implement only "both"
         # Call NewVAN(VetS(selVC_f, selVCDHW_f), VetS(selVC_e, selVCDHW_e), FIXC(irecord) + FIXCDHW(irecord),
         # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
-        newvancalc(vc_f, vc_e, fixed_costs["heating_cost"] + fixed_costs["dhw_cost"], case, cases)
+        new_van(vc_f, vc_e, constants, fixed_costs, case, cases, project.params, year)

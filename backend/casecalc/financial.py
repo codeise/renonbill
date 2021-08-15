@@ -3,6 +3,23 @@ import math
 from casecalc.variable_costs import selected_variable_costs, get_vita
 
 
+def new_van(vc_f, vc_e, constants, fixed_costs, case, cases, project_params, year):
+    vcs = constants.variable_costs
+    # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
+    # todo: replace with project_params["time_horizon_years"] when done with testing
+    vita = min(20, get_vita(vcs))
+    tasso_integrale, return_time, rata0, loanyrs, rataloan0, qpb, qvan, flagdpb, flagpb = 0, 0, 0, 0, 0, 0, 0, 0, 0
+    total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
+    if year == 0:
+        loanyrs, rata0, rataloan0, return_time, tasso_integrale = \
+            npv_year_eq_zero(loanyrs, p, project_params, rata0, rataloan0, return_time, tasso_integrale, total_cost)
+
+    if year > 0:
+        qpb, tasso_integrale = npv_year_gt_zero(case, flagdpb, flagpb, loanyrs, p, qpb, rata0, rataloan0,
+                                                return_time, tasso_integrale, vc_e, vc_f, vita, year)
+    return []
+
+
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     vcs = constants.variable_costs
     # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
