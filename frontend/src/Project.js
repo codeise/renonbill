@@ -29,6 +29,7 @@ import EngineeringAnalysis from "./EngineeringAnalysis";
 import ComboBox from "./ComboBox";
 import {BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer} from 'recharts';
 import Typography from "@material-ui/core/Typography";
+import FinancialAnalysisTab from "./FinancialAnalysisTab";
 
 const data = [
     {
@@ -104,6 +105,7 @@ const data = [
         amt: 2500,
     },
 ];
+
 
 let columns = [
     {
@@ -1065,13 +1067,8 @@ function Project(props) {
                             </Row>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
-                            <Row>
-                                <Col sm="5">
+                            <FinancialAnalysisTab/>
 
-                                </Col>
-                                <Col sm="5">
-                                </Col>
-                            </Row>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
                             <Row>
