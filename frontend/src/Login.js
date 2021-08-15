@@ -19,7 +19,6 @@ function Login(props) {
         e.preventDefault()
         login(username, password).then(r => {
             props.dispatch(keyValueUpdateAction("refreshTokensFailed", false))
-            console.log("login success response", r)
             localStorage.setItem("user_id", r.user_id)
             setAuthRedirect(true)
         }).catch(error => {

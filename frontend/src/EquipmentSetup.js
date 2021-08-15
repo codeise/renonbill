@@ -67,14 +67,9 @@ function EquipmentSetup(props) {
 
     useEffect(() => {
         if (props.caseToEdit) {
-            console.log("caseToEdit useEffect EquipmentSetup: ", props.caseToEdit)
             setHeating(props.state, props.dispatch, props.caseToEdit.current_params, props.caseToEdit.planned_params)
         }
     }, [props.caseToEdit])
-
-    useEffect(() => {
-        console.log("dhwTypes", dhwTypes)
-    }, [dhwTypes])
 
     const handleClose = () => {
         setShow(false)

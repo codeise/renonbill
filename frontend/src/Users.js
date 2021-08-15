@@ -9,9 +9,10 @@ import Table from "./Table";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import Row from "react-bootstrap/Row";
-import {Col} from "react-bootstrap";
+import {Col, Tab, Tabs} from "react-bootstrap";
 import {tableStyles} from "./common_styles";
 import {keyValueUpdateAction} from "./actions";
+import ConstantsTabs from "./ConstantsTabs";
 
 function Users(props) {
     const MySwal = withReactContent(Swal)
@@ -23,8 +24,25 @@ function Users(props) {
     const current_user = props.state[prefix + "current_user"]
     const constantsFileName = props.state[prefix + "constants_file_name"];
     const setConstantsFileName = name => props.dispatch(keyValueUpdateAction(prefix + "constants_file_name", name))
+    const constants = props.state[prefix + "constants"]
 
     const browseFileRef = useRef(null);
+
+    function fetchConstants() {
+        fetch('http://127.0.0.1:8000/api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
+            props.dispatch, prefix + "constants")
+            .then(r => {
+                if (r.status === 200) {
+                    setConstantsFileName(r.data.file_name)
+                } else if (r.status === 204) {
+                    setConstantsFileName("No file uploaded")
+                }
+            })
+    }
+
+    useEffect(() => {
+        fetchConstants();
+    }, [props.dispatch])
 
     const handleUpload = () => {
         browseFileRef.current?.click();
@@ -56,11 +74,11 @@ function Users(props) {
         fetchUsers().then(() => handleAddClose())
     }
     const handleFileChange = (file) => {
+        if(!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
-        fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData)
-            .then(r => props.dispatch(keyValueUpdateAction("Home_refetch_constants", true)))
+        fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData).then(r => fetchConstants())
     }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
@@ -144,6 +162,7 @@ function Users(props) {
 
                     </Card.Body>
                 </Card>
+
                 <Table
                     title="Users"
                     data={users.data}
@@ -154,6 +173,14 @@ function Users(props) {
                     actions={actions}
                     customStyles={tableStyles}
                 />
+
+                <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
+                    <Card.Body>
+                        <Card.Title>Constants</Card.Title>
+                        <ConstantsTabs constants={constants}/>
+                    </Card.Body>
+                </Card>
+
             </div> : null
     )
 
