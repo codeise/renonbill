@@ -42,6 +42,7 @@ const defaultState = {
     Home_Users_current_user: null,
     Home_Users_current_user_constants: null,
     Home_Users_constants_file_name: "",
+    Home_refetch_constants: false,
     Project_cases: {
         data: [],
         isLoading: false,

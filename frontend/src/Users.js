@@ -56,12 +56,11 @@ function Users(props) {
         fetchUsers().then(() => handleAddClose())
     }
     const handleFileChange = (file) => {
-        console.log("file: ", file)
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
         fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData)
-            .then(r => console.log(r))
+            .then(r => props.dispatch(keyValueUpdateAction("Home_refetch_constants", true)))
     }
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {

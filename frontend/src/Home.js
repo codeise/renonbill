@@ -21,8 +21,9 @@ function Home(props) {
     const prefix = "Home_"
     const current_user_constants = props.state[prefix + "current_user_constants"]
     const setUsersConstantsFileName = name => props.dispatch(keyValueUpdateAction(prefix + "Users_constants_file_name", name))
+    const refetchConstants = props.state[prefix + "refetch_constants"];
 
-    useEffect(() => {
+    function fetchConstants() {
         fetch('http://127.0.0.1:8000/api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
             props.dispatch, prefix + "current_user_constants")
             .then(r => {
@@ -32,11 +33,18 @@ function Home(props) {
                     setUsersConstantsFileName("No file uploaded")
                 }
             })
+    }
+
+    useEffect(() => {
+        fetchConstants();
     }, [props.dispatch])
 
     useEffect(() => {
-        console.log(current_user_constants)
-    }, [current_user_constants])
+        if(refetchConstants){
+            fetchConstants()
+            props.dispatch(keyValueUpdateAction(prefix + "refetch_constants", false))
+        }
+    }, [refetchConstants])
 
     return (
         <Container className="pt-3">
