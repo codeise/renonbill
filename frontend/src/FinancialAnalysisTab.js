@@ -18,44 +18,84 @@ function FinancialAnalysisTab(props) {
     const negativeData = [
         {
             name: '',
-            pv: -2400,
+            pv: -3000,
         },
         {
             name: '',
-            pv: -1398,
+            pv: -3100,
         },
         {
             name: '',
-            pv: -3800,
+            pv: -3150,
         },
         {
             name: '',
-            pv: -1890,
+            pv: -3150,
 
         },
         {
             name: '',
-            pv: -3800,
+            pv: -3100,
         },
         {
             name: '',
-            pv: -3490,
+            pv: -3000,
         },
         {
             name: '',
-            pv: -1490,
+            pv: -2800,
         },
         {
             name: '',
-            pv: -890,
+            pv: -2650,
         },
         {
             name: '',
-            pv: -1790,
+            pv: -2500,
         },
         {
             name: '',
-            pv: -2790,
+            pv: -2300,
+        },
+        {
+            name: '',
+            pv: -2100,
+        },
+        {
+            name: '',
+            pv: -1900,
+        },
+        {
+            name: '',
+            pv: -1600,
+        },
+        {
+            name: '',
+            pv: -1200,
+        },
+        {
+            name: '',
+            pv: -1000,
+        },
+        {
+            name: '',
+            pv: -1900,
+        },
+        {
+            name: '',
+            pv: -2400,
+        },
+        {
+            name: '',
+            pv: -2800,
+        },
+        {
+            name: '',
+            pv: -3400,
+        },
+        {
+            name: '',
+            pv: -4000,
         },
     ];
 
