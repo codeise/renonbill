@@ -1,3 +1,6 @@
+from casecalc.financial import get_total_case_cost
+
+
 def init_totals():
     return {
         "current_fuel_energy": 0,
@@ -22,7 +25,8 @@ def init_totals():
 
 
 # calc_dispersed_eff = cdf
-def costifissi_cos_val(cdf, cos_val, npv_values):
+def costifissi_cos_val(cdf, npv_values, case, total_costs, loan, bonus):
+    cos_val = {}
     npv_v_c = npv_values["vc_values"]["current_params"]
     npv_v_p = npv_values["vc_values"]["planned_params"]
     cos_val["current_fuel_energy"] = cdf["current_params"]["selq_f"] + cdf["current_params"]["selqDHW_f"]
@@ -44,6 +48,13 @@ def costifissi_cos_val(cdf, cos_val, npv_values):
     cos_val["current_dhw_energy_loss"] = cdf["current_params"]["selqDHW_d"]
     cos_val["planned_dhw_energy_loss"] = cdf["planned_params"]["selqDHW_d"]
     cos_val["saved_dhw_energy_loss"] = cos_val["current_dhw_energy_loss"] - cos_val["planned_dhw_energy_loss"]
+    cos_val["cost_loan_bonus"] = get_total_case_cost(total_costs, case)["total_case_cost"] * (1 - loan - bonus)
+    cos_val["qvan_m2"] = npv_values["qvan"] / cdf["current_params"]["s_floor_area"]
+    if cos_val["cost_loan_bonus"] != 0:
+        cos_val["quick_PI"] = 1 + npv_values["qvan"] / cos_val["cost_loan_bonus"]
+    else:
+        cos_val["quick_PI"] = "+oo"
+    return cos_val
 
 
 # costifissi_total_values = ctv
@@ -112,3 +123,29 @@ def costifissi_totals(ccv, ctv, i):
     ctv["current_dhw_energy_loss"] = ctv["current_dhw_energy_loss"] + ccv[i]["current_dhw_energy_loss"]
     ctv["planned_dhw_energy_loss"] = ctv["planned_dhw_energy_loss"] + ccv[i]["planned_dhw_energy_loss"]
     ctv["saved_dhw_energy_loss"] = ctv["saved_dhw_energy_loss"] + ccv[i]["saved_dhw_energy_loss"]
+
+
+def costifissi_project_target(case, cos_val, npv_values, total_costs):
+    p_t = {
+        "total_case_cost": get_total_case_cost(total_costs, case)["total_case_cost"],
+        "cost_loan_bonus": cos_val["cost_loan_bonus"], "qvan": round(npv_values["qvan"], 1),
+        "qvan_m2": round(cos_val["qvan_m2"], 3), "qirr": round(npv_values["qirr"], 3) * 100,
+        "qirr_discount": round((npv_values["qirr"] - case.common_params["discount_rate"]), 3) * 100,
+        "discount_rate": round(case.common_params["discount_rate"], 3) * 100
+    }
+    if cos_val["quick_PI"] != "+oo":
+        p_t["quick_pi"] = round(cos_val["quick_PI"], 3)
+    else:
+        p_t["quick_pi"] = cos_val["quick_PI"]
+    p_t["qpb"] = round(npv_values["qpb"], 1)
+    return p_t
+
+
+def costifissi_report_fill_investment(loan, npv_values, project, report, total_project_cost, total_project_cost_loan):
+    report["vita"] = npv_values["vita"]
+    report["investment"] = total_project_cost
+    report["investment_loan"] = total_project_cost_loan
+    report["loan"] = loan
+    report["loan_refund_time"] = project.params["loan_refund_years"]
+    report["loan_rate"] = project.params["loan_rate"]
+    report["tax_refund_time"] = project.params["incentives_refund_years"]
