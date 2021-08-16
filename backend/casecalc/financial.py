@@ -23,7 +23,6 @@ def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, pr
         "p": p,
         "statics": statics
     }
-    nvsc = new_van_statics[case.id]
     new_van_keys = ["n_mc", "van_MCPB", "cashflow", "selcashflowAtt"]
     nvp = dict.fromkeys(new_van_keys, 0)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -36,6 +35,7 @@ def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, pr
     if year == vita and last_case:
         area = new_van_area(total_area, project_params)
         for inner_case in cases:
+            nvsc = new_van_statics[inner_case.id]
             for inner_year in range(0, vita + 1):
                 p["van_mc"][inner_year] = p["van_mc"][inner_year] + nvsc["van_mc"]["year"]
                 nvp["van_MCPB"][inner_year] = nvp["van_MCPB"][inner_year] + nvsc["van_MCPB"]["year"]
