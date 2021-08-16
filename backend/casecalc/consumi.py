@@ -25,6 +25,8 @@ def consumi(project, cases, constants, monte_carlo, year):
     report = {}
     total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
+    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
+    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)

@@ -1,3 +1,5 @@
+import math
+
 from casecalc.financial import get_total_case_cost
 
 
@@ -53,7 +55,7 @@ def costifissi_cos_val(cdf, npv_values, case, total_costs, loan, bonus):
     if cos_val["cost_loan_bonus"] != 0:
         cos_val["quick_PI"] = 1 + npv_values["qvan"] / cos_val["cost_loan_bonus"]
     else:
-        cos_val["quick_PI"] = "+oo"
+        cos_val["quick_PI"] = math.inf
     return cos_val
 
 
@@ -133,7 +135,7 @@ def costifissi_project_target(case, cos_val, npv_values, total_costs):
         "qirr_discount": round((npv_values["qirr"] - case.common_params["discount_rate"]), 3) * 100,
         "discount_rate": round(case.common_params["discount_rate"], 3) * 100
     }
-    if cos_val["quick_PI"] != "+oo":
+    if cos_val["quick_PI"] != math.inf:
         p_t["quick_pi"] = round(cos_val["quick_PI"], 3)
     else:
         p_t["quick_pi"] = cos_val["quick_PI"]
