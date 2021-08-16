@@ -1,29 +1,29 @@
 import math
-
 from casecalc.financial import get_total_case_cost
 
 
 def init_totals():
-    return {
-        "current_fuel_energy": 0,
-        "planned_fuel_energy": 0,
-        "saved_fuel_energy": 0,
-        "current_fuel_bill": 0,
-        "planned_fuel_bill": 0,
-        "saved_fuel_bill": 0,
-        "current_electric_energy": 0,
-        "planned_electric_energy": 0,
-        "saved_electric_energy": 0,
-        "current_electric_bill": 0,
-        "planned_electric_bill": 0,
-        "saved_electric_bill": 0,
-        "current_heating_energy_loss": 0,
-        "planned_heating_energy_loss": 0,
-        "saved_heating_energy_loss": 0,
-        "current_dhw_energy_loss": 0,
-        "planned_dhw_energy_loss": 0,
-        "saved_dhw_energy_loss": 0
-    }
+    keys = [
+        "current_fuel_energy",
+        "planned_fuel_energy",
+        "saved_fuel_energy",
+        "current_fuel_bill",
+        "planned_fuel_bill",
+        "saved_fuel_bill",
+        "current_electric_energy",
+        "planned_electric_energy",
+        "saved_electric_energy",
+        "current_electric_bill",
+        "planned_electric_bill",
+        "saved_electric_bill",
+        "current_heating_energy_loss",
+        "planned_heating_energy_loss",
+        "saved_heating_energy_loss",
+        "current_dhw_energy_loss",
+        "planned_dhw_energy_loss",
+        "saved_dhw_energy_loss"
+    ]
+    dict.fromkeys(keys, 0)
 
 
 # calc_dispersed_eff = cdf
