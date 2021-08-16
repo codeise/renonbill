@@ -3,6 +3,7 @@ import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
     ComposedChart,
+    ScatterChart,
     BarChart,
     Bar,
     Cell,
@@ -12,9 +13,8 @@ import {
     Tooltip,
     Legend,
     ReferenceLine,
-    ResponsiveContainer, Area,
+    ResponsiveContainer, Area, Scatter,
 } from 'recharts';
-import Line from "antd/es/progress/Line";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -234,6 +234,26 @@ function FinancialAnalysisTab(props) {
             pv: 400,
         },
     ];
+    const dotsData = [
+        { x: 15, y: -400, z: 200 },
+        { x: 20, y: -392, z: 260 },
+        { x: 25, y: -385, z: 200 },
+        { x: 30, y: -377, z: 280 },
+        { x: 35, y: -369, z: 500 },
+        { x: 40, y: -361, z: 500 },
+        { x: 45, y: -353, z: 500 },
+        { x: 50, y: -346, z: 500 },
+        { x: 55, y: -338, z: 500 },
+        { x: 60, y: -329, z: 500 },
+        { x: 65, y: -321, z: 500 },
+        { x: 70, y: -313, z: 500 },
+        { x: 75, y: -305, z: 500 },
+        { x: 80, y: -297, z: 500 },
+        { x: 85, y: -305, z: 500 },
+        { x: 90, y: -313, z: 500 },
+        { x: 95, y: -321, z: 100 },
+        { x: 100, y: -329, z: 200 },
+    ];
 
     return (
         <div>
@@ -265,7 +285,25 @@ function FinancialAnalysisTab(props) {
                 </Col>
             </Row>
             <Row>
-                <Col sm="12">
+                <Col sm="5">
+                    <ScatterChart
+                        width={500}
+                        height={400}
+                        margin={{
+                            top: 20,
+                            right: 20,
+                            bottom: 20,
+                            left: 20,
+                        }}
+                    >
+                        <CartesianGrid />
+                        <XAxis type="number" dataKey="x"  unit="yrs" domain={[0, 120]} tick={false} />
+                        <YAxis type="number" dataKey="y" />
+                        <Tooltip cursor={{ strokeDasharray: '3 3' }} />
+                        <Scatter data={dotsData} fill="#8884d8" />
+                    </ScatterChart>
+                </Col>
+                <Col sm="5">
                         <ComposedChart
                         layout="vertical"
                         width={300}
