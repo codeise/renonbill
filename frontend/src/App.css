@@ -374,3 +374,6 @@ body {
 .important-results{
     color:#1e11b9
 }
+.flex-even {
+    flex: 1;
+}

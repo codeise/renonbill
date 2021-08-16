@@ -17,6 +17,7 @@ import {
 } from 'recharts';
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
+import Card from "react-bootstrap/Card";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -302,43 +303,45 @@ function FinancialAnalysisTab(props) {
                         <Form.Label>time horizon, yrs.</Form.Label>
                     </div>
                     <div className="d-flex mt-4">
-                        <div className="flex-fill">
-                            <Form.Check checked='' label="Tax Incentive"/>
-
-                            <div class="form-group d-flex mt-2">
+                        <div className="flex-even">
+                            <Card className="p-3 mr-3">
+                                <Form.Check checked='' label="Tax Incentive" className="mb-1"/>
+                                <div class="form-group d-flex mt-2">
                                     <div style={{width: "50px"}}>
                                         <Form.Control type="number" size="sm" min={0}/>
                                     </div>
                                     <Form.Label className="ml-2">amount %</Form.Label>
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
                                 </div>
-                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
-                            </div>
-
+                                <div className="form-group d-flex mt-2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control type="number" size="sm" min={0}/>
+                                    </div>
+                                    <Form.Label className="ml-2">refund time, yrs.</Form.Label>
+                                </div>
+                            </Card>
                         </div>
-                        <div className="flex-fill pl-2">
-                            <div className="d-flex">
-                                <Form.Check checked='' label="Loan" className="mr-4"/>
-                                <div style={{width: "50px",marginTop: "-5px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                        <div className="flex-even">
+                            <Card className="p-3">
+                                <div className="d-flex">
+                                    <Form.Check checked='' label="Loan" className="mr-4"/>
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control type="number" size="sm" min={0}/>
+                                    </div>
+                                    <Form.Label className="ml-2">loan rate, %</Form.Label>
                                 </div>
-                                <Form.Label className="ml-2">loan rate, %</Form.Label>
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                <div className="form-group d-flex mt-2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control type="number" size="sm" min={0}/>
+                                    </div>
+                                    <Form.Label className="ml-2">loan amount, %</Form.Label>
                                 </div>
-                                <Form.Label className="ml-2">loan amount, %</Form.Label>
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                <div className="form-group d-flex mt-2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control type="number" size="sm" min={0}/>
+                                    </div>
+                                    <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                                 </div>
-                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
-                            </div>
+                            </Card>
                         </div>
                     </div>
                 </Col>
