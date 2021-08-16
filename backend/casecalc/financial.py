@@ -16,15 +16,34 @@ def get_npv_params(constants):
     return p, statics, vita, vcs
 
 
-def new_van(vc_f, vc_e, constants, fixed_costs, case, cases, project_params, year):
+def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project_params, year, last_case,
+            total_area, irun):
     p, statics, vita, vcs = get_npv_params(constants)
+    new_van_statics[case.id] = {
+        "p": p,
+        "statics": statics
+    }
+    nvsc = new_van_statics[case.id]
+    new_van_keys = ["n_mc", "van_MCPB", "cashflow", "selcashflowAtt"]
+    nvp = dict.fromkeys(new_van_keys, 0)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
+    matrice_van = {}
+    matrice_cash = {}
     if year == 0:
         npv_year_eq_zero(statics, p, project_params, total_cost)
     if year > 0:
-        npv_year_gt_zero(statics, case, p, vc_e, vc_f, vita, year)
-
-    return []
+        new_van_year_gt_zero(statics, case, p, vc_e, vc_f, year)
+    if year == vita and last_case:
+        area = new_van_area(total_area, project_params)
+        for inner_case in cases:
+            for inner_year in range(0, vita + 1):
+                p["van_mc"][inner_year] = p["van_mc"][inner_year] + nvsc["van_mc"]["year"]
+                nvp["van_MCPB"][inner_year] = nvp["van_MCPB"][inner_year] + nvsc["van_MCPB"]["year"]
+                nvp["cashflow"][inner_year] = nvp["cashflow"][inner_year] + nvsc["cashflow"]["year"]
+                nvp["selcashflowAtt"][inner_year] = nvp["selcashflowAtt"][inner_year] + nvsc["cashflowAtt"]["year"]
+        for inner_year in range(0, vita + 1):
+            matrice_van[inner_year][irun] = p["van_mc"][inner_year]
+            matrice_cash[inner_year][irun] = nvp["cashflow"][inner_year]
 
 
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
@@ -51,7 +70,15 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     }
 
 
-def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
+def new_van_year_gt_zero(s, case, p, vc_e, vc_f, year):
+    year_gt_zero_common(case, p, s, vc_e, vc_f, year)
+    if s["tasso_integrale"] != 0:
+        p["cashflowAtt"][year] = p["cashflow"][year] / s["tasso_integrale"]
+        p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year]
+    p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year]
+
+
+def year_gt_zero_common(case, p, s, vc_e, vc_f, year):
     if year > s["return_time"]:
         rata = 0
     else:
@@ -64,23 +91,35 @@ def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
         vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
         - vc_e["planned_params"] + rata - rata_loan
     s["tasso_integrale"] = s["tasso_integrale"] * (1 + case.common_params["discount_rate"])
+    return rata
+
+
+def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
+    rata = year_gt_zero_common(case, p, s, vc_e, vc_f, year)
     if s["tasso_integrale"] != 0:
         p["cashflowAtt"][year] = p["cashflow"][year] / s["tasso_integrale"]
         p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / s["tasso_integrale"]
     p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year] + rata
     if p["van_mc"][year] > 0 >= p["van_mc"][year - 1]:
         s["qpb"] = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
-              (p["van_mc"][year] - p["van_mc"][year - 1])
+                   (p["van_mc"][year] - p["van_mc"][year - 1])
         s["flagdpb"] = 1
     if p["van_MCPB"][year] > 0 >= p["van_MCPB"][year - 1]:
         s["flagpb"] = 1
     if year == vita:
         if s["flagdpb"] == 0 and p["van_mc"][year] != p["van_mc"][year - 1]:
             s["qpb"] = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
-                  (p["van_mc"][year] - p["van_mc"][year - 1])
+                       (p["van_mc"][year] - p["van_mc"][year - 1])
         if s["flagpb"] == 0:
             # 'PB = ((year - 1) * van_MCPB(year) - year * van_MCPB(year - 1)) / (van_MCPB(year) - van_MCPB(year - 1))
             pass
+
+
+def new_van_area(total_area, project_params):
+    area = 1
+    if project_params["unit_option"] in ["optionkwhm", "mptionmjm2"]:
+        area = total_area
+    return area
 
 
 def npv_year_eq_zero(s, p, project_params, total_cost):

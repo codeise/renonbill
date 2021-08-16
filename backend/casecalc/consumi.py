@@ -1,16 +1,16 @@
 from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import total_investment_costs, new_van
+from casecalc.financial import total_investment_costs, new_van, get_npv_params
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo, year):
+def consumi(project, cases, constants, monte_carlo, year, irun):
     dispersed_heat_values = {}
     dispersed_heat_keys = [
-            "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
-            "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
+        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
+        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
     ]
     total_sel_variables = {
         "current_params": dict.fromkeys(dispersed_heat_keys, 0),
@@ -27,7 +27,10 @@ def consumi(project, cases, constants, monte_carlo, year):
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
     fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
+    new_van_statics = {}
+    index = 0
     for case in cases:
+        index += 1
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
 
@@ -77,4 +80,6 @@ def consumi(project, cases, constants, monte_carlo, year):
         # as in VB code Heating/DHW/Both frame is hidden and always "both" is assumed, we will implement only "both"
         # Call NewVAN(VetS(selVC_f, selVCDHW_f), VetS(selVC_e, selVCDHW_e), FIXC(irecord) + FIXCDHW(irecord),
         # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
-        new_van(vc_f, vc_e, constants, fixed_costs, case, cases, project.params, year)
+        last_case = index == (len(cases) + 1)
+        new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project.params, year, last_case,
+                total_sel_variables["current_params"]["s_floor_area"], irun)
