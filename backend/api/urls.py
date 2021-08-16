@@ -16,7 +16,7 @@ Including another URLconf
 from django.urls import include, path
 
 from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_project_id, get_projects_by_user_id, \
-    upload_constants, get_constants_by_user_id, get_heating_types, get_dhw_types
+    upload_constants, get_constants_by_user_id, get_heating_types, get_dhw_types, download_constants
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -37,6 +37,7 @@ urlpatterns = [
     path('project_cases/<int:project_id>', get_cases_by_project_id, name='project-cases'),
     path('user_projects/<int:user_id>', get_projects_by_user_id, name='user-projects'),
     path('upload_constants/', upload_constants, name='upload-constants'),
+    path('download_constants/<int:user_id>', download_constants, name='download-constants'),
     path('heating_types/', get_heating_types, name='heating-types'),
     path('dhw_types/', get_dhw_types, name='dhw-types')
 ]

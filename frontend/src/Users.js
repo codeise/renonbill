@@ -74,12 +74,26 @@ function Users(props) {
         fetchUsers().then(() => handleAddClose())
     }
     const handleFileChange = (file) => {
-        if(!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
+        if (!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
         fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData).then(r => fetchConstants())
     }
+
+    function onClickDownloadConstants() {
+        console.log('http://127.0.0.1:8000/api/download_constants/' + localStorage.getItem("user_id"))
+        fetch('http://127.0.0.1:8000/api/download_constants/' + localStorage.getItem("user_id"), 'GET',
+            null, null, null, null, true).then(r => {
+            const url = window.URL.createObjectURL(new Blob([r.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', constantsFileName); //or any other extension
+            document.body.appendChild(link);
+            link.click();
+        })
+    }
+
     const actions = [];
     if (current_user && current_user.data && current_user.data.is_superuser) {
         actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm"
@@ -146,7 +160,8 @@ function Users(props) {
                                 <Button onClick={handleUpload} variant="warning" size="sm"
                                         className="rb-button rb-yellow-button ml-3">Upload new constants file
                                 </Button>
-                                <Button variant="warning" size="sm" className="rb-button rb-yellow-button ml-3">Download
+                                <Button variant="warning" size="sm" onClick={onClickDownloadConstants}
+                                        className="rb-button rb-yellow-button ml-3">Download
                                     constants
                                     file</Button>
                             </Row></Col>

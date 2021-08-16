@@ -26,7 +26,7 @@ function login(name, password) {
     })
 }
 
-function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null) {
+function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null, blob = false) {
     let access_token = localStorage.getItem("access_token");
     if (!access_token) {
         access_token = ""
@@ -39,6 +39,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             method: method,
             url: url,
             data: data ? data : [],
+            responseType: blob ? 'blob' : 'json',
             headers: {
                 'Accept': 'application/json; indent=4',
                 'Authorization': 'Bearer ' + access_token

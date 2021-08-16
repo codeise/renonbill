@@ -1,5 +1,6 @@
 import stat
 
+from django.contrib.auth.models import User
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
@@ -75,6 +76,22 @@ def upload_constants(request):
         return HttpResponse([], status=status.HTTP_500_INTERNAL_SERVER_ERROR)
     # Redirect to the document list after POST
     return HttpResponse(constants, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def download_constants(request, user_id):
+    try:
+        constants = constants_service.get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return Response({}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    file = constants.file
+    data = file.read()
+
+    response = HttpResponse(data, content_type='application/vnd.ms-excel')
+    response['Content-Disposition'] = 'attachment; filename="{}"'.format(constants.file_name)
+
+    return response
 
 
 @api_view(['GET'])
