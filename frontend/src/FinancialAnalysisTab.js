@@ -15,6 +15,8 @@ import {
     ReferenceLine,
     ResponsiveContainer, Area, Scatter,
 } from 'recharts';
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -235,34 +237,43 @@ function FinancialAnalysisTab(props) {
         },
     ];
     const dotsData = [
-        { x: 15, y: -400, z: 200 },
-        { x: 20, y: -392, z: 260 },
-        { x: 25, y: -385, z: 200 },
-        { x: 30, y: -377, z: 280 },
-        { x: 35, y: -369, z: 500 },
-        { x: 40, y: -361, z: 500 },
-        { x: 45, y: -353, z: 500 },
-        { x: 50, y: -346, z: 500 },
-        { x: 55, y: -338, z: 500 },
-        { x: 60, y: -329, z: 500 },
-        { x: 65, y: -321, z: 500 },
-        { x: 70, y: -313, z: 500 },
-        { x: 75, y: -305, z: 500 },
-        { x: 80, y: -297, z: 500 },
-        { x: 85, y: -305, z: 500 },
-        { x: 90, y: -313, z: 500 },
-        { x: 95, y: -321, z: 100 },
-        { x: 100, y: -329, z: 200 },
+        {x: 15, y: -400, z: 200},
+        {x: 20, y: -392, z: 260},
+        {x: 25, y: -385, z: 200},
+        {x: 30, y: -377, z: 280},
+        {x: 35, y: -369, z: 500},
+        {x: 40, y: -361, z: 500},
+        {x: 45, y: -353, z: 500},
+        {x: 50, y: -346, z: 500},
+        {x: 55, y: -338, z: 500},
+        {x: 60, y: -329, z: 500},
+        {x: 65, y: -321, z: 500},
+        {x: 70, y: -313, z: 500},
+        {x: 75, y: -305, z: 500},
+        {x: 80, y: -297, z: 500},
+        {x: 85, y: -305, z: 500},
+        {x: 90, y: -313, z: 500},
+        {x: 95, y: -321, z: 100},
+        {x: 100, y: -329, z: 200},
+    ];
+    const greenDotsData = [
+
+        {x: 55, y: -417, z: 500},
+        {x: 60, y: -409, z: 500},
+        {x: 65, y: -401, z: 500},
+        {x: 70, y: -393, z: 500},
+        {x: 75, y: -385, z: 500},
+        {x: 82, y: -415, z: 500},
+
     ];
 
     return (
         <div>
             <Row>
-                <Col sm="5">
-
+                <Col sm="6">
                     <BarChart
-                        width={400}
-                        height={300}
+                        width={500}
+                        height={400}
                         data={negativeData}
                         margin={{
                             top: 5,
@@ -277,15 +288,63 @@ function FinancialAnalysisTab(props) {
                         <YAxis domain={[-4500, -500]}/>
                         <Tooltip/>
                         <ReferenceLine y={0} stroke="#000"/>
-                        <Bar dataKey="pv" fill="#8884d8"/>
+                        <Bar dataKey="pv" fill="#413ea0"/>
                     </BarChart>
                 </Col>
-                <Col sm="5">
-                    hello
+                <Col sm="6">
+                    <div className="d-flex">
+                        <Button className="equipment-modal-button rb-button rb-purple-button"
+                                onClick={() => {
+                                    console.log("hello")
+                                }}>Run</Button>
+                        <div style={{width: "50px"}} className="ml-2 mr-2"><Form.Control value="" size="sm"
+                                                                                         type="number" min={0}/></div>
+                        <Form.Label>time horizon, yrs.</Form.Label>
+                    </div>
+                    <div className="d-flex mt-4">
+                        <div className="flex-fill">
+                            <Form.Check checked='' label="Tax Incentive"/>
+
+                            <div class="form-group d-flex mt-2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control type="number" size="sm" min={0}/>
+                                    </div>
+                                    <Form.Label className="ml-2">amount %</Form.Label>
+                            </div>
+                            <div className="form-group d-flex mt-2">
+                                <div style={{width: "50px"}}>
+                                    <Form.Control type="number" size="sm" min={0}/>
+                                </div>
+                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
+                            </div>
+
+                        </div>
+                        <div className="flex-fill pl-2">
+                            <div className="d-flex">
+                                <Form.Check checked='' label="Loan" className="mr-4"/>
+                                <div style={{width: "50px",marginTop: "-5px"}}>
+                                    <Form.Control type="number" size="sm" min={0}/>
+                                </div>
+                                <Form.Label className="ml-2">loan rate, %</Form.Label>
+                            </div>
+                            <div className="form-group d-flex mt-2">
+                                <div style={{width: "50px"}}>
+                                    <Form.Control type="number" size="sm" min={0}/>
+                                </div>
+                                <Form.Label className="ml-2">loan amount, %</Form.Label>
+                            </div>
+                            <div className="form-group d-flex mt-2">
+                                <div style={{width: "50px"}}>
+                                    <Form.Control type="number" size="sm" min={0}/>
+                                </div>
+                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
+                            </div>
+                        </div>
+                    </div>
                 </Col>
             </Row>
             <Row>
-                <Col sm="5">
+                <Col sm="12" className="d-flex">
                     <ScatterChart
                         width={500}
                         height={400}
@@ -296,32 +355,29 @@ function FinancialAnalysisTab(props) {
                             left: 20,
                         }}
                     >
-                        <CartesianGrid />
-                        <XAxis type="number" dataKey="x"  unit="yrs" domain={[0, 120]} tick={false} />
-                        <YAxis type="number" dataKey="y" />
-                        <Tooltip cursor={{ strokeDasharray: '3 3' }} />
-                        <Scatter data={dotsData} fill="#8884d8" />
+                        <CartesianGrid/>
+                        <XAxis type="number" dataKey="x" unit="yrs" domain={[0, 120]} tick={false}/>
+                        <YAxis type="number" dataKey="y"/>
+                        <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                        <Scatter data={dotsData} fill="#413ea0"/>
+                        <Scatter data={greenDotsData} fill="#47B371"/>
                     </ScatterChart>
-                </Col>
-                <Col sm="5">
-                        <ComposedChart
+                    <ComposedChart
                         layout="vertical"
-                        width={300}
+                        width={200}
                         height={400}
                         data={verticalData}
                         margin={{
                             top: 20,
-                            right: 20,
                             bottom: 20,
-                            left: 20,
                         }}
                         /*barCategoryGap="10%"*/
                     >
-                        <CartesianGrid strokeDasharray="3 3" />
+                        <CartesianGrid/>
                         <XAxis type="number" tick={false}/>
-                        <YAxis dataKey="name" type="category" scale="band" tick={false}/>
-                        <Tooltip />
-                        <Bar dataKey="pv" fill="#413ea0" />
+                        <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                        <Tooltip/>
+                        <Bar dataKey="pv" fill="#413ea0"/>
                     </ComposedChart>
                 </Col>
             </Row>
