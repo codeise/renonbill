@@ -23,7 +23,7 @@ def init_totals():
         "planned_dhw_energy_loss",
         "saved_dhw_energy_loss"
     ]
-    dict.fromkeys(keys, 0)
+    return dict.fromkeys(keys, 0)
 
 
 # calc_dispersed_eff = cdf
