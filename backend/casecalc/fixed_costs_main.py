@@ -6,7 +6,7 @@ from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import prepare_pp
 
 
-def fixed_costs_main(user, project, cases, constants):
+def fixed_costs_main(project, cases, constants):
     costifissi_case_values = {}
     proj_target = {}
     report = {}
@@ -51,7 +51,6 @@ def fixed_costs_main(user, project, cases, constants):
         costifissi_report_fill(costifissi_case_values, i, report)
     costifissi_report_fill_total(costifissi_total_values, report)
     costifissi_report_fill_investment(loan, npv_values, project, report, total_project_cost, total_project_cost_loan)
-    x = 1
 
 
 

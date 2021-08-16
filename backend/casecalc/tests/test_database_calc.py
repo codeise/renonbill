@@ -31,8 +31,9 @@ class TestDatabaseCalc(SimpleTestCase):
         self.assertEqual(self.user.username, 'admin', "Admin name check")
         self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
         vc = self.constants.variable_costs
-        fixed_costs_main(self.user, self.project, self.cases, self.constants)
+        fixed_costs_main(self.project, self.cases, self.constants)
         consumi(self.project, self.cases, self.constants, 0, 0)  # 0: monte_carlo, 0: year
+
 
 if __name__ == '__main__':
     TestDatabaseCalc.main()
