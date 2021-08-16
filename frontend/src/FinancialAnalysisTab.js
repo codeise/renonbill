@@ -18,6 +18,7 @@ import {
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
+import DataTable from "react-data-table-component";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -268,6 +269,68 @@ function FinancialAnalysisTab(props) {
 
     ];
 
+    const values = [
+        {npv: -119788, irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
+
+    ]
+    let npvColumns = [
+        {
+            name: 'NPV',
+            selector: 'npv',
+        },
+        {
+            name: 'IRR',
+            selector: 'irr',
+        },
+        {
+            name: 'PI',
+            selector: 'pi',
+        },
+        {
+            name: 'PBP',
+            selector: 'pbp',
+        },
+        {
+            name: 'DPBP',
+            selector: 'dpbp',
+        },
+
+
+    ];
+    const npvStyles = {
+        table: {
+            style: {
+                backgroundColor: "transparent",
+            },
+        },
+        rows: {
+            style: {
+                backgroundColor: "transparent",
+                minHeight: '26px',
+            }
+        },
+        headCells: {
+            style: {
+                fontSize: '13px',
+                fontWeight: 500,
+            },
+        },
+        headRow: {
+            style: {
+                backgroundColor: '#e6ebff',
+                minHeight: '32px',
+            },
+        },
+        cells: {
+            style: {
+                backgroundColor: "transparent",
+                fontSize: '12px',
+                /*   paddingLeft: '8px', // override the cell padding for data cells
+                   paddingRight: '8px',*/
+            },
+        }
+    };
+
     return (
         <div>
             <Row>
@@ -293,6 +356,7 @@ function FinancialAnalysisTab(props) {
                     </BarChart>
                 </Col>
                 <Col sm="6">
+
                     <div className="d-flex">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
                                 onClick={() => {
@@ -302,6 +366,15 @@ function FinancialAnalysisTab(props) {
                                                                                          type="number" min={0}/></div>
                         <Form.Label>time horizon, yrs.</Form.Label>
                     </div>
+                    <Card className="mt-4">
+                        <DataTable
+                            data={values}
+                            columns={npvColumns}
+                            customStyles={npvStyles}
+                            noHeader={true}
+                            conditionalRowStyles={props.conditionalRowStyles}
+                        />
+                    </Card>
                     <div className="d-flex mt-4">
                         <div className="flex-even">
                             <Card className="p-3 mr-3">
@@ -324,7 +397,7 @@ function FinancialAnalysisTab(props) {
                             <Card className="p-3">
                                 <div className="d-flex">
                                     <Form.Check checked='' label="Loan" className="mr-4"/>
-                                    <div style={{width: "50px"}}>
+                                    <div style={{width: "50px", marginTop: "-5px"}}>
                                         <Form.Control type="number" size="sm" min={0}/>
                                     </div>
                                     <Form.Label className="ml-2">loan rate, %</Form.Label>
@@ -344,6 +417,7 @@ function FinancialAnalysisTab(props) {
                             </Card>
                         </div>
                     </div>
+
                 </Col>
             </Row>
             <Row>
