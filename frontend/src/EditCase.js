@@ -173,6 +173,7 @@ function EditCase(props) {
                     <Form.Group as={Row}>
                         <Col sm="7" className="mt-2">
                             <Form.Check checked={thermalTransmittanceOn}
+                                        id="thermalTransmittanceCheck"
                                         onChange={e => setThermalTransmittanceOn(e.target.checked)}
                                         disabled={props.inputsDisabled}
                                         label="Thermal Transmittance"/>

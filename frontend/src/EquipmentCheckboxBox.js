@@ -12,13 +12,13 @@ function EquipmentCheckboxBox(props) {
         return <Col sm={4}>
             {checkboxes ? checkboxes.map((checkbox, i) =>
                 <Form.Check key={i}
-                            name={checkbox.name}
-                            disabled={props.inputsDisabled}
                             id={checkbox.id}
+                            disabled={props.inputsDisabled}
+                            value={checkbox.value}
                             label={checkbox.label}
-                            checked={props.state[prefix + type][checkbox.name]}
+                            checked={props.state[prefix + type][checkbox.value]}
                             onChange={e => dispatchSetField(props.dispatch,
-                                prefix + type, checkbox.name, e.target.checked)}
+                                prefix + type, checkbox.value, e.target.checked)}
                 />
             ) : null}
         </Col>

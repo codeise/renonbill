@@ -7,43 +7,42 @@ import Row from "react-bootstrap/Row";
 import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
-import {prefixUpdateAction} from "./actions";
 import {dispatchSetField, fetch} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [
-    {id: "burner", name: "heatingCurrentRadios", label: "burner", value: "burner"},
-    {id: "pallet stove", name: "heatingCurrentRadios", label: "pallet stove", value: "pallet stove"},
-    {id: "heat pump", name: "heatingCurrentRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
+    {id: "heatingCurrentRadiosBurner", value: "burner", label: "burner"},
+    {id: "heatingCurrentRadiosPalletStove", value: "pallet stove", label: "pallet stove"},
+    {id: "heatingCurrentRadiosHeatPump", value: "heat pump", label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
-    {id: "burner", name: "heatingPlannedRadios", label: "burner", value: "burner"},
-    {id: "pallet stove", name: "heatingPlannedRadios", label: "pallet stove", value: "pallet stove"},
-    {id: "heat pump", name: "heatingPlannedRadios", label: <>heat pump<br/>(splitter)</>, value: "heat pump"}
+    {id: "heatingPlannedRadiosBurner", value: "burner", label: "burner"},
+    {id: "heatingPlannedRadiosPalletStove", value: "pallet stove", label: "pallet stove"},
+    {id: "heatingPlannedRadiosHeatPump", value: "heat pump", label: <>heat pump<br/>(splitter)</>}
 ]
 
 const DHWCurrentRadios = [
-    {id: "no device", name: "DHWCurrentRadios", label: "no device", value: "no device"},
-    {id: "electric boiler", name: "DHWCurrentRadios", label: "electric boiler", value: "electric boiler"},
-    {id: "gas burner", name: "DHWCurrentRadios", label: "gas burner", value: "gas burner"},
-    {id: "heat pump", name: "DHWCurrentRadios", label: "heat pump", value: "heat pump"}
+    {id: "DHWCurrentRadiosNoDevice", value: "no device", label: "no device"},
+    {id: "DHWCurrentRadiosElectricBoiler", value: "electric boiler", label: "electric boiler"},
+    {id: "DHWCurrentRadiosGasBurner", value: "gas burner", label: "gas burner"},
+    {id: "DHWCurrentRadiosHeatPump", value: "heat pump", label: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "no device", name: "DHWPlannedRadios", label: "no device", value: "no device"},
-    {id: "electric boiler", name: "DHWPlannedRadios", label: "electric boiler", value: "electric boiler"},
-    {id: "gas burner", name: "DHWPlannedRadios", label: "gas burner", value: "gas burner"},
-    {id: "heat pump", name: "DHWPlannedRadios", label: "heat pump", value: "heat pump"}
+    {id: "DHWPlannedRadiosNoDevice", value: "no device", label: "no device"},
+    {id: "DHWPlannedRadiosElectricBoiler", value: "electric boiler", label: "electric boiler"},
+    {id: "DHWPlannedRadiosGasBurner", value: "gas burner", label: "gas burner"},
+    {id: "DHWPlannedRadiosHeatPump", value: "heat pump", label: "heat pump"}
 ]
 
 const envelopeCurrentCheckbox = [
-    {id: "envelopCurrentCheckbox1", name: "wall_insulation_check", label: "insul. walls", value: "Walls"},
-    {id: "envelopeCurrentCheckbox2", name: "roof_insulation_check", label: "insul. roof", value: "Roof"},
-    {id: "envelopeCurrentCheckbox3", name: "floor_insulation_check", label: "insul. floor", value: "Floor"}
+    {id: "envelopeCurrentCheckboxWallInsulationCheck", value: "wall_insulation_check", label: "insul. walls"},
+    {id: "envelopeCurrentCheckboxRoofInsulationCheck", value: "roof_insulation_check", label: "insul. roof"},
+    {id: "envelopeCurrentCheckboxFloorInsulationCheck", value: "floor_insulation_check", label: "insul. floor"}
 ]
 const envelopePlannedCheckbox = [
-    {id: "envelopePlannedCheckbox1", name: "wall_insulation_check", label: "insul. walls", value: "Walls"},
-    {id: "envelopePlannedCheckbox2", name: "roof_insulation_check", label: "insul. roof", value: "Roof"},
-    {id: "envelopePlannedCheckbox3", name: "floor_insulation_check", label: "insul. floor", value: "Floor"}
+    {id: "envelopePlannedCheckboxWallInsulationCheck", value: "wall_insulation_check", label: "insul. walls"},
+    {id: "envelopePlannedCheckboxRoofInsulationCheck", value: "roof_insulation_check", label: "insul. roof"},
+    {id: "envelopePlannedCheckboxFloorInsulationCheck", value: "floor_insulation_check", label: "insul. floor"}
 ]
 
 function EquipmentSetup(props) {
@@ -123,7 +122,7 @@ function EquipmentSetup(props) {
                 <div className="row">
                     {heatingTypes && heatingTypes.data && show ?
                         <EquipmentHeatingModal state={props.state} dispatch={props.dispatch}
-                                               heating_types={heatingTypes.data.heating_types}
+                                               burner_types={heatingTypes.data.heating_types}
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}

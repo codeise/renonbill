@@ -1,26 +1,39 @@
 import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
-import React from "react";
+import React, {useEffect} from "react";
 import Form from "react-bootstrap/Form";
-import ComboBox from "./ComboBox";
 import {dispatchSetField} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 
 function EquipmentEnvelopeModal(props) {
     const envelope_prefix = "Project_EquipmentSetup_envelope_";
-    const isDefault = props.state[envelope_prefix + "default"]
+    const check_values = [
+        props.state[envelope_prefix + "current"].wall_insulation_check,
+        props.state[envelope_prefix + "current"].roof_insulation_check,
+        props.state[envelope_prefix + "current"].floor_insulation_check,
+        props.state[envelope_prefix + "planned"].wall_insulation_check,
+        props.state[envelope_prefix + "planned"].roof_insulation_check,
+        props.state[envelope_prefix + "planned"].floor_insulation_check,
+    ]
+
+    const isDefault = props.state[envelope_prefix + "default"] && !check_values.reduce((a, v) => a || v)
+
+
+    // useEffect(() => {
+    //     props.dispatch(keyValueUpdateAction(envelope_prefix + "default", ))
+    // }, [check_values])
 
     function getCheckboxGroup(type, checkboxes) {
         return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
-                <div className="label-width">{checkbox.value}</div>
+                <div className="label-width"><label htmlFor={checkbox.id}>{checkbox.label}</label></div>
                 <div>
                     <Form.Check
-                        name={checkbox.name}
                         id={checkbox.id}
-                        checked={props.state[envelope_prefix + type][checkbox.name]}
+                        value={checkbox.value}
+                        checked={props.state[envelope_prefix + type][checkbox.value]}
                         onChange={e => dispatchSetField(props.dispatch,
-                            envelope_prefix + type, checkbox.name, e.target.checked)}
+                            envelope_prefix + type, checkbox.value, e.target.checked)}
                     />
                 </div>
             </div>
@@ -77,6 +90,7 @@ function EquipmentEnvelopeModal(props) {
                     <Col sm={7} className="d-flex">
                         <div style={{marginLeft: "15px"}}>
                             <Form.Check
+                                id={"windowFlagCheck"}
                                 label={"default"}
                                 checked={isDefault}
                                 onChange={e => props.dispatch(keyValueUpdateAction(envelope_prefix + "default", e.target.checked))}
@@ -91,7 +105,8 @@ function EquipmentEnvelopeModal(props) {
                 </Row>
             </Modal.Body>
             <Modal.Footer>
-                <div className="float-right mt-2"><Button className="rb-button rb-green-button">Done</Button></div>
+                <div className="float-right mt-2"><Button onClick={props.handleClose}
+                                                          className="rb-button rb-green-button">Done</Button></div>
             </Modal.Footer>
         </Modal>
     );

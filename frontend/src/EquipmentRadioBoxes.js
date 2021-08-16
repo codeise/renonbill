@@ -14,11 +14,10 @@ function EquipmentRadioBoxes(props) {
         return <Col sm={4}>
             {radios ? radios.map((radio, i) =>
                 <Form.Check key={i}
-                            type="radio"
-                            name={radio.name}
                             id={radio.id}
-                            label={radio.label}
+                            type="radio"
                             value={radio.value}
+                            label={radio.label}
                             disabled={props.inputsDisabled}
                             checked={radio.value === value}
                             onChange={e => {

@@ -87,34 +87,34 @@ function loadDefaultInput(state, dispatch) {
 function setHeating(state, dispatch, current, planned) {
     function getHeating(obj) {
         return {
-            heating_type: obj.heating_type,
-            burner_type: obj.burner_type,
-            emitter_type: obj.emitter_type,
-            solar_check: obj.solar_check,
-            solar_perc: obj.solar_perc,
+            heating_type: obj.heating_type ?? "",
+            burner_type: obj.burner_type ?? "",
+            emitter_type: obj.emitter_type ?? "",
+            solar_check: obj.solar_check ?? false,
+            solar_perc: obj.solar_perc ?? 0,
         }
     }
 
     function getDHW(obj) {
         return {
-            DHW_type: obj.DHW_type,
-            DHW_burner_type: obj.DHW_burner_type,
-            DHW_solar_check: obj.DHW_solar_check,
-            DHW_solar_perc: obj.DHW_solar_perc,
+            DHW_type: obj.DHW_type ?? "",
+            DHW_burner_type: obj.DHW_burner_type ?? "",
+            DHW_solar_check: obj.DHW_solar_check ?? false,
+            DHW_solar_perc: obj.DHW_solar_perc ?? 0,
         }
     }
 
     function getEnvelope(obj) {
         return {
-            wall_insulation_check: obj.wall_insulation_check,
-            roof_insulation_check: obj.roof_insulation_check,
-            floor_insulation_check: obj.floor_insulation_check,
-            wall_thickness: obj.wall_thickness,
-            roof_thickness: obj.roof_thickness,
-            floor_thickness: obj.floor_thickness,
-            wall_envelope_thermal_conductivity: obj.wall_envelope_thermal_conductivity,
-            roof_envelope_thermal_conductivity: obj.roof_envelope_thermal_conductivity,
-            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity
+            wall_insulation_check: obj.wall_insulation_check ?? false,
+            roof_insulation_check: obj.roof_insulation_check ?? false,
+            floor_insulation_check: obj.floor_insulation_check ?? false,
+            wall_thickness: obj.wall_thickness ?? 0,
+            roof_thickness: obj.roof_thickness ?? 0,
+            floor_thickness: obj.floor_thickness ?? 0,
+            wall_envelope_thermal_conductivity: obj.wall_envelope_thermal_conductivity ?? 0,
+            roof_envelope_thermal_conductivity: obj.roof_envelope_thermal_conductivity ?? 0,
+            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity ?? 0
         }
     }
 
