@@ -19,6 +19,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
+import Typography from "@material-ui/core/Typography";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -270,7 +271,7 @@ function FinancialAnalysisTab(props) {
     ];
 
     const values = [
-        {npv: -119788, irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
+        {npv: -119788+" Є", irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
 
     ]
     let npvColumns = [
@@ -339,24 +340,29 @@ function FinancialAnalysisTab(props) {
                         width={500}
                         height={400}
                         data={negativeData}
-                        margin={{
-                            top: 5,
-                            right: 30,
-                            left: 20,
-                            bottom: 5,
-                        }}
-
                     >
                         <CartesianGrid strokeDasharray="3 3"/>
-                        <XAxis dataKey="name" tick={false}/>
+                        <XAxis dataKey="name" height={8} tick={false}/>
                         <YAxis domain={[-4500, -500]}/>
                         <Tooltip/>
                         <ReferenceLine y={0} stroke="#000"/>
                         <Bar dataKey="pv" fill="#413ea0"/>
                     </BarChart>
+                    <Typography color="textSecondary" className="graph-small-title fa-text">
+                        <div className="d-flex">
+                            <div className="">intervention cost</div>&nbsp;&nbsp;
+                            <div className="important-results">0</div>
+                            <div className="ml-auto mr-5">yrs.</div>
+                        </div>
+                        <div className="d-flex">
+                            <div className="">investment cost</div>&nbsp;&nbsp;&nbsp;
+                            <div className="important-results">0</div>
+                        </div>
+
+                    </Typography>
+
                 </Col>
                 <Col sm="6">
-
                     <div className="d-flex">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
                                 onClick={() => {
@@ -423,7 +429,7 @@ function FinancialAnalysisTab(props) {
             <Row>
                 <Col sm="12" className="d-flex">
                     <ScatterChart
-                        width={500}
+                        width={450}
                         height={400}
                         margin={{
                             top: 20,
@@ -434,7 +440,7 @@ function FinancialAnalysisTab(props) {
                     >
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" unit="yrs" domain={[0, 120]} tick={false}/>
-                        <YAxis type="number" dataKey="y"/>
+                        <YAxis type="number" width={45} dataKey="y"/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={dotsData} fill="#413ea0"/>
                         <Scatter data={greenDotsData} fill="#47B371"/>

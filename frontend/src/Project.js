@@ -981,7 +981,7 @@ function Project(props) {
                                                 <Typography color="textSecondary" className="graph-small-title">
                                                     <div className="d-flex">
                                                         <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
+                                                            <div className="mr-3 important-results">3132</div>
                                                         <div className="mr-2">CB95%</div>
                                                         <div className="important-results">3132</div>
                                                     </div>
