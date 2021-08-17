@@ -80,6 +80,8 @@ def consumi(project, cases, constants, monte_carlo, year, irun):
         # as in VB code Heating/DHW/Both frame is hidden and always "both" is assumed, we will implement only "both"
         # Call NewVAN(VetS(selVC_f, selVCDHW_f), VetS(selVC_e, selVCDHW_e), FIXC(irecord) + FIXCDHW(irecord),
         # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
-        last_case = index == (len(cases) + 1)
+        last_case = index == (len(cases))
+        ui_output = {}
         new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project.params, year, last_case,
-                total_sel_variables["current_params"]["s_floor_area"], irun)
+                total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo, ui_output)
+        x = 1

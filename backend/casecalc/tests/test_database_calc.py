@@ -3,6 +3,7 @@ from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases
 
 from casecalc.consumi import consumi
+from casecalc.variable_costs import get_vita
 
 
 class TestDatabaseCalc(SimpleTestCase):
@@ -32,7 +33,10 @@ class TestDatabaseCalc(SimpleTestCase):
         self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
         vc = self.constants.variable_costs
         fixed_costs_main(self.project, self.cases, self.constants)
-        consumi(self.project, self.cases, self.constants, 0, 0, 0)  # 0: monte_carlo, 0: year, 0: irun
+        vita = min(20, get_vita(vc))
+        for year in range(0, vita + 1):
+            statics = {}
+            consumi(self.project, self.cases, self.constants, 0, year, 0)  # 0: monte_carlo, 0: year, 0: irun
 
 
 if __name__ == '__main__':

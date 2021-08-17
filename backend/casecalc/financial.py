@@ -17,14 +17,14 @@ def get_npv_params(constants):
 
 
 def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun):
+            total_area, irun, monte_carlo, ui_output):
     p, statics, vita, vcs = get_npv_params(constants)
     new_van_statics[case.id] = {
         "p": p,
         "statics": statics
     }
     new_van_keys = ["n_mc", "van_MCPB", "cashflow", "selcashflowAtt"]
-    nvp = dict.fromkeys(new_van_keys, 0)
+    nvp = dict.fromkeys(new_van_keys, {})
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
     matrice_van = {}
     matrice_cash = {}
@@ -44,6 +44,31 @@ def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, pr
         for inner_year in range(0, vita + 1):
             matrice_van[inner_year][irun] = p["van_mc"][inner_year]
             matrice_cash[inner_year][irun] = nvp["cashflow"][inner_year]
+        dpb = {}
+        pb = {}
+        for inner_year in range(1, vita + 1):
+            calc_mcs(dpb, "flagdpb", inner_year, irun, p["van_mc"], statics)
+            calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
+            if inner_year == vita:
+                if (p["van_mc"][inner_year] - p["van_mc"][inner_year - 1]) != 0 and (
+                        nvp["van_MCPB"][inner_year] - nvp["van_MCPB"][inner_year - 1]) != 0:
+                    if statics["flagdpb"] == 0:
+                        calc_mcs(dpb, "flagdpb", inner_year, irun, p["van_mc"], statics)
+                    if statics["flagpb"] == 0:
+                        calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
+        if monte_carlo == 0:
+            # original code clears report here, probably we will nor need it
+            ui_output["maxval"] = 10
+            x = 1
+        else:
+            x = 2
+
+
+def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics):
+    if mc_var[inner_year] > 0 >= mc_var[inner_year - 1]:
+        dpb[irun] = ((inner_year - 1) * mc_var[inner_year] - inner_year * mc_var[inner_year - 1]) / (
+                mc_var[inner_year] - mc_var[inner_year - 1])
+        statics[flag] = 1
 
 
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
