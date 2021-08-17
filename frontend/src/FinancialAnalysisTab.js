@@ -274,6 +274,14 @@ function FinancialAnalysisTab(props) {
         {npv: -119788+" Є", irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
 
     ]
+    const mcValues = [
+        {type: "NPV", expValues: -119560, confidence: "± "+7919, symbol: "Є"},
+        {type: "IRR", expValues: -.1, confidence: "±.", symbol: "%"},
+        {type: "PI", expValues: -.14, confidence: "± "+.54 },
+        {type: "PBP", expValues: 10.9, confidence: "± "+6.77, symbol: "yrs."},
+        {type: "DPBP", expValues: -2.7, confidence: "± "+28.52, symbol: "yrs."},
+
+    ]
     let npvColumns = [
         {
             name: 'NPV',
@@ -298,7 +306,32 @@ function FinancialAnalysisTab(props) {
 
 
     ];
-    const npvStyles = {
+    let mcNpvColumns = [
+        {
+            name: '',
+            selector: 'type',
+            maxWidth: "73px",
+            minWidth: "73px"
+        },
+        {
+            name: 'exp.values',
+            selector: 'expValues',
+            minWidth: "135px"
+        },
+        {
+            name: '99% confidence',
+            selector: 'confidence',
+            minWidth: "135px"
+        },
+        {
+            name: '',
+            selector: 'symbol',
+            maxWidth: "57px",
+            minWidth: "57px"
+        },
+
+    ];
+    const styles = {
         table: {
             style: {
                 backgroundColor: "transparent",
@@ -338,7 +371,7 @@ function FinancialAnalysisTab(props) {
                 <Col sm="6">
                     <BarChart
                         width={500}
-                        height={400}
+                        height={350}
                         data={negativeData}
                     >
                         <CartesianGrid strokeDasharray="3 3"/>
@@ -376,7 +409,7 @@ function FinancialAnalysisTab(props) {
                         <DataTable
                             data={values}
                             columns={npvColumns}
-                            customStyles={npvStyles}
+                            customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={props.conditionalRowStyles}
                         />
@@ -430,7 +463,7 @@ function FinancialAnalysisTab(props) {
                 <Col sm="12" className="d-flex">
                     <ScatterChart
                         width={450}
-                        height={400}
+                        height={420}
                         margin={{
                             top: 20,
                             right: 20,
@@ -448,7 +481,7 @@ function FinancialAnalysisTab(props) {
                     <ComposedChart
                         layout="vertical"
                         width={200}
-                        height={400}
+                        height={420}
                         data={verticalData}
                         margin={{
                             top: 20,
@@ -462,7 +495,17 @@ function FinancialAnalysisTab(props) {
                         <Tooltip/>
                         <Bar dataKey="pv" fill="#413ea0"/>
                     </ComposedChart>
+                    <Card className="ml-3 mt-4" style={{height: "max-content"}}>
+                        <DataTable
+                            data={mcValues}
+                            columns={mcNpvColumns}
+                            customStyles={styles}
+                            noHeader={true}
+                            conditionalRowStyles={props.conditionalRowStyles}
+                        />
+                    </Card>
                 </Col>
+
             </Row>
         </div>
     )
