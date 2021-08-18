@@ -283,9 +283,9 @@ function FinancialAnalysisTab(props) {
 
     ]
     const mcRiskValues = [
-        {type: "NPV", var: "-172200 [-52639]", cvar: "-183545 [-63985]",symbol: "Є"},
-        {type: "IRR", var: ". [.1]", cvar: "-1.94 [-1.84]",symbol: "%"},
-        {type: "DPBP", var: "4.7 [7.4]", cvar: "6.0 [8.8]",symbol: "yrs."},
+        {type: "NPV", var: "-172200 [-52639]", cvar: "-183545 [-63985]", symbol: "Є"},
+        {type: "IRR", var: ". [.1]", cvar: "-1.94 [-1.84]", symbol: "%"},
+        {type: "DPBP", var: "4.7 [7.4]", cvar: "6.0 [8.8]", symbol: "yrs."},
     ]
     let npvColumns = [
         {
@@ -395,6 +395,11 @@ function FinancialAnalysisTab(props) {
 
     return (
         <div>
+            <Row className="mt-3 mb-2">
+                <Col sm="8" style={{maxWidth: "60%"}}>
+                    <div className="fa-title" style={{marginLeft: "65px"}}>NPV</div>
+                </Col>
+            </Row>
             <Row>
                 <Col sm="6">
                     <BarChart
@@ -427,7 +432,7 @@ function FinancialAnalysisTab(props) {
                 </Col>
                 <Col sm="6">
                     <div className="d-flex">
-                        <Button className="equipment-modal-button rb-button rb-purple-button"
+                        <Button className="fa-small-button rb-button rb-purple-button"
                                 onClick={() => {
                                     console.log("hello")
                                 }}>Run</Button>
@@ -489,45 +494,92 @@ function FinancialAnalysisTab(props) {
 
                 </Col>
             </Row>
-            <Row>
-                <Col sm="8" className="d-flex" style={{maxWidth: "60%"}}>
-                    <ScatterChart
-                        width={450}
-                        height={420}
-                        margin={{
-                            top: 20,
-                            right: 20,
-                            bottom: 20,
-                            left: 20,
-                        }}
-                    >
-                        <CartesianGrid/>
-                        <XAxis type="number" dataKey="x" unit="yrs" domain={[0, 120]} tick={false}/>
-                        <YAxis type="number" width={45} dataKey="y"/>
-                        <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                        <Scatter data={dotsData} fill="#413ea0"/>
-                        <Scatter data={greenDotsData} fill="#47B371"/>
-                    </ScatterChart>
-                    <ComposedChart
-                        layout="vertical"
-                        width={180}
-                        height={420}
-                        data={verticalData}
-                        margin={{
-                            top: 20,
-                            bottom: 20,
-                        }}
-                        /*barCategoryGap="10%"*/
-                    >
-                        <CartesianGrid/>
-                        <XAxis type="number" tick={false}/>
-                        <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
-                        <Tooltip/>
-                        <Bar dataKey="pv" fill="#413ea0"/>
-                    </ComposedChart>
+            <Row className="mt-3">
+                <Col sm="8" style={{maxWidth: "60%"}}>
+                    <div className="fa-title" style={{marginLeft: "65px"}}>MC NPV</div>
                 </Col>
                 <Col sm="4" style={{minWidth: "40%"}}>
-                    <Card style={{height: "max-content",marginTop:"18px"}}>
+                    <div className="d-flex">
+                        <div className="fa-title">Monte Carlo Analysis</div>
+                        <div style={{width: "70px"}} className="ml-4 mr-2">
+                            <Form.Control value="1500" size="sm" type="number" min={0}/>
+                        </div>
+                    </div>
+                </Col>
+
+            </Row>
+            <Row>
+                <Col sm="8" style={{maxWidth: "60%"}}>
+                    <div className="d-flex">
+                        <ScatterChart
+                            width={450}
+                            height={390}
+                            margin={{
+                                top: 20,
+                                right: 20,
+                                bottom: 20,
+                                left: 20,
+                            }}
+                        >
+                            <CartesianGrid/>
+                            <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]} tick={false}/>
+                            <YAxis type="number" width={45} dataKey="y"/>
+                            <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                            <Scatter data={dotsData} fill="#413ea0"/>
+                            <Scatter data={greenDotsData} fill="#47B371"/>
+                        </ScatterChart>
+                        <ComposedChart
+                            layout="vertical"
+                            width={180}
+                            height={420}
+                            data={verticalData}
+                            margin={{
+                                top: 20,
+                                bottom: 20,
+                            }}
+                            /*barCategoryGap="10%"*/
+                        >
+                            <CartesianGrid/>
+                            <XAxis type="number" tick={false}/>
+                            <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                            <Tooltip/>
+                            <Bar dataKey="pv" fill="#413ea0"/>
+                        </ComposedChart>
+                    </div>
+                    <div className="d-flex">
+                        <Typography color="textSecondary" className="graph-small-title">
+                            <div className="yrs-label">yrs.</div>
+                        </Typography>
+                        <Typography color="textSecondary" className="graph-small-title fa-text">
+                            <div className="d-flex" style={{marginTop: "-35px", marginLeft: "-30px"}}>
+                                <div className="">Loss risk</div>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                <div className="important-results">100.0</div>
+                                &nbsp; %
+                            </div>
+                            <div className="d-flex" style={{marginLeft: "-30px"}}>
+                                <div className="">Cond. loss</div>
+                                &nbsp;&nbsp;
+                                <div className="important-results">-1195</div>
+                                &nbsp; €
+                            </div>
+
+                        </Typography>
+                    </div>
+
+                </Col>
+                <Col sm="4" style={{minWidth: "40%"}}>
+                    <div className="mb-4" style={{marginTop: "18px"}}>
+                        <Button className="fa-small-button rb-button rb-purple-button"
+                                onClick={() => {
+                                    console.log("hello")
+                                }}>Run</Button>
+                        <Button className="fa-small-button rb-button rb-purple-button ml-3"
+                                onClick={() => {
+                                    console.log("hello")
+                                }}>Stop</Button>
+                    </div>
+                    <Card style={{height: "max-content"}}>
                         <DataTable
                             data={mcValues}
                             columns={mcNpvColumns}
@@ -548,6 +600,7 @@ function FinancialAnalysisTab(props) {
                 </Col>
 
             </Row>
+
         </div>
     )
 }
