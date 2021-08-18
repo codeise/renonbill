@@ -4,9 +4,9 @@ import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
-import {dispatchSetField, fetch, getErrorsHTML} from "./commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {Col, Image} from "react-bootstrap";
+import {getErrorsHTML} from "./commonFunctions";
+import {keyValueUpdateAction} from "./actions";
+import {Col} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import {Tab, Tabs} from "react-bootstrap";
 import {
@@ -25,10 +25,10 @@ import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
-import EngineeringAnalysis from "./EngineeringAnalysis";
 import ComboBox from "./ComboBox";
-import {BarChart, Bar, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer} from 'recharts';
+import {BarChart, Bar} from 'recharts';
 import Typography from "@material-ui/core/Typography";
+import EditCaseFinancialAnalysis from "./EditCaseFinancialAnalysis";
 
 const data = [
     {
@@ -817,6 +817,14 @@ function Project(props) {
                                                     inputsDisabled={inputsDisabled}/>
                                 </Col>
                             </Row>
+                            <Row className="mt-3">
+                                <Col sm="5">
+                                </Col>
+                                <Col sm="7">
+                                    <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={props.dispatch}
+                                                               state={props.state} prefix={prefix}/>
+                                </Col>
+                            </Row>
                         </Tab>
                         <Tab eventKey="details" title="Details">
                             <Row>
@@ -874,12 +882,12 @@ function Project(props) {
                                             </Card>
                                             <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
+                                                    {/*<div className="d-flex">*/}
+                                                    {/*    <div className="mr-2">mean</div>*/}
+                                                    {/*    <div className="mr-3 important-results">3132</div>*/}
+                                                    {/*    <div className="mr-2">CB95%</div>*/}
+                                                    {/*    <div className="important-results">3132</div>*/}
+                                                    {/*</div>*/}
                                                 </Typography>
                                             </div>
                                         </Col>
@@ -894,12 +902,12 @@ function Project(props) {
                                             </Card>
                                             <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
+                                                    {/*<div className="d-flex">*/}
+                                                    {/*    <div className="mr-2">mean</div>*/}
+                                                    {/*    <div className="mr-3 important-results">3132</div>*/}
+                                                    {/*    <div className="mr-2">CB95%</div>*/}
+                                                    {/*    <div className="important-results">3132</div>*/}
+                                                    {/*</div>*/}
                                                 </Typography>
                                             </div>
                                         </Col>
@@ -914,12 +922,12 @@ function Project(props) {
                                             </Card>
                                             <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
+                                                    {/*<div className="d-flex">*/}
+                                                    {/*    <div className="mr-2">mean</div>*/}
+                                                    {/*    <div className="mr-3 important-results">3132</div>*/}
+                                                    {/*    <div className="mr-2">CB95%</div>*/}
+                                                    {/*    <div className="important-results">3132</div>*/}
+                                                    {/*</div>*/}
                                                 </Typography>
                                             </div>
                                         </Col>
@@ -936,14 +944,14 @@ function Project(props) {
                                                 </BarChart>
                                             </Card>
                                             <div className="d-flex">
-                                                <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
-                                                </Typography>
+                                                {/*<Typography color="textSecondary" className="graph-small-title">*/}
+                                                {/*    <div className="d-flex">*/}
+                                                {/*        <div className="mr-2">mean</div>*/}
+                                                {/*        <div className="mr-3 important-results">3132</div>*/}
+                                                {/*        <div className="mr-2">CB95%</div>*/}
+                                                {/*        <div className="important-results">3132</div>*/}
+                                                {/*    </div>*/}
+                                                {/*</Typography>*/}
                                             </div>
                                         </Col>
                                         <Col sm="4">
@@ -956,14 +964,14 @@ function Project(props) {
                                                 </BarChart>
                                             </Card>
                                             <div className="d-flex">
-                                                <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
-                                                </Typography>
+                                                {/*<Typography color="textSecondary" className="graph-small-title">*/}
+                                                {/*    <div className="d-flex">*/}
+                                                {/*        <div className="mr-2">mean</div>*/}
+                                                {/*        <div className="mr-3 important-results">3132</div>*/}
+                                                {/*        <div className="mr-2">CB95%</div>*/}
+                                                {/*        <div className="important-results">3132</div>*/}
+                                                {/*    </div>*/}
+                                                {/*</Typography>*/}
                                             </div>
                                         </Col>
                                         <Col sm="4">
@@ -976,14 +984,14 @@ function Project(props) {
                                                 </BarChart>
                                             </Card>
                                             <div className="d-flex">
-                                                <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
-                                                </Typography>
+                                                {/*<Typography color="textSecondary" className="graph-small-title">*/}
+                                                {/*    <div className="d-flex">*/}
+                                                {/*        <div className="mr-2">mean</div>*/}
+                                                {/*        <div className="mr-3 important-results">3132</div>*/}
+                                                {/*        <div className="mr-2">CB95%</div>*/}
+                                                {/*        <div className="important-results">3132</div>*/}
+                                                {/*    </div>*/}
+                                                {/*</Typography>*/}
                                             </div>
                                         </Col>
                                     </Row>
@@ -997,12 +1005,12 @@ function Project(props) {
                                             </Card>
                                             <div className="d-flex">
                                                 <Typography color="textSecondary" className="graph-small-title">
-                                                    <div className="d-flex">
-                                                        <div className="mr-2">mean</div>
-                                                        <div className="mr-3 important-results">3132</div>
-                                                        <div className="mr-2">CB95%</div>
-                                                        <div className="important-results">3132</div>
-                                                    </div>
+                                                    {/*<div className="d-flex">*/}
+                                                    {/*    <div className="mr-2">mean</div>*/}
+                                                    {/*    <div className="mr-3 important-results">3132</div>*/}
+                                                    {/*    <div className="mr-2">CB95%</div>*/}
+                                                    {/*    <div className="important-results">3132</div>*/}
+                                                    {/*</div>*/}
                                                 </Typography>
                                             </div>
                                         </Col>
@@ -1018,7 +1026,7 @@ function Project(props) {
 
                                         </Col>
                                         <Col sm="4">
-                                            <Form.Control value="" size="sm" type="number" min={0}
+                                            <Form.Control size="sm" type="number" min={0}
                                                           placeholder="number of runs"/>
                                         </Col>
                                         <Col sm="4">

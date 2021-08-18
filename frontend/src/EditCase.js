@@ -41,6 +41,7 @@ function EditCase(props) {
 
     function loadCaseToEditInput() {
         if (caseToEdit) {
+            console.log("loadCaseToEditInput", caseToEdit.common_params)
             props.dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
         }
     }

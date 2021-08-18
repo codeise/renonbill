@@ -68,6 +68,7 @@ const defaultState = {
         floor_thermal_transmittance: 0,
         total_surface_area_to_volume_ratio: 0,
         wall_height: 0,
+        discount_rate: 0,
         shape: null,
         volume: null,
     },

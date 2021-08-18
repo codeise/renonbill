@@ -1,4 +1,4 @@
-import {fetch} from "../commonFunctions";
+import {dispatchSetField, fetch} from "../commonFunctions";
 import {prefixUpdateAction} from "../actions";
 import {
     defaultState,
@@ -75,6 +75,7 @@ function loadDefaultInput(state, dispatch) {
     if (caseInfoConstants.data) {
         onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
     }
+    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
     const defaultHeatingState = {
         ...Project_EquipmentSetup_heating_default,
         ...Project_EquipmentSetup_dhw_default,
