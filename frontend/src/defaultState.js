@@ -63,6 +63,7 @@ const defaultState = {
         storey_position: "mid",
         building_year: "",
         floor_area: 0,
+        thermal_transmittance_check: false,
         wall_thermal_transmittance: 0,
         roof_thermal_transmittance: 0,
         floor_thermal_transmittance: 0,

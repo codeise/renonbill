@@ -21,6 +21,7 @@ function EditCase(props) {
         storey_position,
         building_year,
         floor_area,
+        thermal_transmittance_check,
         wall_thermal_transmittance,
         roof_thermal_transmittance,
         floor_thermal_transmittance,
@@ -31,7 +32,6 @@ function EditCase(props) {
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
 
-    const [thermalTransmittanceOn, setThermalTransmittanceOn] = useState(false)
     const validationErrors = props.state[prefix + "validationErrors"]
 
     function fetchCaseConstants() {
@@ -173,14 +173,14 @@ function EditCase(props) {
                     </Form.Group>
                     <Form.Group as={Row}>
                         <Col sm="7" className="mt-2">
-                            <Form.Check checked={thermalTransmittanceOn}
+                            <Form.Check checked={thermal_transmittance_check}
                                         id="thermalTransmittanceCheck"
-                                        onChange={e => setThermalTransmittanceOn(e.target.checked)}
+                                        onChange={e => dispatchSetField(props.dispatch, prefix + "temporaryCase", "thermal_transmittance_check", e.target.checked)}
                                         disabled={props.inputsDisabled}
                                         label="Thermal Transmittance"/>
                         </Col>
                     </Form.Group>
-                    {thermalTransmittanceOn ? <div>
+                    {thermal_transmittance_check ? <div>
                         <Form.Group as={Row}>
                             <Form.Label column sm="4" className="pr-0 pt-0">
                                 Bare Wall trans

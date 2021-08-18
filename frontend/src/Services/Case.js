@@ -76,6 +76,7 @@ function loadDefaultInput(state, dispatch) {
         onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
     }
     dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
+    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "thermal_transmittance_check", false)
     const defaultHeatingState = {
         ...Project_EquipmentSetup_heating_default,
         ...Project_EquipmentSetup_dhw_default,

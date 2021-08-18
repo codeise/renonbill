@@ -725,7 +725,7 @@ function Project(props) {
         }
     }
 
-    function onClickCancel(e) {
+    function onClickCancel(e = null) {
         const caseToEdit = cases.selected[0];
         deselectAllCases(props.dispatch)
         loadDefaultInput(props.state, props.dispatch)
@@ -774,6 +774,9 @@ function Project(props) {
     }
 
     function onSelectedRowsChange(o) {
+        if (o.selectedCount === 0) {
+            loadDefaultInput(props.state, props.dispatch)
+        }
         updateSelectedCases(props.dispatch, o.selectedCount, o.selectedRows)
     }
 
