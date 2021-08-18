@@ -1,7 +1,6 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
 import {prefixUpdateAction} from "../actions";
 import {
-    defaultState,
     Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_heating_default

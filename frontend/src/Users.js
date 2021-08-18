@@ -9,7 +9,7 @@ import Table from "./Table";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
 import Row from "react-bootstrap/Row";
-import {Col, Tab, Tabs} from "react-bootstrap";
+import {Col} from "react-bootstrap";
 import {tableStyles} from "./common_styles";
 import {keyValueUpdateAction} from "./actions";
 import ConstantsTabs from "./ConstantsTabs";
@@ -82,7 +82,6 @@ function Users(props) {
     }
 
     function onClickDownloadConstants() {
-        console.log('http://127.0.0.1:8000/api/download_constants/' + localStorage.getItem("user_id"))
         fetch('http://127.0.0.1:8000/api/download_constants/' + localStorage.getItem("user_id"), 'GET',
             null, null, null, null, true).then(r => {
             const url = window.URL.createObjectURL(new Blob([r.data]));

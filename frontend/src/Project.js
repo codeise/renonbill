@@ -1023,7 +1023,7 @@ function Project(props) {
                                         <Col sm="4">
                                             <Button className="equipment-modal-button rb-button rb-purple-button"
                                                     onClick={() => {
-                                                        console.log("hello")
+                                                        console.log("Monte Carlo Analysis ran")
                                                     }}>Run Monte Carlo Analysis</Button>
 
 

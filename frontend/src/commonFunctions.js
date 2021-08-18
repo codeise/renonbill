@@ -1,7 +1,5 @@
 import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
-import Form from "react-bootstrap/Form";
-import React from "react";
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},

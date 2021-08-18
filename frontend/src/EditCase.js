@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useEffect} from "react"
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
@@ -41,7 +41,6 @@ function EditCase(props) {
 
     function loadCaseToEditInput() {
         if (caseToEdit) {
-            console.log("loadCaseToEditInput", caseToEdit.common_params)
             props.dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
         }
     }

@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {Route, Redirect} from 'react-router-dom';
 import {home_route, login_route} from "./constants";
-import axios from "axios";
 import {getRefreshedTokens} from "./commonFunctions";
 
 const AuthenticatedRoute = ({component: Component, state, ...rest}) => {

@@ -1,4 +1,4 @@
-import {Col, Modal} from "react-bootstrap";
+import {Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import {fetch} from "./commonFunctions"
 import Form from "react-bootstrap/Form";

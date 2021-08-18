@@ -4,7 +4,7 @@ import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
-import {dispatchSetField, equipmentModalGetCheckbox} from "./commonFunctions";
+import {dispatchSetField} from "./commonFunctions";
 
 function EquipmentDHWModal(props) {
     const dhw_prefix = "Project_EquipmentSetup_dhw_";

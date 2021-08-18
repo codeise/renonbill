@@ -1,11 +1,11 @@
-import React, {useEffect} from "react"
+import React from "react"
 import Card from "react-bootstrap/Card";
 import DataTable, {createTheme} from 'react-data-table-component';
 
 function Table(props) {
     createTheme('solarized', {
         striped: {
-            default:  '#e5eaf945'// ENTER YOU NEW COLOR HERE
+            default:  '#e5eaf945'
         },
     })
 

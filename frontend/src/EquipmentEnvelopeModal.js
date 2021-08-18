@@ -1,7 +1,7 @@
 import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
-import React, {useEffect} from "react";
+import React from "react";
 import Form from "react-bootstrap/Form";
 import {dispatchSetField} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
@@ -18,11 +18,6 @@ function EquipmentEnvelopeModal(props) {
     ]
 
     const isDefault = props.state[envelope_prefix + "default"] && !check_values.reduce((a, v) => a || v)
-
-
-    // useEffect(() => {
-    //     props.dispatch(keyValueUpdateAction(envelope_prefix + "default", ))
-    // }, [check_values])
 
     function getCheckboxGroup(type, checkboxes) {
         return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
