@@ -7,7 +7,7 @@ def get_npv_params(constants):
     vcs = constants.variable_costs
     # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
     # todo: replace with project_params["time_horizon_years"] when done with testing
-    vita = min(20, get_vita(vcs))
+    vita = 28  # min(20, get_vita(vcs))
     statics_keys = [
         "tasso_integrale", "return_time", "rata0", "loanyrs", "rataloan0", "qpb", "qvan", "flagdpb", "flagpb"
     ]

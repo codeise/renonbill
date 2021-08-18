@@ -39,10 +39,12 @@ class TestDatabaseCalc(SimpleTestCase):
         vitamax = 30
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
-        for year in range(0, vitamax + 1):
+        self.call_consumi(vitamax, statics, p, vita)
+
+    def call_consumi(self, call_time, statics, case_statics, vita):
+        for year in range(0, call_time + 1):
             # 0: monte_carlo, 0: year, 0: irun
-            # TODO vitamax will be changed to vita
-            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, p, vitamax)
+            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, case_statics, vita)
 
 
 if __name__ == '__main__':
