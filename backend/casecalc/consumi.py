@@ -6,7 +6,7 @@ from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo, year, irun):
+def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita):
     dispersed_heat_values = {}
     dispersed_heat_keys = [
         "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
@@ -27,7 +27,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun):
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
     fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
-    new_van_statics = {}
     index = 0
     for case in cases:
         index += 1
@@ -82,6 +81,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun):
         # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
         last_case = index == (len(cases))
         ui_output = {}
-        new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project.params, year, last_case,
-                total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo, ui_output)
+        new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
+                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo, ui_output)
         x = 1

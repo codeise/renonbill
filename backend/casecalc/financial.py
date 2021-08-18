@@ -12,48 +12,46 @@ def get_npv_params(constants):
         "tasso_integrale", "return_time", "rata0", "loanyrs", "rataloan0", "qpb", "qvan", "flagdpb", "flagpb"
     ]
     statics = dict.fromkeys(statics_keys, 0)
-    p = {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
+    p = get_npv_per_case_params()
     return p, statics, vita, vcs
 
 
-def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, project_params, year, last_case,
+def get_npv_per_case_params():
+    return {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
+
+
+def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
             total_area, irun, monte_carlo, ui_output):
-    p, statics, vita, vcs = get_npv_params(constants)
-    new_van_statics[case.id] = {
-        "p": p,
-        "statics": statics
-    }
-    new_van_keys = ["n_mc", "van_MCPB", "cashflow", "selcashflowAtt"]
-    nvp = dict.fromkeys(new_van_keys, {})
+    spc = statics_per_case[case.id]
+    nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
-    matrice_van = {}
-    matrice_cash = {}
     if year == 0:
-        npv_year_eq_zero(statics, p, project_params, total_cost)
+        npv_year_eq_zero(statics, spc, project_params, total_cost)
     if year > 0:
-        new_van_year_gt_zero(statics, case, p, vc_e, vc_f, year)
+        new_van_year_gt_zero(statics, case, spc, vc_e, vc_f, year)
     if year == vita and last_case:
         area = new_van_area(total_area, project_params)
         for inner_case in cases:
-            nvsc = new_van_statics[inner_case.id]
+            spc_inner = statics_per_case[inner_case.id]
             for inner_year in range(0, vita + 1):
-                p["van_mc"][inner_year] = p["van_mc"][inner_year] + nvsc["van_mc"]["year"]
-                nvp["van_MCPB"][inner_year] = nvp["van_MCPB"][inner_year] + nvsc["van_MCPB"]["year"]
-                nvp["cashflow"][inner_year] = nvp["cashflow"][inner_year] + nvsc["cashflow"]["year"]
-                nvp["selcashflowAtt"][inner_year] = nvp["selcashflowAtt"][inner_year] + nvsc["cashflowAtt"]["year"]
+                nvp["n_mc"][inner_year] = nvp["n_mc"][inner_year] + spc_inner["van_mc"][inner_year]
+                nvp["van_MCPB"][inner_year] = nvp["van_MCPB"][inner_year] + spc_inner["van_MCPB"][inner_year]
+                nvp["cashflow"][inner_year] = nvp["cashflow"][inner_year] + spc_inner["cashflow"][inner_year]
+                nvp["cashflowAtt"][inner_year] = nvp["cashflowAtt"][inner_year] + spc_inner["cashflowAtt"].get(
+                    inner_year, 0)
         for inner_year in range(0, vita + 1):
-            matrice_van[inner_year][irun] = p["van_mc"][inner_year]
+            matrice_van[inner_year][irun] = nvp["n_mc"][inner_year]
             matrice_cash[inner_year][irun] = nvp["cashflow"][inner_year]
         dpb = {}
         pb = {}
         for inner_year in range(1, vita + 1):
-            calc_mcs(dpb, "flagdpb", inner_year, irun, p["van_mc"], statics)
+            calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics)
             calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
             if inner_year == vita:
-                if (p["van_mc"][inner_year] - p["van_mc"][inner_year - 1]) != 0 and (
+                if (nvp["n_mc"][inner_year] - nvp["n_mc"][inner_year - 1]) != 0 and (
                         nvp["van_MCPB"][inner_year] - nvp["van_MCPB"][inner_year - 1]) != 0:
                     if statics["flagdpb"] == 0:
-                        calc_mcs(dpb, "flagdpb", inner_year, irun, p["van_mc"], statics)
+                        calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics)
                     if statics["flagpb"] == 0:
                         calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
         if monte_carlo == 0:
@@ -62,6 +60,21 @@ def new_van(new_van_statics, vc_f, vc_e, constants, fixed_costs, case, cases, pr
             x = 1
         else:
             x = 2
+
+
+def init_nvp_locals(vita):
+    new_van_keys = ["n_mc", "van_MCPB", "cashflow", "cashflowAtt"]
+    nvp = dict.fromkeys(new_van_keys, {})
+    matrice_van = {}
+    matrice_cash = {}
+    for inner_year in range(0, vita + 1):
+        nvp["n_mc"][inner_year] = 0
+        nvp["van_MCPB"][inner_year] = 0
+        nvp["cashflow"][inner_year] = 0
+        nvp["cashflowAtt"][inner_year] = 0
+        matrice_van[inner_year] = {}
+        matrice_cash[inner_year] = {}
+    return nvp, matrice_van, matrice_cash
 
 
 def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics):
