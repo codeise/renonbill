@@ -271,16 +271,21 @@ function FinancialAnalysisTab(props) {
     ];
 
     const values = [
-        {npv: -119788+" Є", irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
+        {npv: -119788 + " Є", irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
 
     ]
     const mcValues = [
-        {type: "NPV", expValues: -119560, confidence: "± "+7919, symbol: "Є"},
+        {type: "NPV", expValues: -119560, confidence: "± " + 7919, symbol: "Є"},
         {type: "IRR", expValues: -.1, confidence: "±.", symbol: "%"},
-        {type: "PI", expValues: -.14, confidence: "± "+.54 },
-        {type: "PBP", expValues: 10.9, confidence: "± "+6.77, symbol: "yrs."},
-        {type: "DPBP", expValues: -2.7, confidence: "± "+28.52, symbol: "yrs."},
+        {type: "PI", expValues: -.14, confidence: "± " + .54},
+        {type: "PBP", expValues: 10.9, confidence: "± " + 6.77, symbol: "yrs."},
+        {type: "DPBP", expValues: -2.7, confidence: "± " + 28.52, symbol: "yrs."},
 
+    ]
+    const mcRiskValues = [
+        {type: "NPV", var: "-172200 [-52639]", cvar: "-183545 [-63985]",symbol: "Є"},
+        {type: "IRR", var: ". [.1]", cvar: "-1.94 [-1.84]",symbol: "%"},
+        {type: "DPBP", var: "4.7 [7.4]", cvar: "6.0 [8.8]",symbol: "yrs."},
     ]
     let npvColumns = [
         {
@@ -322,6 +327,29 @@ function FinancialAnalysisTab(props) {
             name: '99% confidence',
             selector: 'confidence',
             minWidth: "135px"
+        },
+        {
+            name: '',
+            selector: 'symbol',
+            maxWidth: "57px",
+            minWidth: "57px"
+        },
+
+    ];
+    let mcNpvRiskColumns = [
+        {
+            name: '',
+            selector: 'type',
+            maxWidth: "73px",
+            minWidth: "73px"
+        },
+        {
+            name: 'VaR',
+            selector: 'var',
+        },
+        {
+            name: 'CVaR',
+            selector: 'cvar',
         },
         {
             name: '',
@@ -383,12 +411,14 @@ function FinancialAnalysisTab(props) {
                     </BarChart>
                     <Typography color="textSecondary" className="graph-small-title fa-text">
                         <div className="d-flex">
-                            <div className="">intervention cost</div>&nbsp;&nbsp;
+                            <div className="">intervention cost</div>
+                            &nbsp;&nbsp;
                             <div className="important-results">0</div>
                             <div className="ml-auto mr-5">yrs.</div>
                         </div>
                         <div className="d-flex">
-                            <div className="">investment cost</div>&nbsp;&nbsp;&nbsp;
+                            <div className="">investment cost</div>
+                            &nbsp;&nbsp;&nbsp;
                             <div className="important-results">0</div>
                         </div>
 
@@ -460,7 +490,7 @@ function FinancialAnalysisTab(props) {
                 </Col>
             </Row>
             <Row>
-                <Col sm="12" className="d-flex">
+                <Col sm="8" className="d-flex" style={{maxWidth: "60%"}}>
                     <ScatterChart
                         width={450}
                         height={420}
@@ -480,7 +510,7 @@ function FinancialAnalysisTab(props) {
                     </ScatterChart>
                     <ComposedChart
                         layout="vertical"
-                        width={200}
+                        width={180}
                         height={420}
                         data={verticalData}
                         margin={{
@@ -495,10 +525,21 @@ function FinancialAnalysisTab(props) {
                         <Tooltip/>
                         <Bar dataKey="pv" fill="#413ea0"/>
                     </ComposedChart>
-                    <Card className="ml-3 mt-4" style={{height: "max-content"}}>
+                </Col>
+                <Col sm="4" style={{minWidth: "40%"}}>
+                    <Card style={{height: "max-content",marginTop:"18px"}}>
                         <DataTable
                             data={mcValues}
                             columns={mcNpvColumns}
+                            customStyles={styles}
+                            noHeader={true}
+                            conditionalRowStyles={props.conditionalRowStyles}
+                        />
+                    </Card>
+                    <Card className="mt-4" style={{height: "max-content"}}>
+                        <DataTable
+                            data={mcRiskValues}
+                            columns={mcNpvRiskColumns}
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={props.conditionalRowStyles}
