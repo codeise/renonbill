@@ -36,11 +36,13 @@ class TestDatabaseCalc(SimpleTestCase):
         fixed_costs_main(self.project, self.cases, self.constants)
         p, statics, vita, vcs = get_npv_params(self.constants)
         p = {}
+        vitamax = 30
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
-        for year in range(0, vita + 1):
+        for year in range(0, vitamax + 1):
             # 0: monte_carlo, 0: year, 0: irun
-            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, p, vita)
+            # TODO vitamax will be changed to vita
+            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, p, vitamax)
 
 
 if __name__ == '__main__':

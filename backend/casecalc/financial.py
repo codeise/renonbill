@@ -17,7 +17,8 @@ def get_npv_params(constants):
 
 
 def get_npv_per_case_params():
-    return {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
+    return {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}, "loan": 0, "rata": 0, "tasso_integrale": 0,
+            "rata0": 0, "rataloan0": 0}
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
@@ -110,8 +111,8 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
 
 def new_van_year_gt_zero(s, case, p, vc_e, vc_f, year):
     year_gt_zero_common(case, p, s, vc_e, vc_f, year)
-    if s["tasso_integrale"] != 0:
-        p["cashflowAtt"][year] = p["cashflow"][year] / s["tasso_integrale"]
+    if p["tasso_integrale"] != 0:
+        p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
         p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year]
     p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year]
 
@@ -120,23 +121,23 @@ def year_gt_zero_common(case, p, s, vc_e, vc_f, year):
     if year > s["return_time"]:
         rata = 0
     else:
-        rata = s["rata0"]
+        rata = p["rata0"]
     if year > s["loanyrs"]:
         rata_loan = 0
     else:
-        rata_loan = s["rataloan0"]
+        rata_loan = p["rataloan0"]
     p["cashflow"][year] = \
         vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
         - vc_e["planned_params"] + rata - rata_loan
-    s["tasso_integrale"] = s["tasso_integrale"] * (1 + case.common_params["discount_rate"])
+    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"])
     return rata
 
 
 def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
     rata = year_gt_zero_common(case, p, s, vc_e, vc_f, year)
-    if s["tasso_integrale"] != 0:
-        p["cashflowAtt"][year] = p["cashflow"][year] / s["tasso_integrale"]
-        p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / s["tasso_integrale"]
+    if p["tasso_integrale"] != 0:
+        p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
+        p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / p["tasso_integrale"]
     p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year] + rata
     if p["van_mc"][year] > 0 >= p["van_mc"][year - 1]:
         s["qpb"] = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
@@ -166,27 +167,27 @@ def npv_year_eq_zero(s, p, project_params, total_cost):
         s["bonus"] = min(project_params["incentives_amount_%"] / 100, 1)
         s["return_time"] = project_params["incentives_refund_years"]
         if s["return_time"] != 0:
-            s["rata0"] = s["bonus"] * fixc0 / s["return_time"]
+            p["rata0"] = s["bonus"] * fixc0 / s["return_time"]
     else:
         s["bonus"] = 0
-        s["rata0"] = 0
+        p["rata0"] = 0
     if bool(project_params["loan_check"]):
         s["loanyrs"] = project_params["loan_refund_years"]
-        s["loan"] = min(project_params["loan_amount_%"] / 100, 1) * fixc0
+        p["loan"] = min(project_params["loan_amount_%"] / 100, 1) * fixc0
         s["loan_rate"] = max(min(project_params["loan_rate"] / 100, 1), 0.0000000001)
-        s["rataloan0"] = s["loan"] * s["loan_rate"] / (1 - 1 / (1 + s["loan_rate"]) ** s["loanyrs"])
+        p["rataloan0"] = p["loan"] * s["loan_rate"] / (1 - 1 / (1 + s["loan_rate"]) ** s["loanyrs"])
     else:
-        s["loan"] = 0
-        s["rataloan0"] = 0
-    s["tasso_integrale"] = 1
+        p["loan"] = 0
+        p["rataloan0"] = 0
+    p["tasso_integrale"] = 1
     if s["return_time"] == 0:
-        p["van_mc"][0] = -(fixc0 * (1 - s["bonus"]) - s["loan"])
-        p["van_MCPB"][0] = -(fixc0 * (1 - s["bonus"]) - s["loan"])
-        p["cashflow"][0] = -(fixc0 * (1 - s["bonus"]) - s["loan"])
+        p["van_mc"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
+        p["van_MCPB"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
+        p["cashflow"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
     else:
-        p["van_mc"][0] = -(fixc0 - s["loan"])
-        p["van_MCPB"][0] = -(fixc0 - s["loan"])
-        p["cashflow"][0] = -(fixc0 - s["loan"])
+        p["van_mc"][0] = -(fixc0 - p["loan"])
+        p["van_MCPB"][0] = -(fixc0 - p["loan"])
+        p["cashflow"][0] = -(fixc0 - p["loan"])
 
 
 def irr(case, cashflow, year):
