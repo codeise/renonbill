@@ -47,19 +47,19 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
         dpb = {}
         pb = {}
         for inner_year in range(1, vita + 1):
-            calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics)
-            calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
+            calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, False)
+            calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, False)
             if inner_year == vita:
                 if (nvp["n_mc"][inner_year] - nvp["n_mc"][inner_year - 1]) != 0 and (
                         nvp["van_MCPB"][inner_year] - nvp["van_MCPB"][inner_year - 1]) != 0:
                     if statics["flagdpb"] == 0:
-                        calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics)
+                        calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
                     if statics["flagpb"] == 0:
-                        calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
+                        calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
         if monte_carlo == 0:
             report["qNPV"] = {}
             # original code clears report here, probably we will nor need it
-            for i in range(0, vita+1):
+            for i in range(0, vita + 1):
                 report["qNPV"][i] = matrice_van[i][irun]
             ui_output["Area"] = area
             ui_output["Labvan"] = matrice_van[year][irun]
@@ -84,8 +84,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
 
 
 def init_nvp_locals(vita):
-    new_van_keys = ["n_mc", "van_MCPB", "cashflow", "cashflowAtt"]
-    nvp = dict.fromkeys(new_van_keys, {})
+    nvp = {"n_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
     matrice_van = {}
     matrice_cash = {}
     for inner_year in range(0, vita + 1):
@@ -98,8 +97,8 @@ def init_nvp_locals(vita):
     return nvp, matrice_van, matrice_cash
 
 
-def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics):
-    if mc_var[inner_year] > 0 >= mc_var[inner_year - 1]:
+def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
+    if apply_if or (mc_var[inner_year] > 0 >= mc_var[inner_year - 1]):
         dpb[irun] = ((inner_year - 1) * mc_var[inner_year] - inner_year * mc_var[inner_year - 1]) / (
                 mc_var[inner_year] - mc_var[inner_year - 1])
         statics[flag] = 1
