@@ -42,13 +42,15 @@ const defaultState = {
     Home_Users_current_user: null,
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
-    Project_cases: {
+    Project_CasesTable_cases: {
         data: [],
         isLoading: false,
         isError: false,
         selectedCount: 0,
         selected: []
     },
+    Project_CasesTable_lastAddedCaseID: null,
+    Project_CasesTable_disabled: false,
     Project_EditCase_caseInfoConstants: {
         data: [],
         isLoading: false,
@@ -73,7 +75,6 @@ const defaultState = {
         shape: null,
         volume: null,
     },
-    Project_lastAddedCaseID: null,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
     Project_EquipmentSetup_heating_planned: Project_EquipmentSetup_heating_default,

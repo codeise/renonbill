@@ -1,0 +1,175 @@
+import React from "react";
+
+let cases_table_columns = [
+    {
+        name: 'n',
+        selector: 'table_index',
+        sortable: true
+    },
+    {
+        name: 'n dw',
+        selector: 'common_params.dwelling_count',
+        sortable: true
+    },
+    {
+        name: 'n flo',
+        selector: 'common_params.floor_count',
+        sortable: true
+    },
+    {
+        name: 'Country',
+        selector: 'common_params.country',
+        sortable: true
+    },
+    {
+        name: 'City',
+        selector: 'common_params.city',
+        sortable: true
+    },
+    {
+        name: 'Build. Type',
+        selector: 'common_params.building_type',
+        sortable: true
+    },
+    {
+        name: 'Year',
+        selector: 'common_params.building_year',
+        sortable: true
+    },
+    {
+        name: 'Floor Area',
+        selector: 'common_params.floor_area',
+        sortable: true
+    },
+];
+let energyColumns = [
+    {
+        name: 'Energy khw',
+        selector: 'energy',
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+
+];
+let billColumns = [
+    {
+        name: 'Bill €',
+        selector: 'bill',
+        format: (row, index) => row.bill === "Bill At Risk" ? <div style={{fontWeight: 500}}>{row.bill}</div> : row.bill
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+
+];
+let investColumns = [
+    {
+        name: 'Invest. €',
+        selector: 'invest'
+    },
+    {
+        name: 'exp.values',
+        selector: 'exp',
+    },
+    {
+        name: '95% confidence',
+        selector: 'confidence',
+    },
+]
+let detailsColumns = [
+    {
+        name: '',
+        selector: 'vertical_column',
+        format: (row, index) => row.vertical_column ?
+            <div style={{fontWeight: 500}}>{row.vertical_column}</div> : row.vertical_column,
+        minWidth: "150px",
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        }
+    },
+    {
+        name: 'heating',
+        selector: 'current_heating',
+        format: (row, index) => row.current_heating === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_heating}</div> : row.current_heating,
+        center: true
+
+    },
+    {
+        name: 'DHW',
+        selector: 'current_dhw',
+        format: (row, index) => row.current_dhw === 'current' ?
+            <div style={{fontWeight: 500}}>{row.current_dhw}</div> : row.current_dhw,
+        center: true
+    },
+    {
+        name: 'heating',
+        selector: 'planned_heating',
+        format: (row, index) => row.planned_heating === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_heating}</div> : row.planned_heating,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        },
+        center: true
+    },
+    {
+        name: 'DHW',
+        selector: 'planned_dhw',
+        format: (row, index) => row.planned_dhw === 'planned' ?
+            <div style={{fontWeight: 500}}>{row.planned_dhw}</div> : row.planned_dhw,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        },
+        center: true
+    },
+    {
+        name: 'heating',
+        selector: 'savings_heating',
+        format: (row, index) => row.savings_heating === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_heating}</div> : row.savings_heating,
+        center: true
+    },
+    {
+        name: 'DHW',
+        selector: 'savings_dhw',
+        format: (row, index) => row.savings_dhw === 'savings' ?
+            <div style={{fontWeight: 500}}>{row.savings_dhw}</div> : row.savings_dhw,
+        center: true
+    },
+    {
+        name: '',
+        selector: 'unit',
+        center: true,
+        style: {
+            backgroundColor: "rgb(150 145 132 / 8%)"
+        }
+    },
+]
+let energyBalanceColumns = [
+    {
+        name: "", selector: "row_name",
+        format: (row, index) => row.row_name === 'Heating' || row.row_name === 'Hot water' ?
+            <div style={{fontSize: "14px", fontWeight: 500}}>{row.row_name}</div> :
+            <div style={{fontWeight: 500}}>{row.row_name}</div>,
+        minWidth: "380px"
+
+    },
+    {name: "current", selector: "current", center: true},
+    {name: "planned", selector: "planned", center: true},
+    {name: "difference", selector: "difference", center: true},
+    {unit: "", selector: "unit", center: true},
+
+]
+
+export {cases_table_columns, energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns}
