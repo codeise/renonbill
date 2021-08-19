@@ -74,8 +74,8 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                 ui_output["pb_zero"] = pb[0]
                 ui_output["dpb_zero"] = dpb[0]
                 if matrice_van[0][irun] != 0:
-                    ui_output["LabPI"] = (1 - matrice_van[year][irun]) / matrice_van[0][irun]
-                    report["LabPI"] = (1 - matrice_van[year][irun]) / matrice_van[0][irun]
+                    ui_output["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+                    report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
             report["DPBP"] = dpb[0]
         # TODO monte carlo part will be imlemented later
         #  else:
@@ -238,7 +238,7 @@ def irr_f(x, c, n):
     xx = math.copysign(1, x) * min(abs(x), 1000000000)
     irr_sum = 0
     for i in range(1, n + 1):
-        irr_sum += irr_sum + c[i] / (1 + xx) ** i
+        irr_sum = irr_sum + c[i] / (1 + xx) ** i
     return irr_sum + c[0]
 
 
