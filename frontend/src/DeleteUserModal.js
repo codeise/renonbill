@@ -13,7 +13,7 @@ function DeleteUserModal(props) {
     }
 
     return (
-        <Modal show={true} onHide={props.handleClose}>
+        <Modal animation={false} show={true} onHide={props.handleClose}>
             <Modal.Header closeButton>
                 <Modal.Title>Delete account</Modal.Title>
             </Modal.Header>

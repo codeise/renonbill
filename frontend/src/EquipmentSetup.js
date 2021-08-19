@@ -47,28 +47,32 @@ const envelopePlannedCheckbox = [
 
 function EquipmentSetup(props) {
     const prefix = props.prefix + "EquipmentSetup_";
+    const dispatch = props.dispatch
+    const state = props.state
+    const caseToEdit = props.caseToEdit
+    
     const [show, setShow] = useState(false);
-    const heatingTypes = props.state[prefix + "heatingTypes"];
-    const dhwTypes = props.state[prefix + "dhwTypes"];
-
+    const heatingTypes = state[prefix + "heatingTypes"];
+    const dhwTypes = state[prefix + "dhwTypes"];
+    
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-            props.dispatch, prefix + "heatingTypes")
+            dispatch, prefix + "heatingTypes")
             .then(r => {
-                dispatchSetField(props.dispatch, prefix + "heating_current", "burner_type", r.data.heating_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_current", "emitter_type", r.data.emitter_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_planned", "burner_type", r.data.heating_types[0])
-                dispatchSetField(props.dispatch, prefix + "heating_planned", "emitter_type", r.data.emitter_types[0])
+                dispatchSetField(dispatch, prefix + "heating_current", "burner_type", r.data.heating_types[0])
+                dispatchSetField(dispatch, prefix + "heating_current", "emitter_type", r.data.emitter_types[0])
+                dispatchSetField(dispatch, prefix + "heating_planned", "burner_type", r.data.heating_types[0])
+                dispatchSetField(dispatch, prefix + "heating_planned", "emitter_type", r.data.emitter_types[0])
                 fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-                    props.dispatch, prefix + "dhwTypes")
+                    dispatch, prefix + "dhwTypes")
             })
-    }, [props.dispatch])
+    }, [dispatch, prefix])
 
     useEffect(() => {
-        if (props.caseToEdit) {
-            setHeating(props.state, props.dispatch, props.caseToEdit.current_params, props.caseToEdit.planned_params)
+        if (caseToEdit) {
+            setHeating(dispatch, caseToEdit.current_params, caseToEdit.planned_params)
         }
-    }, [props.caseToEdit])
+    }, [dispatch, caseToEdit])
 
     const handleClose = () => {
         setShow(false)
@@ -106,33 +110,33 @@ function EquipmentSetup(props) {
 
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"heating_type"}
                                      currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                     button="heating" handleShow={handleShow} state={props.state}
-                                     dispatch={props.dispatch} prefix={prefix + "heating_"}
+                                     button="heating" handleShow={handleShow} state={state}
+                                     dispatch={dispatch} prefix={prefix + "heating_"}
                 />
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"DHW_type"}
                                      currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
-                                     button="dhw" handleShow={handleDHWShow} state={props.state}
-                                     dispatch={props.dispatch} prefix={prefix + "dhw_"}/>
+                                     button="dhw" handleShow={handleDHWShow} state={state}
+                                     dispatch={dispatch} prefix={prefix + "dhw_"}/>
                 <EquipmentCheckboxBox inputsDisabled={props.inputsDisabled}
                                       currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
-                                      handleShow={handleEnvelopeShow} dispatch={props.dispatch}
-                                      state={props.state} prefix={prefix + "envelope_"}/>
+                                      handleShow={handleEnvelopeShow} dispatch={dispatch}
+                                      state={state} prefix={prefix + "envelope_"}/>
 
                 <div className="row">
                     {heatingTypes && heatingTypes.data && show ?
-                        <EquipmentHeatingModal state={props.state} dispatch={props.dispatch}
+                        <EquipmentHeatingModal state={state} dispatch={dispatch}
                                                burner_types={heatingTypes.data.heating_types}
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}
                     {dhwTypes && dhwTypes.data && showDhW ?
-                        <EquipmentDHWModal state={props.state} dispatch={props.dispatch}
+                        <EquipmentDHWModal state={state} dispatch={dispatch}
                                            dhw_types={dhwTypes.data.types} currentRadios={DHWCurrentRadios}
                                            plannedRadios={DHWPlannedRadios}
                                            handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal
-                        state={props.state} dispatch={props.dispatch}
+                        state={state} dispatch={dispatch}
                         currentRadios={envelopeCurrentCheckbox}
                         plannedRadios={envelopePlannedCheckbox}
                         handleClose={handleEnvelopeClose}

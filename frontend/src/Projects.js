@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useCallback, useEffect, useState} from "react"
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
@@ -46,8 +46,10 @@ const customStyles = {
 
 function Projects(props) {
     const prefix = props.prefix + "Projects_";
+    const dispatch = props.dispatch
+    const state = props.state
     const [show, setShow] = useState(false);
-    const projects = props.state[prefix + "projects"];
+    const projects = state[prefix + "projects"];
     const [redirectProjectID, setRedirectProjectID] = useState(null)
 
     const columns = [
@@ -88,21 +90,21 @@ function Projects(props) {
         <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Project</Button>
     );
 
-    function fetchProjects() {
+    const fetchProjects = useCallback(() => {
         return fetch('http://127.0.0.1:8000/api/user_projects/' + localStorage.getItem("user_id"),
-            "GET", {}, props.dispatch, prefix + "projects")
-    }
+            "GET", {}, dispatch, prefix + "projects")
+    }, [dispatch, prefix])
 
     useEffect(() => {
-        if (props.dispatch) fetchProjects()
-    }, [props.dispatch])
+        if (dispatch) fetchProjects()
+    }, [dispatch, fetchProjects])
 
     return (
         redirectProjectID ? <Redirect to={"/project/" + redirectProjectID}/> : (
             (projects && !projects.isLoading) ?
                 <div>
                     <div className="row">
-                        {show ? <AddProjectModal dispatch={props.dispatch}
+                        {show ? <AddProjectModal dispatch={dispatch}
                                                  handleClose={handleClose} handleSave={handleSave}/> : null}
                     </div>
 

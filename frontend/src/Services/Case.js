@@ -57,8 +57,7 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-function onChangeCountry(country, state, dispatch) {
-    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+function onChangeCountry(country, caseInfoConstants, dispatch) {
     if (caseInfoConstants.data[country]) {
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
@@ -69,10 +68,9 @@ function onChangeCountry(country, state, dispatch) {
     }
 }
 
-function loadDefaultInput(state, dispatch) {
-    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"];
+function loadDefaultInput(caseInfoConstants, dispatch) {
     if (caseInfoConstants.data) {
-        onChangeCountry(Object.keys(caseInfoConstants.data)[0], state, dispatch)
+        onChangeCountry(Object.keys(caseInfoConstants.data)[0], caseInfoConstants, dispatch)
     }
     dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
     dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "thermal_transmittance_check", false)
@@ -82,10 +80,10 @@ function loadDefaultInput(state, dispatch) {
         ...Project_EquipmentSetup_envelope_default,
         ...Project_EquipmentSetup_envelope_default_default
     }
-    setHeating(state, dispatch, defaultHeatingState, defaultHeatingState);
+    setHeating(dispatch, defaultHeatingState, defaultHeatingState);
 }
 
-function setHeating(state, dispatch, current, planned) {
+function setHeating(dispatch, current, planned) {
     function getHeating(obj) {
         return {
             heating_type: obj.heating_type ?? "",

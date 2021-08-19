@@ -437,11 +437,13 @@ const conditionalDetailsCellStyles = [
 
 function Project(props) {
     const MySwal = withReactContent(Swal)
+    const dispatch = props.dispatch
+    const state = props.state
 
     const prefix = "Project_"
     const id = props.match.params.id;
     const cases = {
-        ...props.state[prefix + "cases"], data: props.state[prefix + "cases"].data.map((c, i) => {
+        ...state[prefix + "cases"], data: state[prefix + "cases"].data.map((c, i) => {
             return {...c, table_index: i + 1}
         })
     }
@@ -675,24 +677,25 @@ function Project(props) {
 
     ]
     const [tableDisabled, setTableDisabled] = useState(false)
-    const temporaryCase = props.state[prefix + "EditCase_temporaryCase"]
+    const temporaryCase = state[prefix + "EditCase_temporaryCase"]
     const inputsDisabled = cases.selected.length !== 1;
+    const caseInfoConstants = state[prefix + "EditCase_caseInfoConstants"]
 
     function onClickSave(e) {
         const errors = validateCase(temporaryCase)
         const caseToEdit = cases.selected[0];
 
-        const heating_current = props.state["Project_EquipmentSetup_heating_current"]
-        const heating_planned = props.state["Project_EquipmentSetup_heating_planned"]
-        const dhw_current = props.state["Project_EquipmentSetup_dhw_current"];
-        const dhw_planned = props.state["Project_EquipmentSetup_dhw_planned"];
-        const envelope_current = props.state["Project_EquipmentSetup_envelope_current"]
-        const envelope_planned = props.state["Project_EquipmentSetup_envelope_planned"]
+        const heating_current = state["Project_EquipmentSetup_heating_current"]
+        const heating_planned = state["Project_EquipmentSetup_heating_planned"]
+        const dhw_current = state["Project_EquipmentSetup_dhw_current"];
+        const dhw_planned = state["Project_EquipmentSetup_dhw_planned"];
+        const envelope_current = state["Project_EquipmentSetup_envelope_current"]
+        const envelope_planned = state["Project_EquipmentSetup_envelope_planned"]
 
-        const envelope_default_flag = props.state["Project_EquipmentSetup_envelope_default"]
+        const envelope_default_flag = state["Project_EquipmentSetup_envelope_default"]
 
         if (Object.keys(errors).length === 0) {
-            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+            dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
             const current = {
                 ...heating_current,
                 ...dhw_current,
@@ -712,29 +715,29 @@ function Project(props) {
                         html: getErrorsHTML(r.data)
                     })
                 } else {
-                    fetchCases(caseToEdit.project_id, props.dispatch)
+                    fetchCases(caseToEdit.project_id, dispatch)
                         .then(() => {
-                            deselectAllCases(props.dispatch)
-                            loadDefaultInput(props.state, props.dispatch)
-                            props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                            deselectAllCases(dispatch)
+                            loadDefaultInput(caseInfoConstants, dispatch)
+                            dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
                         })
                 }
             })
         } else {
-            props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", errors))
+            dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", errors))
         }
     }
 
     function onClickCancel(e = null) {
         const caseToEdit = cases.selected[0];
-        deselectAllCases(props.dispatch)
-        loadDefaultInput(props.state, props.dispatch)
-        const lastAddedCaseID = props.state["Project_lastAddedCaseID"];
+        deselectAllCases(dispatch)
+        loadDefaultInput(caseInfoConstants, dispatch)
+        const lastAddedCaseID = state["Project_lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {
-                props.dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
-                props.dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-                fetchCases(caseToEdit.project_id, props.dispatch)
+                dispatch(keyValueUpdateAction("Project_lastAddedCaseID", null))
+                dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
+                fetchCases(caseToEdit.project_id, dispatch)
             })
         }
     }
@@ -757,8 +760,8 @@ function Project(props) {
     );
 
     useEffect(() => {
-        if (props.dispatch) fetchCases(id, props.dispatch)
-    }, [props.dispatch])
+        if (dispatch) fetchCases(id, dispatch)
+    }, [id, dispatch])
 
     useEffect(() => {
         setTableDisabled(cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase))
@@ -767,17 +770,17 @@ function Project(props) {
     function addEmptyCase() {
         addCase(id, {}).then(r => {
             if (r.status === 201) {
-                updateSelectedCases(props.dispatch, cases.selectedCount + 1, cases.selected.concat(r.data))
-                props.dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
+                updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data))
+                dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
             }
-        }).then(() => fetchCases(id, props.dispatch))
+        }).then(() => fetchCases(id, dispatch))
     }
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
-            loadDefaultInput(props.state, props.dispatch)
+            loadDefaultInput(caseInfoConstants, dispatch)
         }
-        updateSelectedCases(props.dispatch, o.selectedCount, o.selectedRows)
+        updateSelectedCases(dispatch, o.selectedCount, o.selectedRows)
     }
 
     return (
@@ -810,13 +813,13 @@ function Project(props) {
                             <Row className="mt-3">
                                 <Col sm="5">
                                     <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
-                                              dispatch={props.dispatch} state={props.state}
+                                              dispatch={dispatch} state={state}
                                               inputsDisabled={inputsDisabled}
                                               prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
-                                                    dispatch={props.dispatch} state={props.state} prefix={prefix}
+                                                    dispatch={dispatch} state={state} prefix={prefix}
                                                     inputsDisabled={inputsDisabled}/>
                                 </Col>
                             </Row>
@@ -824,8 +827,8 @@ function Project(props) {
                                 <Col sm="5">
                                 </Col>
                                 <Col sm="7">
-                                    <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={props.dispatch}
-                                                               state={props.state} prefix={prefix}/>
+                                    <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
+                                                               state={state} prefix={prefix}/>
                                 </Col>
                             </Row>
                         </Tab>

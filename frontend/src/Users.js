@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from "react"
+import React, {useCallback, useEffect, useRef, useState} from "react"
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
@@ -18,19 +18,23 @@ function Users(props) {
     const MySwal = withReactContent(Swal)
 
     const prefix = props.prefix + "Users_"
+    const dispatch = props.dispatch
+    const state = props.state
+
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
-    const users = props.state[prefix + "users"];
-    const current_user = props.state[prefix + "current_user"]
-    const constantsFileName = props.state[prefix + "constants_file_name"];
-    const setConstantsFileName = name => props.dispatch(keyValueUpdateAction(prefix + "constants_file_name", name))
-    const constants = props.state[prefix + "constants"]
+    const users = state[prefix + "users"];
+    const current_user = state[prefix + "current_user"]
+    const constantsFileName = state[prefix + "constants_file_name"];
+    const setConstantsFileName = useCallback(name => () =>
+        dispatch(keyValueUpdateAction(prefix + "constants_file_name", name)), [dispatch, prefix])
+    const constants = state[prefix + "constants"]
 
     const browseFileRef = useRef(null);
 
-    function fetchConstants() {
+    const fetchConstants = useCallback(() => {
         fetch('http://127.0.0.1:8000/api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
-            props.dispatch, prefix + "constants")
+            dispatch, prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
                     setConstantsFileName(r.data.file_name)
@@ -38,11 +42,11 @@ function Users(props) {
                     setConstantsFileName("No file uploaded")
                 }
             })
-    }
+    }, [dispatch, prefix, setConstantsFileName])
 
     useEffect(() => {
         fetchConstants();
-    }, [props.dispatch])
+    }, [fetchConstants])
 
     const handleUpload = () => {
         browseFileRef.current?.click();
@@ -125,15 +129,15 @@ function Users(props) {
             width: '56px',
         }];
 
-    function fetchUsers() {
-        return fetch('http://127.0.0.1:8000/api/users/', "GET", {}, props.dispatch,
+    const fetchUsers = useCallback(() => {
+        return fetch('http://127.0.0.1:8000/api/users/', "GET", {}, dispatch,
             prefix + "users")
-    }
+    }, [dispatch, prefix])
 
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
-            props.dispatch, prefix + "current_user").then(() => fetchUsers())
-    }, [props.dispatch])
+            dispatch, prefix + "current_user").then(() => fetchUsers())
+    }, [dispatch, prefix, fetchUsers])
 
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading) ?
