@@ -6,10 +6,9 @@ from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import prepare_pp
 
 
-def fixed_costs_main(project, cases, constants):
+def fixed_costs_main(project, cases, constants, report):
     costifissi_case_values = {}
     proj_target = {}
-    report = {}
     npv_values = {}
     pp = project.params
     prepare_pp(constants, pp, report)

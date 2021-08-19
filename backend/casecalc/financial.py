@@ -7,7 +7,7 @@ def get_npv_params(constants):
     vcs = constants.variable_costs
     # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
     # todo: replace with project_params["time_horizon_years"] when done with testing
-    vita = 28  # min(20, get_vita(vcs))
+    vita = 25  # min(20, get_vita(vcs))
     statics_keys = [
         "tasso_integrale", "return_time", "rata0", "loanyrs", "rataloan0", "qpb", "qvan", "flagdpb", "flagpb"
     ]
@@ -22,7 +22,8 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, monte_carlo, ui_output):
+            total_area, irun, monte_carlo, ui_output, report, outflag):
+    pub_rating = {}
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -56,11 +57,30 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                     if statics["flagpb"] == 0:
                         calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics)
         if monte_carlo == 0:
+            report["qNPV"] = {}
             # original code clears report here, probably we will nor need it
-            ui_output["maxval"] = 10
-            x = 1
-        else:
-            x = 2
+            for i in range(0, vita+1):
+                report["qNPV"][i] = matrice_van[i][irun]
+            ui_output["Area"] = area
+            ui_output["Labvan"] = matrice_van[year][irun]
+            pub_rating["van_mc_zero"] = matrice_van[year][irun]
+            ui_output["Labelinvest"] = - matrice_van[0][irun]
+            qirr = irr(case, nvp["cashflow"], year)
+            pub_rating["irr"] = qirr
+            pub_rating["dpb_zero"] = dpb[0]
+            if outflag:
+                ui_output["LabIRR"] = qirr * 100
+                # max and min y values taken from plot vector is put into ui_values here. We might not need it
+                ui_output["pb_zero"] = pb[0]
+                ui_output["dpb_zero"] = dpb[0]
+                if matrice_van[0][irun] != 0:
+                    ui_output["LabPI"] = (1 - matrice_van[year][irun]) / matrice_van[0][irun]
+                    report["LabPI"] = (1 - matrice_van[year][irun]) / matrice_van[0][irun]
+            report["DPBP"] = dpb[0]
+        # TODO monte carlo part will be imlemented later
+        #  else:
+
+        # TODO If with 3 conditions for monte carlo will be implemented here
 
 
 def init_nvp_locals(vita):

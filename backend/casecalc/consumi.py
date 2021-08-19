@@ -6,7 +6,7 @@ from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita):
+def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita, report, outflag):
     dispersed_heat_values = {}
     dispersed_heat_keys = [
         "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
@@ -22,7 +22,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         "current_params": dict.fromkeys(vc_keys, 0),
         "planned_params": dict.fromkeys(vc_keys, 0)
     }
-    report = {}
     total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
@@ -82,5 +81,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         last_case = index == (len(cases))
         ui_output = {}
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
-                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo, ui_output)
+                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
+                ui_output, report, outflag)
         x = 1
