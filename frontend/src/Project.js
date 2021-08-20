@@ -19,6 +19,7 @@ import {billColumns, energyColumns, investColumns} from "./tables_columns";
 import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {billData, energyData, investData, uvData} from "./mock_data";
 import CasesTable from "./CasesTable";
+import FinancialAnalysisTab from "./FinancialAnalysisTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -275,13 +276,8 @@ function Project(props) {
                             </Row>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
-                            <Row>
-                                <Col sm="5">
+                            <FinancialAnalysisTab conditionalRowStyles={conditionalRowStyles}/>
 
-                                </Col>
-                                <Col sm="5">
-                                </Col>
-                            </Row>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
                             <Row>

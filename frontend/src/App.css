@@ -374,3 +374,24 @@ body {
 .important-results{
     color:#1e11b9
 }
+.flex-even {
+    flex: 1;
+}
+.fa-text{
+    margin-left: 75px !important;
+    margin-top: -10px !important;
+}
+.fa-small-button{
+    width: 90px;
+}
+.fa-title{
+    font-size: 1.4em;
+}
+.yrs-label{
+    margin-top: -45px;
+    margin-left: 385px;
+}
+.small-graph-label{
+    margin-top: -35px;
+    margin-left: -30px;
+}
