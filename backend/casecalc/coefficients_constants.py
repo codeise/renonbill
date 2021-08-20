@@ -9,9 +9,9 @@ def get_coefficients(constants):
     alfa = get_value_from_sheet(constants.other_thermal_data, 'description', 'alfa (plaster)', 'value')
     shadow = get_value_from_sheet(constants.other_thermal_data, 'description', 'shadow', 'value')
     dhw_load = get_value_from_sheet(constants.other_thermal_data, 'description',
-                                              'DHWload  [kg/person /day]   1 person=25 m2', 'value')
+                                    'DHWload  [kg/person /day]   1 person=25 m2', 'value')
     sun_factor = get_value_from_sheet(constants.other_thermal_data, 'description',
-                                                'sun factor (glass transmission coeff.)', 'value')
+                                      'sun factor (glass transmission coeff.)', 'value')
     fixed_constants = {
         "rho_air": 1.188,
         "cp_air": 1007,

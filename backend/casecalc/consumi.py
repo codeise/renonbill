@@ -1,76 +1,34 @@
-from casecalc.dispersed_heat import get_transmittance, calculate
+from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import total_investment_costs
+from casecalc.financial import total_investment_costs, new_van, get_npv_params
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo, year):
+def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita, report, outflag):
     dispersed_heat_values = {}
+    dispersed_heat_keys = [
+        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
+        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
+    ]
     total_sel_variables = {
-        "current_params": {
-            "q_win": 0,
-            "qsg": 0,
-            "q_floor": 0,
-            "q_roof": 0,
-            "q_v": 0,
-            "q_w": 0,
-            "q_is": 0,
-            "q_dhw": 0,
-            "s_floor_area": 0,
-            "selq_d": 0,
-            "selq_p": 0,
-            "selq_f": 0,
-            "selq_e": 0,
-            "selq_s": 0,
-            "selqDHW_d": 0,
-            "selqDHW_p": 0,
-            "selqDHW_f": 0,
-            "selqDHW_e": 0,
-            "selqDHW_s": 0
-        },
-        "planned_params": {
-            "q_win": 0,
-            "qsg": 0,
-            "q_floor": 0,
-            "q_roof": 0,
-            "q_v": 0,
-            "q_w": 0,
-            "q_is": 0,
-            "q_dhw": 0,
-            "s_floor_area": 0,
-            "selq_d": 0,
-            "selq_p": 0,
-            "selq_f": 0,
-            "selq_e": 0,
-            "selq_s": 0,
-            "selqDHW_d": 0,
-            "selqDHW_p": 0,
-            "selqDHW_f": 0,
-            "selqDHW_e": 0,
-            "selqDHW_s": 0
-        }
+        "current_params": dict.fromkeys(dispersed_heat_keys, 0),
+        "planned_params": dict.fromkeys(dispersed_heat_keys, 0)
     }
     vc_variables = {}
+    vc_keys = ["selVC_f", "selVC_e", "selVCDHW_f", "selVCDHW_e"]
     total_vc_variables = {
-        "current_params": {
-            "selVC_f": 0,
-            "selVC_e": 0,
-            "selVCDHW_f": 0,
-            "selVCDHW_e": 0
-        },
-        "planned_params": {
-            "selVC_f": 0,
-            "selVC_e": 0,
-            "selVCDHW_f": 0,
-            "selVCDHW_e": 0
-        }
+        "current_params": dict.fromkeys(vc_keys, 0),
+        "planned_params": dict.fromkeys(vc_keys, 0)
     }
-    report = {}
     total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
+    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
+    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
+    index = 0
     for case in cases:
+        index += 1
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
 
@@ -97,7 +55,7 @@ def consumi(project, cases, constants, monte_carlo, year):
             tmp_total_vc = total_vc_variables[params_type]
             for tmp in tmp_vc_variables[params_type]:
                 tmp_total_vc[tmp] = tmp_total_vc[tmp] + tmp_vc_variables[params_type][tmp]
-            x = 1
+
         if year == 0:
             fixed_costs = calculate_costs(
                 case.current_params,
@@ -117,4 +75,12 @@ def consumi(project, cases, constants, monte_carlo, year):
                 sdefau = sdefau + billnew * case.common_params["default_churn_rate"]
                 schurn95 = schurn95 + billnew * case.common_params["churn_rate_95"]
                 sdefau95 = sdefau95 + billnew * case.common_params["default_churn_rate_95"]
+        # as in VB code Heating/DHW/Both frame is hidden and always "both" is assumed, we will implement only "both"
+        # Call NewVAN(VetS(selVC_f, selVCDHW_f), VetS(selVC_e, selVCDHW_e), FIXC(irecord) + FIXCDHW(irecord),
+        # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
+        last_case = index == (len(cases))
+        ui_output = {}
+        new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
+                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
+                ui_output, report, outflag)
         x = 1

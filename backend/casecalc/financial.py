@@ -3,98 +3,210 @@ import math
 from casecalc.variable_costs import selected_variable_costs, get_vita
 
 
-def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
+def get_npv_params(constants):
     vcs = constants.variable_costs
     # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
-    vita = min(20, get_vita(vcs))
-    loan, bonus = 0, 0
-    tasso_integrale, return_time, rata0, loanyrs, rataloan0, qpb, qvan, flagdpb, flagpb = 0, 0, 0, 0, 0, 0, 0, 0, 0
-    p = {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
+    # todo: replace with project_params["time_horizon_years"] when done with testing
+    vita = 25  # min(20, get_vita(vcs))
+    statics_keys = [
+        "tasso_integrale", "return_time", "rata0", "loanyrs", "rataloan0", "qpb", "qvan", "flagdpb", "flagpb"
+    ]
+    statics = dict.fromkeys(statics_keys, 0)
+    p = get_npv_per_case_params()
+    return p, statics, vita, vcs
+
+
+def get_npv_per_case_params():
+    return {"van_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}, "loan": 0, "rata": 0, "tasso_integrale": 0,
+            "rata0": 0, "rataloan0": 0}
+
+
+def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
+            total_area, irun, monte_carlo, ui_output, report, outflag):
+    pub_rating = {}
+    spc = statics_per_case[case.id]
+    nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
+    total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
+    if year == 0:
+        npv_year_eq_zero(statics, spc, project_params, total_cost)
+    if year > 0:
+        new_van_year_gt_zero(statics, case, spc, vc_e, vc_f, year)
+    if year == vita and last_case:
+        area = new_van_area(total_area, project_params)
+        for inner_case in cases:
+            spc_inner = statics_per_case[inner_case.id]
+            for inner_year in range(0, vita + 1):
+                nvp["n_mc"][inner_year] = nvp["n_mc"][inner_year] + spc_inner["van_mc"][inner_year]
+                nvp["van_MCPB"][inner_year] = nvp["van_MCPB"][inner_year] + spc_inner["van_MCPB"][inner_year]
+                nvp["cashflow"][inner_year] = nvp["cashflow"][inner_year] + spc_inner["cashflow"][inner_year]
+                nvp["cashflowAtt"][inner_year] = nvp["cashflowAtt"][inner_year] + spc_inner["cashflowAtt"].get(
+                    inner_year, 0)
+        for inner_year in range(0, vita + 1):
+            matrice_van[inner_year][irun] = nvp["n_mc"][inner_year]
+            matrice_cash[inner_year][irun] = nvp["cashflow"][inner_year]
+        dpb = {}
+        pb = {}
+        for inner_year in range(1, vita + 1):
+            calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, False)
+            calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, False)
+            if inner_year == vita:
+                if (nvp["n_mc"][inner_year] - nvp["n_mc"][inner_year - 1]) != 0 and (
+                        nvp["van_MCPB"][inner_year] - nvp["van_MCPB"][inner_year - 1]) != 0:
+                    if statics["flagdpb"] == 0:
+                        calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
+                    if statics["flagpb"] == 0:
+                        calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
+        if monte_carlo == 0:
+            report["qNPV"] = {}
+            # original code clears report here, probably we will nor need it
+            for i in range(0, vita + 1):
+                report["qNPV"][i] = matrice_van[i][irun]
+            ui_output["Area"] = area
+            ui_output["Labvan"] = matrice_van[year][irun]
+            pub_rating["van_mc_zero"] = matrice_van[year][irun]
+            ui_output["Labelinvest"] = - matrice_van[0][irun]
+            qirr = irr(case, nvp["cashflow"], year)
+            pub_rating["irr"] = qirr
+            pub_rating["dpb_zero"] = dpb[0]
+            if outflag:
+                ui_output["LabIRR"] = qirr * 100
+                # max and min y values taken from plot vector is put into ui_values here. We might not need it
+                ui_output["pb_zero"] = pb[0]
+                ui_output["dpb_zero"] = dpb[0]
+                if matrice_van[0][irun] != 0:
+                    ui_output["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+                    report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+            report["DPBP"] = dpb[0]
+        # TODO monte carlo part will be imlemented later
+        #  else:
+
+        # TODO If with 3 conditions for monte carlo will be implemented here
+
+
+def init_nvp_locals(vita):
+    nvp = {"n_mc": {}, "van_MCPB": {}, "cashflow": {}, "cashflowAtt": {}}
+    matrice_van = {}
+    matrice_cash = {}
+    for inner_year in range(0, vita + 1):
+        nvp["n_mc"][inner_year] = 0
+        nvp["van_MCPB"][inner_year] = 0
+        nvp["cashflow"][inner_year] = 0
+        nvp["cashflowAtt"][inner_year] = 0
+        matrice_van[inner_year] = {}
+        matrice_cash[inner_year] = {}
+    return nvp, matrice_van, matrice_cash
+
+
+def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
+    if apply_if or (mc_var[inner_year] > 0 >= mc_var[inner_year - 1]):
+        dpb[irun] = ((inner_year - 1) * mc_var[inner_year] - inner_year * mc_var[inner_year - 1]) / (
+                mc_var[inner_year] - mc_var[inner_year - 1])
+        statics[flag] = 1
+
+
+def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
+    p, statics, vita, vcs = get_npv_params(constants)
     npv = {}
     qirr = {}
     vc_separated = {}
-    iirflag = 0
     for year in range(0, vita + 1):
         vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, vcs, year)
         total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
         if year == 0:
-            fixc0 = total_cost
-            if bool(project_params["incentives_check"]):
-                bonus = min(project_params["incentives_amount_%"] / 100, 1)
-                return_time = project_params["incentives_refund_years"]
-                if return_time != 0:
-                    rata0 = bonus * fixc0 / return_time
-            else:
-                bonus = 0
-                rata0 = 0
-
-            if bool(project_params["loan_check"]):
-                loanyrs = project_params["loan_refund_years"]
-                loan = min(project_params["loan_amount_%"] / 100, 1) * fixc0
-                loan_rate = max(min(project_params["loan_rate"] / 100, 1), 0.0000000001)
-                rataloan0 = loan * loan_rate / (1 - 1 / (1 + loan_rate) ** loanyrs)
-            else:
-                loan = 0
-                rataloan0 = 0
-
-            tasso_integrale = 1
-            if return_time == 0:
-                p["van_mc"][0] = -(fixc0 * (1 - bonus) - loan)
-                p["van_MCPB"][0] = -(fixc0 * (1 - bonus) - loan)
-                p["cashflow"][0] = -(fixc0 * (1 - bonus) - loan)
-            else:
-                p["van_mc"][0] = -(fixc0 - loan)
-                p["van_MCPB"][0] = -(fixc0 - loan)
-                p["cashflow"][0] = -(fixc0 - loan)
-
+            npv_year_eq_zero(statics, p, project_params, total_cost)
         if year > 0:
-            if year > return_time:
-                rata = 0
-            else:
-                rata = rata0
-            if year > loanyrs:
-                rata_loan = 0
-            else:
-                rata_loan = rataloan0
-
-            p["cashflow"][year] = \
-                vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
-                - vc_e["planned_params"] + rata - rata_loan
-            tasso_integrale = tasso_integrale * (1 + case.common_params["discount_rate"])
-            if tasso_integrale != 0:
-                p["cashflowAtt"][year] = p["cashflow"][year] / tasso_integrale
-                p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / tasso_integrale
-            p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year] + rata
-            if p["van_mc"][year] > 0 >= p["van_mc"][year - 1]:
-                qpb = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
-                      (p["van_mc"][year] - p["van_mc"][year - 1])
-                flagdpb = 1
-            if p["van_MCPB"][year] > 0 >= p["van_MCPB"][year - 1]:
-                flagpb = 1
-
-            if year == vita:
-                if flagdpb == 0 and p["van_mc"][year] != p["van_mc"][year - 1]:
-                    qpb = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
-                          (p["van_mc"][year] - p["van_mc"][year - 1])
-                if flagpb == 0:
-                    pass  # 'PB = ((year - 1) * van_MCPB(year) - year * van_MCPB(year - 1)) / (van_MCPB(year) -
-                    # van_MCPB(year - 1))
-
+            npv_year_gt_zero(statics, case, p, vc_e, vc_f, vita, year)
         if year == vita:
-            qvan = p["van_mc"][year]
+            statics["qvan"] = p["van_mc"][year]
             qirr = irr(case, p["cashflow"], year)
             for i in range(0, vita + 1):
                 npv[i] = p["van_mc"][i]
 
     return {
-        "qpb": qpb,
-        "qvan": qvan,
-        "npv": npv,
-        "qirr": qirr,
-        "vcs": vcs,
-        "vc_values": vc_separated,
+        "qpb": statics["qpb"], "qvan": statics["qvan"], "npv": npv, "qirr": qirr, "vcs": vcs, "vc_values": vc_separated,
         "vita": vita
     }
+
+
+def new_van_year_gt_zero(s, case, p, vc_e, vc_f, year):
+    year_gt_zero_common(case, p, s, vc_e, vc_f, year)
+    if p["tasso_integrale"] != 0:
+        p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
+        p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year]
+    p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year]
+
+
+def year_gt_zero_common(case, p, s, vc_e, vc_f, year):
+    if year > s["return_time"]:
+        rata = 0
+    else:
+        rata = p["rata0"]
+    if year > s["loanyrs"]:
+        rata_loan = 0
+    else:
+        rata_loan = p["rataloan0"]
+    p["cashflow"][year] = \
+        vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
+        - vc_e["planned_params"] + rata - rata_loan
+    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"])
+    return rata
+
+
+def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
+    rata = year_gt_zero_common(case, p, s, vc_e, vc_f, year)
+    if p["tasso_integrale"] != 0:
+        p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
+        p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / p["tasso_integrale"]
+    p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year] + rata
+    if p["van_mc"][year] > 0 >= p["van_mc"][year - 1]:
+        s["qpb"] = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
+                   (p["van_mc"][year] - p["van_mc"][year - 1])
+        s["flagdpb"] = 1
+    if p["van_MCPB"][year] > 0 >= p["van_MCPB"][year - 1]:
+        s["flagpb"] = 1
+    if year == vita:
+        if s["flagdpb"] == 0 and p["van_mc"][year] != p["van_mc"][year - 1]:
+            s["qpb"] = ((year - 1) * p["van_mc"][year] - year * p["van_mc"][year - 1]) / \
+                       (p["van_mc"][year] - p["van_mc"][year - 1])
+        if s["flagpb"] == 0:
+            # 'PB = ((year - 1) * van_MCPB(year) - year * van_MCPB(year - 1)) / (van_MCPB(year) - van_MCPB(year - 1))
+            pass
+
+
+def new_van_area(total_area, project_params):
+    area = 1
+    if project_params["unit_option"] in ["optionkwhm", "mptionmjm2"]:
+        area = total_area
+    return area
+
+
+def npv_year_eq_zero(s, p, project_params, total_cost):
+    fixc0 = total_cost
+    if bool(project_params["incentives_check"]):
+        s["bonus"] = min(project_params["incentives_amount_%"] / 100, 1)
+        s["return_time"] = project_params["incentives_refund_years"]
+        if s["return_time"] != 0:
+            p["rata0"] = s["bonus"] * fixc0 / s["return_time"]
+    else:
+        s["bonus"] = 0
+        p["rata0"] = 0
+    if bool(project_params["loan_check"]):
+        s["loanyrs"] = project_params["loan_refund_years"]
+        p["loan"] = min(project_params["loan_amount_%"] / 100, 1) * fixc0
+        s["loan_rate"] = max(min(project_params["loan_rate"] / 100, 1), 0.0000000001)
+        p["rataloan0"] = p["loan"] * s["loan_rate"] / (1 - 1 / (1 + s["loan_rate"]) ** s["loanyrs"])
+    else:
+        p["loan"] = 0
+        p["rataloan0"] = 0
+    p["tasso_integrale"] = 1
+    if s["return_time"] == 0:
+        p["van_mc"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
+        p["van_MCPB"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
+        p["cashflow"][0] = -(fixc0 * (1 - s["bonus"]) - p["loan"])
+    else:
+        p["van_mc"][0] = -(fixc0 - p["loan"])
+        p["van_MCPB"][0] = -(fixc0 - p["loan"])
+        p["cashflow"][0] = -(fixc0 - p["loan"])
 
 
 def irr(case, cashflow, year):
@@ -126,7 +238,7 @@ def irr_f(x, c, n):
     xx = math.copysign(1, x) * min(abs(x), 1000000000)
     irr_sum = 0
     for i in range(1, n + 1):
-        irr_sum += irr_sum + c[i] / (1 + xx) ** i
+        irr_sum = irr_sum + c[i] / (1 + xx) ** i
     return irr_sum + c[0]
 
 
@@ -139,9 +251,19 @@ def irr_fdx(x, c, n):
 
 
 def total_investment_costs(case, fixed_costs, total_costs):
-    case_total_costs = {"case_id": case.id, "heating_cost": fixed_costs["heating_cost"],
-                        "dhw_cost": fixed_costs["dhw_cost"],
-                        "total_case_cost": fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]}
+    case_total_costs = {
+        "case_id": case.id,
+        "heating_cost": fixed_costs["heating_cost"],
+        "dhw_cost": fixed_costs["dhw_cost"],
+        "total_case_cost": fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
+    }
     total_costs["cases"].append(case_total_costs)
     total_costs["total_heating_cost"] = total_costs["total_heating_cost"] + fixed_costs["heating_cost"]
     total_costs["total_dhw_cost"] = total_costs["total_dhw_cost"] + fixed_costs["dhw_cost"]
+
+
+def get_total_case_cost(total_costs, case):
+    for case_total in total_costs["cases"]:
+        if case_total["case_id"] == case.id:
+            return case_total
+    return None
