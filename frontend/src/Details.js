@@ -3,24 +3,19 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import Row from "react-bootstrap/Row";
 import React from "react";
-import {cases_table_columns, detailsColumns, energyBalanceColumns} from "./tables_columns";
+import {detailsColumns, energyBalanceColumns} from "./tables_columns";
 import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
-import {detailsData, energyBalanceData, uvData} from "./mock_data";
+import {detailsData, energyBalanceData} from "./mock_data";
+import CasesTable from "./CasesTable";
 
 function Details(props) {
+    const prefix = props.prefix + "Details_"
+    const {dispatch, state, project_id} = props
+
     return <Row>
         <Col sm="12">
             <Card>
-                <DataTable
-                    disabled={props.tableDisabled}
-                    data={props.data}
-                    columns={cases_table_columns}
-                    title={""}
-                    customStyles={tableStyles}
-                    theme="solarized"
-                    noHeader={true}
-                    selectableRows={false}
-                />
+                <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
             </Card>
             <Card className="mt-3">
                 <DataTable

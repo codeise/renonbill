@@ -1,6 +1,5 @@
-import React, {useEffect, useState} from "react"
+import React from "react"
 import Container from "react-bootstrap/Container";
-import Table from "./Table";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
 import Row from "react-bootstrap/Row";
@@ -16,8 +15,8 @@ import {BarChart, Bar} from 'recharts';
 import Typography from "@material-ui/core/Typography";
 import EditCaseFinancialAnalysis from "./EditCaseFinancialAnalysis";
 import Details from "./Details";
-import {billColumns, cases_table_columns, energyColumns, investColumns} from "./tables_columns";
-import {conditionalRowStyles, energyStyles, tableStyles} from "./common_styles";
+import {billColumns, energyColumns, investColumns} from "./tables_columns";
+import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {billData, energyData, investData, uvData} from "./mock_data";
 import CasesTable from "./CasesTable";
 
@@ -65,7 +64,7 @@ function Project(props) {
                             </Row>
                         </Tab>
                         <Tab eventKey="details" title="Details">
-                            <Details/>
+                            <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
                             <Row>

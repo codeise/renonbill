@@ -41,20 +41,20 @@ function deleteCase(case_id) {
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "DELETE")
 }
 
-function updateSelectedCases(dispatch, selectedCount, selectedRows) {
-    dispatch(prefixUpdateAction("Project_cases", {
+function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
+    dispatch(prefixUpdateAction(prefix + "cases", {
         selectedCount: selectedCount,
         selected: selectedRows
     }));
 }
 
-function deselectAllCases(dispatch) {
-    updateSelectedCases(dispatch, 0, [])
+function deselectAllCases(dispatch, prefix) {
+    updateSelectedCases(dispatch, 0, [], prefix)
 }
 
-function fetchCases(project_id, dispatch) {
+function fetchCases(project_id, dispatch, prefix) {
     return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
-        "Project_cases")
+        prefix + "cases")
 }
 
 function onChangeCountry(country, caseInfoConstants, dispatch) {

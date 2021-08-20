@@ -17,16 +17,17 @@ function EquipmentEnvelopeModal(props) {
         props.state[envelope_prefix + "planned"].floor_insulation_check,
     ]
 
-    const isDefault = props.state[envelope_prefix + "default"] && !check_values.reduce((a, v) => a || v)
+    const isDefault = props.state[envelope_prefix + "default"] || !check_values.reduce((a, v) => a || v)
 
     function getCheckboxGroup(type, checkboxes) {
         return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
                 <div className="label-width"><label htmlFor={checkbox.id}>{checkbox.label}</label></div>
                 <div>
                     <Form.Check
+                        key={checkbox.id}
                         id={checkbox.id}
                         value={checkbox.value}
-                        checked={props.state[envelope_prefix + type][checkbox.value]}
+                        checked={props.state[envelope_prefix + type][checkbox.value] && !isDefault}
                         onChange={e => dispatchSetField(props.dispatch,
                             envelope_prefix + type, checkbox.value, e.target.checked)}
                     />
@@ -46,7 +47,7 @@ function EquipmentEnvelopeModal(props) {
                     e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, e.target.value)
                 }
                               value={props.state[envelope_prefix + type][alias] || ""}
-                              disabled={disabled && isDefault}
+                              disabled={disabled || isDefault}
                               placeholder={placeholder}/>
             </div>
         </div>

@@ -1,7 +1,7 @@
 import Table from "./Table";
 import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
-import React, {useEffect, useState} from "react";
+import React, {useEffect} from "react";
 import {
     addCase, deleteCase,
     deselectAllCases,
@@ -34,33 +34,32 @@ function CasesTable(props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
 
+    useEffect(() => {
+        if (dispatch) fetchCases(props.project_id, dispatch, prefix)
+    }, [props.project_id, dispatch, prefix])
 
     useEffect(() => {
-        if (dispatch) fetchCases(props.project_id, dispatch)
-    }, [props.project_id, dispatch])
-
-    useEffect(() => {
-        props.dispatch(keyValueUpdateAction(prefix + "disabled",
+        dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
-    }, [cases.selected, temporaryCase])
+    }, [cases.selected, dispatch, prefix, temporaryCase])
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
             loadDefaultInput(caseInfoConstants, dispatch)
         }
-        updateSelectedCases(dispatch, o.selectedCount, o.selectedRows)
+        updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
     }
 
     function addEmptyCase() {
         addCase(props.project_id, {}).then(r => {
             if (r.status === 201) {
-                updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data))
+                updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data), prefix)
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
             }
-        }).then(() => fetchCases(props.project_id, dispatch))
+        }).then(() => fetchCases(props.project_id, dispatch, prefix))
     }
 
-    function onClickSave(e) {
+    function onClickSave(e = null) {
         const errors = validateCase(temporaryCase)
         const caseToEdit = cases.selected[0];
 
@@ -94,9 +93,9 @@ function CasesTable(props) {
                         html: getErrorsHTML(r.data)
                     })
                 } else {
-                    fetchCases(caseToEdit.project_id, dispatch)
+                    fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
-                            deselectAllCases(dispatch)
+                            deselectAllCases(dispatch, prefix)
                             loadDefaultInput(caseInfoConstants, dispatch)
                             dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
                         })
@@ -109,14 +108,14 @@ function CasesTable(props) {
 
     function onClickCancel(e = null) {
         const caseToEdit = cases.selected[0];
-        deselectAllCases(dispatch)
+        deselectAllCases(dispatch, prefix)
         loadDefaultInput(caseInfoConstants, dispatch)
         const lastAddedCaseID = state[prefix + "lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
                 dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-                fetchCases(caseToEdit.project_id, dispatch)
+                fetchCases(caseToEdit.project_id, dispatch, prefix)
             })
         }
     }
@@ -129,7 +128,7 @@ function CasesTable(props) {
             {!inputsDisabled ?
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
                         className="rb-button rb-red-button">Cancel</Button> : null}
-            {inputsDisabled ?
+            {cases.selected.length === 0 ?
                 <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
                         style={{zIndex: 1000}}>Add
                     Case</Button> : null}
