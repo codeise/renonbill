@@ -6,7 +6,8 @@ from casecalc.parameters import validate_case_parameters
 from casecalc.variable_costs import selected_variable_costs
 
 
-def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita, report, outflag):
+def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita,
+            report, pub_rating, outflag):
     dispersed_heat_values = {}
     dispersed_heat_keys = [
         "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
@@ -32,7 +33,7 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
 
-        # TODO According to monte_carlo value. mc_noise and other functions will be implemented here
+        # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
 
         dispersed_heat_values[case.id] = {}
         tmp_dh_variables = dispersed_heat_values[case.id]
@@ -82,5 +83,31 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         ui_output = {}
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
-                ui_output, report, outflag)
-        x = 1
+                ui_output, report, pub_rating, outflag)
+    if year == 0 and monte_carlo == 0:
+        billnew = total_vc_variables["planned_params"]["selVC_f"] + \
+                   total_vc_variables["planned_params"]["selVC_e"] + \
+                   total_vc_variables["planned_params"]["selVCDHW_f"] + \
+                   total_vc_variables["planned_params"]["selVCDHW_e"]
+        if billnew != 0:
+            pub_rating["schrun_billnew"] = schurn / billnew
+            pub_rating["sdeafu_billnew"] = sdefau / billnew
+            pub_rating["schrun95_billnew"] = schurn95 / billnew
+            pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
+
+    if (year == 0 or year == 1 ) and monte_carlo == 0:
+        esaved = - (total_sel_variables["planned_params"]["selq_f"] -
+                    total_sel_variables["current_params"]["selq_f"] +
+                    total_sel_variables["planned_params"]["selqDHW_f"] -
+                    total_sel_variables["current_params"]["selqDHW_f"] +
+                    total_sel_variables["planned_params"]["selq_e"] -
+                    total_sel_variables["current_params"]["selq_e"] +
+                    total_sel_variables["planned_params"]["selqDHW_e"] -
+                    total_sel_variables["current_params"]["selqDHW_e"])
+        pub_rating["esaved"] = esaved / (total_sel_variables["current_params"]["selq_f"] +
+                                         total_sel_variables["current_params"]["selqDHW_f"] +
+                                         total_sel_variables["current_params"]["selq_e"] +
+                                         total_sel_variables["current_params"]["selqDHW_e"])
+
+    # todo: global variables FlagChanges and FlagchangesDHW are changed here
+
