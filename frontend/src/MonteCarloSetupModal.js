@@ -11,11 +11,11 @@ function MonteCarloSetupModal(props) {
     return (
         <Modal show={true} animation={false} size="lg" onHide={props.handleClose} dialogClassName="modal-80w">
             <Modal.Header closeButton className="rb-modal-header">
-                <Modal.Title className="rb-modal-header-title">DHW Setup</Modal.Title>
+                <Modal.Title className="rb-modal-header-title">Uncertainty manager</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <Row className="mb-3">
-                    <Col sm={6}>
+                    <Col sm={6} className="pl-4">
                         <div className="d-flex mb-4">
                             <div className="flex-even">
                                 <Form.Check key="simplified"
@@ -30,7 +30,7 @@ function MonteCarloSetupModal(props) {
                                             }}
                                             style={{fontWeight: "900"}}
                                 /></div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <Form.Check key="advanced"
                                             type="radio"
                                             name=""
@@ -45,6 +45,15 @@ function MonteCarloSetupModal(props) {
                                 />
                             </div>
                         </div>
+
+                        {/* <div className="d-flex mb-2">
+                            <div className="flex-even">
+                               </div>
+                            <div className="flex-even">
+                               95% confidence
+                            </div>
+                        </div>*/}
+
                         <div className="d-flex mb-1">
                             <div className="flex-even">
                                 <Form.Check key="c1"
@@ -56,7 +65,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -80,7 +89,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -104,7 +113,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -128,7 +137,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -152,7 +161,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -176,7 +185,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -200,7 +209,7 @@ function MonteCarloSetupModal(props) {
                                             onChange=""
                                 />
                             </div>
-                            <div className="flex-even">
+                            <div className="flex-08">
                                 <div className="d-flex mb-1">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
@@ -208,17 +217,55 @@ function MonteCarloSetupModal(props) {
                                                       value=""
                                                       disabled=""
                                                       placeholder="1"/>
+                                        <div className="bt-title mt-1">Today</div>
                                     </div>
-                                    <div className="extra-sm-input ml-1">
+                                    <div className="extra-sm-input ml-2">
                                         <Form.Control className="input-style" size="sm" type="text"
                                                       onChange=""
                                                       value=""
                                                       disabled=""
                                                       placeholder="10"/>
+                                        <div className="bt-title mt-1" style={{width: "60px"}}>Final Year</div>
                                     </div>
                                     <Form.Label className="ml-2"> %</Form.Label>
                                 </div>
                             </div>
+                        </div>
+                        <div className="d-flex">
+                            <div className="flex-even">
+                                <div className="mb-2 font-weight-bolder">noise shape</div>
+                                <div className="group-border" style={{width:"70%"}}>
+                                    <Form.Check key="gaussian"
+                                                type="radio"
+                                                name=""
+                                                id="1"
+                                                label="gaussian"
+                                                value=""
+                                                checked=""
+                                                onChange=""
+                                    />
+                                    <Form.Check key="triangular"
+                                                type="radio"
+                                                name=""
+                                                id="1"
+                                                label="triangular"
+                                                value=""
+                                                checked=""
+                                                onChange=""
+                                    />
+                                    <Form.Check key="uniform"
+                                                type="radio"
+                                                name=""
+                                                id="1"
+                                                label="uniform"
+                                                value=""
+                                                checked=""
+                                                onChange=""
+                                    />
+                                </div>
+
+                            </div>
+                            <div className="flex-08"></div>
                         </div>
                     </Col>
 
