@@ -333,6 +333,9 @@ body {
 .small-combobox {
     width: 90px;
 }
+.extra-small-combobox{
+    width: 70px;
+}
 
 .login-padding {
     padding: 2em;
