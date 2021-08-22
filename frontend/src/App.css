@@ -387,6 +387,9 @@ body {
 .flex-08 {
     flex: 0.8;
 }
+.flex-03 {
+    flex: 0.3;
+}
 .fa-text{
     margin-left: 75px !important;
     margin-top: -10px !important;
@@ -419,4 +422,10 @@ body {
     padding-top: 10px;
     padding-left: 10px;
     padding-bottom: 5px;
+}
+.small-text-13{
+    font-size: 13px;
+}
+.important-text{
+    color:#1e11b9
 }

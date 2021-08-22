@@ -17,7 +17,7 @@ function MonteCarloSetupModal(props) {
             <Modal.Body>
                 <Row className="mb-3">
                     <Col sm={6} className="pl-4">
-                        <div className="group-border pl-4 pt-4" >
+                        <div className="group-border pl-4 pt-4">
                             <div className="d-flex mb-4">
                                 <div className="flex-even">
                                     <Form.Check key="simplified"
@@ -270,18 +270,122 @@ function MonteCarloSetupModal(props) {
 
                             </div>
                             <div className="flex-08">
-                                <div className="mb-2 ">result confidence</div>
-                                <div className="small-combobox">
-                                    <ComboBox
-                                        options={["99", "98", "90"]}/>
-
+                                <div className="mb-2 font-weight-bolder">result confidence</div>
+                                <div className="group-border" style={{width: "90%"}}>
+                                    <div className="d-flex">
+                                        <div className="small-combobox">
+                                            <ComboBox
+                                                options={["99", "98", "90"]}/>
+                                        </div>
+                                        <div className="ml-2">%</div>
+                                    </div>
+                                    <div className="mt-2 small-text-13 important-text">input noise confidence is always
+                                        95%
+                                    </div>
                                 </div>
-                                <div className="">input noise confidence is always 95%</div>
                             </div>
                         </div>
                     </Col>
 
                     <Col sm={6}>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex mb-1">
+                                <div className="flex-03">
+                                    <Form.Check key="sc1"
+                                                name=""
+                                                disabled=""
+                                                id=""
+                                                label="Sfloor"
+                                                checked=""
+                                                onChange=""
+                                    />
+                                </div>
+                                <div className="flex-03">
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="d-flex mb-1">
+                                <div className="flex-03">
+                                    <Form.Check key="sc2"
+                                                name="Sd/Vol"
+                                                disabled=""
+                                                id=""
+                                                label="Sd/Vol"
+                                                checked=""
+                                                onChange=""
+                                    />
+                                </div>
+                                <div className="flex-03">
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="d-flex mb-1">
+                                <div className="flex-03">
+                                    <Form.Check key="sc2"
+                                                name="h"
+                                                disabled=""
+                                                id=""
+                                                label="h"
+                                                checked=""
+                                                onChange=""
+                                    />
+                                </div>
+                                <div className="flex-03">
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="d-flex mb-1">
+                                <div className="flex-03">
+                                    <Form.Check key="sc2"
+                                                name="Swin/Sfloor"
+                                                disabled=""
+                                                id=""
+                                                label="Swin/Sfloor"
+                                                checked=""
+                                                onChange=""
+                                    />
+                                </div>
+                                <div className="flex-03">
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
                     </Col>
                 </Row>
@@ -290,10 +394,10 @@ function MonteCarloSetupModal(props) {
             </Modal.Body>
             <Modal.Footer>
                 <div className="float-right mt-2">
-                    <Button className="rb-button rb-green-button mr-2"
+                    <Button className="rb-button rb-purple-button mr-2"
                             onClick={props.handleClose}>Save</Button>
                     <Button className="rb-button rb-green-button"
-                                                          onClick={props.handleClose}>Done</Button>
+                            onClick={props.handleClose}>Done</Button>
                 </div>
             </Modal.Footer>
         </Modal>
