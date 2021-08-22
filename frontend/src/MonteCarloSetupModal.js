@@ -13,7 +13,7 @@ function MonteCarloSetupModal(props) {
             <Modal.Header closeButton className="rb-modal-header">
                 <Modal.Title className="rb-modal-header-title">DHW Setup</Modal.Title>
             </Modal.Header>
-            <Modal.Body className="modal-background">
+            <Modal.Body>
                 <Row className="mb-3">
                     <Col sm={6}>
                         <div className="d-flex">
@@ -28,31 +28,74 @@ function MonteCarloSetupModal(props) {
                                             onChange={() => {
                                                 console.log("changed")
                                             }}
+                                            style={{fontWeight:"900"}}
                                 />
-                                <Form.Check key="c1"
-                                            name="geometry"
-                                            disabled=""
-                                            id=""
-                                            label="geometry"
-                                            checked=""
-                                            onChange=""
-                                />
-                                <Form.Check key="c2"
-                                            name="thermal properties"
-                                            disabled=""
-                                            id=""
-                                            label="thermal properties"
-                                            checked=""
-                                            onChange=""
-                                />
-                                <Form.Check key="c3"
-                                            name="efficiencies"
-                                            disabled=""
-                                            id=""
-                                            label="efficiencies"
-                                            checked=""
-                                            onChange=""
-                                />
+                                <div className="d-flex">
+                                    <Form.Check key="c1"
+                                                name="geometry"
+                                                disabled=""
+                                                id=""
+                                                label="geometry"
+                                                checked=""
+                                                onChange=""
+                                                style={{marginBottom: "7px"}}
+                                    />
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                                <div className="d-flex">
+                                    <Form.Check key="c2"
+                                                name="thermal properties"
+                                                disabled=""
+                                                id=""
+                                                label="thermal properties"
+                                                checked=""
+                                                onChange=""
+                                                style={{marginBottom: "7px"}}
+                                    />
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="10"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+                                <div className="d-flex">
+                                    <Form.Check key="c3"
+                                                name="efficiencies"
+                                                disabled=""
+                                                id=""
+                                                label="efficiencies"
+                                                checked=""
+                                                onChange=""
+                                                style={{marginBottom: "7px"}}
+                                    />
+                                    <div className="d-flex mb-1">
+                                        <div className="extra-sm-input">
+                                            <Form.Control className="input-style" size="sm" type="text"
+                                                          onChange=""
+                                                          value=""
+                                                          disabled=""
+                                                          placeholder="5"/>
+                                        </div>
+                                        <Form.Label className="ml-2"> %</Form.Label>
+                                    </div>
+                                </div>
+
+
+
                                 <Form.Check key="c4"
                                             name="hot water load"
                                             disabled=""
@@ -60,6 +103,7 @@ function MonteCarloSetupModal(props) {
                                             label="hot water load"
                                             checked=""
                                             onChange=""
+                                            style={{marginBottom: "7px"}}
                                 />
                                 <Form.Check key="c6"
                                             name="environment variability"
@@ -76,6 +120,8 @@ function MonteCarloSetupModal(props) {
                                             label="equipment costs"
                                             checked=""
                                             onChange=""
+                                            className="mt-3"
+                                            style={{marginBottom: "7px"}}
                                 />
                                 <Form.Check key="c8"
                                             name="energy cost"
@@ -97,14 +143,82 @@ function MonteCarloSetupModal(props) {
                                             onChange={() => {
                                                 console.log("changed")
                                             }}
+                                            style={{fontWeight:"900"}}
                                 />
+                                <div className="d-flex mt-3 mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="10"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
+                                <div className="d-flex mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="10"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
+                                <div className="d-flex mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="5"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
+                                <div className="d-flex mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="10"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
                                 <div className="d-flex">
                                     <div className="extra-sm-input">
                                         <Form.Control className="input-style" size="sm" type="text"
                                                       onChange=""
                                                       value=""
                                                       disabled=""
-                                                      placeholder="100"/>
+                                                      placeholder="20"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
+                                <div className="d-flex mt-3 mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="10"/>
+                                    </div>
+                                    <Form.Label className="ml-2"> %</Form.Label>
+                                </div>
+                                <div className="d-flex mb-1">
+                                    <div className="extra-sm-input">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="1"/>
+                                    </div>
+                                    <div className="extra-sm-input ml-1">
+                                        <Form.Control className="input-style" size="sm" type="text"
+                                                      onChange=""
+                                                      value=""
+                                                      disabled=""
+                                                      placeholder="10"/>
                                     </div>
                                     <Form.Label className="ml-2"> %</Form.Label>
                                 </div>
