@@ -439,6 +439,13 @@ function FinancialAnalysisTab(props) {
                         <div style={{width: "50px"}} className="ml-2 mr-2"><Form.Control value="" size="sm"
                                                                                          type="number" min={0}/></div>
                         <Form.Label>time horizon, yrs.</Form.Label>
+                        <div className="ml-auto">
+                            <Button className="rb-button rb-purple-button"
+                                    onClick={() => {
+                                        console.log("hello")
+                                    }}>Monte Carlo Setup</Button>
+                        </div>
+
                     </div>
                     <Card className="mt-4">
                         <DataTable

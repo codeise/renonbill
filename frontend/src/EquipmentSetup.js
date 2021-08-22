@@ -4,7 +4,7 @@ import EquipmentRadioBoxes from "./EquipmentRadioBoxes";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
-import EquipmentHeatingModal from "./EquipmentHeatingModal";
+import EquipmentHeatingModal from "./EquipmentHeatingModal"; 
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {prefixUpdateAction} from "./actions";
