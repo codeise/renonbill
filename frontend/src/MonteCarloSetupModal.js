@@ -285,6 +285,283 @@ function MonteCarloSetupModal(props) {
                                 </div>
                             </div>
                         </div>
+                        <div className="mt-3 mb-2 font-weight-bolder">Ext. Insulation</div>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex">
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc1"
+                                                        name="cond (wall)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="cond (wall)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="7"
+                                                                  disabled=""
+                                                    />
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="thick (wall)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="thick (wall)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="4"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="cond (roof)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="cond (roof)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="3"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="thick (roof)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="thick (roof)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="5"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="cond (floor)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="cond (floor)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="8"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="thick (floor)"
+                                                        disabled=""
+                                                        id=""
+                                                        label="thick (floor)"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="2"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div className="mt-2 mb-2 font-weight-bolder">Costs</div>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex">
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc1"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="Fixed costs"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="15"
+                                                                  disabled=""
+                                                    />
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="Disc Rate"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="7"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="Fuel Energy"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="3"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="Elec energy"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="6"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="Pellet energy"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="11"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex-even">
+                                </div>
+                            </div>
+
+                        </div>
+
                     </Col>
 
                     <Col sm={6}>
@@ -541,6 +818,457 @@ function MonteCarloSetupModal(props) {
                             </div>
 
                         </div>
+
+                        <div className="mt-2 mb-2 font-weight-bolder">Heating</div>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex">
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc1"
+                                                        name="eta_burner"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_burner"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="6"
+                                                                  disabled=""
+                                                    />
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="eta_pellet"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_pellet"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="5"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="COP_hp"
+                                                        disabled=""
+                                                        id=""
+                                                        label="COP_hp"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="19"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Solar fract."
+                                                        disabled=""
+                                                        id=""
+                                                        label="Solar fract."
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="11"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="eta_regul"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_regul"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="4"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="eta_distrib"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_distrib"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="4"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="eta emitter"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta emitter"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="9"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div className="mt-2 mb-2 font-weight-bolder">External</div>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex">
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc1"
+                                                        name="HDD"
+                                                        disabled=""
+                                                        id=""
+                                                        label="HDD"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="22"
+                                                                  disabled=""
+                                                    />
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Radiation"
+                                                        disabled=""
+                                                        id=""
+                                                        label="Radiation"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="18"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Heat. days"
+                                                        disabled=""
+                                                        id=""
+                                                        label="Heat. days"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="14"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="he conv"
+                                                        disabled=""
+                                                        id=""
+                                                        label="he conv"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="8"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Air change"
+                                                        disabled=""
+                                                        id=""
+                                                        label="Air change"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="30"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Shadow"
+                                                        disabled=""
+                                                        id=""
+                                                        label="Shadow"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="35"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div className="mt-2 mb-2 font-weight-bolder">DHW</div>
+                        <div className="group-border pl-4 pt-4">
+                            <div className="d-flex">
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc1"
+                                                        name=""
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_elecBoil"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="14"
+                                                                  disabled=""
+                                                    />
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="eta_burner"
+                                                        disabled=""
+                                                        id=""
+                                                        label="eta_burner"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="7"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="COP_hp"
+                                                        disabled=""
+                                                        id=""
+                                                        label="COP_hp"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="12"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="flex-even">
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="HW load"
+                                                        disabled=""
+                                                        id=""
+                                                        label="HW load"
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="7"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="d-flex">
+                                        <div className="flex-06">
+                                            <Form.Check key="sc2"
+                                                        name="Solar fract."
+                                                        disabled=""
+                                                        id=""
+                                                        label="Solar fract."
+                                                        checked=""
+                                                        onChange=""
+                                            />
+                                        </div>
+                                        <div className="flex-03">
+                                            <div className="d-flex mb-1">
+                                                <div className="extra-sm-input">
+                                                    <Form.Control className="input-style" size="sm" type="text"
+                                                                  onChange=""
+                                                                  value="11"
+                                                                  disabled=""/>
+                                                </div>
+                                                <Form.Label className="ml-2"> %</Form.Label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
 
                     </Col>
                 </Row>
