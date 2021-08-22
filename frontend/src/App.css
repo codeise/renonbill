@@ -149,6 +149,10 @@ body {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 85vw;
 }
+.modal-80w {
+    min-width: 60vw; /* Occupy the 90% of the screen width */
+    max-width: 80vw;
+}
 
 .flex-one {
     flex-grow: 3;
@@ -394,4 +398,10 @@ body {
 .small-graph-label{
     margin-top: -35px;
     margin-left: -30px;
+}
+.sm-input{
+    width: 40px;
+}
+.extra-sm-input{
+    width: 40px;
 }
