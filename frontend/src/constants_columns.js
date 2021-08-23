@@ -210,6 +210,24 @@ const hdhw_table_4_columns = [
         selector: "distribution_mean_efficiency",
     },
 ]
+const hdhw_table_5_columns = [
+    {
+        name: 'HEATING (plant type)',
+        selector: "heating",
+    },
+    {
+        name: 'Efficiency',
+        selector: "efficiency",
+    },
+    {
+        name: 'Cost €/kW',
+        selector: "cost",
+    },
+    {
+        name: 'Installation Cost €/kW',
+        selector: "installation_cost",
+    },
+]
 const otd_columns = [
     {
         name: 'Description',
@@ -486,7 +504,7 @@ const uv_table_5_columns = [
 ]
 export {
     cc_columns, td_columns, ew_table_1_columns, ew_table_2_columns, hdhw_table_1_columns, hdhw_table_2_columns,
-    hdhw_table_3_columns, hdhw_table_4_columns, otd_columns, vc_columns, du_table_1_columns, du_table_2_columns,
-    du_table_3_columns, du_table_4_columns, du_table_5_columns, uv_table_1_columns, uv_table_2_columns,
-    uv_table_3_columns, uv_table_4_columns, uv_table_5_columns
+    hdhw_table_3_columns, hdhw_table_4_columns, hdhw_table_5_columns, otd_columns, vc_columns, du_table_1_columns,
+    du_table_2_columns, du_table_3_columns, du_table_4_columns, du_table_5_columns, uv_table_1_columns,
+    uv_table_2_columns, uv_table_3_columns, uv_table_4_columns, uv_table_5_columns
 }

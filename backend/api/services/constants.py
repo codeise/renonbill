@@ -311,6 +311,7 @@ def get_heating_types(user_id):
     constants_serializer = ConstantsSerializer(constants, many=False)
     table1 = constants_serializer.data['heating_dhw']['table1']
     table3 = constants_serializer.data['heating_dhw']['table3']
+    table1 = table1[slice(len(table1) - 3)]
     return {
         "heating_types": map(lambda h: h['heating'], table1),
         "emitter_types": map(lambda h: h['heatingemittertype'], table3),

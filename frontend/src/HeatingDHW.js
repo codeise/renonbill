@@ -3,7 +3,7 @@ import Table from "./Table";
 import {tableStyles} from "./common_styles";
 import {
     hdhw_table_1_columns, hdhw_table_2_columns,
-    hdhw_table_3_columns, hdhw_table_4_columns
+    hdhw_table_3_columns, hdhw_table_4_columns, hdhw_table_5_columns
 } from "./constants_columns";
 
 function HeatingDHW(props) {
@@ -40,6 +40,15 @@ function HeatingDHW(props) {
                 title="Table 4"
                 data={props.data.table4}
                 columns={hdhw_table_4_columns}
+                highlightOnHover
+                selectableRows={false}
+                theme="solarized"
+                customStyles={tableStyles}
+            />
+            <Table
+                title="Table 5"
+                data={props.data.table5}
+                columns={hdhw_table_5_columns}
                 highlightOnHover
                 selectableRows={false}
                 theme="solarized"

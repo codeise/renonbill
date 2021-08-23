@@ -24,7 +24,9 @@ const Project_EquipmentSetup_envelope_default = {
     floor_thickness: 0,
     wall_envelope_thermal_conductivity: 0,
     roof_envelope_thermal_conductivity: 0,
-    floor_envelope_thermal_conductivity: 0
+    floor_envelope_thermal_conductivity: 0,
+    window_transmittance_value: 0,
+    window_to_surface_area_ratio: 0,
 }
 
 const defaultState = {

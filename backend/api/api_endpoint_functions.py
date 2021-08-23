@@ -127,7 +127,20 @@ def get_consumption_data(request, user_id, project_id):
     p, statics, vita, vcs = get_npv_params(constants)
     p = {}
     vitamax = 30
+
+    def convert_case_params(params):
+        for cpk in params:
+            cp = params[cpk]
+            if not isinstance(cp, str):
+                continue
+            try:
+                params[cpk] = float(cp)
+            except ValueError:
+                pass
+
     for case in cases:
+        convert_case_params(case.common_params)
+        convert_case_params(case.planned_params)
         p[case.id] = get_npv_per_case_params()
     outflag = 1
 
