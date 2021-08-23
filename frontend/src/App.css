@@ -432,3 +432,13 @@ body {
 .important-text{
     color:#1e11b9
 }
+.npv-graph {
+    padding-bottom: 6px;
+}
+.npv-graph-header{
+    background-color: #e6ebff !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding-bottom: 7px !important;
+    padding-top: 5px !important;
+}

@@ -404,26 +404,22 @@ function FinancialAnalysisTab(props) {
 
     return (
         <div>
-            <Row className="mt-3 mb-2">
-                <Col sm="8" style={{maxWidth: "60%"}}>
-                    <div className="fa-title" style={{marginLeft: "65px"}}>NPV</div>
-                </Col>
-            </Row>
             <Row>
                 <Col sm="6">
-                    <BarChart
-                        width={500}
-                        height={350}
-                        data={negativeData}
-                    >
-                        <CartesianGrid strokeDasharray="3 3"/>
-                        <XAxis dataKey="name" height={8} tick={false}/>
-                        <YAxis domain={[-4500, -500]}/>
-                        <Tooltip/>
-                        <ReferenceLine y={0} stroke="#000"/>
-                        <Bar dataKey="pv" fill="#413ea0"/>
-                    </BarChart>
-                    <Typography color="textSecondary" className="graph-small-title fa-text">
+                    <Card style={{width:"fitContent" }} className="npv-graph">
+                        <Card.Header className="npv-graph-header">NPV</Card.Header>
+                        <div className="mt-3">
+                            <BarChart width={450} height={350} data={negativeData}>
+                                <CartesianGrid strokeDasharray="3 3"/>
+                                <XAxis dataKey="name" height={8} tick={false}/>
+                                <YAxis domain={[-4500, -500]}/>
+                                <Tooltip/>
+                                <ReferenceLine y={0} stroke="#000"/>
+                                <Bar dataKey="pv" fill="#8884d8"/>
+                            </BarChart>
+                        </div>
+                    </Card>
+                    {/*<Typography color="textSecondary" className="graph-small-title fa-text">
                         <div className="d-flex">
                             <div className="">intervention cost</div>
                             &nbsp;&nbsp;
@@ -436,7 +432,7 @@ function FinancialAnalysisTab(props) {
                             <div className="important-results">0</div>
                         </div>
 
-                    </Typography>
+                    </Typography>*/}
 
                 </Col>
                 <Col sm="6">
@@ -524,42 +520,47 @@ function FinancialAnalysisTab(props) {
             </Row>
             <Row>
                 <Col sm="8" style={{maxWidth: "60%"}}>
-                    <div className="d-flex">
-                        <ScatterChart
-                            width={450}
-                            height={390}
-                            margin={{
-                                top: 20,
-                                right: 20,
-                                bottom: 20,
-                                left: 20,
-                            }}
-                        >
-                            <CartesianGrid/>
-                            <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]} tick={false}/>
-                            <YAxis type="number" width={45} dataKey="y"/>
-                            <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                            <Scatter data={dotsData} fill="#413ea0"/>
-                            <Scatter data={greenDotsData} fill="#47B371"/>
-                        </ScatterChart>
-                        <ComposedChart
-                            layout="vertical"
-                            width={180}
-                            height={420}
-                            data={verticalData}
-                            margin={{
-                                top: 20,
-                                bottom: 20,
-                            }}
-                            /*barCategoryGap="10%"*/
-                        >
-                            <CartesianGrid/>
-                            <XAxis type="number" tick={false}/>
-                            <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
-                            <Tooltip/>
-                            <Bar dataKey="pv" fill="#413ea0"/>
-                        </ComposedChart>
-                    </div>
+
+                    <Card style={{width: "100%"}}>
+                        <div className="d-flex">
+                            <ScatterChart
+                                width={450}
+                                height={390}
+                                margin={{
+                                    top: 20,
+                                    right: 20,
+                                    bottom: 20,
+                                    left: 20,
+                                }}
+                            >
+                                <CartesianGrid/>
+                                <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]} tick={false}/>
+                                <YAxis type="number" width={45} dataKey="y"/>
+                                <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                                <Scatter data={dotsData} fill="#8884d8"/>
+                                <Scatter data={greenDotsData} fill="#47B371"/>
+                            </ScatterChart>
+
+                            <ComposedChart
+                                layout="vertical"
+                                width={160}
+                                height={420}
+                                data={verticalData}
+                                margin={{
+                                    top: 20,
+                                    bottom: 20,
+                                }}
+                                /*barCategoryGap="10%"*/
+                            >
+                                <CartesianGrid/>
+                                <XAxis type="number" tick={false}/>
+                                <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                                <Tooltip/>
+                                <Bar dataKey="pv" fill="#8884d8"/>
+                            </ComposedChart>
+                        </div>
+                    </Card>
+
                     <div className="d-flex">
                         <Typography color="textSecondary" className="graph-small-title">
                             <div className="yrs-label">yrs.</div>
@@ -612,7 +613,7 @@ function FinancialAnalysisTab(props) {
                         />
                     </Card>
                 </Col>
-                { showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null}
+                {showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null}
 
             </Row>
 
