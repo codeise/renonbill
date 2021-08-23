@@ -6,13 +6,16 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from backend.settings import MEDIA_ROOT
-from api.models import Constants
+from api.models import Constants, Project
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
+
+from casecalc.core_functions import full_consumi
+from casecalc.financial import get_npv_params, get_npv_per_case_params
 
 
 @api_view(['POST'])
@@ -93,3 +96,23 @@ def get_dhw_types(request):
         return Response({}, status=status.HTTP_204_NO_CONTENT)
 
     return Response(result, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_consumption_data(request, user_id, project_id):
+    constants = constants_service.get_by_user_id(user_id)
+    project = project_service.get_by_id(project_id)
+    cases = case_service.get_by_project_id(project_id)
+
+    report = {}
+    pub_rating = {}
+    ui_output = {}
+    p, statics, vita, vcs = get_npv_params(constants)
+    p = {}
+    vitamax = 30
+    for case in cases:
+        p[case.id] = get_npv_per_case_params()
+    outflag = 1
+
+    full_consumi(project, cases, constants, vitamax, statics, p, vita, report, pub_rating, ui_output, outflag)
+    return Response(ui_output, status=status.HTTP_200_OK)
