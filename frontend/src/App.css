@@ -395,7 +395,6 @@ body {
 }
 .fa-text{
     margin-left: 75px !important;
-    margin-top: -10px !important;
 }
 .fa-small-button{
     width: 90px;
@@ -435,10 +434,10 @@ body {
 .npv-graph {
     padding-bottom: 6px;
 }
-.npv-graph-header{
+.graph-header{
     background-color: #e6ebff !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     padding-bottom: 7px !important;
-    padding-top: 5px !important;
+    padding-top: 7px !important;
 }
