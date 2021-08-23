@@ -67,6 +67,14 @@ def get_value_from_sheet_by_indices(sheet, row_index, column_index):
     return None
 
 
+# row and column are 1-based not 0-based
+def get_value_from_sheet_by_indices2(sheet, row_index, column_name):
+    try:
+        return sheet[row_index][column_name]
+    except Exception:
+        return None
+
+
 # calculate RAD and ROD0 values according to original code
 def get_rad_days(row, days):
     rad_days = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

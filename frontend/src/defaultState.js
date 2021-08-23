@@ -25,6 +25,7 @@ const Project_EquipmentSetup_envelope_default = {
     wall_envelope_thermal_conductivity: 0,
     roof_envelope_thermal_conductivity: 0,
     floor_envelope_thermal_conductivity: 0,
+    //TODO add functionality for these
     window_transmittance_value: 0,
     window_to_surface_area_ratio: 0,
 }
@@ -74,6 +75,12 @@ const defaultState = {
         total_surface_area_to_volume_ratio: 0,
         wall_height: 0,
         discount_rate: 0,
+        // TODO move to different states depending on where they should appear
+        churn_rate: 0,
+        default_churn_rate: 0,
+        churn_rate_95: 0,
+        default_churn_rate_95: 0,
+        //
         shape: null,
         volume: null,
     },

@@ -95,7 +95,7 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
             pub_rating["schrun95_billnew"] = schurn95 / billnew
             pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
 
-    if (year == 0 or year == 1 ) and monte_carlo == 0:
+    if (year == 0 or year == 1) and monte_carlo == 0:
         esaved = - (total_sel_variables["planned_params"]["selq_f"] -
                     total_sel_variables["current_params"]["selq_f"] +
                     total_sel_variables["planned_params"]["selqDHW_f"] -

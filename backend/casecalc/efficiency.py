@@ -1,6 +1,6 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_value_from_sheet_by_indices, get_value_from_sheet, \
-    get_value_from_sheet_no_header
+    get_value_from_sheet_no_header, get_value_from_sheet_by_indices2
 from casecalc.dispersed_heat import get_hdd_rad, calculate
 from casecalc.parameters import validate_case_parameters
 
@@ -11,13 +11,9 @@ def read_param_eff(params, common_params, constants):
     conversion = coefficients["eta_conv"]
     regulation_eff = efficiency_coefficients["regul_eff"]
     distribution_eff = efficiency_coefficients["distr_eff"]
-    emitter_eff = get_value_from_sheet_by_indices(
-        constants.heating_dhw["table3"], params["emitter_type"], 2
-    )
+    emitter_eff = constants.heating_dhw["table3"][params["emitter_type"]]["efficiency"]
     solar_fraction = params["solar_frac"]
-    generator_eff = get_value_from_sheet_by_indices(
-        constants.heating_dhw["table1"], params["burner_type"], 2
-    )
+    generator_eff = constants.heating_dhw["table1"][params["burner_type"]]["efficiency"]
     pellet_eff = efficiency_coefficients["pellet_eff"]
     heat_pump_eff = efficiency_coefficients["hp_eff"]
     heat_pump_dhw_eff = efficiency_coefficients["hp_dhw_eff"]
