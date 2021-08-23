@@ -19,7 +19,6 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
-import Typography from "@material-ui/core/Typography";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 
 function FinancialAnalysisTab(props) {
@@ -419,7 +418,7 @@ function FinancialAnalysisTab(props) {
                             </BarChart>
                         </div>
                     </Card>
-                    <Typography color="textSecondary" className="graph-small-title fa-text">
+                    <div className="graph-small-title fa-text">
                         <div className="d-flex">
                             <div className="">intervention cost</div>
                             &nbsp;&nbsp;
@@ -432,7 +431,7 @@ function FinancialAnalysisTab(props) {
                             <div className="important-results">0</div>
                         </div>
 
-                    </Typography>
+                    </div>
 
                 </Col>
                 <Col sm="6">
@@ -539,13 +538,13 @@ function FinancialAnalysisTab(props) {
                             <ComposedChart
                                 layout="vertical"
                                 width={160}
-                                height={420}
+                                height={390}
                                 data={verticalData}
                                 margin={{
                                     top: 20,
-                                    bottom: 20,
+                                    bottom: -10
                                 }}
-                                /*barCategoryGap="10%"*/
+
                             >
                                 <CartesianGrid/>
                                 <XAxis type="number" tick={false}/>
@@ -557,10 +556,8 @@ function FinancialAnalysisTab(props) {
                     </Card>
 
                     <div className="d-flex">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            <div className="yrs-label">yrs.</div>
-                        </Typography>
-                        <Typography color="textSecondary" className="graph-small-title fa-text">
+                        <div className="yrs-label graph-small-title">yrs.</div>
+                        <div className="graph-small-title fa-text">
                             <div className="d-flex" style={{marginLeft: "-30px"}}>
                                 <div className="">Loss risk</div>
                                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -573,8 +570,7 @@ function FinancialAnalysisTab(props) {
                                 <div className="important-results">-1195</div>
                                 &nbsp; €
                             </div>
-
-                        </Typography>
+                        </div>
                     </div>
 
                 </Col>
@@ -618,7 +614,9 @@ function FinancialAnalysisTab(props) {
                         />
                     </Card>
                 </Col>
-                {showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null}
+                {
+                    showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null
+                }
 
             </Row>
 

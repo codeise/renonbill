@@ -377,6 +377,7 @@ body {
 }
 .graph-small-title{
     font-size: 0.9rem !important;
+    color: rgba(0, 0, 0, 0.54);
 }
 .important-results{
     color:#1e11b9
