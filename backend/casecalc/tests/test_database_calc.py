@@ -35,19 +35,23 @@ class TestDatabaseCalc(SimpleTestCase):
         self.assertEqual(self.constants.thermal_data[0]['height'], 3.8, "ThermalData[0].height check")
 
         report = {}
-        fixed_costs_main(self.project, self.cases, self.constants, report)
+        pub_rating = {}
+        ui_output = {}
         p, statics, vita, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = 30
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
-        self.call_consumi(vitamax, statics, p, vita, report, outflag)
 
-    def call_consumi(self, call_time, statics, case_statics, vita, report, outflag):
+        self.call_consumi(vitamax, statics, p, vita, report, pub_rating, ui_output, outflag)
+        fixed_costs_main(self.project, self.cases, self.constants, report)
+
+    def call_consumi(self, call_time, statics, case_statics, vita, report, pub_rating, ui_output, outflag):
         for year in range(0, call_time + 1):
-            # 0: monte_carlo, 0: year, 0: irun
-            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, case_statics, vita, report, outflag)
+            # 0: monte_carlo, 0: irun
+            consumi(self.project, self.cases, self.constants, 0, year, 0, statics, case_statics, vita,
+                    report, pub_rating, ui_output, outflag)
 
 
 if __name__ == '__main__':

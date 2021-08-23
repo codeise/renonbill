@@ -22,8 +22,7 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, monte_carlo, ui_output, report, outflag):
-    pub_rating = {}
+            total_area, irun, monte_carlo, ui_output, report, pub_rating, outflag):
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
