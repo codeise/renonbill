@@ -1,4 +1,4 @@
-import React, {useEffect} from "react"
+import React, {useEffect, useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
@@ -20,6 +20,7 @@ import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import Typography from "@material-ui/core/Typography";
+import MonteCarloSetupModal from "./MonteCarloSetupModal";
 
 function FinancialAnalysisTab(props) {
     const negativeData = [
@@ -393,6 +394,14 @@ function FinancialAnalysisTab(props) {
         }
     };
 
+    const [showMonteCarlo, setShowMonteCarlo] = useState(false);
+    const handleMonteCarloClose = () => {
+        setShowMonteCarlo(false)
+    }
+    const handleMonteCarloShow = () => {
+        setShowMonteCarlo(true)
+    };
+
     return (
         <div>
             <Row className="mt-3 mb-2">
@@ -439,6 +448,11 @@ function FinancialAnalysisTab(props) {
                         <div style={{width: "50px"}} className="ml-2 mr-2"><Form.Control value="" size="sm"
                                                                                          type="number" min={0}/></div>
                         <Form.Label>time horizon, yrs.</Form.Label>
+                        <div className="ml-auto">
+                            <Button className="rb-button rb-purple-button"
+                                    onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
+                        </div>
+
                     </div>
                     <Card className="mt-4">
                         <DataTable
@@ -598,6 +612,7 @@ function FinancialAnalysisTab(props) {
                         />
                     </Card>
                 </Col>
+                { showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null}
 
             </Row>
 

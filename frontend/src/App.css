@@ -149,6 +149,10 @@ body {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 85vw;
 }
+.modal-80w {
+    min-width: 60vw; /* Occupy the 90% of the screen width */
+    max-width: 80vw;
+}
 
 .flex-one {
     flex-grow: 3;
@@ -329,6 +333,9 @@ body {
 .small-combobox {
     width: 90px;
 }
+.extra-small-combobox{
+    width: 70px;
+}
 
 .login-padding {
     padding: 2em;
@@ -377,6 +384,15 @@ body {
 .flex-even {
     flex: 1;
 }
+.flex-08 {
+    flex: 0.8;
+}
+.flex-03 {
+    flex: 0.3;
+}
+.flex-06 {
+    flex: 0.6;
+}
 .fa-text{
     margin-left: 75px !important;
     margin-top: -10px !important;
@@ -394,4 +410,25 @@ body {
 .small-graph-label{
     margin-top: -35px;
     margin-left: -30px;
+}
+.sm-input{
+    width: 40px;
+}
+.extra-sm-input{
+    width: 40px;
+}
+.extra-sm-input .bt-title{
+    font-size: 12px;
+}
+.group-border {
+    border: 1px solid #dedbdb;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-bottom: 5px;
+}
+.small-text-13{
+    font-size: 13px;
+}
+.important-text{
+    color:#1e11b9
 }
