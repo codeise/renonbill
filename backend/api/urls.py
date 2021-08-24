@@ -41,5 +41,5 @@ urlpatterns = [
     path('download_constants/<int:user_id>', download_constants, name='download-constants'),
     path('heating_types/', get_heating_types, name='heating-types'),
     path('dhw_types/', get_dhw_types, name='dhw-types'),
-    path('consumption_data/<int:user_id>/<int:project_id>', get_consumption_data, name='consumption-data')
+    path('consumption_data/', get_consumption_data, name='consumption-data')
 ]

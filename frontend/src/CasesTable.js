@@ -14,9 +14,10 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction} from "./actions";
-import {fetch, getErrorsHTML} from "./commonFunctions";
+import {getErrorsHTML} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import {fetchConsumptionData} from "./CoreFunctions";
 
 function CasesTable(props) {
     const MySwal = withReactContent(Swal)
@@ -32,7 +33,7 @@ function CasesTable(props) {
             return {...c, table_index: i + 1}
         })
     }
-    const inputsDisabled = cases.selected.length !== 1;
+    const inputsDisabled = cases.selected.length !== 1 && (props.inputsDisabled ?? true);
 
     useEffect(() => {
         if (dispatch) fetchCases(props.project_id, dispatch, prefix)
@@ -112,14 +113,7 @@ function CasesTable(props) {
                             deselectAllCases(dispatch, prefix)
                             loadDefaultInput(caseInfoConstants, dispatch)
                             dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
-                        })
-                        .then(() => {
-                            fetch("http://localhost:8000/api/consumption_data/"
-                                + localStorage.getItem("user_id") + "/" + props.project_id, "GET")
-                                .then(r => {
-                                    console.log("consumption data: ", r)
-                                })
-                        })
+                        }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
             })
         } else {
@@ -143,7 +137,7 @@ function CasesTable(props) {
 
     const actions = (
         <div style={{zIndex: 1000}}>
-            {!inputsDisabled ?
+            {disabled && !inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
                         className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
             {!inputsDisabled ?

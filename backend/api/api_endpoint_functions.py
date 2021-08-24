@@ -115,12 +115,19 @@ def get_dhw_types(request):
     return Response(result, status=status.HTTP_200_OK)
 
 
-@api_view(['GET'])
-def get_consumption_data(request, user_id, project_id):
+@api_view(['POST'])
+def get_consumption_data(request):
+    user_id = request.data["user_id"]
+    project_id = request.data["project_id"]
+    case_ids = request.data["case_ids"]
+
     constants = constants_service.get_by_user_id(user_id)
     project = project_service.get_by_id(project_id)
-    cases = case_service.get_by_project_id(project_id)
 
+    if not case_ids:
+        cases = case_service.get_by_project_id(project_id)
+    else:
+        cases = case_service.get_by_ids(case_ids)
     report = {}
     pub_rating = {}
     ui_output = {}

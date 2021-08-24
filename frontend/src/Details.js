@@ -2,10 +2,11 @@ import {Col} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import Row from "react-bootstrap/Row";
-import React from "react";
+import React, {useEffect} from "react";
 import {detailsColumns, energyBalanceColumns} from "./tables_columns";
 import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
 import CasesTable from "./CasesTable";
+import {fetchConsumptionData} from "./CoreFunctions";
 
 function Details(props) {
     const prefix = props.prefix + "Details_"
@@ -175,6 +176,10 @@ function Details(props) {
             unit: ""
         },
     ]
+
+    useEffect(() => {
+        fetchConsumptionData(dispatch, props.project_id)
+    }, [])
 
     return <Row>
         <Col sm="12">

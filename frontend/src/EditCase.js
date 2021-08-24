@@ -57,7 +57,6 @@ function EditCase(props) {
     }, [dispatch, prefix, caseToEdit])
 
     useEffect(() => {
-        console.log("caseInfoConstants", caseInfoConstants)
         loadDefaultInput(caseInfoConstants, dispatch)
     }, [caseInfoConstants, dispatch])
 
