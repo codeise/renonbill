@@ -19,15 +19,12 @@ const Project_EquipmentSetup_envelope_default = {
     wall_insulation_check: false,
     roof_insulation_check: false,
     floor_insulation_check: false,
-    wall_thickness: 0,
-    roof_thickness: 0,
-    floor_thickness: 0,
-    wall_envelope_thermal_conductivity: 0,
-    roof_envelope_thermal_conductivity: 0,
-    floor_envelope_thermal_conductivity: 0,
-    //TODO add functionality for these
-    window_transmittance_value: 0,
-    window_to_surface_area_ratio: 0,
+    wall_thickness: 0.1,
+    roof_thickness: 0.1,
+    floor_thickness: 0.1,
+    wall_envelope_thermal_conductivity: 0.03,
+    roof_envelope_thermal_conductivity: 0.03,
+    floor_envelope_thermal_conductivity: 0.03,
 }
 
 const defaultState = {
@@ -45,6 +42,7 @@ const defaultState = {
     Home_Users_current_user: null,
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
+    Project_country: null,
     Project_CasesTable_cases: {
         data: [],
         isLoading: false,
@@ -76,6 +74,8 @@ const defaultState = {
         wall_height: 0,
         discount_rate: 0,
         // TODO move to different states depending on where they should appear
+        window_transmittance_value: 3, // Envelope properties
+        window_to_surface_area_ratio: 0.1, // Envelope properties
         churn_rate: 0,
         default_churn_rate: 0,
         churn_rate_95: 0,

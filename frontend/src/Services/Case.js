@@ -57,20 +57,37 @@ function fetchCases(project_id, dispatch, prefix) {
         prefix + "cases")
 }
 
+function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
+    const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+        wall_height: parseFloat(td_defaults["height"]),
+        roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
+        wall_thermal_transmittance: parseFloat(td_defaults["wall_trans"]),
+        floor_thermal_transmittance: parseFloat(td_defaults["floor_trans"]),
+        total_surface_area_to_volume_ratio: parseFloat(td_defaults["disp_v_ratio"]),
+        window_transmittance_value: parseFloat(td_defaults["windows_trans"]),
+        window_to_surface_area_ratio: parseFloat(td_defaults["win_floor_ratio"]),
+    }))
+}
+
 function onChangeCountry(country, caseInfoConstants, dispatch) {
-    if (caseInfoConstants.data[country]) {
+    if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
+        const city = caseInfoConstants.data.countries[country]['cities'][0]
+        const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
+        const building_year = caseInfoConstants.data.countries[country]['building_years'][0]
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
-            city: caseInfoConstants.data[country]['cities'][0],
-            building_type: caseInfoConstants.data[country]['building_types'][0],
-            building_year: caseInfoConstants.data[country]['building_years'][0],
+            city: city,
+            building_type: building_type,
+            building_year: building_year,
         }))
+        setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch)
     }
 }
 
 function loadDefaultInput(caseInfoConstants, dispatch) {
-    if (caseInfoConstants.data) {
-        onChangeCountry(Object.keys(caseInfoConstants.data)[0], caseInfoConstants, dispatch)
+    if (caseInfoConstants.data && caseInfoConstants.data.countries) {
+        onChangeCountry(Object.keys(caseInfoConstants.data.countries)[0], caseInfoConstants, dispatch)
     }
     dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
     dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "thermal_transmittance_check", false)

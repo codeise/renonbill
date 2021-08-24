@@ -48,10 +48,12 @@ function EditCase(props) {
     }, [dispatch, prefix, caseToEdit])
 
     useEffect(() => {
+        console.log("caseInfoConstants", caseInfoConstants)
         loadDefaultInput(caseInfoConstants, dispatch)
     }, [caseInfoConstants, dispatch])
 
     return (
+        caseInfoConstants.data && caseInfoConstants.data.countries ?
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
             <Card.Header className="my-card-header bold-headers">
                 Case details
@@ -66,7 +68,7 @@ function EditCase(props) {
                             <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch)}
                                       value={country}
-                                      options={caseInfoConstants.data ? Object.keys(caseInfoConstants.data) : []}/>
+                                      options={caseInfoConstants.data.countries ? Object.keys(caseInfoConstants.data.countries) : []}/>
 
                         </Col>
                     </Form.Group>
@@ -78,7 +80,7 @@ function EditCase(props) {
                             <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "city", e.target.value)}
                                       value={city}
-                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].cities : []}/>
+                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].cities : []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row}>
@@ -89,7 +91,7 @@ function EditCase(props) {
                             <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)}
                                       value={building_type}
-                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_types : []}/>
+                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
                         </Col>
 
                         <Col sm="3">
@@ -117,7 +119,7 @@ function EditCase(props) {
                             <ComboBox disabled={props.inputsDisabled}
                                       onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)}
                                       value={building_year}
-                                      options={caseInfoConstants.data[country] ? caseInfoConstants.data[country].building_years : []}/>
+                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
                         </Col>
                     </Form.Group>
                     <Form.Group as={Row}>
@@ -240,7 +242,7 @@ function EditCase(props) {
                     }
                 </div>
             </Card.Body>
-        </Card>
+        </Card> : null
     )
 }
 

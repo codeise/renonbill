@@ -2,7 +2,6 @@ from api.helper_functions import safe_append
 from api.models import Constants
 from api.repositories import constants as constants_repo
 from openpyxl import load_workbook
-import json
 
 from api.serializers import ConstantsSerializer
 from api.services.excel_import import import_standard_table
@@ -21,14 +20,29 @@ def get_case_data(user_id):
             countries[cc["country"]] = {}
         safe_append(countries[cc["country"]], "cities", cc["city"])
 
+    td_defaults = {}
+
     for td in constants.thermal_data:
         if td["country"] not in countries:
             countries[td["country"]] = {}
 
+        if td["country"] not in td_defaults:
+            td_defaults[td["country"]] = {}
+
+        if td["building_type"] not in td_defaults[td["country"]]:
+            td_defaults[td["country"]][td["building_type"]] = {}
+
+        if td["building_year"] not in td_defaults[td["country"]][td["building_type"]]:
+            td_defaults[td["country"]][td["building_type"]][td["building_year"]] = {}
+
+        for key in td:
+            if key != "country" and key != "building_year" and key != "building_type":
+                td_defaults[td["country"]][td["building_type"]][td["building_year"]][key] = td[key]
+
         safe_append(countries[td["country"]], "building_types", td["building_type"])
         safe_append(countries[td["country"]], "building_years", td["building_year"])
 
-    return countries
+    return {"countries": countries, "td_defaults": td_defaults}
 
 
 def import_constants(constants):
