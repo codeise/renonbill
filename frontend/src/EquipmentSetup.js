@@ -11,27 +11,27 @@ import {dispatchSetField, fetch} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [
-    {id: "heatingCurrentRadiosBurner", value: 1, label: "burner"},
-    {id: "heatingCurrentRadiosPalletStove", value: 2, label: "pallet stove"},
-    {id: "heatingCurrentRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingCurrentRadiosBurner", value: "1", label: "burner"},
+    {id: "heatingCurrentRadiosPalletStove", value: "2", label: "pallet stove"},
+    {id: "heatingCurrentRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
-    {id: "heatingPlannedRadiosBurner", value: 1, label: "burner"},
-    {id: "heatingPlannedRadiosPalletStove", value: 2, label: "pallet stove"},
-    {id: "heatingPlannedRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingPlannedRadiosBurner", value: "1", label: "burner"},
+    {id: "heatingPlannedRadiosPalletStove", value: "2", label: "pallet stove"},
+    {id: "heatingPlannedRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
 ]
 
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadiosNoDevice", value: 0, label: "no device"},
-    {id: "DHWCurrentRadiosElectricBoiler", value: 1, label: "electric boiler"},
-    {id: "DHWCurrentRadiosGasBurner", value: 2, label: "gas burner"},
-    {id: "DHWCurrentRadiosHeatPump", value: 3, label: "heat pump"}
+    {id: "DHWCurrentRadiosNoDevice", value: "0", label: "no device"},
+    {id: "DHWCurrentRadiosElectricBoiler", value: "1", label: "electric boiler"},
+    {id: "DHWCurrentRadiosGasBurner", value: "2", label: "gas burner"},
+    {id: "DHWCurrentRadiosHeatPump", value: "3", label: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadiosNoDevice", value: 0, label: "no device"},
-    {id: "DHWPlannedRadiosElectricBoiler", value: 1, label: "electric boiler"},
-    {id: "DHWPlannedRadiosGasBurner", value: 2, label: "gas burner"},
-    {id: "DHWPlannedRadiosHeatPump", value: 3, label: "heat pump"}
+    {id: "DHWPlannedRadiosNoDevice", value: "0", label: "no device"},
+    {id: "DHWPlannedRadiosElectricBoiler", value: "1", label: "electric boiler"},
+    {id: "DHWPlannedRadiosGasBurner", value: "2", label: "gas burner"},
+    {id: "DHWPlannedRadiosHeatPump", value: "3", label: "heat pump"}
 ]
 
 const envelopeCurrentCheckbox = [
@@ -59,10 +59,10 @@ function EquipmentSetup(props) {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
             dispatch, prefix + "heatingTypes")
             .then(r => {
-                dispatchSetField(dispatch, prefix + "heating_current", "burner_type", 1)
-                dispatchSetField(dispatch, prefix + "heating_current", "emitter_type", 0)
-                dispatchSetField(dispatch, prefix + "heating_planned", "burner_type", 1)
-                dispatchSetField(dispatch, prefix + "heating_planned", "emitter_type", 0)
+                dispatchSetField(dispatch, prefix + "heating_current", "burner_type", "1")
+                dispatchSetField(dispatch, prefix + "heating_current", "emitter_type", "0")
+                dispatchSetField(dispatch, prefix + "heating_planned", "burner_type", "1")
+                dispatchSetField(dispatch, prefix + "heating_planned", "emitter_type", "0")
                 fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
                     dispatch, prefix + "dhwTypes")
             })

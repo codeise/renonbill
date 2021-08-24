@@ -8,6 +8,17 @@ import {dispatchSetField} from "./commonFunctions";
 
 function EquipmentHeatingModal(props) {
     const heating_prefix = "Project_EquipmentSetup_heating_";
+    const burner_types_map = {
+        "burner": "1",
+        "pallet stove": "2",
+        "heat pump": "3"
+    }
+    const emitter_types_map = {
+        "no device": "0",
+        "electric boiler": "1",
+        "gas burner": "2",
+        "heat pump": "3"
+    }
 
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 pl-4 mt-3">
@@ -30,7 +41,7 @@ function EquipmentHeatingModal(props) {
                         <ComboBox className="mb-3 modal-input" value={props.state[heating_prefix + type].burner_type}
                                   disabled={props.state[heating_prefix + type].heating_type !== 1}
                                   onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
-                                      "burner_type", e.target.value)}
+                                      "burner_type", burner_types_map[e.target.value])}
                                   options={props.burner_types}/>
                     </div>
                 }
@@ -39,7 +50,7 @@ function EquipmentHeatingModal(props) {
             <div style={{marginTop: "115px"}}>heat emission
                 <ComboBox className="mt-1 modal-input" value={props.state[heating_prefix + type].emitter_type}
                           onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
-                              "emitter_type", e.target.value)}
+                              "emitter_type", emitter_types_map[e.target.value])}
                           options={props.emitter_types}/>
             </div>
             <div className="mt-4 d-flex">
