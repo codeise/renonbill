@@ -25,6 +25,28 @@ const Project_EquipmentSetup_envelope_default = {
     wall_envelope_thermal_conductivity: 0.03,
     roof_envelope_thermal_conductivity: 0.03,
     floor_envelope_thermal_conductivity: 0.03,
+    window_transmittance_value: 3, // Envelope properties
+    window_to_surface_area_ratio: 0.1, // Envelope properties
+}
+
+const Project_EditCase_temporaryCase_default = {
+    country: "",
+    city: "",
+    building_type: "",
+    floor_count: 1,
+    dwelling_count: 1,
+    storey_position: "mid",
+    building_year: "",
+    floor_area: 100,
+    thermal_transmittance_check: false,
+    wall_thermal_transmittance: 0,
+    roof_thermal_transmittance: 0,
+    floor_thermal_transmittance: 0,
+    total_surface_area_to_volume_ratio: 0,
+    wall_height: 0,
+    discount_rate: 0,
+    shape: null,
+    volume: null,
 }
 
 const defaultState = {
@@ -57,25 +79,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    Project_EditCase_temporaryCase: {
-        country: "",
-        city: "",
-        building_type: "",
-        floor_count: 1,
-        dwelling_count: 1,
-        storey_position: "mid",
-        building_year: "",
-        floor_area: 0,
-        thermal_transmittance_check: false,
-        wall_thermal_transmittance: 0,
-        roof_thermal_transmittance: 0,
-        floor_thermal_transmittance: 0,
-        total_surface_area_to_volume_ratio: 0,
-        wall_height: 0,
-        discount_rate: 0,
-        shape: null,
-        volume: null,
-    },
+    Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
     Project_EquipmentSetup_heating_planned: Project_EquipmentSetup_heating_default,
@@ -96,10 +100,34 @@ const defaultState = {
     Project_Details_consumptionData: {}
 }
 
+const default_case_common_params = {
+    churn_rate: 0,
+    default_churn_rate: 0,
+    churn_rate_95: 0,
+    default_churn_rate_95: 0,
+}
+
+const default_case_current_params = {
+    ...Project_EquipmentSetup_heating_default,
+    ...Project_EquipmentSetup_dhw_default,
+    ...Project_EquipmentSetup_envelope_default_default,
+    ...Project_EquipmentSetup_envelope_default,
+}
+
+const default_case_planned_params = {
+    ...Project_EquipmentSetup_heating_default,
+    ...Project_EquipmentSetup_dhw_default,
+    ...Project_EquipmentSetup_envelope_default_default,
+    ...Project_EquipmentSetup_envelope_default
+}
+
 export {
     Project_EquipmentSetup_heating_default,
     Project_EquipmentSetup_dhw_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_default,
-    defaultState
+    defaultState,
+    default_case_common_params,
+    default_case_current_params,
+    default_case_planned_params
 }

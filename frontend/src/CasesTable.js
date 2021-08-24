@@ -52,7 +52,7 @@ function CasesTable(props) {
     }
 
     function addEmptyCase() {
-        addCase(props.project_id, {}).then(r => {
+        addCase(props.project_id).then(r => {
             if (r.status === 201) {
                 updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data), prefix)
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
@@ -87,21 +87,7 @@ function CasesTable(props) {
                 ...envelope_planned,
                 window_flag: envelope_default_flag,
             }
-            editCase(caseToEdit.id, caseToEdit.project_id, {
-                ...temporaryCase,
-                churn_rate: 0,
-                default_churn_rate: 0,
-                churn_rate_95: 0,
-                default_churn_rate_95: 0,
-            }, {
-                ...current,
-                window_transmittance_value: 3, // Envelope properties
-                window_to_surface_area_ratio: 0.1, // Envelope properties
-            }, {
-                ...planned,
-                window_transmittance_value: 3, // Envelope properties
-                window_to_surface_area_ratio: 0.1, // Envelope properties
-            }).then(r => {
+            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
                         title: "Errors occurred!",

@@ -107,8 +107,8 @@ def get_heating_types(request):
 
 
 @api_view(['GET'])
-def get_dhw_types(request):
-    result = constants_service.get_dhw_types(request.user.id)
+def get_plant_types(request):
+    result = constants_service.get_plant_types(request.user.id)
     if not result:
         return Response({}, status=status.HTTP_204_NO_CONTENT)
 

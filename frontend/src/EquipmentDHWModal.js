@@ -1,13 +1,18 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {Col, Modal} from "react-bootstrap";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
 import {dispatchSetField} from "./commonFunctions";
+import {plant_types_map_indices, plant_types_map_names} from "./constants";
 
 function EquipmentDHWModal(props) {
     const dhw_prefix = "Project_EquipmentSetup_dhw_";
+
+    useEffect(() => {
+        console.log(props.plant_types)
+    }, [props.plant_types])
 
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 ">
@@ -24,13 +29,13 @@ function EquipmentDHWModal(props) {
                                                          dispatchSetField(props.dispatch, dhw_prefix + type,
                                                              "DHW_type", e.target.value)
                                                      }}/>
-                        return radio.value !== "gas burner" ? form_jsx : <div>
+                        return radio.value !== "2" ? form_jsx : <div>
                             {form_jsx}
-                            <ComboBox className="mb-3 modal-input" value={props.state[dhw_prefix + type].DHW_burner_type}
-                                      disabled={props.state[dhw_prefix + type].DHW_type !== "gas burner"}
+                            <ComboBox className="mb-3 modal-input" value={plant_types_map_indices[props.state[dhw_prefix + type].DHW_burner_type]}
+                                      disabled={props.state[dhw_prefix + type].DHW_type !== "2"}
                                       onChange={e => dispatchSetField(props.dispatch, dhw_prefix + type,
-                                          "DHW_burner_type", e.target.value)}
-                                      options={props.dhw_types}/>
+                                          "DHW_burner_type", plant_types_map_names[e.target.value])}
+                                      options={props.plant_types}/>
                         </div>
                     }
                 ) : null}

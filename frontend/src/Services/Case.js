@@ -1,6 +1,7 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
+    default_case_common_params, default_case_current_params, default_case_planned_params,
     Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_heating_default
@@ -19,12 +20,12 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(project_id, data) {
+function addCase(project_id) {
     return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
         project_id: project_id,
-        common_params: data,
-        current_params: {},
-        planned_params: {}
+        common_params: default_case_common_params,
+        current_params: default_case_current_params,
+        planned_params: default_case_planned_params
     })
 }
 

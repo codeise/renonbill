@@ -53,19 +53,13 @@ function EquipmentSetup(props) {
     
     const [show, setShow] = useState(false);
     const heatingTypes = state[prefix + "heatingTypes"];
-    const dhwTypes = state[prefix + "dhwTypes"];
+    const plantTypes = state[prefix + "plantTypes"];
     
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
             dispatch, prefix + "heatingTypes")
-            .then(r => {
-                dispatchSetField(dispatch, prefix + "heating_current", "burner_type", "1")
-                dispatchSetField(dispatch, prefix + "heating_current", "emitter_type", "0")
-                dispatchSetField(dispatch, prefix + "heating_planned", "burner_type", "1")
-                dispatchSetField(dispatch, prefix + "heating_planned", "emitter_type", "0")
-                fetch('http://127.0.0.1:8000/api/dhw_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-                    dispatch, prefix + "dhwTypes")
-            })
+            .then(r => fetch('http://127.0.0.1:8000/api/plant_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+                    dispatch, prefix + "plantTypes"))
     }, [dispatch, prefix])
 
     useEffect(() => {
@@ -126,13 +120,13 @@ function EquipmentSetup(props) {
                 <div className="row">
                     {heatingTypes && heatingTypes.data && show ?
                         <EquipmentHeatingModal state={state} dispatch={dispatch}
-                                               burner_types={heatingTypes.data.heating_types}
+                                               burner_types={heatingTypes.data.burner_types}
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}
-                    {dhwTypes && dhwTypes.data && showDhW ?
+                    {plantTypes && plantTypes.data && showDhW ?
                         <EquipmentDHWModal state={state} dispatch={dispatch}
-                                           dhw_types={dhwTypes.data.types} currentRadios={DHWCurrentRadios}
+                                           plant_types={plantTypes.data.types} currentRadios={DHWCurrentRadios}
                                            plannedRadios={DHWPlannedRadios}
                                            handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal

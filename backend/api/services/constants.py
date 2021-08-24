@@ -332,7 +332,7 @@ def get_heating_types(user_id):
     }
 
 
-def get_dhw_types(user_id):
+def get_plant_types(user_id):
     try:
         constants = get_by_user_id(user_id)
     except Constants.DoesNotExist:
@@ -340,5 +340,5 @@ def get_dhw_types(user_id):
     constants_serializer = ConstantsSerializer(constants, many=False)
     table2 = constants_serializer.data['heating_dhw']['table2']
     return {
-        "types": map(lambda d: d['plant_type'], table2)
+        "types": [table2[1]["plant_type"], table2[2]["plant_type"]]
     }
