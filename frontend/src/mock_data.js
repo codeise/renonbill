@@ -91,108 +91,6 @@ const investData = [
     {invest: "VaR", exp: "0 [0]"},
     {invest: "CVaR", exp: "0 [0]"}
 ]
-const detailsData = [
-    {
-        vertical_column: "energy losses",
-        current_heating: -408,
-        current_dhw: 1526,
-        planned_heating: 1609,
-        planned_dhw: 1526,
-        savings_heating: -2016,
-        savings_dhw: 0,
-        unit: "kWh"
-    },
-    {
-        vertical_column: "fuel consumption",
-        current_heating: 0,
-        current_dhw: 2137,
-        planned_heating: 0,
-        planned_dhw: 0,
-        savings_heating: 0,
-        savings_dhw: 2137,
-        unit: "kWh"
-    },
-    {
-        vertical_column: "electric consumption",
-        current_heating: 0,
-        current_dhw: 0,
-        planned_heating: 445,
-        planned_dhw: 377,
-        savings_heating: -445,
-        savings_dhw: -377,
-        unit: "kWh"
-    },
-    {
-        vertical_column: "solar consumption",
-        current_heating: 0,
-        current_dhw: 0,
-        planned_heating: 0,
-        planned_dhw: 0,
-        savings_heating: 0,
-        savings_dhw: 0,
-        unit: "kWh"
-    },
-    {
-        vertical_column: "",
-        current_heating: "",
-        current_dhw: "",
-        planned_heating: "",
-        planned_dhw: "",
-        savings_heating: "",
-        savings_dhw: "",
-        unit: ""
-    },
-    {
-        vertical_column: "fuel energy bill",
-        current_heating: 0,
-        current_dhw: 151,
-        planned_heating: 0,
-        planned_dhw: 0,
-        savings_heating: 0,
-        savings_dhw: 151,
-        unit: "€"
-    },
-    {
-        vertical_column: "electric energy bill",
-        current_heating: 0,
-        current_dhw: 0,
-        planned_heating: 68,
-        planned_dhw: 58,
-        savings_heating: -68,
-        savings_dhw: -58,
-        unit: "€"
-    },
-    {
-        vertical_column: "energy bill",
-        current_heating: 0,
-        current_dhw: 151,
-        planned_heating: 68,
-        planned_dhw: 58,
-        savings_heating: -68,
-        savings_dhw: 93,
-        unit: "€"
-    },
-    {
-        vertical_column: "intervention cost",
-        current_heating: "",
-        current_dhw: "",
-        planned_heating: "",
-        planned_dhw: "",
-        savings_heating: "",
-        savings_dhw: "21618 ",
-        unit: " €"
-    },
-    {
-        vertical_column: "",
-        current_heating: "current",
-        current_dhw: "current",
-        planned_heating: "planned",
-        planned_dhw: "planned",
-        savings_heating: "savings",
-        savings_dhw: "savings",
-        unit: ""
-    },
-]
 const energyBalanceData = [
     {
         row_name: "Ewall = outward heat transfer (external walls)",
@@ -302,4 +200,4 @@ const energyBalanceData = [
 
 ]
 
-export {uvData, energyData, billData, investData, detailsData, energyBalanceData}
+export {uvData, energyData, billData, investData, energyBalanceData}

@@ -13,8 +13,20 @@ function AddProjectModal(props) {
         fetch('http://127.0.0.1:8000/api/projects/', "POST", {
             "name": name,
             "user_id": localStorage.getItem("user_id"),
-            "params": {}
-        }).then(() => {props.handleSave()})
+            "params": {
+                "loan_rate": 5,
+                "loan_check": true,
+                "return_time": 0,
+                "unit_option": "optionkwh",
+                "loan_amount_%": 85,
+                "incentives_check": true,
+                "loan_refund_years": 20,
+                "incentives_amount_%": 60,
+                "incentives_refund_years": 15
+            }
+        }).then(() => {
+            props.handleSave()
+        })
     }
 
     return (

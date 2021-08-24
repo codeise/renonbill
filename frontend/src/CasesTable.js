@@ -14,7 +14,7 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction} from "./actions";
-import {getErrorsHTML} from "./commonFunctions";
+import {fetch, getErrorsHTML} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 
@@ -86,7 +86,21 @@ function CasesTable(props) {
                 ...envelope_planned,
                 window_flag: envelope_default_flag,
             }
-            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
+            editCase(caseToEdit.id, caseToEdit.project_id, {
+                ...temporaryCase,
+                churn_rate: 0,
+                default_churn_rate: 0,
+                churn_rate_95: 0,
+                default_churn_rate_95: 0,
+            }, {
+                ...current,
+                window_transmittance_value: 3, // Envelope properties
+                window_to_surface_area_ratio: 0.1, // Envelope properties
+            }, {
+                ...planned,
+                window_transmittance_value: 3, // Envelope properties
+                window_to_surface_area_ratio: 0.1, // Envelope properties
+            }).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
                         title: "Errors occurred!",
@@ -98,6 +112,13 @@ function CasesTable(props) {
                             deselectAllCases(dispatch, prefix)
                             loadDefaultInput(caseInfoConstants, dispatch)
                             dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
+                        })
+                        .then(() => {
+                            fetch("http://localhost:8000/api/consumption_data/"
+                                + localStorage.getItem("user_id") + "/" + props.project_id, "GET")
+                                .then(r => {
+                                    console.log("consumption data: ", r)
+                                })
                         })
                 }
             })

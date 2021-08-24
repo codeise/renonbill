@@ -29,6 +29,7 @@ function addCase(project_id, data) {
 }
 
 function editCase(case_id, project_id, common, current, planned) {
+    console.log("editCase", case_id, project_id, common, current, planned)
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
         project_id: project_id,
         common_params: common,
@@ -104,9 +105,9 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
 function setHeating(dispatch, current, planned) {
     function getHeating(obj) {
         return {
-            heating_type: obj.heating_type.toString() ?? "1",
-            burner_type: obj.burner_type.toString() ?? "1",
-            emitter_type: obj.emitter_type.toString() ?? "0",
+            heating_type: obj.heating_type ? obj.heating_type.toString() : "1",
+            burner_type: obj.burner_type ? obj.burner_type.toString() : "1",
+            emitter_type: obj.emitter_type ? obj.emitter_type.toString() : "0",
             solar_check: obj.solar_check ?? false,
             solar_perc: obj.solar_perc ?? 0,
         }
@@ -114,8 +115,8 @@ function setHeating(dispatch, current, planned) {
 
     function getDHW(obj) {
         return {
-            DHW_type: obj.DHW_type.toString() ?? "1",
-            DHW_burner_type: obj.DHW_burner_type.toString() ?? "1",
+            DHW_type: obj.DHW_type ? obj.DHW_type.toString() : "1",
+            DHW_burner_type: obj.DHW_burner_type ? obj.DHW_burner_type.toString() : "1",
             DHW_solar_check: obj.DHW_solar_check ?? false,
             DHW_solar_perc: obj.DHW_solar_perc ?? 0,
         }

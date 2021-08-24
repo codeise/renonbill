@@ -73,14 +73,6 @@ const defaultState = {
         total_surface_area_to_volume_ratio: 0,
         wall_height: 0,
         discount_rate: 0,
-        // TODO move to different states depending on where they should appear
-        window_transmittance_value: 3, // Envelope properties
-        window_to_surface_area_ratio: 0.1, // Envelope properties
-        churn_rate: 0,
-        default_churn_rate: 0,
-        churn_rate_95: 0,
-        default_churn_rate_95: 0,
-        //
         shape: null,
         volume: null,
     },
@@ -101,6 +93,7 @@ const defaultState = {
     },
     Project_Details_CasesTable_lastAddedCaseID: null,
     Project_Details_CasesTable_disabled: false,
+    Project_Details_consumptionData: {}
 }
 
 export {
