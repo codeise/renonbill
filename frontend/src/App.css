@@ -173,13 +173,12 @@ body {
     font-size: 0.7em;
 }
 
-.letter-next-lambda {
-    position: absolute;
+.letter-next-symbol {
     margin-left: 15px;
     margin-top: -18px;
 }
 
-.lambda {
+.envelope-big-symbol {
     font-size: 1.2em;
 }
 
@@ -283,7 +282,6 @@ body {
 }
 
 .envelope-input {
-    margin-left: 1.4rem !important;
     width: 50px !important;
 }
 
