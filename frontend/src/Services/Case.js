@@ -1,5 +1,5 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
-import {prefixUpdateAction} from "../actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
     Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_default_default,
@@ -75,6 +75,7 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
         const building_year = caseInfoConstants.data.countries[country]['building_years'][0]
+        dispatch(keyValueUpdateAction("Project_country", country))
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: city,

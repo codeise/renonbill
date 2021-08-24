@@ -35,6 +35,15 @@ function EditCase(props) {
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
     const validationErrors = state[prefix + "validationErrors"]
+    const all_cases = state["Project_CasesTable_cases"]
+    let countryOptions
+    if (all_cases.data.length > 0 && all_cases.data[0].common_params.country && all_cases.data[0].common_params.country !== "") {
+        countryOptions = [all_cases.data[0].common_params.country]
+    } else if (caseInfoConstants.data.countries) {
+        countryOptions = Object.keys(caseInfoConstants.data.countries)
+    } else {
+        countryOptions = []
+    }
 
     useEffect(() => {
         if (dispatch) fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"),
@@ -54,195 +63,201 @@ function EditCase(props) {
 
     return (
         caseInfoConstants.data && caseInfoConstants.data.countries ?
-        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
-            <Card.Header className="my-card-header bold-headers">
-                Case details
-            </Card.Header>
-            <Card.Body>
-                <Form className="font-size-95">
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            Country
-                        </Form.Label>
-                        <Col sm="8">
-                            <ComboBox disabled={props.inputsDisabled}
-                                      onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch)}
-                                      value={country}
-                                      options={caseInfoConstants.data.countries ? Object.keys(caseInfoConstants.data.countries) : []}/>
-
-                        </Col>
-                    </Form.Group>
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            City
-                        </Form.Label>
-                        <Col sm="8">
-                            <ComboBox disabled={props.inputsDisabled}
-                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "city", e.target.value)}
-                                      value={city}
-                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].cities : []}/>
-                        </Col>
-                    </Form.Group>
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            Building Type
-                        </Form.Label>
-                        <Col sm="5">
-                            <ComboBox disabled={props.inputsDisabled}
-                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)}
-                                      value={building_type}
-                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
-                        </Col>
-
-                        <Col sm="3">
-                            <Form.Control disabled={props.inputsDisabled} value={dwelling_count}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "dwelling_count", e.target.value)}
-                                          size="sm" type="number" min={0} placeholder="Num"/>
-                        </Col>
-                    </Form.Group>
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            Floor Position
-                        </Form.Label>
-                        <Col sm="8">
-                            <ComboBox disabled={props.inputsDisabled}
-                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "storey_position", e.target.value)}
-                                      value={storey_position} options={["mid", "top", "ground"]}/>
-                        </Col>
-                    </Form.Group>
-
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            Building Year
-                        </Form.Label>
-                        <Col sm="8">
-                            <ComboBox disabled={props.inputsDisabled}
-                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)}
-                                      value={building_year}
-                                      options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
-                        </Col>
-                    </Form.Group>
-                    <Form.Group as={Row}>
-                        <Form.Label column sm="4" className="pr-0 pt-0">
-                            Floor(plant) Area
-                        </Form.Label>
-                        <Col sm="8">
-                            <Form.Control disabled={props.inputsDisabled} value={floor_area}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_area", e.target.value)}
-                                          size="sm" type="number" min={0} placeholder="Area"/>
-                        </Col>
-                    </Form.Group>
-
-                    <Form.Group as={Row}>
-                        <Col sm="6">
-                            {building_type === "multistorey" ? <div className="d-flex flex-row-reverse">
-                                <div style={{width: "50px"}} className="ml-2 mr-3">
-                                    <Form.Control disabled={props.inputsDisabled} value={floor_count}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_count", e.target.value)}
-                                                  className="input-style"
-                                                  size="sm" type="text" placeholder="0"/>
-                                </div>
-                                <Form.Label className="pr-0 pt-0">
-                                    Num of Floors
-                                </Form.Label>
-                            </div> : null}
-                        </Col>
-                        <Col sm="6">
-                            <div className="d-flex flex-row-reverse">
-                                <div style={{width: "50px"}} className="ml-2">
-                                    <Form.Control disabled={true} className="input-style" size="sm" type="text"
-                                                  value={volume || ""}/>
-                                </div>
-                                <Form.Label className="pr-0 pt-0">
-                                    Vol
-                                </Form.Label>
-                                <div style={{width: "50px"}} className="ml-2 mr-3">
-                                    <Form.Control disabled={true} className="input-style" size="sm" type="text"
-                                                  value={shape || ""}/>
-                                </div>
-                                <Form.Label className="pr-0 pt-0">
-                                    Shape
-                                </Form.Label>
-                            </div>
-                        </Col>
-                    </Form.Group>
-                    <Form.Group as={Row}>
-                        <Col sm="7" className="mt-2">
-                            <Form.Check checked={thermal_transmittance_check}
-                                        id="thermalTransmittanceCheck"
-                                        onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "thermal_transmittance_check", e.target.checked)}
-                                        disabled={props.inputsDisabled}
-                                        label="Thermal Transmittance"/>
-                        </Col>
-                    </Form.Group>
-                    {thermal_transmittance_check ? <div>
+            <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+                <Card.Header className="my-card-header bold-headers">
+                    Case details
+                </Card.Header>
+                <Card.Body>
+                    <Form className="font-size-95">
                         <Form.Group as={Row}>
                             <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Wall trans
-                            </Form.Label>
-                            <Col sm="2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control disabled={props.inputsDisabled} value={wall_thermal_transmittance}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_thermal_transmittance", e.target.value)}
-                                                  className="input-style" size="sm" type="number" step={0.01} min={0}/>
-                                </div>
-                            </Col>
-                            <Col sm="6" className="d-flex flex-row-reverse">
-                                <div style={{width: "50px"}} className="ml-4">
-                                    <Form.Control disabled={props.inputsDisabled}
-                                                  value={total_surface_area_to_volume_ratio}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "total_surface_area_to_volume_ratio", e.target.value)}
-                                                  className="input-style" size="sm" type="number" step={0.01} min={0}/>
-                                </div>
-                                <Form.Label className="pr-0 pt-0">
-                                    S/V ratio
-                                </Form.Label>
-                            </Col>
-                        </Form.Group>
-                        <Form.Group as={Row}>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Roof trans
-                            </Form.Label>
-                            <Col sm="2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control disabled={props.inputsDisabled} value={roof_thermal_transmittance}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "roof_thermal_transmittance", e.target.value)}
-                                                  className="input-style" size="sm" type="number" step={0.01} min={0}/>
-                                </div>
-                            </Col>
-                            <Col sm="6" className="d-flex flex-row-reverse">
-                                <div style={{width: "50px"}} className="ml-4">
-                                    <Form.Control disabled={props.inputsDisabled} value={wall_height}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_height", e.target.value)}
-                                                  className="input-style" size="sm" type="number" step={0.01} min={0}/>
-                                </div>
-                                <Form.Label className="pr-0 pt-0">
-                                    h
-                                </Form.Label>
-                            </Col>
-                        </Form.Group>
-                        <Form.Group as={Row}>
-                            <Form.Label column sm="4" className="pr-0 pt-0">
-                                Bare Floor trans
+                                Country
                             </Form.Label>
                             <Col sm="8">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control disabled={props.inputsDisabled} value={floor_thermal_transmittance}
-                                                  onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_thermal_transmittance", e.target.value)}
-                                                  className="input-style" size="sm" type="number" step={0.01} min={0}/>
+                                <ComboBox disabled={props.inputsDisabled}
+                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch)}
+                                          value={country}
+                                          options={countryOptions}/>
+
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                City
+                            </Form.Label>
+                            <Col sm="8">
+                                <ComboBox disabled={props.inputsDisabled}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "city", e.target.value)}
+                                          value={city}
+                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].cities : []}/>
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Building Type
+                            </Form.Label>
+                            <Col sm="5">
+                                <ComboBox disabled={props.inputsDisabled}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)}
+                                          value={building_type}
+                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
+                            </Col>
+
+                            <Col sm="3">
+                                <Form.Control disabled={props.inputsDisabled} value={dwelling_count}
+                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "dwelling_count", e.target.value)}
+                                              size="sm" type="number" min={0} placeholder="Num"/>
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Floor Position
+                            </Form.Label>
+                            <Col sm="8">
+                                <ComboBox disabled={props.inputsDisabled}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "storey_position", e.target.value)}
+                                          value={storey_position} options={["mid", "top", "ground"]}/>
+                            </Col>
+                        </Form.Group>
+
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Building Year
+                            </Form.Label>
+                            <Col sm="8">
+                                <ComboBox disabled={props.inputsDisabled}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)}
+                                          value={building_year}
+                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
+                            </Col>
+                        </Form.Group>
+                        <Form.Group as={Row}>
+                            <Form.Label column sm="4" className="pr-0 pt-0">
+                                Floor(plant) Area
+                            </Form.Label>
+                            <Col sm="8">
+                                <Form.Control disabled={props.inputsDisabled} value={floor_area}
+                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_area", e.target.value)}
+                                              size="sm" type="number" min={0} placeholder="Area"/>
+                            </Col>
+                        </Form.Group>
+
+                        <Form.Group as={Row}>
+                            <Col sm="6">
+                                {building_type === "multistorey" ? <div className="d-flex flex-row-reverse">
+                                    <div style={{width: "50px"}} className="ml-2 mr-3">
+                                        <Form.Control disabled={props.inputsDisabled} value={floor_count}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_count", e.target.value)}
+                                                      className="input-style"
+                                                      size="sm" type="text" placeholder="0"/>
+                                    </div>
+                                    <Form.Label className="pr-0 pt-0">
+                                        Num of Floors
+                                    </Form.Label>
+                                </div> : null}
+                            </Col>
+                            <Col sm="6">
+                                <div className="d-flex flex-row-reverse">
+                                    <div style={{width: "50px"}} className="ml-2">
+                                        <Form.Control disabled={true} className="input-style" size="sm" type="text"
+                                                      value={volume || ""}/>
+                                    </div>
+                                    <Form.Label className="pr-0 pt-0">
+                                        Vol
+                                    </Form.Label>
+                                    <div style={{width: "50px"}} className="ml-2 mr-3">
+                                        <Form.Control disabled={true} className="input-style" size="sm" type="text"
+                                                      value={shape || ""}/>
+                                    </div>
+                                    <Form.Label className="pr-0 pt-0">
+                                        Shape
+                                    </Form.Label>
                                 </div>
                             </Col>
                         </Form.Group>
-                    </div> : null}
-                </Form>
-                <div>
-                    {
-                        Object.keys(validationErrors).map((key, index) => <p
-                            key={index}>{key}: {validationErrors[key]}</p>)
-                    }
-                </div>
-            </Card.Body>
-        </Card> : null
+                        <Form.Group as={Row}>
+                            <Col sm="7" className="mt-2">
+                                <Form.Check checked={thermal_transmittance_check}
+                                            id="thermalTransmittanceCheck"
+                                            onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "thermal_transmittance_check", e.target.checked)}
+                                            disabled={props.inputsDisabled}
+                                            label="Thermal Transmittance"/>
+                            </Col>
+                        </Form.Group>
+                        {thermal_transmittance_check ? <div>
+                            <Form.Group as={Row}>
+                                <Form.Label column sm="4" className="pr-0 pt-0">
+                                    Bare Wall trans
+                                </Form.Label>
+                                <Col sm="2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control disabled={props.inputsDisabled} value={wall_thermal_transmittance}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_thermal_transmittance", e.target.value)}
+                                                      className="input-style" size="sm" type="number" step={0.01}
+                                                      min={0}/>
+                                    </div>
+                                </Col>
+                                <Col sm="6" className="d-flex flex-row-reverse">
+                                    <div style={{width: "50px"}} className="ml-4">
+                                        <Form.Control disabled={props.inputsDisabled}
+                                                      value={total_surface_area_to_volume_ratio}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "total_surface_area_to_volume_ratio", e.target.value)}
+                                                      className="input-style" size="sm" type="number" step={0.01}
+                                                      min={0}/>
+                                    </div>
+                                    <Form.Label className="pr-0 pt-0">
+                                        S/V ratio
+                                    </Form.Label>
+                                </Col>
+                            </Form.Group>
+                            <Form.Group as={Row}>
+                                <Form.Label column sm="4" className="pr-0 pt-0">
+                                    Bare Roof trans
+                                </Form.Label>
+                                <Col sm="2">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control disabled={props.inputsDisabled} value={roof_thermal_transmittance}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "roof_thermal_transmittance", e.target.value)}
+                                                      className="input-style" size="sm" type="number" step={0.01}
+                                                      min={0}/>
+                                    </div>
+                                </Col>
+                                <Col sm="6" className="d-flex flex-row-reverse">
+                                    <div style={{width: "50px"}} className="ml-4">
+                                        <Form.Control disabled={props.inputsDisabled} value={wall_height}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_height", e.target.value)}
+                                                      className="input-style" size="sm" type="number" step={0.01}
+                                                      min={0}/>
+                                    </div>
+                                    <Form.Label className="pr-0 pt-0">
+                                        h
+                                    </Form.Label>
+                                </Col>
+                            </Form.Group>
+                            <Form.Group as={Row}>
+                                <Form.Label column sm="4" className="pr-0 pt-0">
+                                    Bare Floor trans
+                                </Form.Label>
+                                <Col sm="8">
+                                    <div style={{width: "50px"}}>
+                                        <Form.Control disabled={props.inputsDisabled}
+                                                      value={floor_thermal_transmittance}
+                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_thermal_transmittance", e.target.value)}
+                                                      className="input-style" size="sm" type="number" step={0.01}
+                                                      min={0}/>
+                                    </div>
+                                </Col>
+                            </Form.Group>
+                        </div> : null}
+                    </Form>
+                    <div>
+                        {
+                            Object.keys(validationErrors).map((key, index) => <p
+                                key={index}>{key}: {validationErrors[key]}</p>)
+                        }
+                    </div>
+                </Card.Body>
+            </Card> : null
     )
 }
 
