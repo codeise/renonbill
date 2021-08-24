@@ -1,14 +1,14 @@
 const Project_EquipmentSetup_heating_default = {
-    heating_type: "",
-    burner_type: "",
-    emitter_type: "",
+    heating_type: 1,
+    burner_type: 1,
+    emitter_type: 1,
     solar_check: false,
     solar_perc: 0,
 }
 
 const Project_EquipmentSetup_dhw_default = {
-    DHW_type: "",
-    DHW_burner_type: "",
+    DHW_type: 0,
+    DHW_burner_type: 1,
     DHW_solar_check: false,
     DHW_solar_perc: 0,
 };

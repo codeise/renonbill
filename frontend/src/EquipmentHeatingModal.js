@@ -28,7 +28,7 @@ function EquipmentHeatingModal(props) {
                     return !first_radio ? form_jsx : <div>
                         {form_jsx}
                         <ComboBox className="mb-3 modal-input" value={props.state[heating_prefix + type].burner_type}
-                                  disabled={props.state[heating_prefix + type].heating_type !== "burner"}
+                                  disabled={props.state[heating_prefix + type].heating_type !== 1}
                                   onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
                                       "burner_type", e.target.value)}
                                   options={props.burner_types}/>
