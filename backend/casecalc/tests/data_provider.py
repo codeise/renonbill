@@ -114,7 +114,7 @@ def create_project(user):
                 "max_churn_rate": 5, "max_default_rate": 1, "weight_Epsav": "",
                 "weight_Esav": 2, "weight_NPV": 5, "weight_IRR": 1,
                 "weight_Dpayback": 7, "weight_loss_risk": 3,
-                "weight_churn_rate": 1, "weight_default_rate": 4, "unit_option": "optionmjm2"},
+                "weight_churn_rate": 1, "weight_default_rate": 4, "unit_option": "optionkwh"},
         user_id=user.id
     )
     return project
