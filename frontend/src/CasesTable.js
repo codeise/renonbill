@@ -33,13 +33,14 @@ function CasesTable(props) {
             return {...c, table_index: i + 1}
         })
     }
-    const inputsDisabled = cases.selected.length !== 1 && (props.inputsDisabled ?? true);
+    const inputsDisabled = cases.selected.length !== 1;
 
     useEffect(() => {
         if (dispatch) fetchCases(props.project_id, dispatch, prefix)
     }, [props.project_id, dispatch, prefix])
 
     useEffect(() => {
+        if(props.disableUI) return;
         dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
     }, [cases.selected, dispatch, prefix, temporaryCase])
@@ -49,6 +50,7 @@ function CasesTable(props) {
             loadDefaultInput(caseInfoConstants, dispatch)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
+        if(props.onSelectedRowsChange) props.onSelectedRowsChange(o)
     }
 
     function addEmptyCase() {
@@ -122,8 +124,8 @@ function CasesTable(props) {
     }
 
     const actions = (
-        <div style={{zIndex: 1000}}>
-            {disabled && !inputsDisabled ?
+        props.disableUI ? null : <div style={{zIndex: 1000}}>
+            {!inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
                         className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
             {!inputsDisabled ?

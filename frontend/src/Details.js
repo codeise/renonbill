@@ -181,10 +181,22 @@ function Details(props) {
         fetchConsumptionData(dispatch, props.project_id)
     }, [])
 
+    function onSelectedRowsChange(o) {
+        let case_ids
+        if (o.selectedCount > 0) {
+            case_ids = o.selectedRows.map(row => row.id)
+        } else {
+            case_ids = null
+        }
+
+        fetchConsumptionData(dispatch, project_id, case_ids)
+    }
+
     return <Row>
         <Col sm="12">
             <Card>
-                <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
+                <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id} disableUI={true}
+                            onSelectedRowsChange={onSelectedRowsChange}/>
             </Card>
             <Card className="mt-3">
                 <DataTable
