@@ -20,7 +20,7 @@ function EquipmentEnvelopeModal(props) {
     const isDefault = props.state[envelope_prefix + "default"] || !check_values.reduce((a, v) => a || v)
 
     function getCheckboxGroup(type, checkboxes) {
-        return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex mt-4">
+        return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex" style={{ marginTop: "1.65rem"}}>
                 <div className="label-width"><label htmlFor={checkbox.id}>{checkbox.label}</label></div>
                 <div>
                     <Form.Check
@@ -37,10 +37,10 @@ function EquipmentEnvelopeModal(props) {
     }
 
     function getInputBox(type, alias, placeholder, l1, l2, disabled) {
-        return <div className="d-flex" style={{marginTop: "18px"}}>
+        return <div className="d-flex" style={{marginTop: "23px"}}>
             <div className="mr-3">
-                <div className="lambda">{l1}</div>
-                <div className="small-text letter-next-lambda">{l2}</div>
+                <div className="envelope-big-symbol">{l1}</div>
+                <div className="small-text letter-next-symbol">{l2}</div>
             </div>
             <div className="envelope-input">
                 <Form.Control size="sm" type="text" onChange={
@@ -98,6 +98,86 @@ function EquipmentEnvelopeModal(props) {
                 <Row>
                     {getGroup("current", props.currentRadios)}
                     {getGroup("planned", props.plannedRadios)}
+                </Row>
+                <Row className="mt-3">
+                    <Col sm={6} className="font-size-95">
+                        <Row className="pb-4 border envelope-margins">
+                            <Col sm={6} className="pl-4">
+                                <div key="" className="d-flex" style={{marginTop: "18px"}}>
+                                    <div className="mr-3">
+                                        <div className="envelope-big-symbol">U</div>
+                                        <div className="small-text letter-next-symbol">win = </div>
+                                    </div>
+                                    <div className="envelope-input">
+                                        <Form.Control size="sm" type="text"
+                                                      value="4.9"
+                                                      disabled=""
+                                                      placeholder=""/>
+
+                                    </div>
+                                    <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> single glazed
+                                    </div>
+                                </div>
+                            </Col>
+                            <Col sm={6} className="pl-3">
+                                <div key="" className="d-flex" style={{marginTop: "18px",marginLeft:"12px"}}>
+                                    <div className="mr-3 d-flex">
+                                        <div className="envelope-big-symbol">S</div>
+                                        <div className="small-text s-small-text ">w </div>
+                                        <div className="ml-2 mr-2">/</div>
+                                        <div className="envelope-big-symbol">S</div>
+                                        <div className="small-text s-small-text">floor</div>
+                                    </div>
+                                    <div className="envelope-input">
+                                        <Form.Control size="sm" type="text"
+                                                      value="0.08"
+                                                      disabled=""
+                                                      placeholder=""/>
+
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Col>
+                    <Col sm={6} className="font-size-95">
+                        <Row className="pb-4 border envelope-margins">
+                            <Col sm={6} className="pl-4">
+                                <div key="" className="d-flex" style={{marginTop: "18px"}}>
+                                    <div className="mr-3">
+                                        <div className="envelope-big-symbol">U</div>
+                                        <div className="small-text letter-next-symbol">win = </div>
+                                    </div>
+                                    <div className="envelope-input">
+                                        <Form.Control size="sm" type="text"
+                                                      value="3.6"
+                                                      disabled=""
+                                                      placeholder=""/>
+
+                                    </div>
+                                    <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> multi glazed
+                                    </div>
+                                </div>
+                            </Col>
+                            <Col sm={6} className="pl-4">
+                                <div key="" className="d-flex" style={{marginTop: "18px",marginLeft:"12px"}}>
+                                    <div className="mr-3 d-flex">
+                                        <div className="envelope-big-symbol">S</div>
+                                        <div className="small-text s-small-text ">w </div>
+                                        <div className="ml-2 mr-2">/</div>
+                                        <div className="envelope-big-symbol">S</div>
+                                        <div className="small-text s-small-text">floor</div>
+                                    </div>
+                                    <div className="envelope-input">
+                                        <Form.Control size="sm" type="text"
+                                                      value="0.1"
+                                                      disabled=""
+                                                      placeholder=""/>
+
+                                    </div>
+                                </div>
+                            </Col>
+                        </Row>
+                    </Col>
                 </Row>
             </Modal.Body>
             <Modal.Footer>

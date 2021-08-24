@@ -173,13 +173,12 @@ body {
     font-size: 0.7em;
 }
 
-.letter-next-lambda {
-    position: absolute;
+.letter-next-symbol {
     margin-left: 15px;
     margin-top: -18px;
 }
 
-.lambda {
+.envelope-big-symbol {
     font-size: 1.2em;
 }
 
@@ -283,7 +282,6 @@ body {
 }
 
 .envelope-input {
-    margin-left: 1.4rem !important;
     width: 50px !important;
 }
 
@@ -377,6 +375,7 @@ body {
 }
 .graph-small-title{
     font-size: 0.9rem !important;
+    color: rgba(0, 0, 0, 0.54);
 }
 .important-results{
     color:#1e11b9
@@ -395,7 +394,6 @@ body {
 }
 .fa-text{
     margin-left: 75px !important;
-    margin-top: -10px !important;
 }
 .fa-small-button{
     width: 90px;
@@ -431,4 +429,18 @@ body {
 }
 .important-text{
     color:#1e11b9
+}
+.npv-graph {
+    padding-bottom: 6px;
+}
+.graph-header{
+    background-color: #e6ebff !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding-bottom: 7px !important;
+    padding-top: 7px !important;
+}
+.s-small-text{
+    margin-top: 9px;
+    margin-left: 6px;
 }
