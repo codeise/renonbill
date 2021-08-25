@@ -47,7 +47,29 @@ const emitter_types_map_indices = {
     "6": "6- Other types",
 }
 
+const units_map_names = {
+    "MJ/m2": "optionmjm2",
+    "MJ": "optionmj",
+    "kWh/m": "optionkwhm",
+    "kWh": "optionkwh",
+}
+
+const units_map_indices = {
+    "optionmjm2": "MJ/m2",
+    "optionmj": "MJ",
+    "optionkwhm": "kWh/m",
+    "optionkwh": "kWh",
+}
+
+const units_currencies_map = {
+    "optionmjm2": "€/m2",
+    "optionmj": "€",
+    "optionkwhm": "€/m2",
+    "optionkwh": "€",
+}
+
 export {
     login_route, home_route, plant_types_map_names, plant_types_map_indices, burner_types_map_names,
-    burner_types_map_indices, emitter_types_map_name, emitter_types_map_indices
+    burner_types_map_indices, emitter_types_map_name, emitter_types_map_indices, units_map_names, units_map_indices,
+    units_currencies_map
 }

@@ -38,7 +38,7 @@ function Project(props) {
 
                 <Card.Body className="h-100 card-min-height"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Header comboboxVisible={true}/>
+                    <Header dispatch={dispatch} state={state} project_id={project_id} comboboxVisible={true}/>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>

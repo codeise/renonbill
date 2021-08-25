@@ -7,11 +7,15 @@ import {detailsColumns, energyBalanceColumns} from "./tables_columns";
 import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
 import CasesTable from "./CasesTable";
 import {fetchConsumptionData} from "./CoreFunctions";
+import {units_currencies_map, units_map_indices} from "./constants";
 
 function Details(props) {
     const prefix = props.prefix + "Details_"
     const {dispatch, state, project_id} = props
     const consumptionData = state[prefix + "consumptionData"]
+    const unit_option = state["Project_params"].unit_option
+    const unit_name = units_map_indices[unit_option];
+    const currency_name = units_currencies_map[unit_option];
 
     const {
         current_heating_en_losses,
@@ -73,7 +77,7 @@ function Details(props) {
             planned_dhw: planned_dhw_en_losses,
             savings_heating: saved_heating_en_losses,
             savings_dhw: saved_dhw_en_losses,
-            unit: "kWh"
+            unit: unit_name
         },
         {
             vertical_column: "fuel consumption",
@@ -83,7 +87,7 @@ function Details(props) {
             planned_dhw: planned_dhw_fuel_en_consumption,
             savings_heating: saved_heating_fuel_en_consumption,
             savings_dhw: saved_dhw_fuel_en_consumption,
-            unit: "kWh"
+            unit: unit_name
         },
         {
             vertical_column: "electric consumption",
@@ -93,7 +97,7 @@ function Details(props) {
             planned_dhw: planned_dhw_electric_en_consumption,
             savings_heating: saved_heating_electric_en_consumption,
             savings_dhw: saved_dhw_electric_en_consumption,
-            unit: "kWh"
+            unit: unit_name
         },
         {
             vertical_column: "solar consumption",
@@ -103,7 +107,7 @@ function Details(props) {
             planned_dhw: planned_dhw_solar_en_exploitation,
             savings_heating: saved_heating_solar_en_exploitation,
             savings_dhw: saved_dhw_solar_en_exploitation,
-            unit: "kWh"
+            unit: unit_name
         },
         // {
         //     vertical_column: "primary consumption",
@@ -133,7 +137,7 @@ function Details(props) {
             planned_dhw: planned_dhw_fuel_en_bill,
             savings_heating: saved_heating_fuel_en_bill,
             savings_dhw: saved_dhw_fuel_en_bill,
-            unit: "€"
+            unit: currency_name
         },
         {
             vertical_column: "electric energy bill",
@@ -143,7 +147,7 @@ function Details(props) {
             planned_dhw: planned_dhw_electric_en_bill,
             savings_heating: saved_heating_electric_en_bill,
             savings_dhw: saved_dhw_electric_en_bill,
-            unit: "€"
+            unit: currency_name
         },
         {
             vertical_column: "energy bill",
@@ -153,7 +157,7 @@ function Details(props) {
             planned_dhw: planned_dhw_en_bill,
             savings_heating: saved_heating_en_bill,
             savings_dhw: saved_dhw_en_bill,
-            unit: "€"
+            unit: currency_name
         },
         {
             vertical_column: "intervention cost",
@@ -163,7 +167,7 @@ function Details(props) {
             planned_dhw: "",
             savings_heating: "",
             savings_dhw: "21618 ",
-            unit: " €"
+            unit: currency_name
         },
         {
             vertical_column: "",
@@ -181,22 +185,11 @@ function Details(props) {
         fetchConsumptionData(dispatch, props.project_id)
     }, [])
 
-    function onSelectedRowsChange(o) {
-        let case_ids
-        if (o.selectedCount > 0) {
-            case_ids = o.selectedRows.map(row => row.id)
-        } else {
-            case_ids = null
-        }
-
-        fetchConsumptionData(dispatch, project_id, case_ids)
-    }
-
     return <Row>
         <Col sm="12">
             <Card>
-                <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id} disableUI={true}
-                            onSelectedRowsChange={onSelectedRowsChange}/>
+                <CasesTable state={state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}
+                            disableUI={true}/>
             </Card>
             <Card className="mt-3">
                 <DataTable

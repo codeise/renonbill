@@ -49,6 +49,18 @@ const Project_EditCase_temporaryCase_default = {
     volume: null,
 }
 
+const default_project_params = {
+    "loan_rate": 5,
+    "loan_check": true,
+    "return_time": 0,
+    "unit_option": "optionkwh",
+    "loan_amount_%": 85,
+    "incentives_check": true,
+    "loan_refund_years": 20,
+    "incentives_amount_%": 60,
+    "incentives_refund_years": 15
+};
+
 const defaultState = {
     refreshTokensFailed: false,
     Home_Projects_projects: {
@@ -64,6 +76,7 @@ const defaultState = {
     Home_Users_current_user: null,
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
+    Project_params: default_project_params,
     Project_country: null,
     Project_CasesTable_cases: {
         data: [],
@@ -88,13 +101,6 @@ const defaultState = {
     Project_EquipmentSetup_envelope_default: Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
-    Project_Details_CasesTable_cases: {
-        data: [],
-        isLoading: false,
-        isError: false,
-        selectedCount: 0,
-        selected: []
-    },
     Project_Details_CasesTable_lastAddedCaseID: null,
     Project_Details_CasesTable_disabled: false,
     Project_Details_consumptionData: {}
@@ -129,5 +135,6 @@ export {
     defaultState,
     default_case_common_params,
     default_case_current_params,
-    default_case_planned_params
+    default_case_planned_params,
+    default_project_params
 }

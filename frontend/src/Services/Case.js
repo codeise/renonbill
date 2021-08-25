@@ -30,7 +30,6 @@ function addCase(project_id) {
 }
 
 function editCase(case_id, project_id, common, current, planned) {
-    console.log("editCase", case_id, project_id, common, current, planned)
     return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
         project_id: project_id,
         common_params: common,

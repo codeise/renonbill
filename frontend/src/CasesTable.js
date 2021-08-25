@@ -40,7 +40,7 @@ function CasesTable(props) {
     }, [props.project_id, dispatch, prefix])
 
     useEffect(() => {
-        if(props.disableUI) return;
+        if (props.disableUI) return;
         dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
     }, [cases.selected, dispatch, prefix, temporaryCase])
@@ -50,7 +50,14 @@ function CasesTable(props) {
             loadDefaultInput(caseInfoConstants, dispatch)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
-        if(props.onSelectedRowsChange) props.onSelectedRowsChange(o)
+        let case_ids
+        if (o.selectedCount > 0) {
+            case_ids = o.selectedRows.map(row => row.id)
+        } else {
+            case_ids = null
+        }
+
+        return fetchConsumptionData(dispatch, props.project_id, case_ids)
     }
 
     function addEmptyCase() {

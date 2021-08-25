@@ -4,6 +4,7 @@ import {fetch} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import React, {useState} from "react";
+import {default_project_params} from "./defaultState";
 
 function AddProjectModal(props) {
     const [name, setName] = useState("");
@@ -13,17 +14,7 @@ function AddProjectModal(props) {
         fetch('http://127.0.0.1:8000/api/projects/', "POST", {
             "name": name,
             "user_id": localStorage.getItem("user_id"),
-            "params": {
-                "loan_rate": 5,
-                "loan_check": true,
-                "return_time": 0,
-                "unit_option": "optionkwh",
-                "loan_amount_%": 85,
-                "incentives_check": true,
-                "loan_refund_years": 20,
-                "incentives_amount_%": 60,
-                "incentives_refund_years": 15
-            }
+            "params": default_project_params
         }).then(() => {
             props.handleSave()
         })

@@ -159,3 +159,11 @@ def get_consumption_data(request):
 
     full_consumi(project, cases, constants, vitamax, statics, p, vita, report, pub_rating, ui_output, outflag)
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['PUT'])
+def edit_project_params(request, project_id):
+    if project_service.edit_params(project_id, request.data["params"]):
+        return Response(status=status.HTTP_200_OK)
+    else:
+        return Response(status=status.HTTP_500_INTERNAL_SERVER_ERROR)
