@@ -220,49 +220,49 @@ function Details(props) {
         current: details_heating_current_ewall,
         planned: details_heating_planned_ewall,
         difference: details_heating_difference_ewall,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Ewin = heat transfer across windows (conduction/convection)",
         current: details_heating_current_ewin,
         planned: details_heating_planned_ewin,
         difference: details_heating_difference_ewin,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Efloor = heat transfer through the floor",
         current: details_heating_current_efloor,
         planned: details_heating_planned_efloor,
         difference: details_heating_difference_efloor,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Eroof = heat transfer through the roof",
         current: details_heating_current_eroof,
         planned: details_heating_planned_eroof,
         difference: details_heating_difference_eroof,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Ev = heat transfer due to ventilation (air exchange)",
         current: details_heating_current_ev,
         planned: details_heating_planned_ev,
         difference: details_heating_difference_ev,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Eis = internal heat source due to persons and equipment",
         current: details_heating_current_eis,
         planned: details_heating_planned_eis,
         difference: details_heating_difference_eis,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Eswin = solar radiation across the windows",
         current: details_heating_current_eswin,
         planned: details_heating_planned_eswin,
         difference: details_heating_difference_eswin,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Heating",
@@ -276,21 +276,21 @@ function Details(props) {
         current: current_heating_en_losses,
         planned: planned_heating_en_losses,
         difference: saved_heating_en_losses,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Ef = consumed fuel energy",
         current: current_heating_fuel_en_consumption,
         planned: planned_heating_fuel_en_consumption,
         difference: saved_heating_fuel_en_consumption,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Eel = consumed electric energy",
         current: current_heating_electric_en_consumption,
         planned: planned_heating_electric_en_consumption,
         difference: saved_heating_electric_en_consumption,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "Hot water",
@@ -304,21 +304,21 @@ function Details(props) {
         current: details_dhw_current_ed,
         planned: details_dhw_planned_ed,
         difference: details_dhw_difference_ed,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "DHW Ef = consumed fuel energy",
         current: details_dhw_current_ef,
         planned: details_dhw_planned_ef,
         difference: details_dhw_difference_ef,
-        unit: "kWh"
+        unit: unit_name
     },
     {
         row_name: "DHW Eel = consumed electric energy",
         current: details_dhw_current_eel,
         planned: details_dhw_planned_eel,
         difference: details_dhw_difference_eel,
-        unit: "kWh"
+        unit: unit_name
     },
 
 ]
