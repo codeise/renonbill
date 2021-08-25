@@ -189,7 +189,17 @@ function Details(props) {
         <Col sm="12">
             <Card>
                 <CasesTable state={state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}
-                            disableUI={true}/>
+                            disableUI={true}
+                            onSelectedRowsChange={o => {
+                                let case_ids
+                                if (o.selectedCount > 0) {
+                                    case_ids = o.selectedRows.map(row => row.id)
+                                } else {
+                                    case_ids = null
+                                }
+
+                                fetchConsumptionData(dispatch, props.project_id, case_ids)
+                            }}/>
             </Card>
             <Card className="mt-3">
                 <DataTable

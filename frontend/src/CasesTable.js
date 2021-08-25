@@ -50,14 +50,7 @@ function CasesTable(props) {
             loadDefaultInput(caseInfoConstants, dispatch)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
-        let case_ids
-        if (o.selectedCount > 0) {
-            case_ids = o.selectedRows.map(row => row.id)
-        } else {
-            case_ids = null
-        }
-
-        return fetchConsumptionData(dispatch, props.project_id, case_ids)
+        if(props.onSelectedRowsChange) props.onSelectedRowsChange(o)
     }
 
     function addEmptyCase() {
