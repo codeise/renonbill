@@ -392,6 +392,9 @@ body {
 .flex-06 {
     flex: 0.6;
 }
+.flex-b{
+    flex-basis:135px;
+}
 .fa-text{
     margin-left: 75px !important;
 }
