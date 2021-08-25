@@ -11,7 +11,7 @@ def read_param_eff(params, common_params, constants):
     conversion = coefficients["eta_conv"]
     regulation_eff = efficiency_coefficients["regul_eff"]
     distribution_eff = efficiency_coefficients["distr_eff"]
-    emitter_eff = constants.heating_dhw["table3"][params["emitter_type"]]["efficiency"]
+    emitter_eff = constants.heating_dhw["table3"][params["emitter_type"] - 1]["efficiency"]
     solar_fraction = params["solar_frac"]
     generator_eff = constants.heating_dhw["table1"][params["burner_type"] - 1]["efficiency"]
     pellet_eff = efficiency_coefficients["pellet_eff"]
