@@ -155,5 +155,6 @@ export {
     updateSelectedCases,
     onChangeCountry,
     loadDefaultInput,
-    setHeating
+    setHeating,
+    setTDDefaults
 }

@@ -6,7 +6,7 @@ import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import {dispatchSetField, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
-import {loadDefaultInput, onChangeCountry} from "./Services/Case";
+import {loadDefaultInput, onChangeCountry, setTDDefaults} from "./Services/Case";
 
 function EditCase(props) {
     const prefix = props.prefix + "EditCase_";
@@ -97,7 +97,10 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)}
+                                          onChange={e => {
+                                              setTDDefaults(country, e.target.value, building_year, city, caseInfoConstants, dispatch)
+                                              dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)
+                                          }}
                                           value={building_type}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
                             </Col>
@@ -125,7 +128,10 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)}
+                                          onChange={e => {
+                                              setTDDefaults(country, building_type, e.target.value, city, caseInfoConstants, dispatch)
+                                              dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)
+                                          }}
                                           value={building_year}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
                             </Col>
