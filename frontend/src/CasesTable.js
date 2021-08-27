@@ -29,15 +29,11 @@ function CasesTable(props) {
     const caseInfoConstants = state["Project_EditCase_caseInfoConstants"]
     const disabled = state[prefix + "disabled"]
     const cases = {
-        ...state[prefix + "cases"], data: state[prefix + "cases"].data.map((c, i) => {
+        ...state["Project_cases"], data: state["Project_cases"].data.map((c, i) => {
             return {...c, table_index: i + 1}
         })
     }
     const inputsDisabled = cases.selected.length !== 1;
-
-    useEffect(() => {
-        if (dispatch) fetchCases(props.project_id, dispatch, prefix)
-    }, [props.project_id, dispatch, prefix])
 
     useEffect(() => {
         if (props.disableUI) return;

@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
@@ -20,14 +20,19 @@ import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {billData, energyData, investData, uvData} from "./mock_data";
 import CasesTable from "./CasesTable";
 import FinancialAnalysisTab from "./FinancialAnalysisTab";
+import {fetchCases} from "./Services/Case";
 
 function Project(props) {
     const dispatch = props.dispatch
     const state = props.state
     const prefix = "Project_"
     const project_id = props.match.params.id;
-    const cases = state[prefix + "CasesTable_cases"]
+    const cases = state[prefix + "cases"]
     const inputsDisabled = cases.selected.length !== 1;
+
+    useEffect(() => {
+        if (dispatch) fetchCases(project_id, dispatch, prefix)
+    }, [project_id, dispatch, prefix])
 
     return (
         <Container className="pt-3">

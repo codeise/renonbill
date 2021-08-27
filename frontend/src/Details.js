@@ -16,7 +16,6 @@ function Details(props) {
     const unit_option = state["Project_params"].unit_option
     const unit_name = units_map_indices[unit_option];
     const currency_name = units_currencies_map[unit_option];
-
     const {
         current_heating_en_losses,
         current_dhw_en_losses,
