@@ -1,6 +1,6 @@
 from casecalc.coefficients_constants import get_coefficients
-from casecalc.constants_helpers import get_value_from_sheet_by_indices, get_value_from_sheet, \
-    get_value_from_sheet_no_header, get_value_from_sheet_by_indices2
+from casecalc.constants_helpers import get_value_from_sheet, \
+    get_value_from_sheet_no_header
 from casecalc.dispersed_heat import get_hdd_rad, calculate
 from casecalc.parameters import validate_case_parameters
 
@@ -48,12 +48,8 @@ def read_param_eff(params, common_params, constants):
     eta_e = regulation_eff * distribution_eff * eta_gene * emitter_eff / (1 - solar_fraction)
     eta_s = distribution_eff * emitter_eff / solar_fraction
 
-    electric_boiler_dhw_eff = get_value_from_sheet_by_indices(
-        constants.heating_dhw["table2"], 1, 2
-    )
-    emitter_dhw_eff = get_value_from_sheet_by_indices(
-        constants.heating_dhw["table2"], params["DHW_burner_type"]+1, 2
-    )
+    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"]
+    emitter_dhw_eff = constants.heating_dhw["table2"][params["DHW_burner_type"]+1-1]["efficiency"]
     solar_dhw_fraction = params["DHW_solar_frac"]
 
     if params['DHW_type'] == 0:  # no specific device, uses heating gen

@@ -1,6 +1,6 @@
 from casecalc.coefficients_constants import get_coefficients
-from casecalc.constants_helpers import get_fixed_cost_from_sheet, get_fixed_cost_by_key_from_sheet, is_number, \
-    get_value_from_sheet_by_indices
+from casecalc.constants_helpers import get_fixed_cost_by_key_from_sheet, is_number, \
+    get_fixed_cost_from_sheet_by_key
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
@@ -53,7 +53,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
             current_params["burner_type"] != planned_params["burner_type"]:
         if planned_params["heating_type"] == 1:
             burner_type = planned_params["burner_type"]
-            cost = get_fixed_cost_from_sheet(constants.heating_dhw["table1"], burner_type) * max(15, pgen)
+            cost = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table1"], burner_type) * max(15, pgen)
         elif planned_params["heating_type"] == 2:
             cost = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "pellet stove") \
                    * max(10, pgen)
@@ -63,11 +63,13 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
 
     if current_params["emitter_type"] != planned_params["emitter_type"]:
         if planned_params["emitter_type"] == 2 and current_params["emitter_type"] == 1:
-            cost1 = (get_fixed_cost_from_sheet(constants.heating_dhw["table3"], planned_params["emitter_type"])
-                     - get_fixed_cost_from_sheet(constants.heating_dhw["table3"], current_params["emitter_type"])) \
+            cost1 = (get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"], planned_params["emitter_type"])
+                     - get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"],
+                                                        current_params["emitter_type"])) \
                     * pgen
         else:
-            cost1 = get_fixed_cost_from_sheet(constants.heating_dhw["table3"], planned_params["emitter_type"]) * pgen
+            cost1 = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"],
+                                                     planned_params["emitter_type"]) * pgen
 
     solar_perc = current_params["solar_perc"]
     if not is_number(solar_perc):
@@ -83,8 +85,8 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
             cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "electric_boiler") \
                     * max(50, dhw_vol)
         elif planned_params["DHW_type"] == 2:
-            cost3 = get_fixed_cost_from_sheet(constants.heating_dhw["table2"], planned_params["DHW_burner_type"] + 1) \
-                    * max(19, pgen_dhw)
+            cost3 = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table2"],
+                                                     planned_params["DHW_burner_type"] + 1) * max(19, pgen_dhw)
         elif planned_params["DHW_type"] == 3:
             cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "heat_pump") \
                     * max(50, dhw_vol)
@@ -97,8 +99,8 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                 s_sun_dhw * max(0, (planned_params["DHW_solar_perc"] - dhw_solar_perc))
 
     if current_params["wall_insulation_check"] != planned_params["wall_insulation_check"]:
-        wall_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 1, 4)
-        wall_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 1, 5)
+        wall_mat_cost = constants.envelope_windows["table1"][1 - 1]["material_cost"]
+        wall_ins_cost = constants.envelope_windows["table1"][1 - 1]["installation_cost"]
         cost5 = (wall_mat_cost *
                  (planned_params["wall_thickness"] /
                   planned_params["wall_envelope_thermal_conductivity"]
@@ -106,8 +108,8 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                  wall_ins_cost) * sw_
 
     if current_params["roof_insulation_check"] != planned_params["roof_insulation_check"]:
-        roof_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 2, 4)
-        roof_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 2, 5)
+        roof_mat_cost = constants.envelope_windows["table1"][2 - 1]["material_cost"]
+        roof_ins_cost = constants.envelope_windows["table1"][2 - 1]["installation_cost"]
         cost6 = (roof_mat_cost *
                  (planned_params["roof_thickness"] /
                   planned_params["roof_envelope_thermal_conductivity"]
@@ -115,8 +117,8 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                  roof_ins_cost) * sr_
 
     if current_params["floor_insulation_check"] != planned_params["floor_insulation_check"]:
-        floor_mat_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 3, 4)
-        floor_ins_cost = get_value_from_sheet_by_indices(constants.envelope_windows["table1"], 3, 5)
+        floor_mat_cost = constants.envelope_windows["table1"][3 - 1]["material_cost"]
+        floor_ins_cost = constants.envelope_windows["table1"][3 - 1]["installation_cost"]
         cost7 = (floor_mat_cost *
                  (planned_params["floor_thickness"] /
                   planned_params["floor_envelope_thermal_conductivity"]
@@ -126,9 +128,9 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     if current_params["window_transmittance_value"] != planned_params["window_transmittance_value"] or \
             current_params["window_to_surface_area_ratio"] != planned_params["window_to_surface_area_ratio"]:
         if planned_params["window_transmittance_value"] >= 4:  # single glazed
-            cost8 = get_value_from_sheet_by_indices(constants.envelope_windows["table2"], 1, 2) * swin_
+            cost8 = constants.envelope_windows["table2"][1 - 1]["value"] * swin_
         if planned_params["window_transmittance_value"] < 4:  # double glazed
-            cost8 = get_value_from_sheet_by_indices(constants.envelope_windows["table2"], 2, 2) * swin_
+            cost8 = constants.envelope_windows["table2"][2 - 1]["value"] * swin_
 
     invest_heating = (cost + cost1 + cost2 + cost5 + cost6 + cost7 + cost8) * ndw
     invest_dhw = (cost3 + cost4) * ndw
