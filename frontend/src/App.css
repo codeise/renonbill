@@ -444,3 +444,16 @@ body {
     margin-top: 9px;
     margin-left: 6px;
 }
+.progress-bar-vertical{
+    display: flex;
+    flex-direction: column-reverse;
+}
+.vertical {
+    transform: rotate(-90deg);
+}
+.progress{
+    position: absolute;left:50.5%;top:40%;width: 2.5%;height:50%;opacity: 0.8; filter: alpha(opacity=80);
+}
+.progress-bar{
+    position:absolute;top:30%; width: 100%;height: 70%;
+}

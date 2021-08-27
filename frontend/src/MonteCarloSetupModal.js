@@ -64,14 +64,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="geometry"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="10"/>
@@ -88,14 +88,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="thermal properties"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="10"/>
@@ -112,14 +112,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="efficiencies"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="5"/>
@@ -136,14 +136,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="hot water load"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="10"/>
@@ -160,14 +160,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="environment variability"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="20"/>
@@ -184,14 +184,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="equipment costs"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="10"/>
@@ -208,14 +208,14 @@ function MonteCarloSetupModal(props) {
                                                 id=""
                                                 label="energy cost"
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
                                 <div className="flex-08">
                                     <div className="d-flex mb-1">
                                         <div className="extra-sm-input">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="1"/>
@@ -223,7 +223,7 @@ function MonteCarloSetupModal(props) {
                                         </div>
                                         <div className="extra-sm-input ml-2">
                                             <Form.Control className="input-style" size="sm" type="text"
-                                                          onChange=""
+                                                          onChange={()=>{console.log("changed")}}
                                                           value=""
                                                           disabled=""
                                                           placeholder="10"/>
@@ -246,7 +246,7 @@ function MonteCarloSetupModal(props) {
                                                 label="gaussian"
                                                 value=""
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                     <Form.Check key="triangular"
                                                 type="radio"
@@ -255,7 +255,7 @@ function MonteCarloSetupModal(props) {
                                                 label="triangular"
                                                 value=""
                                                 checked="true"
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                     <Form.Check key="uniform"
                                                 type="radio"
@@ -264,7 +264,7 @@ function MonteCarloSetupModal(props) {
                                                 label="uniform"
                                                 value=""
                                                 checked=""
-                                                onChange=""
+                                                onChange={()=>{console.log("changed")}}
                                     />
                                 </div>
 
@@ -297,14 +297,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="cond (wall)"
                                                         checked=""
-                                                        onChange=""
+                                                         onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""
                                                     />
@@ -321,14 +321,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="thick (wall)"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="4"
                                                                   disabled=""/>
                                                 </div>
@@ -344,14 +344,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="cond (roof)"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="3"
                                                                   disabled=""/>
                                                 </div>
@@ -369,14 +369,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="thick (roof)"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="5"
                                                                   disabled=""/>
                                                 </div>
@@ -392,14 +392,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="cond (floor)"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="8"
                                                                   disabled=""/>
                                                 </div>
@@ -415,14 +415,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="thick (floor)"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="2"
                                                                   disabled=""/>
                                                 </div>
@@ -447,14 +447,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Fixed costs"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="15"
                                                                   disabled=""
                                                     />
@@ -471,14 +471,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Disc Rate"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""/>
                                                 </div>
@@ -494,14 +494,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Fuel Energy"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="3"
                                                                   disabled=""/>
                                                 </div>
@@ -517,14 +517,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Elec energy"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="6"
                                                                   disabled=""/>
                                                 </div>
@@ -540,14 +540,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Pellet energy"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="11"
                                                                   disabled=""/>
                                                 </div>
@@ -577,14 +577,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Sfloor"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="12"
                                                                   disabled=""
                                                     />
@@ -601,14 +601,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Sd/Vol"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""/>
                                                 </div>
@@ -626,14 +626,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="h"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="5"
                                                                   disabled=""/>
                                                 </div>
@@ -649,14 +649,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Swin/Sfloor"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="6"
                                                                   disabled=""/>
                                                 </div>
@@ -681,14 +681,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Uwall"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="15"
                                                                   disabled=""
                                                     />
@@ -705,14 +705,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Uroof"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="17"
                                                                   disabled=""/>
                                                 </div>
@@ -728,14 +728,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Ufloor"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="18"
                                                                   disabled=""/>
                                                 </div>
@@ -753,14 +753,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="h"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="22"
                                                                   disabled=""/>
                                                 </div>
@@ -776,14 +776,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="SunFactor"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="15"
                                                                   disabled=""/>
                                                 </div>
@@ -799,14 +799,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="AlfaPlaster"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""/>
                                                 </div>
@@ -831,14 +831,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_burner"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="6"
                                                                   disabled=""
                                                     />
@@ -855,14 +855,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_pellet"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="5"
                                                                   disabled=""/>
                                                 </div>
@@ -878,14 +878,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="COP_hp"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="19"
                                                                   disabled=""/>
                                                 </div>
@@ -901,14 +901,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Solar fract."
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="11"
                                                                   disabled=""/>
                                                 </div>
@@ -926,14 +926,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_regul"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="4"
                                                                   disabled=""/>
                                                 </div>
@@ -949,14 +949,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_distrib"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="4"
                                                                   disabled=""/>
                                                 </div>
@@ -972,14 +972,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta emitter"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="9"
                                                                   disabled=""/>
                                                 </div>
@@ -1004,14 +1004,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="HDD"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="22"
                                                                   disabled=""
                                                     />
@@ -1028,14 +1028,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Radiation"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="18"
                                                                   disabled=""/>
                                                 </div>
@@ -1051,14 +1051,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Heat. days"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="14"
                                                                   disabled=""/>
                                                 </div>
@@ -1076,14 +1076,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="he conv"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="8"
                                                                   disabled=""/>
                                                 </div>
@@ -1099,14 +1099,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Air change"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="30"
                                                                   disabled=""/>
                                                 </div>
@@ -1122,14 +1122,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Shadow"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="35"
                                                                   disabled=""/>
                                                 </div>
@@ -1154,14 +1154,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_elecBoil"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="14"
                                                                   disabled=""
                                                     />
@@ -1178,14 +1178,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="eta_burner"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""/>
                                                 </div>
@@ -1201,14 +1201,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="COP_hp"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="12"
                                                                   disabled=""/>
                                                 </div>
@@ -1226,14 +1226,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="HW load"
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="7"
                                                                   disabled=""/>
                                                 </div>
@@ -1249,14 +1249,14 @@ function MonteCarloSetupModal(props) {
                                                         id=""
                                                         label="Solar fract."
                                                         checked=""
-                                                        onChange=""
+                                                        onChange={()=>{console.log("changed")}}
                                             />
                                         </div>
                                         <div className="flex-03">
                                             <div className="d-flex mb-1">
                                                 <div className="extra-sm-input">
                                                     <Form.Control className="input-style" size="sm" type="text"
-                                                                  onChange=""
+                                                                  onChange={()=>{console.log("changed")}}
                                                                   value="11"
                                                                   disabled=""/>
                                                 </div>

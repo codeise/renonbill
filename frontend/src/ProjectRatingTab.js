@@ -1,10 +1,11 @@
 import React, {useEffect, useState} from "react"
-import {Col} from "react-bootstrap";
+import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
+import Button from "react-bootstrap/Button";
 
 function ProjectRatingTab(props) {
     const projectRatingValues = [
@@ -86,7 +87,7 @@ function ProjectRatingTab(props) {
             selector: 'weight',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.weight}
                               disabled=""
                               placeholder=""/>
@@ -105,7 +106,7 @@ function ProjectRatingTab(props) {
             selector: 'min',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.min}
                               disabled=""
                               placeholder=""/>
@@ -117,7 +118,7 @@ function ProjectRatingTab(props) {
             selector: 'max',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.max}
                               disabled=""
                               placeholder=""/>
@@ -128,7 +129,7 @@ function ProjectRatingTab(props) {
             selector: 'expVal',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.expVal}
                               disabled=""
                               placeholder=""/>
@@ -140,7 +141,7 @@ function ProjectRatingTab(props) {
             selector: 'cb95',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.cb95}
                               disabled=""
                               placeholder=""/>
@@ -151,7 +152,7 @@ function ProjectRatingTab(props) {
             selector: 'rating',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange=""
+                              onChange={()=>{console.log("changed")}}
                               value={row.rating}
                               disabled=""
                               placeholder=""/>
@@ -255,10 +256,18 @@ function ProjectRatingTab(props) {
                                 <Tooltip/>
                                 <Bar dataKey="pv" fill="#8884d8"/>
                             </ComposedChart>
+                            <Button className="mt-3 rb-button rb-purple-button">Update</Button>
                         </Card.Body>
                     </Card>
                 </Col>
-                <Col sm="6"></Col>
+                <Col sm="6">
+                    <Card>
+                        <Card.Body>
+                            <ProgressBar now={60}/>
+                        </Card.Body>
+
+                    </Card>
+                </Col>
             </Row>
         </div>
     )
