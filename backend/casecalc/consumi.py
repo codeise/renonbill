@@ -173,16 +173,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
             formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "eswin",
                     - total_sel_variables[params_type]["qsg"])
 
-            # current and planned dhw details values
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_" + type, "ed",
-                    total_sel_variables[params_type]["selqDHW_d"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_" + type, "ef",
-                    total_sel_variables[params_type]["selqDHW_f"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_" + type, "eel",
-                    total_sel_variables[params_type]["selqDHW_e"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_" + type, "ep",
-                    total_sel_variables[params_type]["selqDHW_p"])
-
         # saved heating values
         formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_en_losses",
                 total_sel_variables["current_params"]["selq_d"] - total_sel_variables["planned_params"]["selq_d"])
@@ -242,16 +232,6 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
                 - total_sel_variables["current_params"]["q_is"] + total_sel_variables["planned_params"]["q_is"])
         formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "eswin",
                 - total_sel_variables["current_params"]["qsg"] + total_sel_variables["planned_params"]["qsg"])
-
-        # difference dhw details values
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_difference", "ed",
-                total_sel_variables["current_params"]["selqDHW_d"] - total_sel_variables["planned_params"]["selqDHW_d"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_difference", "ef",
-                total_sel_variables["current_params"]["selqDHW_f"] - total_sel_variables["planned_params"]["selqDHW_f"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_difference", "eel",
-                total_sel_variables["current_params"]["selqDHW_e"] - total_sel_variables["planned_params"]["selqDHW_e"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_dhw_difference", "ep",
-                total_sel_variables["current_params"]["selqDHW_p"] - total_sel_variables["planned_params"]["selqDHW_p"])
     x = 1
 
 
