@@ -67,6 +67,10 @@ body {
 .rotate-vertically {
     transform: rotate(90deg);
 }
+.rotate-reverse-vertically {
+    transform: rotate(-90deg);
+}
+
 
 .vertical-button {
     margin-top: 20px;
@@ -444,16 +448,36 @@ body {
     margin-top: 9px;
     margin-left: 6px;
 }
-.progress-bar-vertical{
-    display: flex;
-    flex-direction: column-reverse;
-}
 .vertical {
+    display: inline-block;
+    width: 50%;
+    height: 40px;
+    -webkit-transform: rotate(-90deg); /* Chrome, Safari, Opera */
     transform: rotate(-90deg);
 }
-.progress{
-    position: absolute;left:50.5%;top:40%;width: 2.5%;height:50%;opacity: 0.8; filter: alpha(opacity=80);
+.vertical {
+    box-shadow: inset 0px 4px 6px #ccc;
 }
-.progress-bar{
-    position:absolute;top:30%; width: 100%;height: 70%;
+.progress-bar {
+    box-shadow: inset 0px 4px 6px rgba(100,100,100,0.6);
+}
+.pContainer {
+    margin-top: 40px;
+    padding-top: 20px;
+    /*background-color: #beb*/
+}
+.progressbar-title-1{
+    position: absolute;
+    margin-top: -184px;
+    margin-left: 125px;
+    font-weight: 500;
+}
+.progressbar-title-2{
+    position: absolute;
+    margin-top: -242px;
+    margin-left: 288px;
+    font-weight: 500;
+}
+.w-68{
+    width: 68% !important;
 }

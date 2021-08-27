@@ -87,7 +87,9 @@ function ProjectRatingTab(props) {
             selector: 'weight',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.weight}
                               disabled=""
                               placeholder=""/>
@@ -106,7 +108,9 @@ function ProjectRatingTab(props) {
             selector: 'min',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.min}
                               disabled=""
                               placeholder=""/>
@@ -118,7 +122,9 @@ function ProjectRatingTab(props) {
             selector: 'max',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.max}
                               disabled=""
                               placeholder=""/>
@@ -129,7 +135,9 @@ function ProjectRatingTab(props) {
             selector: 'expVal',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.expVal}
                               disabled=""
                               placeholder=""/>
@@ -141,7 +149,9 @@ function ProjectRatingTab(props) {
             selector: 'cb95',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.cb95}
                               disabled=""
                               placeholder=""/>
@@ -152,7 +162,9 @@ function ProjectRatingTab(props) {
             selector: 'rating',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={()=>{console.log("changed")}}
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
                               value={row.rating}
                               disabled=""
                               placeholder=""/>
@@ -256,17 +268,28 @@ function ProjectRatingTab(props) {
                                 <Tooltip/>
                                 <Bar dataKey="pv" fill="#8884d8"/>
                             </ComposedChart>
-                            <Button className="mt-3 rb-button rb-purple-button">Update</Button>
                         </Card.Body>
                     </Card>
+                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
                 </Col>
                 <Col sm="6">
-                    <Card>
-                        <Card.Body>
-                            <ProgressBar now={60}/>
-                        </Card.Body>
+                    <div>
+                        <div className="progressbar-title-1"> Project Score #1</div>
+                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "206px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <div>
+                        <div className="progressbar-title-2"> Project Score #2</div>
+                        <Card className="w-68 rotate-reverse-vertically float-right" style={{marginTop: "-58px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
 
-                    </Card>
                 </Col>
             </Row>
         </div>
