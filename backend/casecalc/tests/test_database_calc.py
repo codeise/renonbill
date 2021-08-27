@@ -28,12 +28,6 @@ class TestDatabaseCalc(SimpleTestCase):
         pass
 
     def test_costifissi(self):
-        #  call with constants from excel
-        self.call_calculation()
-        #  load constants from database
-        #  call with constants from database
-
-    def call_calculation(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -47,6 +41,9 @@ class TestDatabaseCalc(SimpleTestCase):
         full_consumi(self.project, self.cases, self.constants, vitamax, statics, p, vita, report, pub_rating, ui_output,
                      outflag)
         fixed_costs_main(self.project, self.cases, self.constants, report)
+        self.check_output(ui_output)
+
+    def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")
         self.assertEqual(ui_output["current_heating_fuel_en_consumption"], "2.84e+05")
         self.assertEqual(ui_output["current_heating_electric_en_consumption"], "0")
