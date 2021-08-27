@@ -4,6 +4,7 @@ import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
+import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 
 function ProjectRatingTab(props) {
     const projectRatingValues = [
@@ -157,6 +158,36 @@ function ProjectRatingTab(props) {
             </div>
         },
     ];
+    const projectVerticalData = [
+        {
+            name: 'Rating 1',
+            pv: 100,
+        },
+        {
+            name: 'Rating 2',
+            pv: 1,
+        },
+        {
+            name: 'Rating 3',
+            pv: 1,
+        },
+        {
+            name: 'Rating 4',
+            pv: 1,
+        },
+        {
+            name: 'Rating 5',
+            pv: 100,
+        },
+        {
+            name: 'Rating 6',
+            pv: 56,
+        },
+        {
+            name: 'Rating 7',
+            pv: 3.9,
+        },
+    ];
     const styles = {
         table: {
             style: {
@@ -189,20 +220,47 @@ function ProjectRatingTab(props) {
         }
     };
     return (
-        <Row>
-            <Col sm="12">
-                <Card className="mt-4">
-                    <DataTable
-                        data={projectRatingValues}
-                        columns={projectRating}
-                        customStyles={styles}
-                        noHeader={true}
-                        conditionalRowStyles={props.conditionalRowStyles}
-                    />
-                </Card>
-            </Col>
+        <div>
+            <Row>
+                <Col sm="12">
+                    <Card className="mt-4">
+                        <DataTable
+                            data={projectRatingValues}
+                            columns={projectRating}
+                            customStyles={styles}
+                            noHeader={true}
+                            conditionalRowStyles={props.conditionalRowStyles}
+                        />
+                    </Card>
+                </Col>
+            </Row>
+            <Row>
+                <Col sm="6">
+                    <Card className="w-75 mt-3">
+                        <Card.Header className="graph-header">Ratings</Card.Header>
+                        <Card.Body>
+                            <ComposedChart
+                                layout="vertical"
+                                width={350}
+                                height={320}
+                                data={projectVerticalData}
+                                margin={{
+                                    bottom: -30
+                                }}
 
-        </Row>
+                            >
+                                <CartesianGrid/>
+                                <XAxis type="number" tick={false}/>
+                                <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                                <Tooltip/>
+                                <Bar dataKey="pv" fill="#8884d8"/>
+                            </ComposedChart>
+                        </Card.Body>
+                    </Card>
+                </Col>
+                <Col sm="6"></Col>
+            </Row>
+        </div>
     )
 }
 
