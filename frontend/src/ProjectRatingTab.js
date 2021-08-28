@@ -248,6 +248,52 @@ function ProjectRatingTab(props) {
                 </Col>
             </Row>
             <Row>
+
+                <Col sm="6">
+                    <Row>
+                        <div className="progressbar-title-1"> Project Score #1</div>
+                        <div className="progressbar-title-2"> Project Score #2</div>
+                    </Row>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "206px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically float-right" style={{marginTop: "-58px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <Row style={{marginTop: "170px"}}>
+                        <Col sm="6">
+                            <div style={{marginLeft:"97px"}}>
+                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                              onChange={() => {
+                                                  console.log("changed")
+                                              }}
+                                              value="22.8"
+                                              disabled=""
+                                              placeholder=""/>
+                            </div>
+
+                        </Col>
+                        <Col sm="6">
+                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                          onChange={() => {
+                                              console.log("changed")
+                                          }}
+                                          value="22.8"
+                                          disabled=""
+                                          placeholder=""/>
+                        </Col>
+                    </Row>
+                </Col>
                 <Col sm="6">
                     <Card className="w-75 mt-3">
                         <Card.Header className="graph-header">Ratings</Card.Header>
@@ -271,25 +317,6 @@ function ProjectRatingTab(props) {
                         </Card.Body>
                     </Card>
                     <Button className="mt-3 rb-button rb-purple-button">Update</Button>
-                </Col>
-                <Col sm="6">
-                    <div>
-                        <div className="progressbar-title-1"> Project Score #1</div>
-                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "206px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-                        <div className="progressbar-title-2"> Project Score #2</div>
-                        <Card className="w-68 rotate-reverse-vertically float-right" style={{marginTop: "-58px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-
                 </Col>
             </Row>
         </div>

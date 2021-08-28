@@ -417,7 +417,10 @@ body {
     width: 40px;
 }
 .extra-sm-input{
-    width: 40px;
+    width: 40px !important;
+}
+.progress-bar-input{
+    width: 60px !important;
 }
 .extra-sm-input .bt-title{
     font-size: 12px;
@@ -467,15 +470,9 @@ body {
     /*background-color: #beb*/
 }
 .progressbar-title-1{
-    position: absolute;
-    margin-top: -184px;
-    margin-left: 125px;
     font-weight: 500;
 }
 .progressbar-title-2{
-    position: absolute;
-    margin-top: -242px;
-    margin-left: 288px;
     font-weight: 500;
 }
 .w-68{
