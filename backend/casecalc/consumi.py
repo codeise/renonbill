@@ -88,7 +88,7 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
     # todo: carry some of the values from pubrating to report here.
     # In VB code, they do it with integer indexes. I will find a way to implement that
 
-    total_floor_area = tsvc["s_floor_area"]
+    total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
 
     if year == 0:
         for params_type in ["current_params", "planned_params"]:
