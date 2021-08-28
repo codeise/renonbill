@@ -250,13 +250,17 @@ function ProjectRatingTab(props) {
             <Row>
 
                 <Col sm="6">
-                    <Row>
-                        <div className="progressbar-title-1"> Project Score #1</div>
-                        <div className="progressbar-title-2"> Project Score #2</div>
+                    <Row className="mt-3">
+                        <Col sm="6">
+                            <div className="progressbar-title-1"> Project Score #1</div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="progressbar-title-2"> Project Score #2</div>
+                        </Col>
                     </Row>
                     <div>
 
-                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "206px"}}>
+                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "166px",marginLeft:"-48px"}}>
                             <Card.Body>
                                 <ProgressBar now={40}/>
                             </Card.Body>
@@ -264,7 +268,7 @@ function ProjectRatingTab(props) {
                     </div>
                     <div>
 
-                        <Card className="w-68 rotate-reverse-vertically float-right" style={{marginTop: "-58px"}}>
+                        <Card className="w-68 rotate-reverse-vertically " style={{marginTop: "-58px",marginLeft: "128px"}}>
                             <Card.Body>
                                 <ProgressBar now={40}/>
                             </Card.Body>
@@ -272,15 +276,18 @@ function ProjectRatingTab(props) {
                     </div>
                     <Row style={{marginTop: "170px"}}>
                         <Col sm="6">
-                            <div style={{marginLeft:"97px"}}>
+                            <div style={{marginLeft: "97px"}}>
                                 <Form.Control className="progress-bar-input input-style" size="sm" type="text"
                                               onChange={() => {
                                                   console.log("changed")
                                               }}
-                                              value="22.8"
+                                              value="24.85"
                                               disabled=""
                                               placeholder=""/>
+                                <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
+                                </div>
                             </div>
+
 
                         </Col>
                         <Col sm="6">
@@ -288,19 +295,21 @@ function ProjectRatingTab(props) {
                                           onChange={() => {
                                               console.log("changed")
                                           }}
-                                          value="22.8"
+                                          value="0.00"
                                           disabled=""
                                           placeholder=""/>
+                            <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
+                            </div>
                         </Col>
                     </Row>
                 </Col>
                 <Col sm="6">
-                    <Card className="w-75 mt-3">
+                        <Card className="w-85 mt-3 ml-auto">
                         <Card.Header className="graph-header">Ratings</Card.Header>
                         <Card.Body>
                             <ComposedChart
                                 layout="vertical"
-                                width={350}
+                                width={400}
                                 height={320}
                                 data={projectVerticalData}
                                 margin={{
@@ -316,7 +325,7 @@ function ProjectRatingTab(props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button" style={{ marginLeft: "77px"}}>Update</Button>
                 </Col>
             </Row>
         </div>

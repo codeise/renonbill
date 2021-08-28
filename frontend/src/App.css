@@ -471,10 +471,15 @@ body {
 }
 .progressbar-title-1{
     font-weight: 500;
+    margin-left: 73px;
 }
 .progressbar-title-2{
     font-weight: 500;
+    margin-left: -26px;
 }
 .w-68{
     width: 68% !important;
+}
+.w-85{
+    width: 85% !important;
 }
