@@ -1,35 +1,17 @@
 from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import total_investment_costs, new_van, get_npv_params
+from casecalc.financial import total_investment_costs, new_van
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
-from casecalc.ui_format import formato, formatob, heating_values, dhw_values, heating_details, saved_heating, saved_dhw, \
+from casecalc.ui_format import heating_values, dhw_values, heating_details, saved_heating, saved_dhw, \
     heating_difference
 from casecalc.variable_costs import selected_variable_costs
 
 
 def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita,
             report, pub_rating, ui_output, outflag):
-    dispersed_heat_values = {}
-    dispersed_heat_keys = [
-        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
-        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
-    ]
-    total_sel_variables = {
-        "current_params": dict.fromkeys(dispersed_heat_keys, 0),
-        "planned_params": dict.fromkeys(dispersed_heat_keys, 0)
-    }
-    vc_variables = {}
-    vc_keys = ["selVC_f", "selVC_e", "selVCDHW_f", "selVCDHW_e"]
-    total_vc_variables = {
-        "current_params": dict.fromkeys(vc_keys, 0),
-        "planned_params": dict.fromkeys(vc_keys, 0)
-    }
-    total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
-    billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
-    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
-    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
-
+    dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
+            total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
         index += 1
@@ -87,11 +69,8 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
                 ui_output, report, pub_rating, outflag)
     if year == 0 and monte_carlo == 0:
-        billnew = total_vc_variables["planned_params"]["selVC_f"] + \
-                   total_vc_variables["planned_params"]["selVC_e"] + \
-                   total_vc_variables["planned_params"]["selVCDHW_f"] + \
-                   total_vc_variables["planned_params"]["selVCDHW_e"]
-
+        tvvp = total_vc_variables["planned_params"]
+        billnew = tvvp["selVC_f"] + tvvp["selVC_e"] + tvvp["selVCDHW_f"] + tvvp["selVCDHW_e"]
         if billnew != 0:
             pub_rating["schrun_billnew"] = schurn / billnew
             pub_rating["sdeafu_billnew"] = sdefau / billnew
@@ -99,24 +78,17 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
             pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
 
     if (year == 0 or year == 1) and monte_carlo == 0:
-        esaved = - (total_sel_variables["planned_params"]["selq_f"] -
-                    total_sel_variables["current_params"]["selq_f"] +
-                    total_sel_variables["planned_params"]["selqDHW_f"] -
-                    total_sel_variables["current_params"]["selqDHW_f"] +
-                    total_sel_variables["planned_params"]["selq_e"] -
-                    total_sel_variables["current_params"]["selq_e"] +
-                    total_sel_variables["planned_params"]["selqDHW_e"] -
-                    total_sel_variables["current_params"]["selqDHW_e"])
-        pub_rating["esaved"] = esaved / (total_sel_variables["current_params"]["selq_f"] +
-                                         total_sel_variables["current_params"]["selqDHW_f"] +
-                                         total_sel_variables["current_params"]["selq_e"] +
-                                         total_sel_variables["current_params"]["selqDHW_e"])
+        tsvc = total_sel_variables["current_params"]
+        tsvp = total_sel_variables["planned_params"]
+        esaved = - (tsvp["selq_f"] - tsvc["selq_f"] + tsvp["selqDHW_f"] - tsvc["selqDHW_f"] + tsvp["selq_e"] - tsvc[
+            "selq_e"] + tsvp["selqDHW_e"] - tsvc["selqDHW_e"])
+        pub_rating["esaved"] = esaved / (tsvc["selq_f"] + tsvc["selqDHW_f"] + tsvc["selq_e"] + tsvc["selqDHW_e"])
 
     # todo: global variables FlagChanges and FlagchangesDHW are changed here
     # todo: carry some of the values from pubrating to report here.
     # In VB code, they do it with integer indexes. I will find a way to implement that
 
-    total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
+    total_floor_area = tsvc["s_floor_area"]
 
     if year == 0:
         for params_type in ["current_params", "planned_params"]:
@@ -143,3 +115,26 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         saved_dhw(cp, total_costs, tsvc, tsvp, tvvc, tvvp)
         # difference heating details values
         heating_difference(cp, tsvc, tsvp)
+
+
+def init_consumi_variables():
+    dispersed_heat_values = {}
+    dispersed_heat_keys = [
+        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
+        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
+    ]
+    total_sel_variables = {
+        "current_params": dict.fromkeys(dispersed_heat_keys, 0),
+        "planned_params": dict.fromkeys(dispersed_heat_keys, 0)
+    }
+    vc_variables = {}
+    vc_keys = ["selVC_f", "selVC_e", "selVCDHW_f", "selVCDHW_e"]
+    total_vc_variables = {
+        "current_params": dict.fromkeys(vc_keys, 0),
+        "planned_params": dict.fromkeys(vc_keys, 0)
+    }
+    total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
+    billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
+    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
+    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
+    return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
