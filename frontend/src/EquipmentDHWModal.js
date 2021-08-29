@@ -10,10 +10,6 @@ import {plant_types_map_indices, plant_types_map_names} from "./constants";
 function EquipmentDHWModal(props) {
     const dhw_prefix = "Project_EquipmentSetup_dhw_";
 
-    useEffect(() => {
-        console.log(props.plant_types)
-    }, [props.plant_types])
-
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 ">
             <div className="border p-3 pl-5 pr-2">

@@ -14,26 +14,48 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction} from "./actions";
-import {getErrorsHTML} from "./commonFunctions";
+import {getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
 
-function CasesTable(props) {
+function getVarsFromState(state, prefix) {
+    return {
+        temporaryCase: state["Project_EditCase_temporaryCase"],
+        caseInfoConstants: state["Project_EditCase_caseInfoConstants"],
+        disabled: state[prefix + "disabled"],
+        cases: state["Project_cases"],
+        heating_current: state["Project_EquipmentSetup_heating_current"],
+        heating_planned: state["Project_EquipmentSetup_heating_planned"],
+        dhw_current: state["Project_EquipmentSetup_dhw_current"],
+        dhw_planned: state["Project_EquipmentSetup_dhw_planned"],
+        envelope_current: state["Project_EquipmentSetup_envelope_current"],
+        envelope_planned: state["Project_EquipmentSetup_envelope_planned"],
+        envelope_default: state["Project_EquipmentSetup_envelope_default"],
+        lastAddedCaseID: state[prefix + "lastAddedCaseID"]
+    }
+}
+
+const CasesTable = React.memo(function (props) {
     const MySwal = withReactContent(Swal)
 
-    const prefix = props.prefix + "CasesTable_"
+    const prefix = "Project_CasesTable_"
     const dispatch = props.dispatch
-    const state = props.state
-    const temporaryCase = state["Project_EditCase_temporaryCase"]
-    const caseInfoConstants = state["Project_EditCase_caseInfoConstants"]
+    const state = getVarsFromState(props.state, prefix)
+    const temporaryCase = state["temporaryCase"]
+    const caseInfoConstants = state["caseInfoConstants"]
     const disabled = state[prefix + "disabled"]
+    const indexless_cases = state["cases"]
     const cases = {
-        ...state["Project_cases"], data: state["Project_cases"].data.map((c, i) => {
+        ...indexless_cases, data: indexless_cases.data.map((c, i) => {
             return {...c, table_index: i + 1}
         })
     }
     const inputsDisabled = cases.selected.length !== 1;
+
+    useEffect(() => {
+        console.log("CasesTable render!")
+    })
 
     useEffect(() => {
         if (props.disableUI) return;
@@ -46,13 +68,14 @@ function CasesTable(props) {
             loadDefaultInput(caseInfoConstants, dispatch)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
-        if(props.onSelectedRowsChange) props.onSelectedRowsChange(o)
+        if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
     }
 
     function addEmptyCase() {
         addCase(props.project_id).then(r => {
             if (r.status === 201) {
                 updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data), prefix)
+                console.log(prefix + "lastAddedCaseID", r.data.id)
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
             }
         }).then(() => fetchCases(props.project_id, dispatch, prefix))
@@ -62,27 +85,19 @@ function CasesTable(props) {
         const errors = validateCase(temporaryCase)
         const caseToEdit = cases.selected[0];
 
-        const heating_current = state["Project_EquipmentSetup_heating_current"]
-        const heating_planned = state["Project_EquipmentSetup_heating_planned"]
-        const dhw_current = state["Project_EquipmentSetup_dhw_current"];
-        const dhw_planned = state["Project_EquipmentSetup_dhw_planned"];
-        const envelope_current = state["Project_EquipmentSetup_envelope_current"]
-        const envelope_planned = state["Project_EquipmentSetup_envelope_planned"]
-
-        const envelope_default_flag = state["Project_EquipmentSetup_envelope_default"]
+        const {
+            heating_current, heating_planned, dhw_current, dhw_planned,
+            envelope_current, envelope_planned, envelope_default_flag
+        } = state;
 
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
             const current = {
-                ...heating_current,
-                ...dhw_current,
-                ...envelope_current,
+                ...heating_current, ...dhw_current, ...envelope_current,
                 window_flag: envelope_default_flag,
             }
             const planned = {
-                ...heating_planned,
-                ...dhw_planned,
-                ...envelope_planned,
+                ...heating_planned, ...dhw_planned, ...envelope_planned,
                 window_flag: envelope_default_flag,
             }
             editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
@@ -109,7 +124,8 @@ function CasesTable(props) {
         const caseToEdit = cases.selected[0];
         deselectAllCases(dispatch, prefix)
         loadDefaultInput(caseInfoConstants, dispatch)
-        const lastAddedCaseID = state[prefix + "lastAddedCaseID"];
+        console.log("onClickCancel", state)
+        const lastAddedCaseID = state["lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
@@ -128,7 +144,8 @@ function CasesTable(props) {
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
                         className="rb-button rb-red-button">Cancel</Button> : null}
             {cases.selected.length === 0 ?
-                <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={addEmptyCase}
+                <Button variant="primary" size="sm" className="rb-button rb-green-button"
+                        onClick={addEmptyCase}
                         style={{zIndex: 1000}}>Add
                     Case</Button> : null}
         </div>
@@ -149,6 +166,6 @@ function CasesTable(props) {
         fixedHeader={true}
         fixedHeaderScrollHeight={"30vh"}
     />
-}
+}, getPropsAreEqualFunction(getVarsFromState))
 
 export default CasesTable

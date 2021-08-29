@@ -101,8 +101,6 @@ const defaultState = {
     Project_EquipmentSetup_envelope_default: Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
-    Project_Details_CasesTable_lastAddedCaseID: null,
-    Project_Details_CasesTable_disabled: false,
     Project_Details_consumptionData: {}
 }
 

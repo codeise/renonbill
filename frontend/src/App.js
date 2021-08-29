@@ -15,20 +15,20 @@ function App() {
 
     return (
         state ?
-        <Router>
-            <Switch>
-                <OnlyGuestRoute exact path="/login"
-                            component={Login} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/logout"
-                            component={Logout} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path={["/", "/home"]}
-                            component={Home} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/projects"
-                            component={Projects} dispatch={dispatch} state={state}/>
-                <AuthenticatedRoute exact path="/project/:id"
-                            component={Project} dispatch={dispatch} state={state}/>
-            </Switch>
-        </Router> : null
+            <Router>
+                <Switch>
+                    <OnlyGuestRoute exact path="/login"
+                                    component={Login} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path="/logout"
+                                        component={Logout} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path={["/", "/home"]}
+                                        component={Home} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path="/projects"
+                                        component={Projects} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path="/project/:id"
+                                        component={Project} dispatch={dispatch} state={state}/>
+                </Switch>
+            </Router> : null
     );
 }
 
