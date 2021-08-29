@@ -92,10 +92,10 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
     return dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
 }
 
-function getPropsAreEqualFunction(getVarsFromState) {
+function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     return (prevProps, nextProps) => {
-        return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state)},
-            {...nextProps, state: getVarsFromState(nextProps.state)})
+        return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
+            {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
     }
 }
 

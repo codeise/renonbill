@@ -36,10 +36,14 @@ function getVarsFromState(state, prefix) {
     }
 }
 
+function getPrefix(prefix = null) {
+    return "Project_CasesTable_"
+}
+
 const CasesTable = React.memo(function (props) {
     const MySwal = withReactContent(Swal)
 
-    const prefix = "Project_CasesTable_"
+    const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
@@ -166,6 +170,6 @@ const CasesTable = React.memo(function (props) {
         fixedHeader={true}
         fixedHeaderScrollHeight={"30vh"}
     />
-}, getPropsAreEqualFunction(getVarsFromState))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default CasesTable

@@ -17,8 +17,12 @@ function getVarsFromState(state, prefix) {
     }
 }
 
+function getPrefix(prefix){
+    return prefix + "Details_"
+}
+
 const Details = React.memo(function (props) {
-    const prefix = props.prefix + "Details_"
+    const prefix = getPrefix(props.prefix)
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
     const consumptionData = state["consumptionData"]
@@ -374,6 +378,6 @@ const Details = React.memo(function (props) {
             </Card>
         </Col>
     </Row>
-}, getPropsAreEqualFunction(getVarsFromState))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default Details
