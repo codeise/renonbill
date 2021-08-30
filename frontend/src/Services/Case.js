@@ -1,8 +1,12 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
-    default_case_common_params, default_case_current_params, default_case_planned_params,
-    Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
+    default_case_common_params,
+    default_case_current_params,
+    default_case_planned_params,
+    Project_EditCase_temporaryCase_default,
+    Project_EquipmentSetup_dhw_default,
+    Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_heating_default
 } from "../defaultState";
@@ -91,8 +95,13 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
         onChangeCountry(Object.keys(caseInfoConstants.data.countries)[0], caseInfoConstants, dispatch)
     }
-    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
-    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "thermal_transmittance_check", false)
+
+    for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
+        if(!["country", "city", "building_type", "building_year"].includes(key)){
+               dispatchSetField(dispatch, "Project_EditCase_temporaryCase", key, value)
+        }
+    }
+
     const defaultHeatingState = {
         ...Project_EquipmentSetup_heating_default,
         ...Project_EquipmentSetup_dhw_default,

@@ -4,16 +4,27 @@ import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
-import {dispatchSetField} from "./commonFunctions";
+import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {
     burner_types_map_names,
     burner_types_map_indices,
     emitter_types_map_indices, emitter_types_map_name
 } from "./constants";
 
-function EquipmentHeatingModal(props) {
-    const heating_prefix = "Project_EquipmentSetup_heating_";
+function getVarsFromState(state, prefix) {
+    return {
+        current: state[prefix + "current"],
+        planned: state[prefix + "planned"],
+    }
+}
 
+function getPrefix(prefix = null) {
+    return "Project_EquipmentSetup_heating_"
+}
+
+const EquipmentHeatingModal = React.memo(function (props) {
+    const heating_prefix = getPrefix();
+    const state = getVarsFromState(props.state, heating_prefix)
 
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 pl-4 mt-3">
@@ -25,7 +36,7 @@ function EquipmentHeatingModal(props) {
                                                  value={radio.value}
                                                  label={radio.label}
                                                  disabled={props.inputsDisabled}
-                                                 checked={radio.value === props.state[heating_prefix + type]["heating_type"]}
+                                                 checked={radio.value === state[type]["heating_type"]}
                                                  onChange={e => {
                                                      dispatchSetField(props.dispatch, heating_prefix + type,
                                                          "heating_type", e.target.value)
@@ -34,8 +45,8 @@ function EquipmentHeatingModal(props) {
                     return !first_radio ? form_jsx : <div>
                         {form_jsx}
                         <ComboBox className="mb-3 modal-input"
-                                  value={burner_types_map_indices[props.state[heating_prefix + type].burner_type]}
-                                  disabled={props.state[heating_prefix + type].heating_type !== "1"}
+                                  value={burner_types_map_indices[state[type].burner_type]}
+                                  disabled={state[type].heating_type !== "1"}
                                   onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
                                       "burner_type", burner_types_map_names[e.target.value])}
                                   options={props.burner_types}/>
@@ -45,7 +56,7 @@ function EquipmentHeatingModal(props) {
 
             <div style={{marginTop: "115px"}}>heat emission
                 <ComboBox className="mt-1 modal-input"
-                          value={emitter_types_map_indices[props.state[heating_prefix + type].emitter_type]}
+                          value={emitter_types_map_indices[state[type].emitter_type]}
                           onChange={e => {
                               dispatchSetField(props.dispatch, heating_prefix + type,
                                   "emitter_type", emitter_types_map_name[e.target.value])
@@ -57,7 +68,7 @@ function EquipmentHeatingModal(props) {
                 <div className="mt-2">
                     <Form.Check id={"solarCheck" + type} type="checkbox" onChange={e => dispatchSetField(props.dispatch,
                         heating_prefix + type, "solar_check", e.target.checked)}
-                                checked={props.state[heating_prefix + type].solar_check}/>
+                                checked={state[type].solar_check}/>
                 </div>
                 <div className="ml-2"><label htmlFor={"solarCheck" + type}>solar
                     heating<br/>(integration)</label></div>
@@ -67,8 +78,8 @@ function EquipmentHeatingModal(props) {
                                       dispatchSetField(props.dispatch, heating_prefix + type,
                                           "solar_perc", e.target.value)
                                   }
-                                  value={props.state[heating_prefix + type].solar_perc || ""}
-                                  disabled={!props.state[heating_prefix + type].solar_check}
+                                  value={state[type].solar_perc || ""}
+                                  disabled={!state[type].solar_check}
                                   placeholder="0...1"/>
                 </div>
             </div>
@@ -129,6 +140,6 @@ function EquipmentHeatingModal(props) {
         </Modal>
     );
 
-}
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default EquipmentHeatingModal

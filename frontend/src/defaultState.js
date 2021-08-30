@@ -130,6 +130,7 @@ export {
     Project_EquipmentSetup_dhw_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_default,
+    Project_EditCase_temporaryCase_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,

@@ -2,7 +2,7 @@ import {Col} from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import Row from "react-bootstrap/Row";
-import React, {useEffect} from "react";
+import React, {useCallback, useEffect} from "react";
 import {detailsColumns, energyBalanceColumns} from "./tables_columns";
 import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
 import CasesTable from "./CasesTable";
@@ -17,7 +17,7 @@ function getVarsFromState(state, prefix) {
     }
 }
 
-function getPrefix(prefix){
+function getPrefix(prefix) {
     return prefix + "Details_"
 }
 
@@ -347,7 +347,7 @@ const Details = React.memo(function (props) {
             <Card>
                 <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}
                             disableUI={true}
-                            onSelectedRowsChange={o => {
+                            onSelectedRowsChange={useCallback(o => {
                                 let case_ids
                                 if (o.selectedCount > 0) {
                                     case_ids = o.selectedRows.map(row => row.id)
@@ -356,7 +356,7 @@ const Details = React.memo(function (props) {
                                 }
 
                                 fetchConsumptionData(dispatch, props.project_id, case_ids)
-                            }}/>
+                            }, [dispatch, props.project_id])}/>
             </Card>
             <Card className="mt-3">
                 <DataTable
