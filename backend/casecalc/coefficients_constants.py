@@ -12,6 +12,9 @@ def get_coefficients(constants):
                                     'DHWload  [kg/person /day]   1 person=25 m2', 'value')
     sun_factor = get_value_from_sheet(constants.other_thermal_data, 'description',
                                       'sun factor (glass transmission coeff.)', 'value')
+    airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
+                                          'Airchangecoeff   [1/h]',
+                                          'value')
     fixed_constants = {
         "rho_air": 1.188,
         "cp_air": 1007,
@@ -22,5 +25,6 @@ def get_coefficients(constants):
         "alfa": alfa,
         "shadow": shadow,
         "sun_factor": sun_factor,
+        "airchangecoeff": airchangecoeff
     }  # todo: add fixed constants to Constants table and use that JSON param here
     return fixed_constants
