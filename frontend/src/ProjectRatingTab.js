@@ -6,6 +6,7 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
+import {conditionalRowStyles} from "./common_styles";
 
 function ProjectRatingTab(props) {
     const projectRatingValues = [
@@ -242,7 +243,7 @@ function ProjectRatingTab(props) {
                             columns={projectRating}
                             customStyles={styles}
                             noHeader={true}
-                            conditionalRowStyles={props.conditionalRowStyles}
+                            conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
                 </Col>

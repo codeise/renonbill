@@ -72,7 +72,7 @@ function Project(props) {
                             <FinancialAnalysisTab/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
-                            <ProjectRatingTab conditionalRowStyles={conditionalRowStyles}/>
+                            <ProjectRatingTab/>
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
                             <Row>
