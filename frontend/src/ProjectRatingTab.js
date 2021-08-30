@@ -243,82 +243,9 @@ function ProjectRatingTab(props) {
         }
     };
 
-    let commercialRatingColumns = [
-        {
-            name: 'n',
-            selector: 'n',
-        },
-        {
-            name: 'n dw',
-            selector: 'ndw',
-        },
-        {
-            name: 'n flo',
-            selector: 'nflo',
-        },
-        {
-            name: 'country',
-            selector: 'country',
-        },
-        {
-            name: 'Build. Type',
-            selector: 'buildType',
-        },
-        {
-            name: 'Year',
-            selector: 'year',
-        },
-        {
-            name: '',
-            selector: 'none',
-        },
-        {
-            name: 'Churn',
-            selector: 'churn',
-        },
-        {
-            name: 'Default',
-            selector: 'default',
-        },
-    ];
-    const commercialRatingData = [
-        {
-            n: 1,
-            ndw: '2.',
-            nflo: '1.',
-            country: 'Italy',
-            city: 'Roma',
-            buildType: 'apartment',
-            year: '1991-2005',
-            none: '115.',
-            churn: '0.',
-            default: '0.'
-        },
-        {
-            n: 2,
-            ndw: '5.',
-            nflo: '8.',
-            country: 'Italy',
-            city: 'Torino',
-            buildType: 'multistorey',
-            year: '>2005',
-            none: '90.',
-            churn: '11.',
-            default: '8.'
-        },
-        {
-            n: 3,
-            ndw: '6.',
-            nflo: '1.',
-            country: 'Italy',
-            city: 'Milano',
-            buildType: 'detached house',
-            year: '1946-1960',
-            none: '125.',
-            churn: '0.',
-            default: '0.'
-        }
-        ]
+
+
+
     return (
         <div>
             <Row>
@@ -338,13 +265,15 @@ function ProjectRatingTab(props) {
                 <Col sm="12" className="mt-3 d-flex">
                     <Card className="w-100">
                         <Card.Body className="p-10">
-                            <Button className="rb-button rb-purple-button mr-3"  onClick={handleCommercialRatingShow}>Commercial Rating Manager</Button>
+                            <Button className="rb-button rb-purple-button mr-3" onClick={handleCommercialRatingShow}>Commercial
+                                Rating Manager</Button>
                             For values less than the minimum value the rating is 0 and for values larger than max value
                             rating is 100</Card.Body>
                     </Card>
                 </Col>
                 {
-                    showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose} columns={commercialRatingColumns} data={commercialRatingData} styles={styles}/> : null
+                    showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose}
+                                                                         styles={styles}/> : null
                 }
             </Row>
             <Row>
