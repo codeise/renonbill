@@ -483,3 +483,7 @@ body {
 .w-85{
     width: 85% !important;
 }
+.p-10{
+    padding: 10px !important;
+    padding-right: 142px !important;
+}

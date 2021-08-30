@@ -248,63 +248,19 @@ function ProjectRatingTab(props) {
                 </Col>
             </Row>
             <Row>
-
-                <Col sm="6">
-                    <Row className="mt-3">
-                        <Col sm="6">
-                            <div className="progressbar-title-1"> Project Score #1</div>
-                        </Col>
-                        <Col sm="6">
-                            <div className="progressbar-title-2"> Project Score #2</div>
-                        </Col>
-                    </Row>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "166px",marginLeft:"-48px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically " style={{marginTop: "-58px",marginLeft: "128px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <Row style={{marginTop: "170px"}}>
-                        <Col sm="6">
-                            <div style={{marginLeft: "97px"}}>
-                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                              onChange={() => {
-                                                  console.log("changed")
-                                              }}
-                                              value="24.85"
-                                              disabled=""
-                                              placeholder=""/>
-                                <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
-                                </div>
-                            </div>
-
-
-                        </Col>
-                        <Col sm="6">
-                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                          onChange={() => {
-                                              console.log("changed")
-                                          }}
-                                          value="0.00"
-                                          disabled=""
-                                          placeholder=""/>
-                            <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
-                            </div>
-                        </Col>
-                    </Row>
+                <Col sm="12" className="mt-3 d-flex">
+                    <Button className="rb-button rb-purple-button mr-2">Commercial Rating Manager</Button>
+                    <Card>
+                        <Card.Body className="p-10">
+                            For values less than the minimum value the rating is 0 and for values larger than max value
+                            rating is 100</Card.Body>
+                    </Card>
                 </Col>
+            </Row>
+            <Row>
+
                 <Col sm="6">
-                        <Card className="w-85 mt-3 ml-auto">
+                    <Card className="w-85 mt-3">
                         <Card.Header className="graph-header">Ratings</Card.Header>
                         <Card.Body>
                             <ComposedChart
@@ -325,9 +281,66 @@ function ProjectRatingTab(props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button" style={{ marginLeft: "77px"}}>Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
+                </Col>
+                <Col sm="6">
+                    <Row className="mt-3">
+                        <Col sm="6">
+                            <div className="progressbar-title-1"> Project Score #1</div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="progressbar-title-2"> Project Score #2</div>
+                        </Col>
+                    </Row>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically"
+                              style={{marginTop: "166px", marginLeft: "-48px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically "
+                              style={{marginTop: "-58px", marginLeft: "128px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <Row style={{marginTop: "170px"}}>
+                        <Col sm="6">
+                            <div style={{marginLeft: "97px"}}>
+                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                              onChange={() => {
+                                                  console.log("changed")
+                                              }}
+                                              value="24.85"
+                                              disabled=""
+                                              placeholder=""/>
+                                <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
+                                </div>
+                            </div>
+
+
+                        </Col>
+                        <Col sm="6">
+                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                          onChange={() => {
+                                              console.log("changed")
+                                          }}
+                                          value="0.00"
+                                          disabled=""
+                                          placeholder=""/>
+                            <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
+                            </div>
+                        </Col>
+                    </Row>
                 </Col>
             </Row>
+
         </div>
     )
 }
