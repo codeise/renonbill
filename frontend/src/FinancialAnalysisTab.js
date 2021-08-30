@@ -440,8 +440,10 @@ function FinancialAnalysisTab(props) {
                                 onClick={() => {
                                     console.log("hello")
                                 }}>Run</Button>
-                        <div style={{width: "50px"}} className="ml-2 mr-2"><Form.Control value="" size="sm"
-                                                                                         type="number" min={0}/></div>
+                        <div style={{width: "50px"}} className="ml-2 mr-2">
+                            <Form.Control placeholder="0" size="sm" onChange={() => {
+                                console.log("changed")
+                            }} type="number" min={0}/></div>
                         <Form.Label>time horizon, yrs.</Form.Label>
                         <div className="ml-auto">
                             <Button className="rb-button rb-purple-button"
@@ -461,8 +463,10 @@ function FinancialAnalysisTab(props) {
                     <div className="d-flex mt-4">
                         <div className="flex-even">
                             <Card className="p-3 mr-3">
-                                <Form.Check checked='' label="Tax Incentive" className="mb-1"/>
-                                <div class="form-group d-flex mt-2">
+                                <Form.Check checked='' onChange={() => {
+                                    console.log("changed")
+                                }} label="Tax Incentive" className="mb-1"/>
+                                <div className="form-group d-flex mt-2">
                                     <div style={{width: "50px"}}>
                                         <Form.Control type="number" size="sm" min={0}/>
                                     </div>
@@ -479,7 +483,9 @@ function FinancialAnalysisTab(props) {
                         <div className="flex-even">
                             <Card className="p-3">
                                 <div className="d-flex">
-                                    <Form.Check checked='' label="Loan" className="mr-4"/>
+                                    <Form.Check checked='' onChange={() => {
+                                        console.log("changed")
+                                    }} label="Loan" className="mr-4"/>
                                     <div style={{width: "50px", marginTop: "-5px"}}>
                                         <Form.Control type="number" size="sm" min={0}/>
                                     </div>
@@ -581,7 +587,9 @@ function FinancialAnalysisTab(props) {
                                 <div className="d-flex mb-3">
                                     <div className="fa-title">Monte Carlo Analysis</div>
                                     <div style={{width: "70px"}} className="ml-4 mr-2">
-                                        <Form.Control value="1500" size="sm" type="number" min={0}/>
+                                        <Form.Control value="1500" size="sm" type="number" min={0} onChange={() => {
+                                            console.log("changed")
+                                        }}/>
                                     </div>
                                 </div>
                                 <Button className="fa-small-button rb-button rb-purple-button"
