@@ -35,7 +35,7 @@ function EditCase(props) {
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
     const validationErrors = state[prefix + "validationErrors"]
-    const all_cases = state["Project_CasesTable_cases"]
+    const all_cases = state["Project_cases"]
     let countryOptions
     if (all_cases.data.length > 0 && all_cases.data[0].common_params.country && all_cases.data[0].common_params.country !== "") {
         countryOptions = [all_cases.data[0].common_params.country]

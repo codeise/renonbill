@@ -1,5 +1,6 @@
 import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
+import _ from "lodash";
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
@@ -91,4 +92,11 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
     return dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
 }
 
-export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField}
+function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
+    return (prevProps, nextProps) => {
+        return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
+            {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
+    }
+}
+
+export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField, getPropsAreEqualFunction}

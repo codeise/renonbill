@@ -13,7 +13,7 @@ function Header(props) {
     const state = props.state
     const project_params = state["Project_params"]
     const unit_option = project_params.unit_option
-    const cases = props.state["Project_CasesTable_cases"]
+    const cases = props.state["Project_cases"]
 
     function onChangeUnit(e) {
         const new_unit_option = units_map_names[e.target.value]

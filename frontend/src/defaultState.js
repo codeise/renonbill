@@ -77,14 +77,14 @@ const defaultState = {
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
     Project_params: default_project_params,
-    Project_country: null,
-    Project_CasesTable_cases: {
+    Project_cases: {
         data: [],
         isLoading: false,
         isError: false,
         selectedCount: 0,
         selected: []
     },
+    Project_country: null,
     Project_CasesTable_lastAddedCaseID: null,
     Project_CasesTable_disabled: false,
     Project_EditCase_caseInfoConstants: {
@@ -101,8 +101,6 @@ const defaultState = {
     Project_EquipmentSetup_envelope_default: Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
-    Project_Details_CasesTable_lastAddedCaseID: null,
-    Project_Details_CasesTable_disabled: false,
     Project_Details_consumptionData: {}
 }
 

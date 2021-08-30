@@ -29,8 +29,8 @@ function addCase(project_id) {
     })
 }
 
-function editCase(case_id, project_id, common, current, planned) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
+function editCase(id, project_id, common, current, planned) {
+    return fetch('http://127.0.0.1:8000/api/cases/' + id, "PUT", {
         project_id: project_id,
         common_params: common,
         current_params: current,
@@ -38,24 +38,24 @@ function editCase(case_id, project_id, common, current, planned) {
     })
 }
 
-function deleteCase(case_id) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "DELETE")
+function deleteCase(id) {
+    return fetch('http://127.0.0.1:8000/api/cases/' + id, "DELETE")
 }
 
-function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
-    dispatch(prefixUpdateAction(prefix + "cases", {
+function updateSelectedCases(dispatch, selectedCount, selectedRows) {
+    dispatch(prefixUpdateAction("Project_cases", {
         selectedCount: selectedCount,
         selected: selectedRows
     }));
 }
 
-function deselectAllCases(dispatch, prefix) {
-    updateSelectedCases(dispatch, 0, [], prefix)
+function deselectAllCases(dispatch) {
+    updateSelectedCases(dispatch, 0, [])
 }
 
-function fetchCases(project_id, dispatch, prefix) {
+function fetchCases(project_id, dispatch) {
     return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
-        prefix + "cases")
+        "Project_cases")
 }
 
 function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
