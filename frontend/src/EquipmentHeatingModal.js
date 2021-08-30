@@ -4,7 +4,7 @@ import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
-import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
+import {digitValidation, dispatchSetField, getPropsAreEqualFunction, minMaxValidation} from "./commonFunctions";
 import {
     burner_types_map_names,
     burner_types_map_indices,
@@ -75,8 +75,8 @@ const EquipmentHeatingModal = React.memo(function (props) {
                 <div className="ml-4 mt-1 " style={{width: "50px"}}>
                     <Form.Control className="input-style" size="sm" type="text"
                                   onChange={e =>
-                                      dispatchSetField(props.dispatch, heating_prefix + type,
-                                          "solar_perc", e.target.value)
+                                      digitValidation(() => minMaxValidation(() => dispatchSetField(props.dispatch, heating_prefix + type,
+                                          "solar_perc", e.target.value), e.target.value, 0, 1))
                                   }
                                   value={state[type].solar_perc || ""}
                                   disabled={!state[type].solar_check}

@@ -135,25 +135,7 @@ def get_consumption_data(request):
     p = {}
     vitamax = 30
 
-    def convert_case_params(params):
-        for cpk in params:
-            cp = params[cpk]
-            if not isinstance(cp, str):
-                continue
-            try:
-                # TODO discuss if this is good or bad,
-                #  and if needed refactor so that frontend always sends these indices in the proper data type
-                if cpk == 'DHW_type' or cpk == 'burner_type' or cpk == 'emitter_type' or cpk == 'heating_type':
-                    params[cpk] = int(cp)
-                else:
-                    params[cpk] = float(cp)
-            except ValueError:
-                pass
-
     for case in cases:
-        convert_case_params(case.common_params)
-        convert_case_params(case.current_params)
-        convert_case_params(case.planned_params)
         p[case.id] = get_npv_per_case_params()
     outflag = 1
 

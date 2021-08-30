@@ -50,7 +50,7 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
         ) : null
     }
 
-    function getInputBox(type, alias, placeholder, l1, l2, disabled) {
+    function getInputBox(type, alias, placeholder, l1, l2, disabled, small_text = null) {
         return <div className="d-flex" style={{marginTop: "23px"}}>
             <div className="mr-3">
                 <div className="envelope-big-symbol">{l1}</div>
@@ -64,6 +64,8 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                               disabled={disabled || isDefault}
                               placeholder={placeholder}/>
             </div>
+            {small_text ? <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> {small_text}
+                        </div> : null}
         </div>
     }
 

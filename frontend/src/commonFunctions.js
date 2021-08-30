@@ -99,4 +99,34 @@ function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     }
 }
 
-export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField, getPropsAreEqualFunction}
+function isString(val) {
+    return typeof val === 'string' || val instanceof String
+}
+
+function digitValidation(fn, val){
+    let current_char
+    if(val !== ''){
+        current_char = val.charAt(val.length - 1)
+        let rest_of_string = val.slice(0, val.length - 1)
+        if(!((current_char >= '0' && current_char <= '9') ||
+            (current_char === '.' && !rest_of_string.includes('.')))) return false;
+    }
+    fn();
+}
+
+function minMaxValidation(fn, val, min, max) {
+    if (isString(val)) {
+        if (val === "") {
+            val = 0
+        } else {
+            val = parseFloat(val)
+        }
+    }
+    if (!(val <= max && val >= min)) return false
+    fn()
+}
+
+export {
+    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation,
+    dispatchSetField, getPropsAreEqualFunction, minMaxValidation
+}

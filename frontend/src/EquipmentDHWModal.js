@@ -4,7 +4,12 @@ import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
-import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
+import {
+    digitValidation,
+    dispatchSetField,
+    getPropsAreEqualFunction,
+    minMaxValidation
+} from "./commonFunctions";
 import {plant_types_map_indices, plant_types_map_names} from "./constants";
 
 function getVarsFromState(state, prefix) {
@@ -58,9 +63,8 @@ const EquipmentDHWModal = React.memo(function (props) {
                     <div className="ml-4 mt-1" style={{width: "50px"}}>
                         <Form.Control className="input-style" size="sm" type="text"
                                       onChange={e =>
-                                          dispatchSetField(props.dispatch, dhw_prefix + type,
-                                              "DHW_solar_perc", e.target.value)
-                                      }
+                                          digitValidation(() => minMaxValidation(() => dispatchSetField(props.dispatch, dhw_prefix + type,
+                                          "DHW_solar_perc", e.target.value), e.target.value, 0, 1), e.target.value)}
                                       value={state[type].DHW_solar_perc || ""}
                                       disabled={!state[type].DHW_solar_check}
                                       placeholder="0...1"/>
