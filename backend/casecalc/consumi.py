@@ -1,33 +1,17 @@
 from casecalc.dispersed_heat import calculate
 from casecalc.efficiency import heating_efficiency
-from casecalc.financial import total_investment_costs, new_van, get_npv_params
+from casecalc.financial import total_investment_costs, new_van
 from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import validate_case_parameters
+from casecalc.ui_format import heating_values, dhw_values, heating_details, saved_heating, saved_dhw, \
+    heating_difference
 from casecalc.variable_costs import selected_variable_costs
 
 
 def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita,
             report, pub_rating, ui_output, outflag):
-    dispersed_heat_values = {}
-    dispersed_heat_keys = [
-        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
-        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
-    ]
-    total_sel_variables = {
-        "current_params": dict.fromkeys(dispersed_heat_keys, 0),
-        "planned_params": dict.fromkeys(dispersed_heat_keys, 0)
-    }
-    vc_variables = {}
-    vc_keys = ["selVC_f", "selVC_e", "selVCDHW_f", "selVCDHW_e"]
-    total_vc_variables = {
-        "current_params": dict.fromkeys(vc_keys, 0),
-        "planned_params": dict.fromkeys(vc_keys, 0)
-    }
-    total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
-    billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
-    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
-    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
-
+    dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
+            total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
         index += 1
@@ -85,10 +69,8 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
                 ui_output, report, pub_rating, outflag)
     if year == 0 and monte_carlo == 0:
-        billnew = total_vc_variables["planned_params"]["selVC_f"] + \
-                   total_vc_variables["planned_params"]["selVC_e"] + \
-                   total_vc_variables["planned_params"]["selVCDHW_f"] + \
-                   total_vc_variables["planned_params"]["selVCDHW_e"]
+        tvvp = total_vc_variables["planned_params"]
+        billnew = tvvp["selVC_f"] + tvvp["selVC_e"] + tvvp["selVCDHW_f"] + tvvp["selVCDHW_e"]
         if billnew != 0:
             pub_rating["schrun_billnew"] = schurn / billnew
             pub_rating["sdeafu_billnew"] = sdefau / billnew
@@ -96,18 +78,11 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
             pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
 
     if (year == 0 or year == 1) and monte_carlo == 0:
-        esaved = - (total_sel_variables["planned_params"]["selq_f"] -
-                    total_sel_variables["current_params"]["selq_f"] +
-                    total_sel_variables["planned_params"]["selqDHW_f"] -
-                    total_sel_variables["current_params"]["selqDHW_f"] +
-                    total_sel_variables["planned_params"]["selq_e"] -
-                    total_sel_variables["current_params"]["selq_e"] +
-                    total_sel_variables["planned_params"]["selqDHW_e"] -
-                    total_sel_variables["current_params"]["selqDHW_e"])
-        pub_rating["esaved"] = esaved / (total_sel_variables["current_params"]["selq_f"] +
-                                         total_sel_variables["current_params"]["selqDHW_f"] +
-                                         total_sel_variables["current_params"]["selq_e"] +
-                                         total_sel_variables["current_params"]["selqDHW_e"])
+        tsvc = total_sel_variables["current_params"]
+        tsvp = total_sel_variables["planned_params"]
+        esaved = - (tsvp["selq_f"] - tsvc["selq_f"] + tsvp["selqDHW_f"] - tsvc["selqDHW_f"] + tsvp["selq_e"] - tsvc[
+            "selq_e"] + tsvp["selqDHW_e"] - tsvc["selqDHW_e"])
+        pub_rating["esaved"] = esaved / (tsvc["selq_f"] + tsvc["selqDHW_f"] + tsvc["selq_e"] + tsvc["selqDHW_e"])
 
     # todo: global variables FlagChanges and FlagchangesDHW are changed here
     # todo: carry some of the values from pubrating to report here.
@@ -118,144 +93,48 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
     if year == 0:
         for params_type in ["current_params", "planned_params"]:
             if params_type == "current_params":
-                type = "current"
+                c_type = "current"
             else:
-                type = "planned"
+                c_type = "planned"
+
+            unit_option = project.params["unit_option"]
+            tsl = total_sel_variables[params_type]
+            tvc = total_vc_variables[params_type]
+            cp = {"unit_type": unit_option, "ui_output": ui_output, "floor_area": total_floor_area}
+
             # heating values for current and planned
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "heating_en_losses",
-                    total_sel_variables[params_type]["selq_d"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "heating_fuel_en_consumption",
-                    total_sel_variables[params_type]["selq_f"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "heating_electric_en_consumption",
-                    total_sel_variables[params_type]["selq_e"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "heating_solar_en_exploitation",
-                    total_sel_variables[params_type]["selq_s"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "heating_primary_en_consumption",
-                    total_sel_variables[params_type]["selq_p"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "heating_fuel_en_bill",
-                     total_vc_variables[params_type]["selVC_f"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "heating_electric_en_bill",
-                     total_vc_variables[params_type]["selVC_e"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "heating_en_bill",
-                     total_vc_variables[params_type]["selVC_f"] + total_vc_variables[params_type]["selVC_e"])
-
+            heating_values(cp, tsl, tvc, c_type)
             # dhw values for current and planned
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_en_losses",
-                    total_sel_variables[params_type]["selqDHW_d"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_fuel_en_consumption",
-                    total_sel_variables[params_type]["selqDHW_f"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_electric_en_consumption",
-                    total_sel_variables[params_type]["selqDHW_e"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_solar_en_exploitation",
-                    total_sel_variables[params_type]["selqDHW_s"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_primary_en_consumption",
-                    total_sel_variables[params_type]["selqDHW_p"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_fuel_en_bill",
-                     total_vc_variables[params_type]["selVCDHW_f"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_electric_en_bill",
-                     total_vc_variables[params_type]["selVCDHW_e"])
-            formatob(project.params["unit_option"], ui_output, total_floor_area, type, "dhw_en_bill",
-                     total_vc_variables[params_type]["selVCDHW_f"] + total_vc_variables[params_type]["selVCDHW_e"])
-
+            dhw_values(c_type, cp, tsl, tvc)
             # current and planned heating details values
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "ewall",
-                    total_sel_variables[params_type]["q_w"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "ewin",
-                    total_sel_variables[params_type]["q_win"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "efloor",
-                    total_sel_variables[params_type]["q_floor"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "eroof",
-                    total_sel_variables[params_type]["q_roof"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "ev",
-                    total_sel_variables[params_type]["q_v"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "eis",
-                    - total_sel_variables[params_type]["q_is"])
-            formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_" + type, "eswin",
-                    - total_sel_variables[params_type]["qsg"])
+            heating_details(c_type, cp, tsl)
 
         # saved heating values
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_en_losses",
-                total_sel_variables["current_params"]["selq_d"] - total_sel_variables["planned_params"]["selq_d"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_fuel_en_consumption",
-                total_sel_variables["current_params"]["selq_f"] - total_sel_variables["planned_params"]["selq_f"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_electric_en_consumption",
-                total_sel_variables["current_params"]["selq_e"] - total_sel_variables["planned_params"]["selq_e"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_solar_en_exploitation",
-                total_sel_variables["current_params"]["selq_s"] - total_sel_variables["planned_params"]["selq_s"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_primary_en_consumption",
-                total_sel_variables["current_params"]["selq_p"] - total_sel_variables["planned_params"]["selq_p"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_fuel_en_bill",
-                 total_vc_variables["current_params"]["selVC_f"] - total_vc_variables["planned_params"]["selVC_f"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_electric_en_bill",
-                 total_vc_variables["current_params"]["selVC_e"] - total_vc_variables["planned_params"]["selVC_e"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "heating_en_bill",
-                 total_vc_variables["current_params"]["selVC_f"] +
-                 total_vc_variables["current_params"]["selVC_e"] -
-                 total_vc_variables["planned_params"]["selVC_f"] -
-                 total_vc_variables["planned_params"]["selVC_e"])
-
+        tsvc, tsvp, tvvc, tvvp = saved_heating(cp, total_sel_variables, total_vc_variables)
         # saved dhw values
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_en_losses",
-                total_sel_variables["current_params"]["selqDHW_d"] - total_sel_variables["planned_params"]["selqDHW_d"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_fuel_en_consumption",
-                total_sel_variables["current_params"]["selqDHW_f"] - total_sel_variables["planned_params"]["selqDHW_f"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_electric_en_consumption",
-                total_sel_variables["current_params"]["selqDHW_e"] - total_sel_variables["planned_params"]["selqDHW_e"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_solar_en_exploitation",
-                total_sel_variables["current_params"]["selqDHW_s"] - total_sel_variables["planned_params"]["selqDHW_s"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_primary_en_consumption",
-                total_sel_variables["current_params"]["selqDHW_p"] - total_sel_variables["planned_params"]["selqDHW_p"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_fuel_en_bill",
-                 total_vc_variables["current_params"]["selVCDHW_f"] - total_vc_variables["planned_params"]["selVCDHW_f"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_electric_en_bill",
-                 total_vc_variables["current_params"]["selVCDHW_e"] - total_vc_variables["planned_params"]["selVCDHW_e"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "saved", "dhw_en_bill",
-                 total_vc_variables["current_params"]["selVCDHW_f"] +
-                 total_vc_variables["current_params"]["selVCDHW_e"] -
-                 total_vc_variables["planned_params"]["selVCDHW_f"] -
-                 total_vc_variables["planned_params"]["selVCDHW_e"])
-        formatob(project.params["unit_option"], ui_output, total_floor_area, "intervention", "cost",
-                 total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
-
+        saved_dhw(cp, total_costs, tsvc, tsvp, tvvc, tvvp)
         # difference heating details values
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "ewall",
-                total_sel_variables["current_params"]["q_w"] - total_sel_variables["planned_params"]["q_w"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "ewin",
-                total_sel_variables["current_params"]["q_win"] - total_sel_variables["planned_params"]["q_win"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "efloor",
-                total_sel_variables["current_params"]["q_floor"] - total_sel_variables["planned_params"]["q_floor"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "eroof",
-                total_sel_variables["current_params"]["q_roof"] - total_sel_variables["planned_params"]["q_roof"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "ev",
-                total_sel_variables["current_params"]["q_v"] - total_sel_variables["planned_params"]["q_v"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "eis",
-                - total_sel_variables["current_params"]["q_is"] + total_sel_variables["planned_params"]["q_is"])
-        formato(project.params["unit_option"], ui_output, total_floor_area, "details_heating_difference", "eswin",
-                - total_sel_variables["current_params"]["qsg"] + total_sel_variables["planned_params"]["qsg"])
-    x = 1
+        heating_difference(cp, tsvc, tsvp)
 
 
-def formato(unit_type, ui_output, floor_area, type, name, value):
-    name = type + "_" + name
-    strformat1, strformat2 = "{:.0f}", "{:.1f}"
-    if value > 999999:
-        strformat1, strformat2 = "{:.2e}", "{:.2e}"
-    if unit_type == "optionmj":
-        ui_output[name] = strformat1.format(value)
-    elif unit_type == "optionkwh":
-        ui_output[name] = strformat1.format(value / 3.6)
-    elif unit_type == "optionmjm2":
-        ui_output[name] = strformat2.format(value / floor_area)
-    elif unit_type == "optionkwhm":
-        ui_output[name] = strformat2.format(value / (floor_area * 3.6))
-
-
-def formatob(unit_type, ui_output, floor_area, type, name, value):
-    name = type + "_" + name
-    strformat1, strformat2 = "{:.0f}", "{:.1f}"
-    if value > 999999:
-        strformat1, strformat2 = "{:.2e}", "{:.2e}"
-    if unit_type in ["optionmj", "optionkwh"]:
-        ui_output[name] = strformat1.format(value)
-    else:
-        ui_output[name] = strformat2.format(value / floor_area)
+def init_consumi_variables():
+    dispersed_heat_values = {}
+    dispersed_heat_keys = [
+        "q_win", "qsg", "q_floor", "q_roof", "q_v", "q_w", "q_is", "q_dhw", "s_floor_area", "selq_d", "selq_p",
+        "selq_f", "selq_e", "selq_s", "selqDHW_d", "selqDHW_p", "selqDHW_f", "selqDHW_e", "selqDHW_s"
+    ]
+    total_sel_variables = {
+        "current_params": dict.fromkeys(dispersed_heat_keys, 0),
+        "planned_params": dict.fromkeys(dispersed_heat_keys, 0)
+    }
+    vc_variables = {}
+    vc_keys = ["selVC_f", "selVC_e", "selVCDHW_f", "selVCDHW_e"]
+    total_vc_variables = {
+        "current_params": dict.fromkeys(vc_keys, 0),
+        "planned_params": dict.fromkeys(vc_keys, 0)
+    }
+    total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
+    billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
+    # todo: confirm this is correct, put on this scope as it seems this is global in consumi
+    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
+    return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
