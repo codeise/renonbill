@@ -38,9 +38,8 @@ def calculate(params, common_params, constants):
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
-    airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
-                                          'Airchangecoeff   [1/h]',
-                                          'value')
+    fixed_constants = get_coefficients(constants)
+    airchangecoeff =fixed_constants["airchangecoeff"]
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
@@ -48,7 +47,6 @@ def calculate(params, common_params, constants):
     rad = hdd_rad_params["rad"]
     u_win = params["window_transmittance_value"]
     u_w = transmittance_params["uwall"]
-    fixed_constants = get_coefficients(constants)
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
     cp_air = fixed_constants["cp_air"]
