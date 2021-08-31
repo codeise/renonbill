@@ -3,6 +3,7 @@ import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
+import Form from "react-bootstrap/Form";
 
 function CommercialRatingManagerModal(props) {
     let rateColumn = [
@@ -13,10 +14,28 @@ function CommercialRatingManagerModal(props) {
         {
             name: 'Churn Rate',
             selector: 'churnRate',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.churnRate}
+                              disabled=""
+                              placeholder=""/>
+            </div>
         },
         {
             name: 'Default Rate',
             selector: 'defaultRate',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.defaultRate}
+                              disabled=""
+                              placeholder=""/>
+            </div>
         }
     ];
     const rateData=[
@@ -145,8 +164,8 @@ function CommercialRatingManagerModal(props) {
                 <div className="float-right mt-2">
                     <Button className="rb-button rb-purple-button mr-2"
                     >Save</Button>
-                    <Button className="rb-button rb-green-button"
-                    >Done</Button>
+                    <Button className="rb-button rb-red-button"
+                    >Exit</Button>
                 </div>
             </Modal.Footer>
         </Modal>
