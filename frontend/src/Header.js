@@ -2,8 +2,7 @@ import React, {useEffect} from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {units_map_indices, units_map_names} from "./constants";
-import {dispatchSetField, fetch} from "./commonFunctions";
+import {dispatchSetField, fetch, getKeyByValue, getKeys} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 
@@ -21,7 +20,7 @@ function Header(props) {
     }, [dispatch, prefix])
 
     function onChangeUnit(e) {
-        const new_unit_option = units_map_names[e.target.value]
+        const new_unit_option = getKeyByValue(unit_options, e.target.value)
         editProjectParams(props.project_id, {...project_params, unit_option: new_unit_option})
             .then(r => {
                 let case_ids
@@ -43,8 +42,8 @@ function Header(props) {
             <Col>
                 <div className="d-flex">
                     <div className="small-combobox">
-                        {props.comboboxVisible ?
-                            <ComboBox value={unit_options[unit_option]} options={unit_options.map((): )}
+                        {props.comboboxVisible && unit_options ?
+                            <ComboBox value={unit_options[unit_option]} options={getKeys(unit_options)}
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>

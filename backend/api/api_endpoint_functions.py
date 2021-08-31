@@ -157,3 +157,11 @@ def get_unit_options(request):
                      "optionmj": "MJ",
                      "optionkwhm": "kWh/m",
                      "optionkwh": "kWh"}, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_unit_currencies(request):
+    return Response({"optionmjm2": "€/m2",
+                     "optionmj": "€",
+                     "optionkwhm": "€/m2",
+                     "optionkwh": "€"}, status=status.HTTP_200_OK)

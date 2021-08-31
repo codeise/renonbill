@@ -103,12 +103,12 @@ function isString(val) {
     return typeof val === 'string' || val instanceof String
 }
 
-function digitValidation(fn, val){
+function digitValidation(fn, val) {
     let current_char
-    if(val !== ''){
+    if (val !== '') {
         current_char = val.charAt(val.length - 1)
         let rest_of_string = val.slice(0, val.length - 1)
-        if(!((current_char >= '0' && current_char <= '9') ||
+        if (!((current_char >= '0' && current_char <= '9') ||
             (current_char === '.' && !rest_of_string.includes('.')))) return false;
     }
     fn();
@@ -116,17 +116,47 @@ function digitValidation(fn, val){
 
 function minMaxValidation(fn, val, min, max) {
     if (isString(val)) {
-        if (val === "") {
-            val = 0
-        } else {
-            val = parseFloat(val)
-        }
+        val = _parseInputFloat(val)
     }
     if (!(val <= max && val >= min)) return false
+    console.log("passed")
     fn()
 }
 
+function getKeyValues(obj) {
+    const keys = []
+    const values = []
+    for (let [key, value] of Object.entries(obj)) {
+        keys.push(key)
+        values.push(value)
+    }
+
+    return {keys: keys, values: values}
+}
+
+function getKeys(obj) {
+    return getKeyValues(obj)["keys"]
+}
+
+function getValues(obj) {
+    return getKeyValues(obj)["values"]
+}
+
+function getKeyByValue(object, value) {
+  return Object.keys(object).find(key => object[key] === value);
+}
+
+function _parseInputFloat(val){
+    let float_val = parseFloat(val)
+    return !isNaN(float_val) ? float_val : ""
+}
+
+function _parseInputInt(val){
+    let int_val = parseInt(val)
+    return !isNaN(int_val) ? int_val : ""
+}
+
 export {
-    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation,
-    dispatchSetField, getPropsAreEqualFunction, minMaxValidation
+    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
+    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue
 }

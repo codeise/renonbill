@@ -7,13 +7,14 @@ import {detailsColumns, energyBalanceColumns} from "./tables_columns";
 import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
 import CasesTable from "./CasesTable";
 import {fetchConsumptionData} from "./CoreFunctions";
-import {units_currencies_map, units_map_indices} from "./constants";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
         consumptionData: state[prefix + "consumptionData"],
         unit_option: state["Project_params"].unit_option,
+        unit_options: state["Header_unitOptions"],
+        unit_currencies: state[prefix + "unitCurrencies"]
     }
 }
 
@@ -27,8 +28,9 @@ const Details = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const consumptionData = state["consumptionData"]
     const unit_option = state["unit_option"]
-    const unit_name = units_map_indices[unit_option];
-    const currency_name = units_currencies_map[unit_option];
+    const unit_name = state["unit_currencies"] ? state["unit_currencies"][unit_option] : "";
+    const currency_name = state["unit_options"] ? state["unit_options"][unit_option] : "";
+
     const {
         current_heating_en_losses,
         current_dhw_en_losses,
@@ -335,12 +337,13 @@ const Details = React.memo(function (props) {
     ]
 
     useEffect(() => {
-        console.log("Details render!")
-    })
+        fetch("http://127.0.0.1:8000/api/get_unit_currencies/", "GET", null, dispatch,
+            prefix + "unitCurrencies")
+    }, [dispatch, prefix])
 
     useEffect(() => {
-        fetchConsumptionData(dispatch, props.project_id)
-    }, [])
+        fetchConsumptionData(dispatch, project_id)
+    }, [dispatch, project_id])
 
     return <Row>
         <Col sm="12">
@@ -355,8 +358,8 @@ const Details = React.memo(function (props) {
                                     case_ids = null
                                 }
 
-                                fetchConsumptionData(dispatch, props.project_id, case_ids)
-                            }, [dispatch, props.project_id])}/>
+                                fetchConsumptionData(dispatch, project_id, case_ids)
+                            }, [dispatch, project_id])}/>
             </Card>
             <Card className="mt-3">
                 <DataTable

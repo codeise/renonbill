@@ -11,27 +11,27 @@ import {fetch} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [
-    {id: "heatingCurrentRadiosBurner", value: "1", label: "burner"},
-    {id: "heatingCurrentRadiosPalletStove", value: "2", label: "pallet stove"},
-    {id: "heatingCurrentRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingCurrentRadiosBurner", value: 1, label: "burner"},
+    {id: "heatingCurrentRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingCurrentRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
-    {id: "heatingPlannedRadiosBurner", value: "1", label: "burner"},
-    {id: "heatingPlannedRadiosPalletStove", value: "2", label: "pallet stove"},
-    {id: "heatingPlannedRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingPlannedRadiosBurner", value: 1, label: "burner"},
+    {id: "heatingPlannedRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingPlannedRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadiosNoDevice", value: "0", label: "no device"},
-    {id: "DHWCurrentRadiosElectricBoiler", value: "1", label: "electric boiler"},
-    {id: "DHWCurrentRadiosGasBurner", value: "2", label: "gas burner"},
-    {id: "DHWCurrentRadiosHeatPump", value: "3", label: "heat pump"}
+    {id: "DHWCurrentRadiosNoDevice", value: 0, label: "no device"},
+    {id: "DHWCurrentRadiosElectricBoiler", value: 1, label: "electric boiler"},
+    {id: "DHWCurrentRadiosGasBurner", value: 2, label: "gas burner"},
+    {id: "DHWCurrentRadiosHeatPump", value: 3, label: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadiosNoDevice", value: "0", label: "no device"},
-    {id: "DHWPlannedRadiosElectricBoiler", value: "1", label: "electric boiler"},
-    {id: "DHWPlannedRadiosGasBurner", value: "2", label: "gas burner"},
-    {id: "DHWPlannedRadiosHeatPump", value: "3", label: "heat pump"}
+    {id: "DHWPlannedRadiosNoDevice", value: 0, label: "no device"},
+    {id: "DHWPlannedRadiosElectricBoiler", value: 1, label: "electric boiler"},
+    {id: "DHWPlannedRadiosGasBurner", value: 2, label: "gas burner"},
+    {id: "DHWPlannedRadiosHeatPump", value: 3, label: "heat pump"}
 ]
 
 const envelopeCurrentCheckbox = [

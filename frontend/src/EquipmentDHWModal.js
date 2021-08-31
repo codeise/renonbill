@@ -1,16 +1,16 @@
-import React, {useEffect} from "react";
+import React from "react";
 import {Col, Modal} from "react-bootstrap";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
 import {
+    _parseInputFloat,
     digitValidation,
-    dispatchSetField,
+    dispatchSetField, getKeyByValue,
     getPropsAreEqualFunction,
     minMaxValidation
 } from "./commonFunctions";
-import {plant_types_map_indices, plant_types_map_names} from "./constants";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -26,6 +26,7 @@ function getPrefix(prefix = null) {
 const EquipmentDHWModal = React.memo(function (props) {
     const dhw_prefix = getPrefix()
     const state = getVarsFromState(props.state, dhw_prefix)
+    const plant_types = props.plant_types;
 
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 ">
@@ -40,15 +41,15 @@ const EquipmentDHWModal = React.memo(function (props) {
                                                      checked={radio.value === state[type]["DHW_type"]}
                                                      onChange={e => {
                                                          dispatchSetField(props.dispatch, dhw_prefix + type,
-                                                             "DHW_type", e.target.value)
+                                                             "DHW_type", parseInt(e.target.value))
                                                      }}/>
                         return radio.value !== "2" ? form_jsx : <div>
                             {form_jsx}
                             <ComboBox className="mb-3 modal-input"
-                                      value={plant_types_map_indices[state[type].DHW_burner_type]}
+                                      value={plant_types[state[type].DHW_burner_type]}
                                       disabled={state[type].DHW_type !== "2"}
                                       onChange={e => dispatchSetField(props.dispatch, dhw_prefix + type,
-                                          "DHW_burner_type", plant_types_map_names[e.target.value])}
+                                          "DHW_burner_type", getKeyByValue(plant_types, parseInt(e.target.value)))}
                                       options={props.plant_types}/>
                         </div>
                     }
@@ -61,11 +62,11 @@ const EquipmentDHWModal = React.memo(function (props) {
                     <div className="ml-2"><label htmlFor={"DHWSolarCheck_" + type}>solar
                         heating<br/>(integration)</label></div>
                     <div className="ml-4 mt-1" style={{width: "50px"}}>
-                        <Form.Control className="input-style" size="sm" type="text"
+                        <Form.Control className="input-style" size="sm" type="number" min={0} max={0}
                                       onChange={e =>
-                                          digitValidation(() => minMaxValidation(() => dispatchSetField(props.dispatch, dhw_prefix + type,
-                                          "DHW_solar_perc", e.target.value), e.target.value, 0, 1), e.target.value)}
-                                      value={state[type].DHW_solar_perc || ""}
+                                          minMaxValidation(() => dispatchSetField(props.dispatch, dhw_prefix + type,
+                                          "DHW_solar_perc", _parseInputFloat(e.target.value)), e.target.value, 0, 1)}
+                                      value={state[type].DHW_solar_perc ?? ""}
                                       disabled={!state[type].DHW_solar_check}
                                       placeholder="0...1"/>
                     </div>
