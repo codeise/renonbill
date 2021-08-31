@@ -3,6 +3,7 @@ from django.test import SimpleTestCase
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
+from casecalc.monte_carlo import execute_mc
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases
 
 
@@ -42,6 +43,7 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag)
         fixed_costs_main(self.project, self.cases, self.constants, report)
         self.check_output(ui_output)
+        execute_mc(self.cases, self.constants, 0, vitamax)
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")

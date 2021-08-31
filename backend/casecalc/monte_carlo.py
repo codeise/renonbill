@@ -84,13 +84,13 @@ def noise(output, case, hdd_rad, vitamax):
 def define_changes(case):
     change_list = {
         "win_trans_changed": False,
-        "win_ratio_changed": False
+        "win_ratio_changed": False,
         "wall_insul_changed": False,
-        "roof_insul_changed": False
+        "roof_insul_changed": False,
         "floor_insul_changed": False,
-        "heating_changed": False
+        "heating_changed": False,
         "emitter_changed": False,
-        "solar_changed": False
+        "solar_changed": False,
         "dhw_heating_changed": False,
         "dhw_solar_changed": False
     }
