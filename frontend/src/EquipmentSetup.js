@@ -7,7 +7,7 @@ import Row from "react-bootstrap/Row";
 import EquipmentHeatingModal from "./EquipmentHeatingModal"; 
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
-import {dispatchSetField, fetch} from "./commonFunctions"
+import {fetch} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [

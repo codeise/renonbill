@@ -326,10 +326,17 @@ def get_heating_types(user_id):
     table1 = constants_serializer.data['heating_dhw']['table1']
     table3 = constants_serializer.data['heating_dhw']['table3']
     table1 = table1[slice(len(table1) - 3)]
-    return {
-        "burner_types": map(lambda h: h['heating'], table1),
-        "emitter_types": map(lambda h: h['heatingemittertype'], table3),
-    }
+    burner_types = map(lambda h: h['heating'], table1)
+    emitter_types = map(lambda h: h['heatingemittertype'], table3)
+    result = {"burner_types": {}, "emitter_types": {}}
+
+    for i, v in enumerate(burner_types):
+        result["burner_types"][i + 1] = v
+
+    for i, v in enumerate(emitter_types):
+        result["emitter_types"][i] = v
+
+    return result
 
 
 def get_plant_types(user_id):
@@ -340,5 +347,8 @@ def get_plant_types(user_id):
     constants_serializer = ConstantsSerializer(constants, many=False)
     table2 = constants_serializer.data['heating_dhw']['table2']
     return {
-        "types": [table2[1]["plant_type"], table2[2]["plant_type"]]
+        "types": {
+            1: table2[1]["plant_type"],
+            2: table2[2]["plant_type"]
+        }
     }

@@ -43,4 +43,5 @@ urlpatterns = [
     path('plant_types/', get_plant_types, name='plant-types'),
     path('consumption_data/', get_consumption_data, name='consumption-data'),
     path('project_params/<int:project_id>', edit_project_params, name='project-params'),
+    path('unit_options/', get_unit_options, name='unit-options')
 ]
