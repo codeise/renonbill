@@ -2,18 +2,24 @@ from casecalc.constants_helpers import get_value_from_sheet_multi
 
 
 def get_fuel_cost(sheet, country, year):
+    if year == 0:
+        year = 1
     return get_value_from_sheet_multi(
         sheet, [("country", country.lower()), ("source", "methane_gas")], "p"+str(year)
     ) / 0.656 / 55500 * 1000
 
 
 def get_electric_cost(sheet, country, year):
+    if year == 0:
+        year = 1
     return get_value_from_sheet_multi(
         sheet, [("country", country.lower()), ("source", "electric_energy")], "p"+str(year)
     ) / 3.6
 
 
 def get_pellet_cost(sheet, country, year):
+    if year == 0:
+        year = 1
     return get_value_from_sheet_multi(
         sheet, [("country", country.lower()), ("source", "pellet")], "p"+str(year)
     ) / 19000 * 1000

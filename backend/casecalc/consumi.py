@@ -7,8 +7,10 @@ from casecalc.ui_format import heating_values, dhw_values, heating_details, save
     heating_difference
 from casecalc.variable_costs import selected_variable_costs
 
+from casecalc.monte_carlo import execute_mc
 
-def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vita,
+
+def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vitamax, vita,
             report, pub_rating, ui_output, outflag):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
             total_vc_variables, vc_variables = init_consumi_variables()
@@ -18,6 +20,8 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
 
+        if monte_carlo:
+            execute_mc(cases, constants, year, vitamax)
         # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
 
         dispersed_heat_values[case.id] = {}
