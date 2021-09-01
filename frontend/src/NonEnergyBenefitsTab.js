@@ -6,6 +6,7 @@ import Card from "react-bootstrap/Card";
 import {getPropsAreEqualFunction} from "./commonFunctions";
 import {conditionalRowStyles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
+import Form from "react-bootstrap/Form";
 
 
 function getVarsFromState(state, prefix) {
@@ -81,6 +82,63 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             none: '125.',
         }
     ]
+
+    let energyBenefitsColumn = [
+        {
+            name: 'Weight',
+            selector: 'weight',
+            minWidth: "50px",
+            maxWidth: "50px"
+        },
+        {
+            name: 'Dimension to Evaluate',
+            selector: 'dimToEval',
+            minWidth: "450px",
+            maxWidth: "450px"
+        },
+        {
+            name: '',
+            selector: 'slide',
+            cell: row =>
+                    <Slider
+                        defaultValue={row.slide}
+                        aria-labelledby="discrete-slider-restrict"
+                        step={1}
+                        min={0}
+                        max={100}
+                        valueLabelDisplay="auto"
+                        marks={marks}
+                        /*   track="inverted"*/
+                        className="ml-3 mr-3"
+                    />
+
+        },
+        {
+            name: '',
+            selector: 'textBox',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.textBox}
+                              disabled=""
+                              placeholder=""/>
+            </div>,
+            minWidth: "100px",
+            maxWidth: "100px"
+        },
+    ];
+    const energyBenefitsData = [
+        {
+            weight: 6,
+            dimToEval: 'Energy expenses represent an important part of household income',
+            slide: '20',
+            textBox: '',
+        },
+
+    ]
+
     const styles = {
         table: {
             style: {
@@ -116,30 +174,28 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     };
     const marks = [
         {
-            value: 0,
-            label: '0°C',
-        },
-        {
-            value: 20,
-            label: '20°C',
-        },
-        {
-            value: 37,
-            label: '37°C',
-        },
-        {
             value: 100,
-            label: '100°C',
+            label: '100',
+
+        },
+        {
+            value: 75,
+            label: '75 High',
+        },
+        {
+            value: 50,
+            label: '50 Medium',
+        },
+        {
+            value: 25,
+            label: '25 Low',
+        },
+        {
+            value: 0,
+            label: '0',
         },
     ];
 
-    function valuetext(value) {
-        return `${value}°C`;
-    }
-
-    function valueLabelFormat(value) {
-        return marks.findIndex((mark) => mark.value === value) + 1;
-    }
 
     return (
         <div>
@@ -154,28 +210,22 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
-                    <Card>
-                        <Card.Body>
-                            <label htmlFor="customRange1">Example range</label>
-                            <input type="range" className="custom-range" id="customRange1"/>
-                        </Card.Body>
-                    </Card>
-                    <Card>
-                        <Card.Body>
-                            <Slider
-                                defaultValue={20}
-                                valueLabelFormat={valueLabelFormat}
-                                getAriaValueText={valuetext}
-                                aria-labelledby="discrete-slider-restrict"
-                                step={null}
-                                valueLabelDisplay="auto"
-                                marks={marks}
-                            />
-                        </Card.Body>
+
+                </Col>
+                <Col sm="12">
+                    <Card className="mt-4">
+                        <DataTable
+                            data={energyBenefitsData}
+                            columns={energyBenefitsColumn}
+                            customStyles={styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
                     </Card>
 
                 </Col>
             </Row>
+           
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, () => null))

@@ -486,3 +486,7 @@ body {
 .p-10{
     padding: 10px !important;
 }
+.p-tb-5{
+    padding-top: 5px!important;
+    padding-bottom: 5px!important;
+}
