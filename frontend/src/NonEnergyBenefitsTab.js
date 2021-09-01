@@ -87,8 +87,17 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            minWidth: "50px",
-            maxWidth: "50px"
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.weight}
+                              disabled=""
+                              placeholder=""/>
+            </div>,
+            minWidth: "100px",
+            maxWidth: "100px"
         },
         {
             name: 'Dimension to Evaluate',
@@ -109,7 +118,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                         valueLabelDisplay="auto"
                         marks={marks}
                         /*   track="inverted"*/
-                        className="ml-3 mr-3"
+                        className="ml-3 mr-4
+                        "
                     />
 
         },
@@ -133,9 +143,45 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             weight: 6,
             dimToEval: 'Energy expenses represent an important part of household income',
-            slide: '20',
-            textBox: '',
+            slide: '30',
+            textBox: 5.1,
         },
+        {
+            weight: 5,
+            dimToEval: 'Market reflects higher prices for energy efficient buildings',
+            slide: '29',
+            textBox: 4.1,
+        },
+        {
+            weight: 1,
+            dimToEval: 'Energy efficiency is promoted by mass media and in legislation',
+            slide: '76',
+            textBox: 2.9,
+        },
+        {
+            weight: 7,
+            dimToEval: 'Energy price increases fast',
+            slide: '26',
+            textBox: 4.9,
+        },
+        {
+            weight: 2,
+            dimToEval: 'Penalties/restrictions (e.g higher tax rate) are applied for non-energy efficient properties',
+            slide: '78',
+            textBox: 5.6,
+        },
+        {
+            weight: 3,
+            dimToEval: 'The considered property achieves passive house standard',
+            slide: '80',
+            textBox: 8.7,
+        },
+        {
+            weight: 3,
+            dimToEval: 'The increase in comfort of the energy efficient property is relevant',
+            slide: '90',
+            textBox: 9.7,
+        }
 
     ]
 
@@ -225,7 +271,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
                 </Col>
             </Row>
-           
+
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, () => null))
