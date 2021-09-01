@@ -103,7 +103,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: 'Dimension to Evaluate',
             selector: 'dimToEval',
             minWidth: "450px",
-            maxWidth: "450px"
+            maxWidth: "450px",
+            wrap:'yes'
         },
         {
             name: '',
