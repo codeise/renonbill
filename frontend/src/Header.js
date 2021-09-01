@@ -2,7 +2,7 @@ import React, {useEffect} from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {dispatchSetField, fetch, getKeyByValue, getKeys} from "./commonFunctions";
+import {dispatchSetField, fetch, getKeyByValue, getKeys, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 
@@ -12,11 +12,11 @@ function Header(props) {
     const state = props.state
     const project_params = state["Project_params"]
     const cases = props.state["Project_cases"]
-    const unit_options = props.state[prefix + "unitOptions"]
+    const unit_options = props.state[prefix + "unitOptions"] ? props.state[prefix + "unitOptions"].data : []
     const unit_option = project_params.unit_option
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/api/get_unit_options/", "GET", null, dispatch, prefix + "unitOptions")
+        fetch("http://127.0.0.1:8000/api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
 
     function onChangeUnit(e) {
@@ -43,7 +43,7 @@ function Header(props) {
                 <div className="d-flex">
                     <div className="small-combobox">
                         {props.comboboxVisible && unit_options ?
-                            <ComboBox value={unit_options[unit_option]} options={getKeys(unit_options)}
+                            <ComboBox value={unit_options[unit_option]} options={getValues(unit_options)}
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>

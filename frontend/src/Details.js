@@ -337,7 +337,7 @@ const Details = React.memo(function (props) {
     ]
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/api/get_unit_currencies/", "GET", null, dispatch,
+        fetch("http://127.0.0.1:8000/api/unit_currencies/", "GET", null, dispatch,
             prefix + "unitCurrencies")
     }, [dispatch, prefix])
 

@@ -79,7 +79,6 @@ const CasesTable = React.memo(function (props) {
         addCase(props.project_id).then(r => {
             if (r.status === 201) {
                 updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data), prefix)
-                console.log(prefix + "lastAddedCaseID", r.data.id)
                 dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
             }
         }).then(() => fetchCases(props.project_id, dispatch, prefix))
