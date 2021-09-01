@@ -80,7 +80,6 @@ def noise(constants, output, case, hdd_rad, vitamax):
         noise_server_day(output, i, hdd_rad["tday"])
         noise_server_dr(output, i, dr)
 
-    # todo variable costs and fixed costs needs noise functions
     for i in range(0, vitamax + 1):
         noise_server_VC(output,
                         get_fuel_cost(constants.variable_costs, case.common_params["country"], i),
@@ -91,6 +90,8 @@ def noise(constants, output, case, hdd_rad, vitamax):
         noise_server_VC(output,
                         get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
                         "pellet_costs")
+
+    # todo fixed costs needs noise function
     x = 1
     return output
 
