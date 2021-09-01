@@ -28,8 +28,10 @@ const Details = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const consumptionData = state["consumptionData"]
     const unit_option = state["unit_option"]
-    const unit_name = state["unit_currencies"] ? state["unit_currencies"][unit_option] : "";
-    const currency_name = state["unit_options"] ? state["unit_options"][unit_option] : "";
+    const unit_options = state["unit_options"] ? state["unit_options"].data : []
+    const unit_currencies = state["unit_currencies"] ? state["unit_currencies"].data : []
+    const unit_name = unit_options ? unit_options[unit_option] : "";
+    const currency_name = unit_currencies ? unit_currencies[unit_option] : "";
 
     const {
         current_heating_en_losses,
