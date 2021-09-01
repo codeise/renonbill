@@ -2,17 +2,29 @@ import React, {useEffect} from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {dispatchSetField, fetch, getKeyByValue, getKeys, getValues} from "./commonFunctions";
+import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunction, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 
-function Header(props) {
-    const prefix = "Header_"
+function getVarsFromState(state, prefix) {
+    return {
+        project_params: state["Project_params"],
+        project_cases: state["Project_cases"],
+        unitOptions: state[prefix + "unitOptions"],
+    }
+}
+
+function getPrefix(prefix = null) {
+    return "Header_"
+}
+
+const Header = React.memo(function (props) {
+    const prefix = getPrefix()
     const dispatch = props.dispatch
-    const state = props.state
-    const project_params = state["Project_params"]
-    const cases = props.state["Project_cases"]
-    const unit_options = props.state[prefix + "unitOptions"] ? props.state[prefix + "unitOptions"].data : []
+    const state = getVarsFromState(props.state, prefix)
+    const project_params = state["project_params"]
+    const cases = state["project_cases"]
+    const unit_options = state["unitOptions"] ? state["unitOptions"].data : []
     const unit_option = project_params.unit_option
 
     useEffect(() => {
@@ -61,6 +73,6 @@ function Header(props) {
             </Col>
         </Row>
     )
-}
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default Header
