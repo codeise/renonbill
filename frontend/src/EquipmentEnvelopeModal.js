@@ -3,7 +3,7 @@ import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import React from "react";
 import Form from "react-bootstrap/Form";
-import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
+import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
@@ -58,7 +58,7 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
             </div>
             <div className="envelope-input">
                 <Form.Control size="sm" type="text" onChange={
-                    e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, e.target.value)
+                    e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, _parseInputFloat(e.target.value))
                 }
                               value={state[type][alias] || ""}
                               disabled={disabled || isDefault}

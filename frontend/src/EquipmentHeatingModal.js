@@ -4,12 +4,14 @@ import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
 import React from "react";
 import ComboBox from "./ComboBox";
-import {digitValidation, dispatchSetField, getPropsAreEqualFunction, minMaxValidation} from "./commonFunctions";
 import {
-    burner_types_map_names,
-    burner_types_map_indices,
-    emitter_types_map_indices, emitter_types_map_name
-} from "./constants";
+    _parseInputFloat,
+    digitValidation,
+    dispatchSetField,
+    getKeyByValue,
+    getPropsAreEqualFunction, getValues,
+    minMaxValidation
+} from "./commonFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -25,6 +27,8 @@ function getPrefix(prefix = null) {
 const EquipmentHeatingModal = React.memo(function (props) {
     const heating_prefix = getPrefix();
     const state = getVarsFromState(props.state, heating_prefix)
+    const burner_types = props.burner_types || []
+    const emitter_types = props.emitter_types || []
 
     function getGroup(type, radios) {
         return <Col sm={6} className="font-size-95 pl-4 mt-3">
@@ -39,29 +43,29 @@ const EquipmentHeatingModal = React.memo(function (props) {
                                                  checked={radio.value === state[type]["heating_type"]}
                                                  onChange={e => {
                                                      dispatchSetField(props.dispatch, heating_prefix + type,
-                                                         "heating_type", e.target.value)
+                                                         "heating_type", parseInt(e.target.value))
                                                  }}/>
 
                     return !first_radio ? form_jsx : <div>
                         {form_jsx}
                         <ComboBox className="mb-3 modal-input"
-                                  value={burner_types_map_indices[state[type].burner_type]}
-                                  disabled={state[type].heating_type !== "1"}
+                                  value={burner_types[state[type].burner_type]}
+                                  disabled={state[type].heating_type !== 1}
                                   onChange={e => dispatchSetField(props.dispatch, heating_prefix + type,
-                                      "burner_type", burner_types_map_names[e.target.value])}
-                                  options={props.burner_types}/>
+                                      "burner_type", parseInt(getKeyByValue(burner_types, e.target.value)))}
+                                  options={getValues(burner_types)}/>
                     </div>
                 }
             ) : null}
 
             <div style={{marginTop: "115px"}}>heat emission
                 <ComboBox className="mt-1 modal-input"
-                          value={emitter_types_map_indices[state[type].emitter_type]}
+                          value={emitter_types[state[type].emitter_type]}
                           onChange={e => {
                               dispatchSetField(props.dispatch, heating_prefix + type,
-                                  "emitter_type", emitter_types_map_name[e.target.value])
+                                  "emitter_type", parseInt(getKeyByValue(emitter_types, e.target.value)))
                           }}
-                          options={props.emitter_types}/>
+                          options={getValues(emitter_types)}/>
             </div>
             <div className="mt-4 d-flex">
 
@@ -73,12 +77,11 @@ const EquipmentHeatingModal = React.memo(function (props) {
                 <div className="ml-2"><label htmlFor={"solarCheck" + type}>solar
                     heating<br/>(integration)</label></div>
                 <div className="ml-4 mt-1 " style={{width: "50px"}}>
-                    <Form.Control className="input-style" size="sm" type="text"
-                                  onChange={e =>
-                                      digitValidation(() => minMaxValidation(() => dispatchSetField(props.dispatch, heating_prefix + type,
-                                          "solar_perc", e.target.value), e.target.value, 0, 1))
+                    <Form.Control className="input-style" size="sm" type="number" min={0} max={1}
+                                  onChange={e => minMaxValidation(() => dispatchSetField(props.dispatch, heating_prefix + type,
+                                          "solar_perc", _parseInputFloat(e.target.value)), e.target.value, 0, 1)
                                   }
-                                  value={state[type].solar_perc || ""}
+                                  value={state[type].solar_perc ?? ""}
                                   disabled={!state[type].solar_check}
                                   placeholder="0...1"/>
                 </div>

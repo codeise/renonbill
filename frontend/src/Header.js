@@ -1,22 +1,38 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {units_map_indices, units_map_names} from "./constants";
-import {dispatchSetField} from "./commonFunctions";
+import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunction, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 
-function Header(props) {
-    const prefix = "Header_"
+function getVarsFromState(state, prefix) {
+    return {
+        project_params: state["Project_params"],
+        project_cases: state["Project_cases"],
+        unitOptions: state[prefix + "unitOptions"],
+    }
+}
+
+function getPrefix(prefix = null) {
+    return "Header_"
+}
+
+const Header = React.memo(function (props) {
+    const prefix = getPrefix()
     const dispatch = props.dispatch
-    const state = props.state
-    const project_params = state["Project_params"]
+    const state = getVarsFromState(props.state, prefix)
+    const project_params = state["project_params"]
+    const cases = state["project_cases"]
+    const unit_options = state["unitOptions"] ? state["unitOptions"].data : []
     const unit_option = project_params.unit_option
-    const cases = props.state["Project_cases"]
+
+    useEffect(() => {
+        fetch("http://127.0.0.1:8000/api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
+    }, [dispatch, prefix])
 
     function onChangeUnit(e) {
-        const new_unit_option = units_map_names[e.target.value]
+        const new_unit_option = getKeyByValue(unit_options, e.target.value)
         editProjectParams(props.project_id, {...project_params, unit_option: new_unit_option})
             .then(r => {
                 let case_ids
@@ -38,8 +54,8 @@ function Header(props) {
             <Col>
                 <div className="d-flex">
                     <div className="small-combobox">
-                        {props.comboboxVisible ?
-                            <ComboBox value={units_map_indices[unit_option]} options={["MJ/m2", "MJ", "kWh/m", "kWh"]}
+                        {props.comboboxVisible && unit_options ?
+                            <ComboBox value={unit_options[unit_option]} options={getValues(unit_options)}
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
@@ -57,6 +73,6 @@ function Header(props) {
             </Col>
         </Row>
     )
-}
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default Header

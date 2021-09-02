@@ -1,14 +1,14 @@
 const Project_EquipmentSetup_heating_default = {
-    heating_type: "1",
-    burner_type: "1",
-    emitter_type: "1",
+    heating_type: 1,
+    burner_type: 1,
+    emitter_type: 1,
     solar_check: false,
     solar_perc: 0,
 }
 
 const Project_EquipmentSetup_dhw_default = {
-    DHW_type: "0",
-    DHW_burner_type: "1",
+    DHW_type: 0,
+    DHW_burner_type: 1,
     DHW_solar_check: false,
     DHW_solar_perc: 0,
 };
@@ -39,11 +39,6 @@ const Project_EditCase_temporaryCase_default = {
     building_year: "",
     floor_area: 100,
     thermal_transmittance_check: false,
-    wall_thermal_transmittance: 0,
-    roof_thermal_transmittance: 0,
-    floor_thermal_transmittance: 0,
-    total_surface_area_to_volume_ratio: 0,
-    wall_height: 0,
     discount_rate: 0,
     shape: null,
     volume: null,

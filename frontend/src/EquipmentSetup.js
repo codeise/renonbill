@@ -7,31 +7,31 @@ import Row from "react-bootstrap/Row";
 import EquipmentHeatingModal from "./EquipmentHeatingModal"; 
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
-import {dispatchSetField, fetch} from "./commonFunctions"
+import {fetch, getPropsAreEqualFunction} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
 
 const heatingCurrentRadios = [
-    {id: "heatingCurrentRadiosBurner", value: "1", label: "burner"},
-    {id: "heatingCurrentRadiosPalletStove", value: "2", label: "pallet stove"},
-    {id: "heatingCurrentRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingCurrentRadiosBurner", value: 1, label: "burner"},
+    {id: "heatingCurrentRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingCurrentRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
-    {id: "heatingPlannedRadiosBurner", value: "1", label: "burner"},
-    {id: "heatingPlannedRadiosPalletStove", value: "2", label: "pallet stove"},
-    {id: "heatingPlannedRadiosHeatPump", value: "3", label: <>heat pump<br/>(splitter)</>}
+    {id: "heatingPlannedRadiosBurner", value: 1, label: "burner"},
+    {id: "heatingPlannedRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingPlannedRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 
 const DHWCurrentRadios = [
-    {id: "DHWCurrentRadiosNoDevice", value: "0", label: "no device"},
-    {id: "DHWCurrentRadiosElectricBoiler", value: "1", label: "electric boiler"},
-    {id: "DHWCurrentRadiosGasBurner", value: "2", label: "gas burner"},
-    {id: "DHWCurrentRadiosHeatPump", value: "3", label: "heat pump"}
+    {id: "DHWCurrentRadiosNoDevice", value: 0, label: "no device"},
+    {id: "DHWCurrentRadiosElectricBoiler", value: 1, label: "electric boiler"},
+    {id: "DHWCurrentRadiosGasBurner", value: 2, label: "gas burner"},
+    {id: "DHWCurrentRadiosHeatPump", value: 3, label: "heat pump"}
 ]
 const DHWPlannedRadios = [
-    {id: "DHWPlannedRadiosNoDevice", value: "0", label: "no device"},
-    {id: "DHWPlannedRadiosElectricBoiler", value: "1", label: "electric boiler"},
-    {id: "DHWPlannedRadiosGasBurner", value: "2", label: "gas burner"},
-    {id: "DHWPlannedRadiosHeatPump", value: "3", label: "heat pump"}
+    {id: "DHWPlannedRadiosNoDevice", value: 0, label: "no device"},
+    {id: "DHWPlannedRadiosElectricBoiler", value: 1, label: "electric boiler"},
+    {id: "DHWPlannedRadiosGasBurner", value: 2, label: "gas burner"},
+    {id: "DHWPlannedRadiosHeatPump", value: 3, label: "heat pump"}
 ]
 
 const envelopeCurrentCheckbox = [
@@ -45,15 +45,26 @@ const envelopePlannedCheckbox = [
     {id: "envelopePlannedCheckboxFloorInsulationCheck", value: "floor_insulation_check", label: "insul. floor"}
 ]
 
-function EquipmentSetup(props) {
-    const prefix = props.prefix + "EquipmentSetup_";
+function getVarsFromState(state, prefix) {
+    return {
+        heatingTypes: state[prefix + "heatingTypes"],
+        plantTypes: state[prefix + "plantTypes"],
+    }
+}
+
+function getPrefix(prefix) {
+    return prefix + "EquipmentSetup_"
+}
+
+const EquipmentSetup = React.memo(function (props) {
+    const prefix = getPrefix(props.prefix);
     const dispatch = props.dispatch
-    const state = props.state
+    const state = getVarsFromState(props.state, prefix)
     const caseToEdit = props.caseToEdit
     
     const [show, setShow] = useState(false);
-    const heatingTypes = state[prefix + "heatingTypes"];
-    const plantTypes = state[prefix + "plantTypes"];
+    const heatingTypes = state["heatingTypes"];
+    const plantTypes = state["plantTypes"];
     
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
@@ -104,33 +115,33 @@ function EquipmentSetup(props) {
 
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"heating_type"}
                                      currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
-                                     button="heating" handleShow={handleShow} state={state}
+                                     button="heating" handleShow={handleShow} state={props.state}
                                      dispatch={dispatch} prefix={prefix + "heating_"}
                 />
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"DHW_type"}
                                      currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
-                                     button="dhw" handleShow={handleDHWShow} state={state}
+                                     button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={dispatch} prefix={prefix + "dhw_"}/>
                 <EquipmentCheckboxBox inputsDisabled={props.inputsDisabled}
                                       currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow} dispatch={dispatch}
-                                      state={state} prefix={prefix + "envelope_"}/>
+                                      state={props.state} prefix={prefix + "envelope_"}/>
 
                 <div className="row">
                     {heatingTypes && heatingTypes.data && show ?
-                        <EquipmentHeatingModal state={state} dispatch={dispatch}
+                        <EquipmentHeatingModal state={props.state} dispatch={dispatch}
                                                burner_types={heatingTypes.data.burner_types}
                                                emitter_types={heatingTypes.data.emitter_types}
                                                handleClose={handleClose} currentRadios={heatingCurrentRadios}
                                                plannedRadios={heatingPlannedRadios}/> : null}
                     {plantTypes && plantTypes.data && showDhW ?
-                        <EquipmentDHWModal state={state} dispatch={dispatch}
+                        <EquipmentDHWModal state={props.state} dispatch={dispatch}
                                            plant_types={plantTypes.data.types} currentRadios={DHWCurrentRadios}
                                            plannedRadios={DHWPlannedRadios}
                                            handleClose={handleDHWClose}/> : null}
                     {showEnvelope ? <EquipmentEnvelopeModal
-                        state={state} dispatch={dispatch}
+                        state={props.state} dispatch={dispatch}
                         currentRadios={envelopeCurrentCheckbox}
                         plannedRadios={envelopePlannedCheckbox}
                         handleClose={handleEnvelopeClose}
@@ -139,6 +150,6 @@ function EquipmentSetup(props) {
             </Card.Body>
         </Card>
     )
-}
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default EquipmentSetup

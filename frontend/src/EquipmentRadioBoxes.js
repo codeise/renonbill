@@ -22,7 +22,7 @@ function EquipmentRadioBoxes(props) {
                             checked={radio.value === value}
                             onChange={e => {
                                 dispatchSetField(props.dispatch, prefix + type,
-                                    props.column_name, e.target.value)
+                                    props.column_name, parseInt(e.target.value))
                             }}
                 />
             ) : null}

@@ -64,6 +64,7 @@ function fetchCases(project_id, dispatch) {
 
 function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    console.log("td_defaults", td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
@@ -97,8 +98,8 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
     }
 
     for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
-        if(!["country", "city", "building_type", "building_year"].includes(key)){
-               dispatchSetField(dispatch, "Project_EditCase_temporaryCase", key, value)
+        if (!["country", "city", "building_type", "building_year"].includes(key)) {
+            dispatchSetField(dispatch, "Project_EditCase_temporaryCase", key, value)
         }
     }
 
@@ -114,9 +115,9 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
 function setHeating(dispatch, current, planned) {
     function getHeating(obj) {
         return {
-            heating_type: obj.heating_type ? obj.heating_type.toString() : "1",
-            burner_type: obj.burner_type ? obj.burner_type.toString() : "1",
-            emitter_type: obj.emitter_type ? obj.emitter_type.toString() : "0",
+            heating_type: obj.heating_type ?? 1,
+            burner_type: obj.burner_type ?? 1,
+            emitter_type: obj.emitter_type ?? 0,
             solar_check: obj.solar_check ?? false,
             solar_perc: obj.solar_perc ?? 0,
         }
@@ -124,8 +125,8 @@ function setHeating(dispatch, current, planned) {
 
     function getDHW(obj) {
         return {
-            DHW_type: obj.DHW_type ? obj.DHW_type.toString() : "1",
-            DHW_burner_type: obj.DHW_burner_type ? obj.DHW_burner_type.toString() : "1",
+            DHW_type: obj.DHW_type ?? 1,
+            DHW_burner_type: obj.DHW_burner_type ?? 1,
             DHW_solar_check: obj.DHW_solar_check ?? false,
             DHW_solar_perc: obj.DHW_solar_perc ?? 0,
         }
