@@ -94,6 +94,7 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
 
 function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     return (prevProps, nextProps) => {
+
         return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
             {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
     }
@@ -143,15 +144,15 @@ function getValues(obj) {
 }
 
 function getKeyByValue(object, value) {
-  return Object.keys(object).find(key => object[key] === value);
+    return Object.keys(object).find(key => object[key] === value);
 }
 
-function _parseInputFloat(val){
+function _parseInputFloat(val) {
     let float_val = parseFloat(val)
     return !isNaN(float_val) ? float_val : ""
 }
 
-function _parseInputInt(val){
+function _parseInputInt(val) {
     let int_val = parseInt(val)
     return !isNaN(int_val) ? int_val : ""
 }

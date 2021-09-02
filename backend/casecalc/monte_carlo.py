@@ -1,4 +1,6 @@
 from casecalc.dispersed_heat import get_hdd_rad
+from casecalc.variable_costs import get_fuel_cost
+from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 
 def execute_mc(cases, constants, year, vitamax):
@@ -10,7 +12,7 @@ def execute_mc(cases, constants, year, vitamax):
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
         if year == 0:
-            noise(noisematrix, case, hdd_rad, vitamax)
+            noise(constants, noisematrix, case, hdd_rad, vitamax)
         else:
             for i in range(1, 51):
                 noisematrix_result["current"][i] = noisematrix[case.id, i, case.current_params]
@@ -22,7 +24,7 @@ def param_diff(case, field):
     return case.current_params[field] != case.planned_params[field]
 
 
-def noise(output, case, hdd_rad, vitamax):
+def noise(constants, output, case, hdd_rad, vitamax):
 
     change_list = define_changes(case)
 
@@ -37,7 +39,7 @@ def noise(output, case, hdd_rad, vitamax):
                    "floor_area", "total_surface_area_to_volume_ratio", "wall_height", "he", "shadow", "alfa",
                    "dhw_load", "eta_conv", "regul_eff", "distr_eff"]
     for tmp in false_fixed:
-        noise(output, case, tmp, False)
+        noise_server(output, case, tmp, False)
 
     noise_server(output, case, "window_transmittance_value", change_list["win_trans_changed"])
     noise_server(output, case, "window_to_surface_area_ratio", change_list["win_ratio_changed"])
@@ -76,21 +78,32 @@ def noise(output, case, hdd_rad, vitamax):
         noise_server_day(output, i, hdd_rad["tday"])
         noise_server_dr(output, i, dr)
 
-    # todo variable costs and fixed costs needs noise functions
+    for i in range(0, vitamax + 1):
+        noise_server_VC(output,
+                        get_fuel_cost(constants.variable_costs, case.common_params["country"], i),
+                        "fuel_costs")
+        noise_server_VC(output,
+                        get_electric_cost(constants.variable_costs, case.common_params["country"], i),
+                        "electric_costs")
+        noise_server_VC(output,
+                        get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
+                        "pellet_costs")
 
+    # todo fixed costs needs noise function
+    x = 1
     return output
 
 
 def define_changes(case):
     change_list = {
         "win_trans_changed": False,
-        "win_ratio_changed": False
+        "win_ratio_changed": False,
         "wall_insul_changed": False,
-        "roof_insul_changed": False
+        "roof_insul_changed": False,
         "floor_insul_changed": False,
-        "heating_changed": False
+        "heating_changed": False,
         "emitter_changed": False,
-        "solar_changed": False
+        "solar_changed": False,
         "dhw_heating_changed": False,
         "dhw_solar_changed": False
     }
@@ -178,4 +191,8 @@ def noise_server_day(output, index, day):
 
 # dr = discount rate from "Variable Costs" sheet. It can be different for each country
 def noise_server_dr(output, index, dr):
+    pass
+
+
+def noise_server_VC(output, variable_cost, name):
     pass

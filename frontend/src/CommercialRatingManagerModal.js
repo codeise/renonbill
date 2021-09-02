@@ -71,6 +71,10 @@ function CommercialRatingManagerModal(props) {
             selector: 'country',
         },
         {
+            name: 'city',
+            selector: 'city',
+        },
+        {
             name: 'Build. Type',
             selector: 'buildType',
             minWidth: "130px",
