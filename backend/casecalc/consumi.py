@@ -10,42 +10,22 @@ from casecalc.variable_costs import selected_variable_costs
 from casecalc.monte_carlo import execute_mc
 
 
-def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics_per_case, vitamax, vita,
-            report, pub_rating, ui_output, outflag):
+def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
+            outflag):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
-            total_vc_variables, vc_variables = init_consumi_variables()
+        total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
         index += 1
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
-
-        if monte_carlo:
-            execute_mc(cases, constants, year, vitamax)
-        # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
-
+        # if monte carlo=1 removed here
         dispersed_heat_values[case.id] = {}
         tmp_dh_variables = dispersed_heat_values[case.id]
         vc_variables[case.id] = {}
         tmp_vc_variables = vc_variables[case.id]
-        for params_type in ["current_params", "planned_params"]:
-            params = getattr(case, params_type)
-
-            tmp_dh_variables[params_type] = calculate(params, case.common_params, constants)
-            calc_dispersed_eff = heating_efficiency(case, constants)
-            tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
-
-            tmp_total_sel = total_sel_variables[params_type]
-            for tmp in tmp_dh_variables[params_type]:
-                tmp_total_sel[tmp] = tmp_total_sel[tmp] + tmp_dh_variables[params_type][tmp]
-
-            vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, constants.variable_costs, year)
-            tmp_vc_variables[params_type] = vc_separated[params_type]
-
-            tmp_total_vc = total_vc_variables[params_type]
-            for tmp in tmp_vc_variables[params_type]:
-                tmp_total_vc[tmp] = tmp_total_vc[tmp] + tmp_vc_variables[params_type][tmp]
-
+        calc_dispersed_eff, vc_e, vc_f = consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables,
+                                                             total_sel_variables, total_vc_variables, year)
         if year == 0:
             fixed_costs = calculate_costs(
                 case.current_params,
@@ -56,23 +36,21 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
                 report
             )
             total_investment_costs(case, fixed_costs, total_costs)
-            if monte_carlo == 0:
-                billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +
-                           vc_variables[case.id]["planned_params"]["selVC_e"]) + \
-                          (vc_variables[case.id]["planned_params"]["selVCDHW_f"] +
-                           vc_variables[case.id]["planned_params"]["selVCDHW_e"])
-                schurn = schurn + billnew * case.common_params["churn_rate"]
-                sdefau = sdefau + billnew * case.common_params["default_churn_rate"]
-                schurn95 = schurn95 + billnew * case.common_params["churn_rate_95"]
-                sdefau95 = sdefau95 + billnew * case.common_params["default_churn_rate_95"]
-        # as in VB code Heating/DHW/Both frame is hidden and always "both" is assumed, we will implement only "both"
-        # Call NewVAN(VetS(selVC_f, selVCDHW_f), VetS(selVC_e, selVCDHW_e), FIXC(irecord) + FIXCDHW(irecord),
-        # FloArea(irecord), irecord, selection, outflag) ' needs savings  and output on third page
+            billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +
+                       vc_variables[case.id]["planned_params"]["selVC_e"]) + \
+                      (vc_variables[case.id]["planned_params"]["selVCDHW_f"] +
+                       vc_variables[case.id]["planned_params"]["selVCDHW_e"])
+            schurn = schurn + billnew * case.common_params["churn_rate"]
+            sdefau = sdefau + billnew * case.common_params["default_churn_rate"]
+            schurn95 = schurn95 + billnew * case.common_params["churn_rate_95"]
+            sdefau95 = sdefau95 + billnew * case.common_params["default_churn_rate_95"]
+
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
-                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, monte_carlo,
-                ui_output, report, pub_rating, outflag)
-    if year == 0 and monte_carlo == 0:
+                year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
+                pub_rating, outflag)
+
+    if year == 0:
         tvvp = total_vc_variables["planned_params"]
         billnew = tvvp["selVC_f"] + tvvp["selVC_e"] + tvvp["selVCDHW_f"] + tvvp["selVCDHW_e"]
         if billnew != 0:
@@ -81,7 +59,7 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
             pub_rating["schrun95_billnew"] = schurn95 / billnew
             pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
 
-    if (year == 0 or year == 1) and monte_carlo == 0:
+    if year == 0 or year == 1:
         tsvc = total_sel_variables["current_params"]
         tsvp = total_sel_variables["planned_params"]
         esaved = - (tsvp["selq_f"] - tsvc["selq_f"] + tsvp["selqDHW_f"] - tsvc["selqDHW_f"] + tsvp["selq_e"] - tsvc[
@@ -121,6 +99,28 @@ def consumi(project, cases, constants, monte_carlo, year, irun, statics, statics
         heating_difference(cp, tsvc, tsvp)
 
 
+def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, total_sel_variables, total_vc_variables,
+                        year):
+    for params_type in ["current_params", "planned_params"]:
+        params = getattr(case, params_type)
+
+        tmp_dh_variables[params_type] = calculate(params, case.common_params, constants)
+        calc_dispersed_eff = heating_efficiency(case, constants)
+        tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
+
+        tmp_total_sel = total_sel_variables[params_type]
+        for tmp in tmp_dh_variables[params_type]:
+            tmp_total_sel[tmp] = tmp_total_sel[tmp] + tmp_dh_variables[params_type][tmp]
+
+        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, constants.variable_costs, year)
+        tmp_vc_variables[params_type] = vc_separated[params_type]
+
+        tmp_total_vc = total_vc_variables[params_type]
+        for tmp in tmp_vc_variables[params_type]:
+            tmp_total_vc[tmp] = tmp_total_vc[tmp] + tmp_vc_variables[params_type][tmp]
+    return calc_dispersed_eff, vc_e, vc_f
+
+
 def init_consumi_variables():
     dispersed_heat_values = {}
     dispersed_heat_keys = [
@@ -142,3 +142,22 @@ def init_consumi_variables():
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
     fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
+
+
+def consumi_mc(cases, constants, year, vitamax):
+    for case in cases:
+        execute_mc(cases, constants, year, vitamax)
+        # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
+
+        # THIS WAS in NEW_VAN function
+        # TODO monte carlo part will be imlemented later
+        #  else:
+        # TODO If with 3 conditions for monte carlo will be implemented here
+
+
+def consumi_van():
+    pass
+
+
+def consumi_van_mc():
+    pass
