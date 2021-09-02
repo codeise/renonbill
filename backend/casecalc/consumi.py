@@ -12,66 +12,110 @@ from casecalc.monte_carlo import execute_mc
 
 def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
             outflag):
+    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+                                                                          pub_rating, report, statics, statics_per_case,
+                                                                          ui_output, vita, year)
+    consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variables, ui_output, year)
+
+
+def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
+                   vita, year):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
         total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
-        index += 1
-        validate_case_parameters(case.current_params)
-        validate_case_parameters(case.planned_params)
-        # if monte carlo=1 removed here
-        dispersed_heat_values[case.id] = {}
-        tmp_dh_variables = dispersed_heat_values[case.id]
-        vc_variables[case.id] = {}
-        tmp_vc_variables = vc_variables[case.id]
-        calc_dispersed_eff, vc_e, vc_f = consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables,
-                                                             total_sel_variables, total_vc_variables, year)
+        calc_dispersed_eff, index, vc_e, vc_f = consumi_dispersed_and_validate(case, constants, dispersed_heat_values,
+                                                                               index, total_sel_variables,
+                                                                               total_vc_variables, vc_variables, year)
         if year == 0:
-            fixed_costs = calculate_costs(
-                case.current_params,
-                case.planned_params,
-                case.common_params,
-                constants,
-                calc_dispersed_eff["planned_params"]["selq_d"],
-                report
-            )
-            total_investment_costs(case, fixed_costs, total_costs)
-            billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +
-                       vc_variables[case.id]["planned_params"]["selVC_e"]) + \
-                      (vc_variables[case.id]["planned_params"]["selVCDHW_f"] +
-                       vc_variables[case.id]["planned_params"]["selVCDHW_e"])
-            schurn = schurn + billnew * case.common_params["churn_rate"]
-            sdefau = sdefau + billnew * case.common_params["default_churn_rate"]
-            schurn95 = schurn95 + billnew * case.common_params["churn_rate_95"]
-            sdefau95 = sdefau95 + billnew * case.common_params["default_churn_rate_95"]
-
+            fixed_costs, schurn, schurn95, sdefau, sdefau95 = consumi_year0_per_case(calc_dispersed_eff, case,
+                                                                                     constants, fixed_costs, report,
+                                                                                     schurn, schurn95, sdefau, sdefau95,
+                                                                                     total_costs, vc_variables)
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
                 pub_rating, outflag)
-
     if year == 0:
-        tvvp = total_vc_variables["planned_params"]
-        billnew = tvvp["selVC_f"] + tvvp["selVC_e"] + tvvp["selVCDHW_f"] + tvvp["selVCDHW_e"]
-        if billnew != 0:
-            pub_rating["schrun_billnew"] = schurn / billnew
-            pub_rating["sdeafu_billnew"] = sdefau / billnew
-            pub_rating["schrun95_billnew"] = schurn95 / billnew
-            pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
-
+        consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables)
     if year == 0 or year == 1:
-        tsvc = total_sel_variables["current_params"]
-        tsvp = total_sel_variables["planned_params"]
-        esaved = - (tsvp["selq_f"] - tsvc["selq_f"] + tsvp["selqDHW_f"] - tsvc["selqDHW_f"] + tsvp["selq_e"] - tsvc[
-            "selq_e"] + tsvp["selqDHW_e"] - tsvc["selqDHW_e"])
-        pub_rating["esaved"] = esaved / (tsvc["selq_f"] + tsvc["selqDHW_f"] + tsvc["selq_e"] + tsvc["selqDHW_e"])
+        consumi_year0_year1(pub_rating, total_sel_variables)
+    return total_costs, total_sel_variables, total_vc_variables
 
+
+def consumi_year0_year1(pub_rating, total_sel_variables):
+    tsvc = total_sel_variables["current_params"]
+    tsvp = total_sel_variables["planned_params"]
+    esaved = - (tsvp["selq_f"] - tsvc["selq_f"] + tsvp["selqDHW_f"] - tsvc["selqDHW_f"] + tsvp["selq_e"] - tsvc[
+        "selq_e"] + tsvp["selqDHW_e"] - tsvc["selqDHW_e"])
+    pub_rating["esaved"] = esaved / (tsvc["selq_f"] + tsvc["selqDHW_f"] + tsvc["selq_e"] + tsvc["selqDHW_e"])
+
+
+def consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables):
+    tvvp = total_vc_variables["planned_params"]
+    billnew = tvvp["selVC_f"] + tvvp["selVC_e"] + tvvp["selVCDHW_f"] + tvvp["selVCDHW_e"]
+    if billnew != 0:
+        pub_rating["schrun_billnew"] = schurn / billnew
+        pub_rating["sdeafu_billnew"] = sdefau / billnew
+        pub_rating["schrun95_billnew"] = schurn95 / billnew
+        pub_rating["sdeafu95_billnew"] = sdefau95 / billnew
+
+
+def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95, sdefau, sdefau95,
+                           total_costs, vc_variables):
+    fixed_costs = calculate_costs(
+        case.current_params,
+        case.planned_params,
+        case.common_params,
+        constants,
+        calc_dispersed_eff["planned_params"]["selq_d"],
+        report
+    )
+    total_investment_costs(case, fixed_costs, total_costs)
+    billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +
+               vc_variables[case.id]["planned_params"]["selVC_e"]) + \
+              (vc_variables[case.id]["planned_params"]["selVCDHW_f"] +
+               vc_variables[case.id]["planned_params"]["selVCDHW_e"])
+    schurn = schurn + billnew * case.common_params["churn_rate"]
+    sdefau = sdefau + billnew * case.common_params["default_churn_rate"]
+    schurn95 = schurn95 + billnew * case.common_params["churn_rate_95"]
+    sdefau95 = sdefau95 + billnew * case.common_params["default_churn_rate_95"]
+    return fixed_costs, schurn, schurn95, sdefau, sdefau95
+
+
+def consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
+                                   total_vc_variables, vc_variables, year):
+    index += 1
+    validate_case_parameters(case.current_params)
+    validate_case_parameters(case.planned_params)
+    # if monte carlo=1 removed here
+    dispersed_heat_values[case.id] = {}
+    tmp_dh_variables = dispersed_heat_values[case.id]
+    vc_variables[case.id] = {}
+    tmp_vc_variables = vc_variables[case.id]
+    calc_dispersed_eff, vc_e, vc_f = consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables,
+                                                         total_sel_variables, total_vc_variables, year)
+    return calc_dispersed_eff, index, vc_e, vc_f
+
+
+def consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variables, ui_output, year):
     # todo: global variables FlagChanges and FlagchangesDHW are changed here
     # todo: carry some of the values from pubrating to report here.
     # In VB code, they do it with integer indexes. I will find a way to implement that
 
-    total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
+    # WHERE IS THIS CODE: ?
+    # For i = 1 To 7
+    #
+    # If pubRating(i, 2) <> 0 Then
+    # myReport.rating(i, 1) = pubRating(i, 2) 'values
+    # Else
+    # myReport.rating(i, 1) = pubRating(i, 1) 'values
+    # End If
+    # myReport.rating(i, 2) = pubRating(i, 3) 'values
+    #
+    # Next i
 
+    total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
     if year == 0:
         for params_type in ["current_params", "planned_params"]:
             if params_type == "current_params":
@@ -154,10 +198,21 @@ def consumi_mc(cases, constants, year, vitamax):
         #  else:
         # TODO If with 3 conditions for monte carlo will be implemented here
 
+    # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
+    #       VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
-def consumi_van():
-    pass
+
+def consumi_van(cases, constants, irun, outflag, project,
+                pub_rating, report, statics, statics_per_case,
+                ui_output, vita, year):
+    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+                                                                          pub_rating, report, statics, statics_per_case,
+                                                                          ui_output, vita, year)
 
 
-def consumi_van_mc():
-    pass
+def consumi_van_mc(cases, constants, irun, outflag, project,
+                   pub_rating, report, statics, statics_per_case,
+                   ui_output, vita, year):
+    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+                                                                          pub_rating, report, statics, statics_per_case,
+                                                                          ui_output, vita, year)
