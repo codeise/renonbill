@@ -14,6 +14,7 @@ import FinancialAnalysisTab from "./FinancialAnalysisTab";
 import ProjectRatingTab from "./ProjectRatingTab";
 import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
+import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -75,13 +76,7 @@ function Project(props) {
                             <ProjectRatingTab/>
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
-                            <Row>
-                                <Col sm="5">
-
-                                </Col>
-                                <Col sm="5">
-                                </Col>
-                            </Row>
+                          <NonEnergyBenefitsTab/>
                         </Tab>
                         <Tab eventKey="report" title="Report">
                             <Row>

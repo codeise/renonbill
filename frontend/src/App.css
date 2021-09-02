@@ -483,3 +483,25 @@ body {
 .w-85{
     width: 85% !important;
 }
+.p-10{
+    padding: 10px !important;
+}
+.p-tb-5{
+    padding-top: 5px!important;
+    padding-bottom: 5px!important;
+}
+.PrivateValueLabel-circle-19 {
+    margin-top: 10px !important;
+    margin-left: 5px !important;
+    width: 22px !important;
+    height: 22px !important;
+}
+.PrivateValueLabel-circle-4{
+    margin-top: 10px !important;
+    margin-left: 5px !important;
+    width: 22px !important;
+    height: 22px !important;
+}
+.width-65{
+    width: 65px !important;
+}

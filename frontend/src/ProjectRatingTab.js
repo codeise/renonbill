@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useState} from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -8,12 +8,22 @@ import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
+import MonteCarloSetupModal from "./MonteCarloSetupModal";
+import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 
 function getVarsFromState(state, prefix) {
     return state
 }
 
 const ProjectRatingTab = React.memo(function (props) {
+    const [showCommercialRating, setShowCommercialRating] = useState(false);
+    const handleCommercialRatingClose = () => {
+        setShowCommercialRating(false)
+    }
+    const handleCommercialRatingShow = () => {
+        setShowCommercialRating(true)
+    };
+
     const projectRatingValues = [
         {
             weight: 2,
@@ -238,6 +248,10 @@ const ProjectRatingTab = React.memo(function (props) {
             },
         }
     };
+
+
+
+
     return (
         <div>
             <Row>
@@ -254,63 +268,24 @@ const ProjectRatingTab = React.memo(function (props) {
                 </Col>
             </Row>
             <Row>
-
-                <Col sm="6">
-                    <Row className="mt-3">
-                        <Col sm="6">
-                            <div className="progressbar-title-1"> Project Score #1</div>
-                        </Col>
-                        <Col sm="6">
-                            <div className="progressbar-title-2"> Project Score #2</div>
-                        </Col>
-                    </Row>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically" style={{marginTop: "166px",marginLeft:"-48px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically " style={{marginTop: "-58px",marginLeft: "128px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <Row style={{marginTop: "170px"}}>
-                        <Col sm="6">
-                            <div style={{marginLeft: "97px"}}>
-                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                              onChange={() => {
-                                                  console.log("changed")
-                                              }}
-                                              value="24.85"
-                                              disabled=""
-                                              placeholder=""/>
-                                <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
-                                </div>
-                            </div>
-
-
-                        </Col>
-                        <Col sm="6">
-                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                          onChange={() => {
-                                              console.log("changed")
-                                          }}
-                                          value="0.00"
-                                          disabled=""
-                                          placeholder=""/>
-                            <div className="mt-1 small-text-13 important-text" style={{marginLeft:"7px"}}>(0...100)
-                            </div>
-                        </Col>
-                    </Row>
+                <Col sm="12" className="mt-3 d-flex">
+                    <Card className="w-100">
+                        <Card.Body className="p-10">
+                            <Button className="rb-button rb-purple-button mr-3" onClick={handleCommercialRatingShow}>Commercial
+                                Rating Manager</Button>
+                            For values less than the minimum value the rating is 0 and for values larger than max value
+                            rating is 100</Card.Body>
+                    </Card>
                 </Col>
+                {
+                    showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose}
+                                                                         styles={styles}/> : null
+                }
+            </Row>
+            <Row>
+
                 <Col sm="6">
-                        <Card className="w-85 mt-3 ml-auto">
+                    <Card className="w-85 mt-3">
                         <Card.Header className="graph-header">Ratings</Card.Header>
                         <Card.Body>
                             <ComposedChart
@@ -331,9 +306,66 @@ const ProjectRatingTab = React.memo(function (props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button" style={{ marginLeft: "77px"}}>Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
+                </Col>
+                <Col sm="6">
+                    <Row className="mt-3">
+                        <Col sm="6">
+                            <div className="progressbar-title-1"> Project Score #1</div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="progressbar-title-2"> Project Score #2</div>
+                        </Col>
+                    </Row>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically"
+                              style={{marginTop: "166px", marginLeft: "-48px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <div>
+
+                        <Card className="w-68 rotate-reverse-vertically "
+                              style={{marginTop: "-58px", marginLeft: "128px"}}>
+                            <Card.Body>
+                                <ProgressBar now={40}/>
+                            </Card.Body>
+                        </Card>
+                    </div>
+                    <Row style={{marginTop: "170px"}}>
+                        <Col sm="6">
+                            <div style={{marginLeft: "97px"}}>
+                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                              onChange={() => {
+                                                  console.log("changed")
+                                              }}
+                                              value="24.85"
+                                              disabled=""
+                                              placeholder=""/>
+                                <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
+                                </div>
+                            </div>
+
+
+                        </Col>
+                        <Col sm="6">
+                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
+                                          onChange={() => {
+                                              console.log("changed")
+                                          }}
+                                          value="0.00"
+                                          disabled=""
+                                          placeholder=""/>
+                            <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
+                            </div>
+                        </Col>
+                    </Row>
                 </Col>
             </Row>
+
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, () => null))
