@@ -87,6 +87,17 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    MonteCarlo: {
+        geometry: {},
+        thermal: {},
+        efficiencies: {},
+        hot_water_load: {},
+        environment: {},
+        equipment: {},
+        energy: {},
+        noise_shape: 1,
+        result_confidence: 98,
+    },
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
