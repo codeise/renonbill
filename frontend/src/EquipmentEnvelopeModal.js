@@ -41,7 +41,8 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                         key={checkbox.id}
                         id={checkbox.id}
                         value={checkbox.value}
-                        checked={state[type][checkbox.value] && !isDefault}
+                        disabled={isDefault}
+                        checked={state[type][checkbox.value]}
                         onChange={e => dispatchSetField(props.dispatch,
                             envelope_prefix + type, checkbox.value, e.target.checked)}
                     />
@@ -51,46 +52,46 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
     }
 
     function getInputBox(type, alias, placeholder, l1, l2, disabled, small_text = null) {
-        return <div className="d-flex" style={{marginTop: "23px"}}>
+        return <div className="d-flex" style={{marginTop: "23px"}} key={alias}>
             <div className="mr-3">
                 <div className="envelope-big-symbol">{l1}</div>
                 <div className="small-text letter-next-symbol">{l2}</div>
             </div>
             <div className="envelope-input">
-                <Form.Control size="sm" type="text" onChange={
+                <Form.Control size="sm" type="number" min={0} max={0} onChange={
                     e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, _parseInputFloat(e.target.value))
                 }
                               value={state[type][alias] || ""}
-                              disabled={disabled || isDefault}
-                              placeholder={placeholder}/>
+                              disabled={disabled || isDefault}/>
             </div>
             {small_text ? <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> {small_text}
-                        </div> : null}
+            </div> : null}
         </div>
     }
 
-    function getFooterCheckbox() {
+    function getFooterCheckboxes(type) {
         return <Col sm={6} className="font-size-95">
             <Row className="pb-4 border envelope-margins">
                 <Col sm={6} className="pl-4">
-                    <div key="" className="d-flex" style={{marginTop: "18px"}}>
+                    <div key="uw" className="d-flex" style={{marginTop: "18px"}}>
                         <div className="mr-3">
                             <div className="envelope-big-symbol">U</div>
                             <div className="small-text letter-next-symbol">win =</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="text"
-                                          value="4.9"
-                                          disabled=""
-                                          placeholder=""/>
-
+                            <Form.Control size="sm" type="number" min={0} max={0}
+                                          onChange={e =>
+                                              dispatchSetField(props.dispatch, envelope_prefix + type, "window_transmittance_value",
+                                                  _parseInputFloat(e.target.value))}
+                                          value={state[type]["window_transmittance_value"] || ""}
+                                          disabled={isDefault}/>
                         </div>
                         <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> single glazed
                         </div>
                     </div>
                 </Col>
                 <Col sm={6} className="pl-3">
-                    <div key="" className="d-flex" style={{marginTop: "18px", marginLeft: "12px"}}>
+                    <div key="sw" className="d-flex" style={{marginTop: "18px", marginLeft: "12px"}}>
                         <div className="mr-3 d-flex">
                             <div className="envelope-big-symbol">S</div>
                             <div className="small-text s-small-text ">w</div>
@@ -99,11 +100,12 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                             <div className="small-text s-small-text">floor</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="text"
-                                          value="0.08"
-                                          disabled=""
-                                          placeholder=""/>
-
+                            <Form.Control size="sm" type="number" min={0} max={0}
+                                          onChange={e =>
+                                              dispatchSetField(props.dispatch, envelope_prefix + type, "window_to_surface_area_ratio",
+                                                  _parseInputFloat(e.target.value))}
+                                          value={state[type]["window_to_surface_area_ratio"] || ""}
+                                          disabled={isDefault}/>
                         </div>
                     </div>
                 </Col>
@@ -158,8 +160,8 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                     {getGroup("planned", props.plannedRadios)}
                 </Row>
                 <Row className="mt-3">
-                    {getFooterCheckbox()}
-                    {getFooterCheckbox()}
+                    {getFooterCheckboxes("current")}
+                    {getFooterCheckboxes("planned")}
                 </Row>
             </Modal.Body>
             <Modal.Footer>
