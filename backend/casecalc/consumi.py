@@ -141,4 +141,5 @@ def init_consumi_variables():
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
     fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
-    return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
+    return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
+        total_vc_variables, vc_variables

@@ -196,3 +196,71 @@ def noise_server_dr(output, index, dr):
 
 def noise_server_VC(output, variable_cost, name):
     pass
+
+
+def set_variance(project, output, vitamax):
+    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
+                       "window_to_surface_area_ratio", "shadow"]
+    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
+                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
+                           "roof_envelope_thermal_conductivity", "roof_thickness",
+                           "floor_envelope_thermal_conductivity", "floor_thickness",
+                           "sun_factor", "alfa", "airchangecoeff"]
+    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
+                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
+                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
+    dhw_load_values = ["dhw_load"]
+    enviroment_values = ["he"]
+    if project.params["geometry_noise_check"]:
+        assign_confidence_values(project.params["geometry_confidence"], output, geometry_values)
+    if project.params["thermal_prop_noise_check"]:
+        assign_confidence_values(project.params["thermal_prop_confidence"], output, thermal_prop_values)
+    if project.params["efficiencies_noise_check"]:
+        assign_confidence_values(project.params["efficiencies_confidence"], output, efficiency_values)
+    if project.params["simplified_DHW_load_noise_check"]:
+        assign_confidence_values(project.params["simplified_DHW_load_confidence"], output, dhw_load_values)
+    if project.params["environment_noise_check"]:
+        assign_confidence_values(project.params["environment_confidence"], output, enviroment_values)
+        assign_confidence_values_hdd_rad(project.params["environment_confidence"], output, vitamax)
+    if project.params["energy_cost_noise_check"]:
+        assign_confidence_values_vc(project.params["energy_cost_confidence"], output, vitamax)
+    if project.params["investment_noise_check"]:
+        assign_confidence_values_fixed(project.params["investment_confidence"], output)
+
+
+def assign_confidence_values(conf_value, output, parmat_values):
+    cb_95 = conf_value / 100
+    for tmp in parmat_values:
+        output[tmp]["confidence"] = cb_95
+        output[tmp]["changed"] = True
+
+
+def assign_confidence_values_hdd_rad(conf_value, output, vitamax):
+    cb_95 = conf_value / 100
+    for i in range(1, vitamax + 1):
+        output["hdd"]["confidence"][i] = cb_95
+        output["hdd"]["changed"][i] = True
+        output["rad"]["confidence"][i] = cb_95
+        output["rad"]["changed"][i] = True
+        output["tday"]["confidence"][i] = cb_95
+        output["tday"]["changed"][i] = True
+        output["dr"]["confidence"][i] = cb_95
+        output["dr"]["changed"][i] = True
+
+
+def assign_confidence_values_vc(conf_value, output, vitamax):
+    cb_95 = conf_value / 100
+    for i in range(0, vitamax + 1):
+        output["fuel_cost"]["confidence"][i] = cb_95
+        output["fuel_cost"]["changed"][i] = True
+        output["electric_cost"]["confidence"][i] = cb_95
+        output["electric_cost"]["changed"][i] = True
+        output["pellet_cost"]["confidence"][i] = cb_95
+        output["pellet_cost"]["changed"][i] = True
+
+
+def assign_confidence_values_fixed(conf_value, output):
+    cb_95 = conf_value / 100
+    for i in output["fixed_costs"]:
+        i["confidence"]: cb_95
+        i["changed"] = True
