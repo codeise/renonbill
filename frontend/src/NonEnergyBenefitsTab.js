@@ -119,10 +119,10 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                         valueLabelDisplay="auto"
                         marks={marks}
                         /*   track="inverted"*/
-                        className="ml-3 mr-4
-                        "
+                        className="ml-3 mr-4"
                     />
-
+            ,
+            style:{  marginBottom: '7px',marginTop:'12px'}
         },
         {
             name: '',
