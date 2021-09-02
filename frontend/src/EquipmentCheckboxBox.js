@@ -16,7 +16,7 @@ function EquipmentCheckboxBox(props) {
                             disabled={props.inputsDisabled}
                             value={checkbox.value}
                             label={checkbox.label}
-                            checked={props.state[prefix + type][checkbox.value]}
+                            checked={props[type + "_checkboxes"][checkbox.value]}
                             onChange={e => dispatchSetField(props.dispatch,
                                 prefix + type, checkbox.value, e.target.checked)}
                 />

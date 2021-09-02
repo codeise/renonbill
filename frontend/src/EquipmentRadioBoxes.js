@@ -7,8 +7,6 @@ import {dispatchSetField} from "./commonFunctions";
 
 function EquipmentRadioBoxes(props) {
     const prefix = props.prefix;
-    const current = props.state[prefix + "current"]
-    const planned = props.state[prefix + "planned"]
 
     function getGroup(radios, value, type) {
         return <Col sm={4}>
@@ -22,7 +20,7 @@ function EquipmentRadioBoxes(props) {
                             checked={radio.value === value}
                             onChange={e => {
                                 dispatchSetField(props.dispatch, prefix + type,
-                                    props.column_name, e.target.value)
+                                    props.column_name, parseInt(e.target.value))
                             }}
                 />
             ) : null}
@@ -35,8 +33,8 @@ function EquipmentRadioBoxes(props) {
             <fieldset>
                 <Form.Group className="equipment-border mb-3">
                     <Row>
-                        {getGroup(props.currentRadios, current[props.column_name], "current")}
-                        {getGroup(props.plannedRadios, planned[props.column_name], "planned")}
+                        {getGroup(props.currentRadios, props.current[props.column_name], "current")}
+                        {getGroup(props.plannedRadios, props.planned[props.column_name], "planned")}
                         <Col sm={4} className="m-auto">
                             <Button className="equipment-modal-button rb-button rb-purple-button"
                                     disabled={props.inputsDisabled}

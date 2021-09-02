@@ -1,8 +1,12 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
-    default_case_common_params, default_case_current_params, default_case_planned_params,
-    Project_EquipmentSetup_dhw_default, Project_EquipmentSetup_envelope_default,
+    default_case_common_params,
+    default_case_current_params,
+    default_case_planned_params,
+    Project_EditCase_temporaryCase_default,
+    Project_EquipmentSetup_dhw_default,
+    Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_heating_default
 } from "../defaultState";
@@ -29,8 +33,8 @@ function addCase(project_id) {
     })
 }
 
-function editCase(case_id, project_id, common, current, planned) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "PUT", {
+function editCase(id, project_id, common, current, planned) {
+    return fetch('http://127.0.0.1:8000/api/cases/' + id, "PUT", {
         project_id: project_id,
         common_params: common,
         current_params: current,
@@ -38,28 +42,29 @@ function editCase(case_id, project_id, common, current, planned) {
     })
 }
 
-function deleteCase(case_id) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + case_id, "DELETE")
+function deleteCase(id) {
+    return fetch('http://127.0.0.1:8000/api/cases/' + id, "DELETE")
 }
 
-function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
-    dispatch(prefixUpdateAction(prefix + "cases", {
+function updateSelectedCases(dispatch, selectedCount, selectedRows) {
+    dispatch(prefixUpdateAction("Project_cases", {
         selectedCount: selectedCount,
         selected: selectedRows
     }));
 }
 
-function deselectAllCases(dispatch, prefix) {
-    updateSelectedCases(dispatch, 0, [], prefix)
+function deselectAllCases(dispatch) {
+    updateSelectedCases(dispatch, 0, [])
 }
 
-function fetchCases(project_id, dispatch, prefix) {
+function fetchCases(project_id, dispatch) {
     return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
-        prefix + "cases")
+        "Project_cases")
 }
 
 function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    console.log("td_defaults", td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
@@ -91,8 +96,13 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
         onChangeCountry(Object.keys(caseInfoConstants.data.countries)[0], caseInfoConstants, dispatch)
     }
-    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "discount_rate", 0)
-    dispatchSetField(dispatch, "Project_EditCase_temporaryCase", "thermal_transmittance_check", false)
+
+    for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
+        if (!["country", "city", "building_type", "building_year"].includes(key)) {
+            dispatchSetField(dispatch, "Project_EditCase_temporaryCase", key, value)
+        }
+    }
+
     const defaultHeatingState = {
         ...Project_EquipmentSetup_heating_default,
         ...Project_EquipmentSetup_dhw_default,
@@ -105,9 +115,9 @@ function loadDefaultInput(caseInfoConstants, dispatch) {
 function setHeating(dispatch, current, planned) {
     function getHeating(obj) {
         return {
-            heating_type: obj.heating_type ? obj.heating_type.toString() : "1",
-            burner_type: obj.burner_type ? obj.burner_type.toString() : "1",
-            emitter_type: obj.emitter_type ? obj.emitter_type.toString() : "0",
+            heating_type: obj.heating_type ?? 1,
+            burner_type: obj.burner_type ?? 1,
+            emitter_type: obj.emitter_type ?? 0,
             solar_check: obj.solar_check ?? false,
             solar_perc: obj.solar_perc ?? 0,
         }
@@ -115,8 +125,8 @@ function setHeating(dispatch, current, planned) {
 
     function getDHW(obj) {
         return {
-            DHW_type: obj.DHW_type ? obj.DHW_type.toString() : "1",
-            DHW_burner_type: obj.DHW_burner_type ? obj.DHW_burner_type.toString() : "1",
+            DHW_type: obj.DHW_type ?? 1,
+            DHW_burner_type: obj.DHW_burner_type ?? 1,
             DHW_solar_check: obj.DHW_solar_check ?? false,
             DHW_solar_perc: obj.DHW_solar_perc ?? 0,
         }

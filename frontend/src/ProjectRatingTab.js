@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -6,8 +6,14 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
+import {conditionalRowStyles} from "./common_styles";
+import {getPropsAreEqualFunction} from "./commonFunctions";
 
-function ProjectRatingTab(props) {
+function getVarsFromState(state, prefix) {
+    return state
+}
+
+const ProjectRatingTab = React.memo(function (props) {
     const projectRatingValues = [
         {
             weight: 2,
@@ -242,7 +248,7 @@ function ProjectRatingTab(props) {
                             columns={projectRating}
                             customStyles={styles}
                             noHeader={true}
-                            conditionalRowStyles={props.conditionalRowStyles}
+                            conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
                 </Col>
@@ -330,6 +336,6 @@ function ProjectRatingTab(props) {
             </Row>
         </div>
     )
-}
+}, getPropsAreEqualFunction(getVarsFromState, () => null))
 
 export default ProjectRatingTab

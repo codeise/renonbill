@@ -1,14 +1,14 @@
 const Project_EquipmentSetup_heating_default = {
-    heating_type: "1",
-    burner_type: "1",
-    emitter_type: "1",
+    heating_type: 1,
+    burner_type: 1,
+    emitter_type: 1,
     solar_check: false,
     solar_perc: 0,
 }
 
 const Project_EquipmentSetup_dhw_default = {
-    DHW_type: "0",
-    DHW_burner_type: "1",
+    DHW_type: 0,
+    DHW_burner_type: 1,
     DHW_solar_check: false,
     DHW_solar_perc: 0,
 };
@@ -39,11 +39,6 @@ const Project_EditCase_temporaryCase_default = {
     building_year: "",
     floor_area: 100,
     thermal_transmittance_check: false,
-    wall_thermal_transmittance: 0,
-    roof_thermal_transmittance: 0,
-    floor_thermal_transmittance: 0,
-    total_surface_area_to_volume_ratio: 0,
-    wall_height: 0,
     discount_rate: 0,
     shape: null,
     volume: null,
@@ -77,14 +72,14 @@ const defaultState = {
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
     Project_params: default_project_params,
-    Project_country: null,
-    Project_CasesTable_cases: {
+    Project_cases: {
         data: [],
         isLoading: false,
         isError: false,
         selectedCount: 0,
         selected: []
     },
+    Project_country: null,
     Project_CasesTable_lastAddedCaseID: null,
     Project_CasesTable_disabled: false,
     Project_EditCase_caseInfoConstants: {
@@ -101,8 +96,6 @@ const defaultState = {
     Project_EquipmentSetup_envelope_default: Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
-    Project_Details_CasesTable_lastAddedCaseID: null,
-    Project_Details_CasesTable_disabled: false,
     Project_Details_consumptionData: {}
 }
 
@@ -132,6 +125,7 @@ export {
     Project_EquipmentSetup_dhw_default,
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_default,
+    Project_EditCase_temporaryCase_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,

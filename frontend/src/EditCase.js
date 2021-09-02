@@ -4,7 +4,7 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {dispatchSetField, fetch} from "./commonFunctions";
+import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {loadDefaultInput, onChangeCountry, setTDDefaults} from "./Services/Case";
 
@@ -35,7 +35,7 @@ function EditCase(props) {
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
     const validationErrors = state[prefix + "validationErrors"]
-    const all_cases = state["Project_CasesTable_cases"]
+    const all_cases = state["Project_cases"]
     let countryOptions
     if (all_cases.data.length > 0 && all_cases.data[0].common_params.country && all_cases.data[0].common_params.country !== "") {
         countryOptions = [all_cases.data[0].common_params.country]
@@ -86,7 +86,8 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "city", e.target.value)}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
+                                              "city", e.target.value)}
                                           value={city}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].cities : []}/>
                             </Col>
@@ -99,7 +100,8 @@ function EditCase(props) {
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
                                               setTDDefaults(country, e.target.value, building_year, city, caseInfoConstants, dispatch)
-                                              dispatchSetField(dispatch, prefix + "temporaryCase", "building_type", e.target.value)
+                                              dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                  "building_type", e.target.value)
                                           }}
                                           value={building_type}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
@@ -107,7 +109,8 @@ function EditCase(props) {
 
                             <Col sm="3">
                                 <Form.Control disabled={props.inputsDisabled} value={dwelling_count}
-                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "dwelling_count", e.target.value)}
+                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                  "dwelling_count", _parseInputInt(e.target.value))}
                                               size="sm" type="number" min={0} placeholder="Num"/>
                             </Col>
                         </Form.Group>
@@ -117,7 +120,8 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "storey_position", e.target.value)}
+                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
+                                              "storey_position", e.target.value)}
                                           value={storey_position} options={["mid", "top", "ground"]}/>
                             </Col>
                         </Form.Group>
@@ -130,7 +134,8 @@ function EditCase(props) {
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
                                               setTDDefaults(country, building_type, e.target.value, city, caseInfoConstants, dispatch)
-                                              dispatchSetField(dispatch, prefix + "temporaryCase", "building_year", e.target.value)
+                                              dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                  "building_year", e.target.value)
                                           }}
                                           value={building_year}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
@@ -142,7 +147,8 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <Form.Control disabled={props.inputsDisabled} value={floor_area}
-                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_area", e.target.value)}
+                                              onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                  "floor_area", _parseInputFloat(e.target.value))}
                                               size="sm" type="number" min={0} placeholder="Area"/>
                             </Col>
                         </Form.Group>
@@ -152,7 +158,9 @@ function EditCase(props) {
                                 {building_type === "multistorey" ? <div className="d-flex flex-row-reverse">
                                     <div style={{width: "50px"}} className="ml-2 mr-3">
                                         <Form.Control disabled={props.inputsDisabled} value={floor_count}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_count", e.target.value)}
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "floor_count", _parseInputInt(e.target.value))}
                                                       className="input-style"
                                                       size="sm" type="text" placeholder="0"/>
                                     </div>
@@ -184,7 +192,8 @@ function EditCase(props) {
                             <Col sm="7" className="mt-2">
                                 <Form.Check checked={thermal_transmittance_check}
                                             id="thermalTransmittanceCheck"
-                                            onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "thermal_transmittance_check", e.target.checked)}
+                                            onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                "thermal_transmittance_check", e.target.checked)}
                                             disabled={props.inputsDisabled}
                                             label="Thermal Transmittance"/>
                             </Col>
@@ -197,7 +206,10 @@ function EditCase(props) {
                                 <Col sm="2">
                                     <div style={{width: "50px"}}>
                                         <Form.Control disabled={props.inputsDisabled} value={wall_thermal_transmittance}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_thermal_transmittance", e.target.value)}
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "wall_thermal_transmittance",
+                                                          _parseInputFloat(e.target.value))}
                                                       className="input-style" size="sm" type="number" step={0.01}
                                                       min={0}/>
                                     </div>
@@ -206,7 +218,10 @@ function EditCase(props) {
                                     <div style={{width: "50px"}} className="ml-4">
                                         <Form.Control disabled={props.inputsDisabled}
                                                       value={total_surface_area_to_volume_ratio}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "total_surface_area_to_volume_ratio", e.target.value)}
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "total_surface_area_to_volume_ratio",
+                                                          _parseInputFloat(e.target.value))}
                                                       className="input-style" size="sm" type="number" step={0.01}
                                                       min={0}/>
                                     </div>
@@ -222,7 +237,10 @@ function EditCase(props) {
                                 <Col sm="2">
                                     <div style={{width: "50px"}}>
                                         <Form.Control disabled={props.inputsDisabled} value={roof_thermal_transmittance}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "roof_thermal_transmittance", e.target.value)}
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "roof_thermal_transmittance",
+                                                          _parseInputFloat(e.target.value))}
                                                       className="input-style" size="sm" type="number" step={0.01}
                                                       min={0}/>
                                     </div>
@@ -230,7 +248,10 @@ function EditCase(props) {
                                 <Col sm="6" className="d-flex flex-row-reverse">
                                     <div style={{width: "50px"}} className="ml-4">
                                         <Form.Control disabled={props.inputsDisabled} value={wall_height}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "wall_height", e.target.value)}
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "wall_height",
+                                                          _parseInputFloat(e.target.value))}
                                                       className="input-style" size="sm" type="number" step={0.01}
                                                       min={0}/>
                                     </div>
@@ -247,9 +268,11 @@ function EditCase(props) {
                                     <div style={{width: "50px"}}>
                                         <Form.Control disabled={props.inputsDisabled}
                                                       value={floor_thermal_transmittance}
-                                                      onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase", "floor_thermal_transmittance", e.target.value)}
-                                                      className="input-style" size="sm" type="number" step={0.01}
-                                                      min={0}/>
+                                                      onChange={e => dispatchSetField(dispatch,
+                                                          prefix + "temporaryCase",
+                                                          "floor_thermal_transmittance",
+                                                          _parseInputFloat(e.target.value))}
+                                                      className="input-style" size="sm" type="number"/>
                                     </div>
                                 </Col>
                             </Form.Group>

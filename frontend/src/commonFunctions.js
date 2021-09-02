@@ -1,5 +1,6 @@
 import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
+import _ from "lodash";
 
 function getNewTokens(username, password) {
     return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
@@ -91,4 +92,72 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
     return dispatch(prefixUpdateAction(prefix, {[field_name]: value}))
 }
 
-export {fetch, login, getRefreshedTokens, getErrorsHTML, dispatchSetField}
+function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
+    return (prevProps, nextProps) => {
+
+        return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
+            {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
+    }
+}
+
+function isString(val) {
+    return typeof val === 'string' || val instanceof String
+}
+
+function digitValidation(fn, val) {
+    let current_char
+    if (val !== '') {
+        current_char = val.charAt(val.length - 1)
+        let rest_of_string = val.slice(0, val.length - 1)
+        if (!((current_char >= '0' && current_char <= '9') ||
+            (current_char === '.' && !rest_of_string.includes('.')))) return false;
+    }
+    fn();
+}
+
+function minMaxValidation(fn, val, min, max) {
+    if (isString(val)) {
+        val = _parseInputFloat(val)
+    }
+    if (!(val <= max && val >= min)) return false
+    console.log("passed")
+    fn()
+}
+
+function getKeyValues(obj) {
+    const keys = []
+    const values = []
+    for (let [key, value] of Object.entries(obj)) {
+        keys.push(key)
+        values.push(value)
+    }
+
+    return {keys: keys, values: values}
+}
+
+function getKeys(obj) {
+    return getKeyValues(obj)["keys"]
+}
+
+function getValues(obj) {
+    return getKeyValues(obj)["values"]
+}
+
+function getKeyByValue(object, value) {
+    return Object.keys(object).find(key => object[key] === value);
+}
+
+function _parseInputFloat(val) {
+    let float_val = parseFloat(val)
+    return !isNaN(float_val) ? float_val : ""
+}
+
+function _parseInputInt(val) {
+    let int_val = parseInt(val)
+    return !isNaN(int_val) ? int_val : ""
+}
+
+export {
+    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
+    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue
+}

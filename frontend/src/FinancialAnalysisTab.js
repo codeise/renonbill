@@ -20,8 +20,19 @@ import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
+import {conditionalRowStyles} from "./common_styles";
+import {getPropsAreEqualFunction} from "./commonFunctions";
 
-function FinancialAnalysisTab(props) {
+function getVarsFromState(state, prefix) {
+    return state
+}
+
+const FinancialAnalysisTab = React.memo(function (props) {
+    useEffect(() => {
+        console.log("FinancialAnalysis render!")
+    })
+
+
     const negativeData = [
         {
             name: '',
@@ -457,7 +468,7 @@ function FinancialAnalysisTab(props) {
                             columns={npvColumns}
                             customStyles={styles}
                             noHeader={true}
-                            conditionalRowStyles={props.conditionalRowStyles}
+                            conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
                     <div className="d-flex mt-4">
@@ -609,7 +620,7 @@ function FinancialAnalysisTab(props) {
                             columns={mcNpvColumns}
                             customStyles={styles}
                             noHeader={true}
-                            conditionalRowStyles={props.conditionalRowStyles}
+                            conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
                     <Card className="mt-4" style={{height: "max-content"}}>
@@ -618,7 +629,7 @@ function FinancialAnalysisTab(props) {
                             columns={mcNpvRiskColumns}
                             customStyles={styles}
                             noHeader={true}
-                            conditionalRowStyles={props.conditionalRowStyles}
+                            conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
                 </Col>
@@ -630,6 +641,6 @@ function FinancialAnalysisTab(props) {
 
         </div>
     )
-}
+}, getPropsAreEqualFunction(getVarsFromState, () => null))
 
 export default FinancialAnalysisTab
