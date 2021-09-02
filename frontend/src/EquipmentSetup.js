@@ -49,6 +49,13 @@ function getVarsFromState(state, prefix) {
     return {
         heatingTypes: state[prefix + "heatingTypes"],
         plantTypes: state[prefix + "plantTypes"],
+        heating_current: state[prefix + "heating_current"],
+        heating_planned: state[prefix + "heating_planned"],
+        dhw_current: state[prefix + "dhw_current"],
+        dhw_planned: state[prefix + "dhw_planned"],
+        envelope_default: state[prefix + "envelope_default"],
+        envelope_current: state[prefix + "envelope_current"],
+        envelope_planned: state[prefix + "envelope_planned"],
     }
 }
 
@@ -61,11 +68,12 @@ const EquipmentSetup = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const caseToEdit = props.caseToEdit
-    
+    const {heating_current, heating_planned, dhw_current, dhw_planned, envelope_current, envelope_planned} = state
+
     const [show, setShow] = useState(false);
     const heatingTypes = state["heatingTypes"];
     const plantTypes = state["plantTypes"];
-    
+
     useEffect(() => {
         fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
             dispatch, prefix + "heatingTypes")
@@ -114,15 +122,18 @@ const EquipmentSetup = React.memo(function (props) {
                 </Row>
 
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"heating_type"}
+                                     current={heating_current} planned={heating_planned}
                                      currentRadios={heatingCurrentRadios} plannedRadios={heatingPlannedRadios}
                                      button="heating" handleShow={handleShow} state={props.state}
                                      dispatch={dispatch} prefix={prefix + "heating_"}
                 />
                 <EquipmentRadioBoxes inputsDisabled={props.inputsDisabled} column_name={"DHW_type"}
+                                     current={dhw_current} planned={dhw_planned}
                                      currentRadios={DHWCurrentRadios} plannedRadios={DHWPlannedRadios}
                                      button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={dispatch} prefix={prefix + "dhw_"}/>
                 <EquipmentCheckboxBox inputsDisabled={props.inputsDisabled}
+                                      current_checkboxes={envelope_current} planned_checkboxes={envelope_planned}
                                       currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow} dispatch={dispatch}
