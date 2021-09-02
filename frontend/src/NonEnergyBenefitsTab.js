@@ -104,8 +104,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Dimension to Evaluate',
             selector: 'dimToEval',
-            minWidth: "350px",
-            maxWidth: "350px",
+            minWidth: "320px",
+            maxWidth: "320px",
             wrap: 'yes'
         },
         {
@@ -236,20 +236,40 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             </div>
         },
         {
-            name: 'score',
+            name: 'Score (0...100)',
             selector: 'score',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.score}
+                              disabled=""
+                              placeholder=""/>
+            </div>
         },
         {
-            name: 'totalScore',
+            name: 'Total Score (0...100)',
             selector: 'totalScore',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.totalScore}
+                              disabled=""
+                              placeholder=""/>
+            </div>
         },
     ]
     const resultData = [
         {
             type: 'investment cost',
             selected: 174366.1,
-            all: 689153.5
-        }
+            all: 689153.5,
+            score: 41,
+            totalScore: 47.3
+        },
     ]
 
     const styles = {
