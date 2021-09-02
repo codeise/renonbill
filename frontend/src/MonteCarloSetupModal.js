@@ -347,7 +347,7 @@ function MonteCarloSetupModal(props) {
                                                                 name="Uwins."
                                                                 disabled=""
                                                                 id=""
-                                                                label="h"
+                                                                label="Uwins."
                                                                 checked=""
                                                                 onChange=""
                                                     />
