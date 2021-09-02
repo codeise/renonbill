@@ -148,17 +148,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                     className="rb-button rb-purple-button width-65">{row.actions}</Button></div>) : ("")
                 || row.actions == "Cancel" ? (<div className="mt-1 mb-1"><Button
                     className="rb-button rb-red-button width-65">{row.actions}</Button></div>) : ""
-                || row.actions == "" ?(
-                    <div className="mt-1 mb-1">
-                        <div className="mb-1">Total Score</div>
-                        <Form.Control className="input-style" size="sm" type="text"
-                                                             onChange={() => {
-                                                                 console.log("changed")
-                                                             }}
-                                                             value={row.actions}
-                                                             disabled=""
-                                                             placeholder=""/></div>
-                ) : ""
 
             )
             ,
@@ -210,15 +199,57 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
             slide: '90',
             textBox: 9.7,
+        }
+    ]
+
+    let resultsColumn = [
+        {
+            name: '',
+            selector: 'type',
         },
         {
-            weight: '',
-            dimToEval: '',
-            slide: '',
-            textBox: '',
-            actions: 'Total'
+            name: 'selected',
+            selector: 'selected',
+            cell: row => <div className="mt-1 mb-1 d-flex">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.selected}
+                              disabled=""
+                              placeholder=""/>
+                <div className="mt-2 ml-3">€</div>
+            </div>
+        },
+        {
+            name: 'all',
+            selector: 'all',
+            cell: row => <div className="mt-1 mb-1 d-flex">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.all}
+                              disabled=""
+                              placeholder=""/>
+                <div className="mt-2 ml-3">€</div>
+            </div>
+        },
+        {
+            name: 'score',
+            selector: 'score',
+        },
+        {
+            name: 'totalScore',
+            selector: 'totalScore',
+        },
+    ]
+    const resultData = [
+        {
+            type: 'investment cost',
+            selected: 174366.1,
+            all: 689153.5
         }
-
     ]
 
     const styles = {
@@ -299,6 +330,18 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                         <DataTable
                             data={energyBenefitsData}
                             columns={energyBenefitsColumn}
+                            customStyles={styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+
+                </Col>
+                <Col sm="12">
+                    <Card className="mt-4">
+                        <DataTable
+                            data={resultData}
+                            columns={resultsColumn}
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
