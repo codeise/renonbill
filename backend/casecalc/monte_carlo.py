@@ -1,8 +1,6 @@
 from casecalc.dispersed_heat import get_hdd_rad
-
 from casecalc.variable_costs import get_fuel_cost
-
-from backend.casecalc.variable_costs import get_electric_cost, get_pellet_cost
+from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 
 def execute_mc(cases, constants, year, vitamax):
