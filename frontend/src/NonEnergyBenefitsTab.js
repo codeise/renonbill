@@ -7,6 +7,7 @@ import {getPropsAreEqualFunction} from "./commonFunctions";
 import {conditionalRowStyles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
 
 
 function getVarsFromState(state, prefix) {
@@ -83,11 +84,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         }
     ]
 
+    let ifActions = false;
     let energyBenefitsColumn = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.weight != '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -95,39 +97,39 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.weight}
                               disabled=""
                               placeholder=""/>
-            </div>,
+            </div>) : ""),
             minWidth: "100px",
             maxWidth: "100px"
         },
         {
             name: 'Dimension to Evaluate',
             selector: 'dimToEval',
-            minWidth: "450px",
-            maxWidth: "450px",
-            wrap:'yes'
+            minWidth: "350px",
+            maxWidth: "350px",
+            wrap: 'yes'
         },
         {
             name: '',
             selector: 'slide',
-            cell: row =>
-                    <Slider
-                        defaultValue={row.slide}
-                        aria-labelledby="discrete-slider-restrict"
-                        step={1}
-                        min={0}
-                        max={100}
-                        valueLabelDisplay="auto"
-                        marks={marks}
-                        /*   track="inverted"*/
-                        className="ml-3 mr-4"
-                    />
+            cell: row => (row.slide != '' ?
+                (<Slider
+                    defaultValue={row.slide}
+                    aria-labelledby="discrete-slider-restrict"
+                    step={1}
+                    min={0}
+                    max={100}
+                    valueLabelDisplay="auto"
+                    marks={marks}
+                    /*   track="inverted"*/
+                    className="ml-3 mr-4"
+                />) : "")
             ,
-            style:{  marginBottom: '7px',marginTop:'12px'}
+            style: {marginBottom: '7px', marginTop: '12px'}
         },
         {
             name: '',
             selector: 'textBox',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.textBox != '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -135,9 +137,33 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.textBox}
                               disabled=""
                               placeholder=""/>
-            </div>,
+            </div>) : ""),
             minWidth: "100px",
             maxWidth: "100px"
+        },
+        {
+            name: '',
+            selector: 'actions',
+            cell: row => (row.actions == "Edit" ? (<div className="mt-1 mb-1"><Button
+                    className="rb-button rb-purple-button width-65">{row.actions}</Button></div>) : ("")
+                || row.actions == "Cancel" ? (<div className="mt-1 mb-1"><Button
+                    className="rb-button rb-red-button width-65">{row.actions}</Button></div>) : ""
+                || row.actions == "" ?(
+                    <div className="mt-1 mb-1">
+                        <div className="mb-1">Total Score</div>
+                        <Form.Control className="input-style" size="sm" type="text"
+                                                             onChange={() => {
+                                                                 console.log("changed")
+                                                             }}
+                                                             value={row.actions}
+                                                             disabled=""
+                                                             placeholder=""/></div>
+                ) : ""
+
+            )
+            ,
+            minWidth: "120px",
+            maxWidth: "120px"
         },
     ];
     const energyBenefitsData = [
@@ -146,12 +172,14 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             dimToEval: 'Energy expenses represent an important part of household income',
             slide: '30',
             textBox: 5.1,
+            actions: 'Edit'
         },
         {
             weight: 5,
             dimToEval: 'Market reflects higher prices for energy efficient buildings',
             slide: '29',
             textBox: 4.1,
+            actions: 'Cancel'
         },
         {
             weight: 1,
@@ -182,6 +210,13 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
             slide: '90',
             textBox: 9.7,
+        },
+        {
+            weight: '',
+            dimToEval: '',
+            slide: '',
+            textBox: '',
+            actions: 'Total'
         }
 
     ]
