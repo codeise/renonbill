@@ -147,14 +147,14 @@ function getKeyByValue(object, value) {
     return Object.keys(object).find(key => object[key] === value);
 }
 
-function _parseInputFloat(val) {
+function _parseInputFloat(val, default_val = "") {
     let float_val = parseFloat(val)
-    return !isNaN(float_val) ? float_val : ""
+    return !isNaN(float_val) ? float_val : default_val
 }
 
-function _parseInputInt(val) {
+function _parseInputInt(val, default_val= "") {
     let int_val = parseInt(val)
-    return !isNaN(int_val) ? int_val : ""
+    return !isNaN(int_val) ? int_val : default_val
 }
 
 export {

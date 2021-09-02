@@ -58,10 +58,10 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                 <div className="small-text letter-next-symbol">{l2}</div>
             </div>
             <div className="envelope-input">
-                <Form.Control size="sm" type="number" min={0} max={0} onChange={
+                <Form.Control size="sm" type="number" min={0} onChange={
                     e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, _parseInputFloat(e.target.value))
                 }
-                              value={state[type][alias] || ""}
+                              value={state[type][alias]}
                               disabled={disabled || isDefault}/>
             </div>
             {small_text ? <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> {small_text}
@@ -79,11 +79,11 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                             <div className="small-text letter-next-symbol">win =</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="number" min={0} max={0}
+                            <Form.Control size="sm" type="number" min={0} 
                                           onChange={e =>
                                               dispatchSetField(props.dispatch, envelope_prefix + type, "window_transmittance_value",
                                                   _parseInputFloat(e.target.value))}
-                                          value={state[type]["window_transmittance_value"] || ""}
+                                          value={state[type]["window_transmittance_value"]}
                                           disabled={isDefault}/>
                         </div>
                         <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> single glazed
@@ -100,11 +100,11 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                             <div className="small-text s-small-text">floor</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="number" min={0} max={0}
+                            <Form.Control size="sm" type="number" min={0} 
                                           onChange={e =>
                                               dispatchSetField(props.dispatch, envelope_prefix + type, "window_to_surface_area_ratio",
                                                   _parseInputFloat(e.target.value))}
-                                          value={state[type]["window_to_surface_area_ratio"] || ""}
+                                          value={state[type]["window_to_surface_area_ratio"]}
                                           disabled={isDefault}/>
                         </div>
                     </div>
