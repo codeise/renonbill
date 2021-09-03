@@ -9,6 +9,7 @@ def execute_mc(cases, constants, year, vitamax):
     noisematrix = {}
     noisematrix_result = {"current": {}, "planned": {}}
     for case in cases:
+        init_output(case, mc_output)
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
         if year == 0:
@@ -19,6 +20,30 @@ def execute_mc(cases, constants, year, vitamax):
                 noisematrix_result["planned"][i] = noisematrix[case.id, i, case.planned_params]
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s), VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
+
+def init_output(case, output):
+    output = {
+        "curr": {},
+        "plan": {},
+        "confidence:": {},
+        "changed": {}
+    }
+    for common_name in case.common_params:
+        output["curr"][common_name] = 0
+        output["plan"][common_name] = 0
+        output["confidence"][common_name] = 0
+        output["changed"][common_name] = False
+    for current_name in case.current_params:
+        output["curr"][current_name] = 0
+        output["plan"][current_name] = 0
+        output["confidence"][current_name] = 0
+        output["changed"][current_name] = False
+    for planned_name in case.planned_params:
+        output["curr"][planned_name] = 0
+        output["plan"][planned_name] = 0
+        output["confidence"][planned_name] = 0
+        output["changed"][planned_name] = False
+        
 
 def param_diff(case, field):
     return case.current_params[field] != case.planned_params[field]
