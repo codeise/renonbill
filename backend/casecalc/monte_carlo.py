@@ -5,19 +5,53 @@ from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 def execute_mc(cases, constants, year, vitamax):
     index = 0
-    mc_output = {}
-    noisematrix = {}
     noisematrix_result = {"current": {}, "planned": {}}
+    noisematrix = {}
     for case in cases:
+        noisematrix[case.id] = init_output(case)
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
         if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax)
+            noise(constants, noisematrix[case.id], case, hdd_rad, vitamax)
         else:
             for i in range(1, 51):
                 noisematrix_result["current"][i] = noisematrix[case.id, i, case.current_params]
                 noisematrix_result["planned"][i] = noisematrix[case.id, i, case.planned_params]
+    return noisematrix
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s), VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
+
+
+def init_output(case):
+    output = {
+        "common": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
+        "curr": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
+        "plan": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
+    }
+    for common_name in case.common_params:
+        output["common"]["value"][common_name] = 0
+        output["common"]["confidence"][common_name] = 0
+        output["common"]["changed"][common_name] = False
+    for current_name in case.current_params:
+        output["curr"]["value"][current_name] = 0
+        output["curr"]["confidence"][current_name] = 0
+        output["curr"]["changed"][current_name] = False
+    for planned_name in case.planned_params:
+        output["plan"]["value"][planned_name] = 0
+        output["plan"]["confidence"][planned_name] = 0
+        output["plan"]["changed"][planned_name] = False
+    return output
 
 
 def param_diff(case, field):
@@ -72,7 +106,7 @@ def noise(constants, output, case, hdd_rad, vitamax):
     noise_server(output, case, "hp_dhw_eff", change_list["dhw_heating_changed"])  # efficiency.py line 97
 
     dr = 0  # todo: dr needs to be changed with discount rate of country of the project
-    for i in range(0, vitamax):
+    for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"])
         noise_server_rad(output, i, hdd_rad["rad"])
         noise_server_day(output, i, hdd_rad["tday"])
@@ -90,7 +124,7 @@ def noise(constants, output, case, hdd_rad, vitamax):
                         "pellet_costs")
 
     # todo fixed costs needs noise function
-    x = 1
+    # noise_server_fix in VB code
     return output
 
 
@@ -196,3 +230,71 @@ def noise_server_dr(output, index, dr):
 
 def noise_server_VC(output, variable_cost, name):
     pass
+
+
+def set_variance(project, output, vitamax):
+    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
+                       "window_to_surface_area_ratio", "shadow"]
+    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
+                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
+                           "roof_envelope_thermal_conductivity", "roof_thickness",
+                           "floor_envelope_thermal_conductivity", "floor_thickness",
+                           "sun_factor", "alfa", "airchangecoeff"]
+    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
+                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
+                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
+    dhw_load_values = ["dhw_load"]
+    enviroment_values = ["he"]
+    if project.params["geometry_noise_check"]:
+        assign_confidence_values(project.params["geometry_confidence"], output, geometry_values)
+    if project.params["thermal_prop_noise_check"]:
+        assign_confidence_values(project.params["thermal_prop_confidence"], output, thermal_prop_values)
+    if project.params["efficiencies_noise_check"]:
+        assign_confidence_values(project.params["efficiencies_confidence"], output, efficiency_values)
+    if project.params["simplified_DHW_load_noise_check"]:
+        assign_confidence_values(project.params["simplified_DHW_load_confidence"], output, dhw_load_values)
+    if project.params["environment_noise_check"]:
+        assign_confidence_values(project.params["environment_confidence"], output, enviroment_values)
+        assign_confidence_values_hdd_rad(project.params["environment_confidence"], output, vitamax)
+    if project.params["energy_cost_noise_check"]:
+        assign_confidence_values_vc(project.params["energy_cost_confidence"], output, vitamax)
+    if project.params["investment_noise_check"]:
+        assign_confidence_values_fixed(project.params["investment_confidence"], output)
+
+
+def assign_confidence_values(conf_value, output, parmat_values):
+    cb_95 = conf_value / 100
+    for tmp in parmat_values:
+        output[tmp]["confidence"] = cb_95
+        output[tmp]["changed"] = True
+
+
+def assign_confidence_values_hdd_rad(conf_value, output, vitamax):
+    cb_95 = conf_value / 100
+    for i in range(1, vitamax + 1):
+        output["hdd"]["confidence"][i] = cb_95
+        output["hdd"]["changed"][i] = True
+        output["rad"]["confidence"][i] = cb_95
+        output["rad"]["changed"][i] = True
+        output["tday"]["confidence"][i] = cb_95
+        output["tday"]["changed"][i] = True
+        output["dr"]["confidence"][i] = cb_95
+        output["dr"]["changed"][i] = True
+
+
+def assign_confidence_values_vc(conf_value, output, vitamax):
+    cb_95 = conf_value / 100
+    for i in range(0, vitamax + 1):
+        output["fuel_cost"]["confidence"][i] = cb_95
+        output["fuel_cost"]["changed"][i] = True
+        output["electric_cost"]["confidence"][i] = cb_95
+        output["electric_cost"]["changed"][i] = True
+        output["pellet_cost"]["confidence"][i] = cb_95
+        output["pellet_cost"]["changed"][i] = True
+
+
+def assign_confidence_values_fixed(conf_value, output):
+    cb_95 = conf_value / 100
+    for i in output["fixed_costs"]:
+        i["confidence"]: cb_95
+        i["changed"] = True

@@ -15,6 +15,7 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
+from casecalc.consumi import consumi
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 
@@ -139,7 +140,7 @@ def get_consumption_data(request):
         p[case.id] = get_npv_per_case_params()
     outflag = 1
 
-    full_consumi(project, cases, constants, vitamax, statics, p, vita, report, pub_rating, ui_output, outflag)
+    consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
