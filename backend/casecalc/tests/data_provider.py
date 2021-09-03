@@ -42,7 +42,7 @@ def create_project(user):
                 "Uroof_noise_check": -1, "Uroof_confidence": 0.17,
                 "Ufloor_noise_check": -1, "Ufloor_confidence": 0.18,
                 "Sfloor_noise_check": -1, "Sfloor_confidence": 0.12,
-                "sd_vol_ratio_noise_check": -1, "sd_vol_ratio_onfidence": 0.07,
+                "sd_vol_ratio_noise_check": -1, "sd_vol_ratio_confidence": 0.07,
                 "wall_height_noise_check": -1, "wall_height_confidence": 0.05,
                 "Uwindows_noise_check": -1, "Uwindows_confidence": 0.22,
                 "window_floor_ratio_nise_check": -1,

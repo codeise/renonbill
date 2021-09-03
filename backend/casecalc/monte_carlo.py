@@ -5,45 +5,54 @@ from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 def execute_mc(cases, constants, year, vitamax):
     index = 0
-    mc_output = {}
-    noisematrix = {}
     noisematrix_result = {"current": {}, "planned": {}}
+    noisematrix = {}
     for case in cases:
-        init_output(case, mc_output)
+        noisematrix[case.id] = init_output(case)
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
         if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax)
+            noise(constants, noisematrix[case.id], case, hdd_rad, vitamax)
         else:
             for i in range(1, 51):
                 noisematrix_result["current"][i] = noisematrix[case.id, i, case.current_params]
                 noisematrix_result["planned"][i] = noisematrix[case.id, i, case.planned_params]
+    return noisematrix
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s), VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
 
-def init_output(case, output):
+def init_output(case):
     output = {
-        "curr": {},
-        "plan": {},
-        "confidence:": {},
-        "changed": {}
+        "common": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
+        "curr": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
+        "plan": {
+            "confidence": {},
+            "changed": {},
+            "value": {}
+        },
     }
     for common_name in case.common_params:
-        output["curr"][common_name] = 0
-        output["plan"][common_name] = 0
-        output["confidence"][common_name] = 0
-        output["changed"][common_name] = False
+        output["common"]["value"][common_name] = 0
+        output["common"]["confidence"][common_name] = 0
+        output["common"]["changed"][common_name] = False
     for current_name in case.current_params:
-        output["curr"][current_name] = 0
-        output["plan"][current_name] = 0
-        output["confidence"][current_name] = 0
-        output["changed"][current_name] = False
+        output["curr"]["value"][current_name] = 0
+        output["curr"]["confidence"][current_name] = 0
+        output["curr"]["changed"][current_name] = False
     for planned_name in case.planned_params:
-        output["curr"][planned_name] = 0
-        output["plan"][planned_name] = 0
-        output["confidence"][planned_name] = 0
-        output["changed"][planned_name] = False
-        
+        output["plan"]["value"][planned_name] = 0
+        output["plan"]["confidence"][planned_name] = 0
+        output["plan"]["changed"][planned_name] = False
+    return output
+
 
 def param_diff(case, field):
     return case.current_params[field] != case.planned_params[field]
@@ -97,7 +106,7 @@ def noise(constants, output, case, hdd_rad, vitamax):
     noise_server(output, case, "hp_dhw_eff", change_list["dhw_heating_changed"])  # efficiency.py line 97
 
     dr = 0  # todo: dr needs to be changed with discount rate of country of the project
-    for i in range(0, vitamax):
+    for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"])
         noise_server_rad(output, i, hdd_rad["rad"])
         noise_server_day(output, i, hdd_rad["tday"])
@@ -115,7 +124,7 @@ def noise(constants, output, case, hdd_rad, vitamax):
                         "pellet_costs")
 
     # todo fixed costs needs noise function
-    x = 1
+    # noise_server_fix in VB code
     return output
 
 

@@ -43,7 +43,7 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag)
         fixed_costs_main(self.project, self.cases, self.constants, report)
         self.check_output(ui_output)
-        # execute_mc(self.cases, self.constants, 0, vitamax)
+        execute_mc(self.cases, self.constants, 0, vitamax)
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")
