@@ -28,11 +28,6 @@ function getVarsFromState(state, prefix) {
 }
 
 const FinancialAnalysisTab = React.memo(function (props) {
-    useEffect(() => {
-        console.log("FinancialAnalysis render!")
-    })
-
-
     const negativeData = [
         {
             name: '',
@@ -634,7 +629,8 @@ const FinancialAnalysisTab = React.memo(function (props) {
                     </Card>
                 </Col>
                 {
-                    showMonteCarlo ? <MonteCarloSetupModal handleClose={handleMonteCarloClose}/> : null
+                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
+                                                           handleClose={handleMonteCarloClose}/> : null
                 }
 
             </Row>

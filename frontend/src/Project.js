@@ -70,7 +70,7 @@ function Project(props) {
                             <EngineeringAnalysis/>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
-                            <FinancialAnalysisTab/>
+                            <FinancialAnalysisTab state={props.state} dispatch={dispatch}/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
                             <ProjectRatingTab/>

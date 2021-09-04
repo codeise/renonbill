@@ -58,10 +58,6 @@ const CasesTable = React.memo(function (props) {
     const inputsDisabled = cases.selected.length !== 1;
 
     useEffect(() => {
-        console.log("CasesTable render!")
-    })
-
-    useEffect(() => {
         if (props.disableUI) return;
         dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
@@ -127,7 +123,6 @@ const CasesTable = React.memo(function (props) {
         const caseToEdit = cases.selected[0];
         deselectAllCases(dispatch, prefix)
         loadDefaultInput(caseInfoConstants, dispatch)
-        console.log("onClickCancel", state)
         const lastAddedCaseID = state["lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {

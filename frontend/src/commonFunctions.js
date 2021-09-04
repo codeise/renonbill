@@ -120,7 +120,6 @@ function minMaxValidation(fn, val, min, max) {
         val = _parseInputFloat(val)
     }
     if (!(val <= max && val >= min)) return false
-    console.log("passed")
     fn()
 }
 
@@ -152,7 +151,7 @@ function _parseInputFloat(val, default_val = "") {
     return !isNaN(float_val) ? float_val : default_val
 }
 
-function _parseInputInt(val, default_val= "") {
+function _parseInputInt(val, default_val = "") {
     let int_val = parseInt(val)
     return !isNaN(int_val) ? int_val : default_val
 }
