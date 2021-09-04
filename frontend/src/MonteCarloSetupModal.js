@@ -449,10 +449,10 @@ function MonteCarloSetupModal(props) {
                                             <div className="d-flex">
                                                 <div className="flex-06">
                                                     <Form.Check key="sc2"
-                                                                name="thick (wall)"
+                                                                name="cond (roof)"
                                                                 disabled=""
                                                                 id=""
-                                                                label="thick (wall)"
+                                                                label="cond (roof)"
                                                                 checked=""
                                                                 onChange=""
                                                     />
@@ -473,10 +473,10 @@ function MonteCarloSetupModal(props) {
                                             <div className="d-flex">
                                                 <div className="flex-06">
                                                     <Form.Check key="sc2"
-                                                                name="cond (roof)"
+                                                                name="cond (floor)"
                                                                 disabled=""
                                                                 id=""
-                                                                label="cond (roof)"
+                                                                label="cond (floor)"
                                                                 checked=""
                                                                 onChange=""
                                                     />
@@ -499,10 +499,10 @@ function MonteCarloSetupModal(props) {
                                             <div className="d-flex">
                                                 <div className="flex-06">
                                                     <Form.Check key="sc2"
-                                                                name="thick (roof)"
+                                                                name="thick (wall)"
                                                                 disabled=""
                                                                 id=""
-                                                                label="thick (roof)"
+                                                                label="thick (wall)"
                                                                 checked=""
                                                                 onChange=""
                                                     />
@@ -523,10 +523,10 @@ function MonteCarloSetupModal(props) {
                                             <div className="d-flex">
                                                 <div className="flex-06">
                                                     <Form.Check key="sc2"
-                                                                name="cond (floor)"
+                                                                name="thick (roof)"
                                                                 disabled=""
                                                                 id=""
-                                                                label="cond (floor)"
+                                                                label="thick (roof)"
                                                                 checked=""
                                                                 onChange=""
                                                     />
