@@ -188,9 +188,9 @@ def init_consumi_variables():
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
 
 
-def consumi_mc(cases, constants, year, vitamax):
+def consumi_mc(cases, constants, project, year, vitamax):
     for case in cases:
-        execute_mc(cases, constants, year, vitamax)
+        execute_mc(cases, constants, project, year, vitamax)
         # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
 
         # THIS WAS in NEW_VAN function
