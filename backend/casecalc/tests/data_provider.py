@@ -45,7 +45,7 @@ def create_project(user):
                 "sd_vol_ratio_noise_check": -1, "sd_vol_ratio_confidence": 0.07,
                 "wall_height_noise_check": -1, "wall_height_confidence": 0.05,
                 "Uwindows_noise_check": -1, "Uwindows_confidence": 0.22,
-                "window_floor_ratio_nise_check": -1,
+                "window_floor_ratio_noise_check": -1,
                 "window_floor_ratio_confidence": 0.06,
                 "wall_thermal_conductivity_noise_check": -1,
                 "wall_thermal_conductivity_confidence": 0.07,
