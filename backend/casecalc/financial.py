@@ -22,7 +22,7 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, monte_carlo, ui_output, report, pub_rating, outflag):
+            total_area, irun, ui_output, report, pub_rating, outflag):
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -55,31 +55,26 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                         calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
                     if statics["flagpb"] == 0:
                         calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
-        if monte_carlo == 0:
-            report["qNPV"] = {}
-            # original code clears report here, probably we will nor need it
-            for i in range(0, vita + 1):
-                report["qNPV"][i] = matrice_van[i][irun]
-            ui_output["Area"] = area
-            ui_output["Labvan"] = matrice_van[year][irun]
-            pub_rating["van_mc_zero"] = matrice_van[year][irun]
-            ui_output["Labelinvest"] = - matrice_van[0][irun]
-            qirr = irr(case, nvp["cashflow"], year)
-            pub_rating["irr"] = qirr
-            pub_rating["dpb_zero"] = dpb[0]
-            if outflag:
-                ui_output["LabIRR"] = qirr * 100
-                # max and min y values taken from plot vector is put into ui_values here. We might not need it
-                ui_output["pb_zero"] = pb[0]
-                ui_output["dpb_zero"] = dpb[0]
-                if matrice_van[0][irun] != 0:
-                    ui_output["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
-                    report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
-            report["DPBP"] = dpb[0]
-        # TODO monte carlo part will be imlemented later
-        #  else:
-
-        # TODO If with 3 conditions for monte carlo will be implemented here
+        report["qNPV"] = {}
+        # original code clears report here, probably we will nor need it
+        for i in range(0, vita + 1):
+            report["qNPV"][i] = matrice_van[i][irun]
+        ui_output["Area"] = area
+        ui_output["Labvan"] = matrice_van[year][irun]
+        pub_rating["van_mc_zero"] = matrice_van[year][irun]
+        ui_output["Labelinvest"] = - matrice_van[0][irun]
+        qirr = irr(case, nvp["cashflow"], year)
+        pub_rating["irr"] = qirr
+        pub_rating["dpb_zero"] = dpb[0]
+        if outflag:
+            ui_output["LabIRR"] = qirr * 100
+            # max and min y values taken from plot vector is put into ui_values here. We might not need it
+            ui_output["pb_zero"] = pb[0]
+            ui_output["dpb_zero"] = dpb[0]
+            if matrice_van[0][irun] != 0:
+                ui_output["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+                report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+        report["DPBP"] = dpb[0]
 
 
 def init_nvp_locals(vita):
