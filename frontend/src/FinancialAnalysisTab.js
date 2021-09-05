@@ -395,7 +395,10 @@ const styles = {
 };
 
 function getVarsFromState(state, prefix) {
-    return {showMonteCarloSetup: state[prefix + "showMonteCarloSetup"]}
+    return {
+        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
+        monteCarloParams: state["MonteCarlo"]
+    }
 }
 
 function getPrefix(prefix = null) {
