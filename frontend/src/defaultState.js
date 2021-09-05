@@ -198,6 +198,7 @@ const defaultState = {
         isError: false
     },
     MonteCarlo: MonteCarlo_default,
+    FinancialAnalysis_showMonteCarloSetup: false,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,

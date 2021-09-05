@@ -40,43 +40,43 @@ function Project(props) {
                     <Header dispatch={dispatch} state={state} project_id={project_id} comboboxVisible={true}/>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
-                            <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
+                            {/*<CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>*/}
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
-                                              dispatch={dispatch} state={state}
-                                              inputsDisabled={inputsDisabled}
-                                              prefix={prefix}/>
+                                    {/*<EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}*/}
+                                    {/*          dispatch={dispatch} state={state}*/}
+                                    {/*          inputsDisabled={inputsDisabled}*/}
+                                    {/*          prefix={prefix}/>*/}
                                 </Col>
                                 <Col sm="7">
-                                    <EquipmentSetup caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
-                                                    dispatch={dispatch} state={state} prefix={prefix}
-                                                    inputsDisabled={inputsDisabled}/>
+                                    {/*<EquipmentSetup caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}*/}
+                                    {/*                dispatch={dispatch} state={state} prefix={prefix}*/}
+                                    {/*                inputsDisabled={inputsDisabled}/>*/}
                                 </Col>
                             </Row>
                             <Row className="mt-3">
                                 <Col sm="5">
                                 </Col>
                                 <Col sm="7">
-                                    <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
-                                                               state={state} prefix={prefix}/>
+                                    {/*<EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}*/}
+                                    {/*                           state={state} prefix={prefix}/>*/}
                                 </Col>
                             </Row>
                         </Tab>
                         <Tab eventKey="details" title="Details">
-                            <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
+                            {/*<Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>*/}
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
-                            <EngineeringAnalysis/>
+                            {/*<EngineeringAnalysis/>*/}
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <FinancialAnalysisTab state={props.state} dispatch={dispatch}/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
-                            <ProjectRatingTab/>
+                            {/*<ProjectRatingTab/>*/}
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
-                          <NonEnergyBenefitsTab/>
+                          {/*<NonEnergyBenefitsTab/>*/}
                         </Tab>
                         <Tab eventKey="report" title="Report">
                             <Row>

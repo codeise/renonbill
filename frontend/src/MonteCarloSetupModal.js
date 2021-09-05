@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {Col, Modal, Tab, Tabs} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
@@ -6,23 +6,26 @@ import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {monte_carlo_desc_obj} from "./constants";
+import {keyValueUpdateAction} from "./actions";
 
-function getVarsFromState(state) {
+function getVarsFromState(state, prefix) {
     return state["MonteCarlo"]
 }
 
 function getPrefix(prefix = null) {
-    return "MonteCarlo_"
+    return "MonteCarlo"
 }
 
-const MonteCarloSetupModal = function (props) {
+const MonteCarloSetupModal = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
+    const handleMonteCarloClose = () => props.dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
             <Form.Control className="input-style" size="sm" type="number" min={0}
+                          value={state[alias]}
                           onChange={e => dispatchSetField(dispatch, prefix, alias, _parseInputFloat(e.target.value))}/>
             {label ? <div className="bt-title mt-1" style={label_width_60 ? {width: "60px"} : {}}>{label}</div> : null}
         </div>
@@ -30,7 +33,8 @@ const MonteCarloSetupModal = function (props) {
 
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
-                           checked={state[alias]}
+                           id={alias}
+                           checked={!value ? state[alias] : state[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix, alias, value || e.target.checked)}
         />
     }
@@ -78,25 +82,28 @@ const MonteCarloSetupModal = function (props) {
         </div>
     }
 
-    function getAdvancedCategory(desc_obj, flexb = false) {
-        return <div className="group-border pl-4 pt-4">
-            <div className="d-flex">
-                <div className="flex-even">
-                    {desc_obj.part1.map(elem =>
-                        !elem.input_alias_1 ?
-                            getAdvancedCheckboxConfidencePair(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, flexb) :
-                            getAdvancedCheckboxConfidencePairDouble(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, elem.input_alias_1)
-                    )}
-                </div>
-                <div className="flex-even">
-                    {desc_obj.part2.map(elem => getAdvancedCheckboxConfidencePair(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, flexb))}
+    function getAdvancedCategory(desc_obj, title, flexb = false) {
+        return <div key={title}>
+            <div className="mb-1 mt-2 font-weight-bolder">{title}</div>
+            <div className="group-border pl-4 pt-4">
+                <div className="d-flex">
+                    <div className="flex-even">
+                        {desc_obj.part1.map(elem =>
+                            !elem.input_alias_1 ?
+                                getAdvancedCheckboxConfidencePair(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, flexb) :
+                                getAdvancedCheckboxConfidencePairDouble(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, elem.input_alias_1)
+                        )}
+                    </div>
+                    <div className="flex-even">
+                        {desc_obj.part2.map(elem => getAdvancedCheckboxConfidencePair(elem.checkbox_alias, elem.checkbox_label, elem.input_alias, flexb))}
+                    </div>
                 </div>
             </div>
         </div>
     }
 
     return (
-        <Modal show={true} animation={false} size="lg" onHide={props.handleClose} dialogClassName="modal-80w">
+        <Modal show={true} animation={false} size="lg" onHide={handleMonteCarloClose} dialogClassName="modal-80w">
             <Modal.Header closeButton className="rb-modal-header">
                 <Modal.Title className="rb-modal-header-title">Uncertainty manager</Modal.Title>
             </Modal.Header>
@@ -163,22 +170,15 @@ const MonteCarloSetupModal = function (props) {
                     <Tab eventKey="profile" title="advanced">
                         <Row>
                             <Col sm={6}>
-                                <div className="mb-2 font-weight-bolder">Thermal prop.</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.thermal_prop)}
-                                <div className="mt-2 mb-2 font-weight-bolder">Ext. Insulation</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.ext_insulation)}
-                                <div className="mt-2 mb-2 font-weight-bolder">Costs</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.costs, true)}
-                                <div className="mt-2 mb-2 font-weight-bolder">Geometry</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.geometry)}
+                                {getAdvancedCategory(monte_carlo_desc_obj.thermal_prop, "Thermal prop.")}
+                                {getAdvancedCategory(monte_carlo_desc_obj.ext_insulation, "Ext. Insulation")}
+                                {getAdvancedCategory(monte_carlo_desc_obj.costs, "Costs", true)}
+                                {getAdvancedCategory(monte_carlo_desc_obj.geometry, "Geometry")}
                             </Col>
                             <Col sm={6}>
-                                <div className="mb-2 font-weight-bolder">External</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.external)}
-                                <div className="mt-2 mb-2 font-weight-bolder">DHW</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.dhw)}
-                                <div className="mt-2 mb-2 font-weight-bolder">Heating</div>
-                                {getAdvancedCategory(monte_carlo_desc_obj.heating)}
+                                {getAdvancedCategory(monte_carlo_desc_obj.external, "External")}
+                                {getAdvancedCategory(monte_carlo_desc_obj.dhw, "DHW")}
+                                {getAdvancedCategory(monte_carlo_desc_obj.heating, "Heating")}
                             </Col>
                         </Row>
                     </Tab>
@@ -189,14 +189,14 @@ const MonteCarloSetupModal = function (props) {
             <Modal.Footer>
                 <div className="float-right mt-2">
                     <Button className="rb-button rb-purple-button mr-2"
-                            onClick={props.handleClose}>Save</Button>
+                            onClick={handleMonteCarloClose}>Save</Button>
                     <Button className="rb-button rb-green-button"
-                            onClick={props.handleClose}>Done</Button>
+                            onClick={handleMonteCarloClose}>Done</Button>
                 </div>
             </Modal.Footer>
         </Modal>
     );
 
-}
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default MonteCarloSetupModal
