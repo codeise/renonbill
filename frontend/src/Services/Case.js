@@ -62,17 +62,22 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
+function setTDDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    console.log("td_defaults", td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
         wall_thermal_transmittance: parseFloat(td_defaults["wall_trans"]),
         floor_thermal_transmittance: parseFloat(td_defaults["floor_trans"]),
         total_surface_area_to_volume_ratio: parseFloat(td_defaults["disp_v_ratio"]),
+    }))
+    const envelope_td_default = {
         window_transmittance_value: parseFloat(td_defaults["windows_trans"]),
         window_to_surface_area_ratio: parseFloat(td_defaults["win_floor_ratio"]),
-    }))
+    }
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", envelope_td_default))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_td_default))
 }
 
 function onChangeCountry(country, caseInfoConstants, dispatch) {
@@ -87,7 +92,7 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
             building_type: building_type,
             building_year: building_year,
         }))
-        setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch)
+        setTDDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
 }
 

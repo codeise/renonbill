@@ -53,6 +53,8 @@ function EditCase(props) {
     useEffect(() => {
         if (caseToEdit) {
             dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
+            if (caseToEdit.common_params.country && caseToEdit.common_params.building_type && caseToEdit.common_params.building_year)
+                setTDDefaults(caseToEdit.common_params.country, caseToEdit.common_params.building_type, caseToEdit.common_params.building_year, caseInfoConstants, dispatch)
         }
     }, [dispatch, prefix, caseToEdit])
 
@@ -99,7 +101,7 @@ function EditCase(props) {
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTDDefaults(country, e.target.value, building_year, city, caseInfoConstants, dispatch)
+                                              setTDDefaults(country, e.target.value, building_year, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_type", e.target.value)
                                           }}
@@ -133,7 +135,7 @@ function EditCase(props) {
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTDDefaults(country, building_type, e.target.value, city, caseInfoConstants, dispatch)
+                                              setTDDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_year", e.target.value)
                                           }}
