@@ -73,7 +73,9 @@ const ReportTab = React.memo(function (props) {
                                   placeholder=""/>
                     </Col>
                      <Col sm="6">
-                        <div className="mt-1 mb-1 d-flex">
+
+                      <Col sm="6">
+                        <div className="mt-1 mb-1">
                              <Button className="rb-button rb-purple-button">Report</Button>
                              <div>
                               <Form.Check key="key1"
@@ -93,12 +95,12 @@ const ReportTab = React.memo(function (props) {
                               </div>
 
                         </div>
-                         <div className="mt-1 mb-1">
-                             <Button className="rb-button rb-purple-button">View Excel</Button>
-                        </div>
-                          <div className="mt-1 mb-1">
-                             <Button className="rb-button rb-purple-button">Hide Excel</Button>
-                        </div>
+                      </Col>
+                      <Col sm="6">
+                      
+                      </Col>
+
+
                     </Col>
                 </Row>
                  <Row className="mt-3">
