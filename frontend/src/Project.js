@@ -15,6 +15,7 @@ import ProjectRatingTab from "./ProjectRatingTab";
 import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
+import ReportTab from "./ReportTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -79,13 +80,7 @@ function Project(props) {
                           <NonEnergyBenefitsTab/>
                         </Tab>
                         <Tab eventKey="report" title="Report">
-                            <Row>
-                                <Col sm="5">
-
-                                </Col>
-                                <Col sm="5">
-                                </Col>
-                            </Row>
+                           <ReportTab/>
                         </Tab>
                     </Tabs>
                 </Card.Body>
