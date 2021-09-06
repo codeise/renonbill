@@ -197,7 +197,8 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    MonteCarlo: MonteCarlo_default,
+    MonteCarlo_previous: MonteCarlo_default,
+    MonteCarlo_current: MonteCarlo_default,
     FinancialAnalysis_showMonteCarloSetup: false,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},

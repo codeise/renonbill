@@ -11,32 +11,41 @@ import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
 
 function getVarsFromState(state, prefix) {
-    return {...state["MonteCarlo"], project_params: state["Project_params"]}
+    return {
+        current: state["MonteCarlo_current"],
+        previous: state["MonteCarlo_previous"],
+        project_params: state["Project_params"]
+    }
 }
 
 function getPrefix(prefix = null) {
-    return "MonteCarlo"
+    return "MonteCarlo_"
 }
 
 const MonteCarloSetupModal = React.memo(function (props) {
     const prefix = getPrefix()
-    const dispatch = props.dispatch
-    const state = getVarsFromState(props.state, prefix)
-    const handleMonteCarloClose = () => props.dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
-    const handleMonteCarloCancel = () => handleMonteCarloClose()
+    const {dispatch, project_id} = props
+    const state = getVarsFromState(props.state, null)
+    const {current, previous, project_params} = state
+    const handleMonteCarloClose = () => dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
+    const handleMonteCarloCancel = () => {
+        dispatch(prefixUpdateAction(prefix + "current", previous))
+        handleMonteCarloClose()
+    }
     const handleMonteCarloSave = () => {
-        const project_params = state["project_params"]
-        const rest_of_the_state = _.omit(state, ["project_params"])
-        props.dispatch(prefixUpdateAction(prefix, rest_of_the_state))
-        editProjectParams(props.project_id, {...project_params, ...rest_of_the_state})
+        dispatch(prefixUpdateAction(prefix + "previous", current))
+        dispatch(prefixUpdateAction(prefix + "current", current))
+        if(!_.isEqual(current, previous)){
+            editProjectParams(project_id, {...project_params, ...current})
+        }
         handleMonteCarloClose()
     }
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
             <Form.Control className="input-style" size="sm" type="number" min={0}
-                          value={state[alias]}
-                          onChange={e => dispatchSetField(dispatch, prefix, alias, _parseInputFloat(e.target.value))}/>
+                          value={current[alias]}
+                          onChange={e => dispatchSetField(dispatch, prefix + "current", alias, _parseInputFloat(e.target.value))}/>
             {label ? <div className="bt-title mt-1" style={label_width_60 ? {width: "60px"} : {}}>{label}</div> : null}
         </div>
     }
@@ -44,8 +53,8 @@ const MonteCarloSetupModal = React.memo(function (props) {
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
                            id={alias}
-                           checked={!value ? state[alias] : state[alias] === value}
-                           onChange={e => dispatchSetField(dispatch, prefix, alias, value || e.target.checked)}
+                           checked={!value ? current[alias] : current[alias] === value}
+                           onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}
         />
     }
 
@@ -162,9 +171,9 @@ const MonteCarloSetupModal = React.memo(function (props) {
                                     <div className="d-flex">
                                         <div className="small-combobox">
                                             <ComboBox
-                                                onChange={e => dispatchSetField(dispatch, prefix, "confidence_level",
+                                                onChange={e => dispatchSetField(dispatch, prefix + "current", "confidence_level",
                                                     e.target.value)}
-                                                value={state["confidence_level"]}
+                                                value={current["confidence_level"]}
                                                 options={["99", "98", "90"]}/>
                                         </div>
                                         <div className="ml-2">%</div>
