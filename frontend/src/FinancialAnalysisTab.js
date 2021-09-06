@@ -163,11 +163,12 @@ const UpperGraphs = React.memo(function (props) {
             </Col>
         </Row>
     </div>
-}, getPropsAreEqualFunction(() => {}, () => null))
+}, getPropsAreEqualFunction(() => {
+}, () => null))
 
 
 const LowerGraphs = React.memo(function (props) {
-    return <div>
+    return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
 
             <Card>
@@ -184,7 +185,8 @@ const LowerGraphs = React.memo(function (props) {
                         }}
                     >
                         <CartesianGrid/>
-                        <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]} tick={false}/>
+                        <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]}
+                               tick={false}/>
                         <YAxis type="number" width={45} dataKey="y"/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={dotsData} fill="#8884d8"/>
@@ -272,8 +274,9 @@ const LowerGraphs = React.memo(function (props) {
                 />
             </Card>
         </Col>
-    </div>
-}, getPropsAreEqualFunction(() => {}, () => null))
+    </React.Fragment>
+}, getPropsAreEqualFunction(() => {
+}, () => null))
 
 const FinancialAnalysisTab = React.memo(function (props) {
     const prefix = getPrefix()
@@ -287,14 +290,15 @@ const FinancialAnalysisTab = React.memo(function (props) {
 
     return (
         <div>
-            <UpperGraphs dispatch={dispatch} prefix={prefix}/>
+            <UpperGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
             <Row>
+                <LowerGraphs/>
                 {
-                    showMonteCarlo ? <MonteCarloSetupModal dispatch={dispatch} state={props.state}/> : null
+                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state} project_id={props.project_id}/> : null
                 }
             </Row>
-            <LowerGraphs/>
         </div>
+
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 

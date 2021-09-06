@@ -6,10 +6,12 @@ import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
 import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {monte_carlo_desc_obj} from "./constants";
-import {keyValueUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {editProjectParams} from "./Services/Project";
+import _ from "lodash";
 
 function getVarsFromState(state, prefix) {
-    return state["MonteCarlo"]
+    return {...state["MonteCarlo"], project_params: state["Project_params"]}
 }
 
 function getPrefix(prefix = null) {
@@ -21,6 +23,14 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const handleMonteCarloClose = () => props.dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
+    const handleMonteCarloCancel = () => handleMonteCarloClose()
+    const handleMonteCarloSave = () => {
+        const project_params = state["project_params"]
+        const rest_of_the_state = _.omit(state, ["project_params"])
+        props.dispatch(prefixUpdateAction(prefix, rest_of_the_state))
+        editProjectParams(props.project_id, {...project_params, ...rest_of_the_state})
+        handleMonteCarloClose()
+    }
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
@@ -103,8 +113,8 @@ const MonteCarloSetupModal = React.memo(function (props) {
     }
 
     return (
-        <Modal show={true} animation={false} size="lg" onHide={handleMonteCarloClose} dialogClassName="modal-80w">
-            <Modal.Header closeButton className="rb-modal-header">
+        <Modal show={true} animation={false} size="lg" dialogClassName="modal-80w">
+            <Modal.Header className="rb-modal-header">
                 <Modal.Title className="rb-modal-header-title">Uncertainty manager</Modal.Title>
             </Modal.Header>
             <Modal.Body>
@@ -188,10 +198,10 @@ const MonteCarloSetupModal = React.memo(function (props) {
             </Modal.Body>
             <Modal.Footer>
                 <div className="float-right mt-2">
-                    <Button className="rb-button rb-purple-button mr-2"
-                            onClick={handleMonteCarloClose}>Save</Button>
+                    <Button className="rb-button rb-red-button mr-2"
+                            onClick={handleMonteCarloCancel}>Cancel</Button>
                     <Button className="rb-button rb-green-button"
-                            onClick={handleMonteCarloClose}>Done</Button>
+                            onClick={handleMonteCarloSave}>Save</Button>
                 </div>
             </Modal.Footer>
         </Modal>
