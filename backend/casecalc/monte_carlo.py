@@ -260,19 +260,35 @@ def set_variance(output, project, vitamax):
     enviroment_values = ["he"]
     if project.params["geometry_noise_check"]:
         assign_confidence_values(project.params["geometry_confidence"], output, geometry_values)
+    else:
+        assign_empty_confidence(output, geometry_values)
     if project.params["thermal_prop_noise_check"]:
         assign_confidence_values(project.params["thermal_prop_confidence"], output, thermal_prop_values)
+    else:
+        assign_empty_confidence(output, thermal_prop_values)
     if project.params["efficiencies_noise_check"]:
         assign_confidence_values(project.params["efficiencies_confidence"], output, efficiency_values)
+    else:
+        assign_empty_confidence(output, efficiency_values)
     if project.params["simplified_DHW_load_noise_check"]:
         assign_confidence_values(project.params["simplified_DHW_load_confidence"], output, dhw_load_values)
+    else:
+        assign_empty_confidence(output, dhw_load_values)
     if project.params["environment_noise_check"]:
         assign_confidence_values(project.params["environment_confidence"], output, enviroment_values)
         assign_confidence_values_hdd_rad(project.params["environment_confidence"], output, vitamax)
+    else:
+        assign_empty_confidence(output, enviroment_values)
+        assign_empty_confidence_hdd_rad(output, vitamax)
     if project.params["energy_cost_noise_check"]:
         assign_confidence_values_vc(project.params["energy_cost_confidence"], output, vitamax)
+    else:
+        assign_empty_values_vc(output, vitamax)
     if project.params["investment_noise_check"]:
         assign_confidence_values_fixed(project.params["investment_confidence"], output)
+    else:
+        assign_empty_values_fixed(output)
+    x = 1
 
 
 def assign_confidence_values(conf_value, output, parmat_values):
@@ -280,6 +296,12 @@ def assign_confidence_values(conf_value, output, parmat_values):
     for tmp in parmat_values:
         output["confidence"][tmp] = cb_95
         output["changed"][tmp] = True
+
+
+def assign_empty_confidence(output, parmat_values):
+    for tmp in parmat_values:
+        output["confidence"][tmp] = 0
+        output["changed"][tmp] = False
 
 
 def assign_confidence_values_hdd_rad(conf_value, output, vitamax):
@@ -297,8 +319,24 @@ def assign_confidence_values_hdd_rad(conf_value, output, vitamax):
         output["changed"]["dr"][i] = True
 
 
+def assign_empty_confidence_hdd_rad(output, vitamax):
+    output["confidence"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["confidence"]
+    output["changed"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["changed"]
+    for i in range(1, vitamax + 1):
+        output["confidence"]["hdd"][i] = 0
+        output["changed"]["hdd"][i] = False
+        output["confidence"]["rad"][i] = 0
+        output["changed"]["rad"][i] = False
+        output["confidence"]["tday"][i] = 0
+        output["changed"]["tday"][i] = False
+        output["confidence"]["dr"][i] = 0
+        output["changed"]["dr"][i] = False
+
+
 def assign_confidence_values_vc(conf_value, output, vitamax):
     cb_95 = conf_value / 100
+    output["confidence"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["confidence"]
+    output["changed"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["changed"]
     for i in range(0, vitamax + 1):
         output["confidence"]["fuel_cost"][i] = cb_95
         output["changed"]["fuel_cost"][i] = True
@@ -308,8 +346,27 @@ def assign_confidence_values_vc(conf_value, output, vitamax):
         output["changed"]["pellet_cost"][i] = True
 
 
+def assign_empty_values_vc(output, vitamax):
+    output["confidence"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["confidence"]
+    output["changed"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["changed"]
+    for i in range(0, vitamax + 1):
+        output["confidence"]["fuel_cost"][i] = 0
+        output["changed"]["fuel_cost"][i] = False
+        output["confidence"]["electric_cost"][i] = 0
+        output["changed"]["electric_cost"][i] = False
+        output["confidence"]["pellet_cost"][i] = 0
+        output["changed"]["pellet_cost"][i] = False
+
+
 def assign_confidence_values_fixed(conf_value, output):
     cb_95 = conf_value / 100
     for i in output["fixed_costs"]:
         output["confidence"][i]: cb_95
         output["changed"][i] = True
+
+
+def assign_empty_values_fixed(output):
+    for i in output["fixed_costs"]:
+        output["confidence"][i]: 0
+        output["changed"][i] = False
+
