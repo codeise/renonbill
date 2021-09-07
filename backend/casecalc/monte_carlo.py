@@ -1,5 +1,7 @@
 import math
 
+from api.services.constants import get_heating_types_helper, get_plant_types_helper, get_plant_types_helper1, \
+    get_plant_types_helper2
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.dispersed_heat import get_hdd_rad
 from casecalc.variable_costs import get_fuel_cost
@@ -10,7 +12,7 @@ def execute_mc(cases, constants, project, year, vitamax):
     index = 0
     noisematrix_result = {"current": {}, "planned": {}}
     noisematrix = {"confidence": {}, "changed": {}}
-    set_variance(noisematrix, project, vitamax)
+    set_variance(noisematrix, project, constants, vitamax)
     for case in cases:
         noisematrix[case.id] = init_output(case)
         index += 1
@@ -245,7 +247,7 @@ def noise_server_VC(output, variable_cost, name):
     pass
 
 
-def set_variance(output, project, vitamax):
+def set_variance(output, project, constants, vitamax):
     geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
                        "window_to_surface_area_ratio", "shadow"]
     thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
@@ -258,6 +260,18 @@ def set_variance(output, project, vitamax):
                          "electric_boiler_dhw_eff", "hp_dhw_eff"]
     dhw_load_values = ["dhw_load"]
     enviroment_values = ["he"]
+    heating_types = get_heating_types_helper(constants.heating_dhw)
+    fixed_costs = {
+        "heating_means": ["pellet_stove", "heat_pump", "solar_heater"],
+        "heating_dhw_means": ["heat_pump", "solar_heater"],
+        "heating_types_burner": heating_types["burner_types"],
+        "heating_types_emitter": heating_types["emitter_types"],
+        "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
+        "envelope_and_windows": [
+            "wall_insulation", "roof_insulation", "floor_insulation", "single_glazed_cost", "double_glazed_cost"
+        ]
+    }
+
     assign_confidence_values(project.params["geometry_confidence"], output, geometry_values,
                              project.params["geometry_noise_check"])
     assign_confidence_values(project.params["thermal_prop_confidence"], output, thermal_prop_values,
@@ -274,7 +288,7 @@ def set_variance(output, project, vitamax):
                                 project.params["energy_cost_confidence_final"],
                                 output, vitamax,
                                 project.params["energy_cost_noise_check"], project.params["time_horizon_years"])
-    assign_confidence_values_fixed(project.params["investment_confidence"], output,
+    assign_confidence_values_fixed(project.params["investment_confidence"], output, fixed_costs,
                                    project.params["investment_noise_check"])
     x = 1
 
@@ -322,7 +336,7 @@ def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vita
         output["changed"]["pellet_cost"][i] = changed
 
 
-def assign_confidence_values_fixed(conf_value, output, changed):
+def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
     cb_95 = 0
     if changed:
         cb_95 = conf_value / 100

@@ -323,19 +323,21 @@ def get_heating_types(user_id):
     except Constants.DoesNotExist:
         return None
     constants_serializer = ConstantsSerializer(constants, many=False)
-    table1 = constants_serializer.data['heating_dhw']['table1']
-    table3 = constants_serializer.data['heating_dhw']['table3']
+    result = get_heating_types_helper(constants_serializer.data['heating_dhw'])
+    return result
+
+
+def get_heating_types_helper(heating_and_dhw):
+    table1 = heating_and_dhw['table1']
+    table3 = heating_and_dhw['table3']
     table1 = table1[slice(len(table1) - 3)]
     burner_types = map(lambda h: h['heating'], table1)
     emitter_types = map(lambda h: h['heatingemittertype'], table3)
     result = {"burner_types": {}, "emitter_types": {}}
-
     for i, v in enumerate(burner_types):
         result["burner_types"][i + 1] = v
-
     for i, v in enumerate(emitter_types):
         result["emitter_types"][i] = v
-
     return result
 
 
@@ -345,10 +347,30 @@ def get_plant_types(user_id):
     except Constants.DoesNotExist:
         return None
     constants_serializer = ConstantsSerializer(constants, many=False)
-    table2 = constants_serializer.data['heating_dhw']['table2']
+    return get_plant_types_helper2(constants_serializer.data['heating_dhw'])
+
+
+def get_plant_types_helper(heating_and_dhw):
+    table2 = heating_and_dhw['table2']
     return {
         "types": {
             1: table2[1]["plant_type"],
             2: table2[2]["plant_type"]
         }
     }
+
+
+def get_plant_types_helper2(heating_and_dhw):
+    return {
+        "types": get_plant_types_helper1(heating_and_dhw)
+    }
+
+
+def get_plant_types_helper1(heating_and_dhw):
+    table2 = heating_and_dhw['table2']
+    table2 = table2[slice(1, len(table2)-2)]
+    plant_typs = map(lambda h: h['plant_type'], table2)
+    result = {}
+    for i, v in enumerate(plant_typs):
+        result[i + 1] = v
+    return result
