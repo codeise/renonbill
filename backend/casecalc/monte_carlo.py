@@ -262,14 +262,15 @@ def set_variance(output, project, constants, vitamax):
     enviroment_values = ["he"]
     heating_types = get_heating_types_helper(constants.heating_dhw)
     fixed_costs = {
-        "heating_means": ["pellet_stove", "heat_pump", "solar_heater"],
-        "heating_dhw_means": ["heat_pump", "solar_heater"],
+        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heater"},
+        "heating_dhw_means": {1: "heat_pump", 2: "solar_heater"},
         "heating_types_burner": heating_types["burner_types"],
         "heating_types_emitter": heating_types["emitter_types"],
         "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
-        "envelope_and_windows": [
-            "wall_insulation", "roof_insulation", "floor_insulation", "single_glazed_cost", "double_glazed_cost"
-        ]
+        "envelope_and_windows": {
+            1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
+            4: "single_glazed_cost", 5: "double_glazed_cost"
+        }
     }
 
     assign_confidence_values(project.params["geometry_confidence"], output, geometry_values,
@@ -342,7 +343,8 @@ def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
         cb_95 = conf_value / 100
     output["confidence"] = {"fixed_costs": {}} | output["confidence"]
     output["changed"] = {"fixed_costs": {}} | output["changed"]
-    for name in fixed_costs:
-        output["confidence"]["fixed_costs"][name] = cb_95
-        output["changed"]["fixed_costs"][name] = changed
+    for arrays in fixed_costs:
+        for val_name in fixed_costs[arrays]:
+            output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
+            output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed
 
