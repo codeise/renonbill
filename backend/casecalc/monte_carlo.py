@@ -270,8 +270,10 @@ def set_variance(output, project, vitamax):
                              project.params["environment_noise_check"])
     assign_confidence_values_hdd_rad(project.params["environment_confidence"], output, vitamax,
                                      project.params["environment_noise_check"])
-    assign_confidence_values_vc(project.params["energy_cost_confidence"], output, vitamax,
-                                project.params["energy_cost_noise_check"])
+    assign_confidence_values_vc(project.params["energy_cost_confidence_today"],
+                                project.params["energy_cost_confidence_final"],
+                                output, vitamax,
+                                project.params["energy_cost_noise_check"], project.params["time_horizon_years"])
     assign_confidence_values_fixed(project.params["investment_confidence"], output,
                                    project.params["investment_noise_check"])
     x = 1
@@ -303,18 +305,20 @@ def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
         output["changed"]["dr"][i] = changed
 
 
-def assign_confidence_values_vc(conf_value, output, vitamax, changed):
-    cb_95 = 0
+def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vitamax, changed, vita):
+    cb_95_today = 0
+    cb_95_final = 0
     if changed:
-        cb_95 = conf_value / 100
+        cb_95_today = conf_value_today / 100
+        cb_95_final = conf_value_final / 100
     output["confidence"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["confidence"]
     output["changed"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["changed"]
     for i in range(0, vitamax + 1):
-        output["confidence"]["fuel_cost"][i] = cb_95
+        output["confidence"]["fuel_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vitamax
         output["changed"]["fuel_cost"][i] = changed
-        output["confidence"]["electric_cost"][i] = cb_95
+        output["confidence"]["electric_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
         output["changed"]["electric_cost"][i] = changed
-        output["confidence"]["pellet_cost"][i] = cb_95
+        output["confidence"]["pellet_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
         output["changed"]["pellet_cost"][i] = changed
 
 
