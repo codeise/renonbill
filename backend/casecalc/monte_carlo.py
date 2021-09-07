@@ -340,6 +340,9 @@ def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
     cb_95 = 0
     if changed:
         cb_95 = conf_value / 100
-    for i in output["fixed_costs"]:
-        output["confidence"][i]: cb_95
-        output["changed"][i] = changed
+    output["confidence"] = {"fixed_costs": {}} | output["confidence"]
+    output["changed"] = {"fixed_costs": {}} | output["changed"]
+    for name in fixed_costs:
+        output["confidence"]["fixed_costs"][name] = cb_95
+        output["changed"]["fixed_costs"][name] = changed
+
