@@ -53,8 +53,6 @@ function EditCase(props) {
     useEffect(() => {
         if (caseToEdit) {
             dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
-            if (caseToEdit.common_params.country && caseToEdit.common_params.building_type && caseToEdit.common_params.building_year)
-                setTDDefaults(caseToEdit.common_params.country, caseToEdit.common_params.building_type, caseToEdit.common_params.building_year, caseInfoConstants, dispatch)
         }
     }, [dispatch, prefix, caseToEdit])
 
