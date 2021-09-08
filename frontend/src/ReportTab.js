@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, {useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
@@ -13,41 +14,6 @@ function getVarsFromState(state, prefix) {
 }
 
 const ReportTab = React.memo(function (props) {
-
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-                /*   paddingLeft: '8px', // override the cell padding for data cells
-                   paddingRight: '8px',*/
-            },
-        }
-    };
-
 
     return (
         <div>
@@ -76,7 +42,7 @@ const ReportTab = React.memo(function (props) {
                       <div className="d-flex mt-4 ml-4">
                       <Col sm="3">
                         <div className="mt-1 mb-1">
-                             <Button className="rb-button rb-purple-button">Report</Button>
+                             <Link to="/report" className="rb-button rb-purple-button">Report</Link>
                         </div>
                       </Col>
                       <Col sm="9">
