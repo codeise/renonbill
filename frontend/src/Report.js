@@ -406,6 +406,24 @@ const Report = React.memo(function (props) {
         },
     ]
 
+      let nonEnergyBenefits=[
+        {
+            name: 'score',
+            selector: 'score',
+        },
+        {
+            name: 'benefits',
+            selector: 'benefits',
+        },
+
+    ];
+    const nonEnergyBenefitsValues = [
+        {
+            score: "47.28%",
+            benefits: 325864.57,
+        },
+    ]
+
 
 
     return (
@@ -471,6 +489,16 @@ const Report = React.memo(function (props) {
                           <DataTable
                                 data={monteCarloValues}
                                 columns={monteCarlo}
+                                customStyles={styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                            />
+                      </Card>
+                       <div className="mt-4">Non Energy Benefits</div>
+                      <Card className="mt-1">
+                          <DataTable
+                                data={nonEnergyBenefitsValues}
+                                columns={nonEnergyBenefits}
                                 customStyles={styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
