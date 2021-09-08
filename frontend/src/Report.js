@@ -237,59 +237,173 @@ const Report = React.memo(function (props) {
         },
         {
             name: 'Fuel Energy consumption, k Wh',
-            selector: 'fuelEnergyCons',
+            selector: 'fuelCons',
         },
         {
             name: 'Electric Energy consumption, k Wh',
-            selector: 'electricEnergyCons',
+            selector: 'electricCons',
         },
         {
             name: 'Fuel Energy Bill, €',
-            selector: 'fuelEnergyBill',
+            selector: 'fuelBill',
         },
         {
             name: 'Electric Energy Bill',
-            selector: 'electricEnergyBill',
+            selector: 'electricBill',
         },
         {
             name: 'Energy Consumption, k Wh',
-            selector: 'energyConsumption',
+            selector: 'consumption',
         },
          {
             name: 'Energy Bill, €',
-            selector: 'energyBill',
+            selector: 'bill',
         },
 
     ];
     const energyAnalysisValues = [
         {
             columnName: "current",
-            fuelEnergyCons: 288281.7,
-            electricEnergyCons:73073.7,
-            fuelEnergyBill: 29354.2,
-            electricEnergyBill: 17982.8,
-            energyConsumption: 361355.4,
-            energyBill: 47337,
+            fuelCons: 288281.7,
+            electricCons:73073.7,
+            fuelBill: 29354.2,
+            electricBill: 17982.8,
+            consumption: 361355.4,
+            bill: 47337,
         },
          {
             columnName: "planned",
-            fuelEnergyCons: 103504.5,
-            electricEnergyCons: 26883.5,
-            fuelEnergyBill: 10589.2,
-            electricEnergyBill: 6615.8,
-            energyConsumption: 130388.1,
-            energyBill: 17205,
+            fuelCons: 103504.5,
+            electricCons: 26883.5,
+            fuelBill: 10589.2,
+            electricBill: 6615.8,
+            consumption: 130388.1,
+            bill: 17205,
         },
          {
             columnName: "savings",
-            fuelEnergyCons: 184777.2,
-            electricEnergyCons: 46190.2,
-            fuelEnergyBill: 18765,
-            electricEnergyBill: 11367,
-            energyConsumption: 230967.4,
-            energyBill: 301301.9,
+            fuelCons: 184777.2,
+            electricCons: 46190.2,
+            fuelBill: 18765,
+            electricBill: 11367,
+            consumption: 230967.4,
+            bill: 301301.9,
         },
 
+    ]
+
+    let energyAnalysisLosses=[
+        {
+            name: '',
+            selector: 'columnName',
+        },
+        {
+            name: 'Heating Energy losses, k Wh',
+            selector: 'heatingLosses',
+        },
+        {
+            name: 'DHW Energy losses, k Wh',
+            selector: 'dhwLosses',
+        },
+        {
+            name: 'Energy losses',
+            selector: 'energyLosses',
+        },
+
+    ];
+    const energyAnalysisLossesValues = [
+        {
+            columnName: "current",
+            heatingLosses: 208604.2,
+            dhwLosses: 69910.5,
+            energyLosses: 278514.7,
+        },
+        {
+            columnName: "planned",
+            heatingLosses: 140491.5,
+            dhwLosses: 69910.5,
+            energyLosses: 210402,
+        },
+        {
+            columnName: "savings",
+            heatingLosses: 68112.7,
+            dhwLosses: 0,
+            energyLosses: 68112.7,
+        },
+    ]
+
+     let monteCarlo=[
+        {
+            name: '',
+            selector: 'columnName',
+            minWidth: '270px',
+            maxWidth: '270px'
+        },
+        {
+            name: 'Energy Savings',
+            selector: 'energySavings',
+        },
+        {
+            name: 'Bill Savings',
+            selector: 'billSavings',
+        },
+        {
+            name: 'Intervention Costs',
+            selector: 'interventionCosts',
+             minWidth: '170px',
+            maxWidth: '170px'
+        },
+        {
+            name: 'NPV',
+            selector: 'npv',
+        },
+        {
+            name: 'IRR',
+            selector: 'irr',
+        },
+        {
+            name: 'DPBP',
+            selector: 'dpbp',
+        },
+
+    ];
+    const monteCarloValues = [
+        {
+            columnName: "value",
+            energySavings: 0,
+            billSavings: 0,
+            interventionCosts: 0,
+            npv: 0,
+            irr: 0,
+            dpbp: 0,
+        },
+        {
+            columnName: "99 % confidence bounds",
+            energySavings: 0,
+            billSavings: 0,
+            interventionCosts: 0,
+            npv: 0,
+            irr: 0,
+            dpbp: 0,
+        },
+        {
+            columnName: "Value at Risk",
+            energySavings: 0,
+            billSavings: 0,
+            interventionCosts: 0,
+            npv: 0,
+            irr: 0,
+            dpbp: 0,
+        },
+        {
+            columnName: " Conditional Value at Risk",
+            energySavings: 0,
+            billSavings: 0,
+            interventionCosts: 0,
+            npv: 0,
+            irr: 0,
+            dpbp: 0,
+        },
     ]
 
 
@@ -338,6 +452,25 @@ const Report = React.memo(function (props) {
                           <DataTable
                                 data={energyAnalysisValues}
                                 columns={energyAnalysis}
+                                customStyles={styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                            />
+                      </Card>
+                      <Card className="mt-3">
+                          <DataTable
+                                data={energyAnalysisLossesValues}
+                                columns={energyAnalysisLosses}
+                                customStyles={styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                            />
+                      </Card>
+                      <div className="mt-4">Monte Carlo & At Risk Analysis</div>
+                      <Card className="mt-1">
+                          <DataTable
+                                data={monteCarloValues}
+                                columns={monteCarlo}
                                 customStyles={styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
