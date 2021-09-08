@@ -154,7 +154,7 @@ const Report = React.memo(function (props) {
             selector: 'weights',
         },
         {
-            name: 'min|max',
+            name: 'min | max',
             selector: 'minMax',
         },
         {
@@ -175,7 +175,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "Energy Savings, %",
             weights: 2,
-            minMax: "5|60",
+            minMax: "5 | 60",
             values: 63.9,
             confidence: "n/a",
             ratings: 82.9,
@@ -183,7 +183,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "NPV, €",
             weights: 5,
-            minMax: "0|10000",
+            minMax: "0 | 10000",
             values: -82391,
             confidence: "n/a",
             ratings: 0,
@@ -191,7 +191,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "IRR, %",
             weights: 1,
-            minMax: "7|15",
+            minMax: "7 | 15",
             values: -1.3,
             confidence: "n/a",
             ratings: 0,
@@ -199,7 +199,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "Disc. PayBack, yrs.",
             weights: 7,
-            minMax: "20|7",
+            minMax: "20 | 7",
             values: 36.8,
             confidence: "n/a",
             ratings: 0,
@@ -207,7 +207,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "Loss Risk, %",
             weights: 3,
-            minMax: "10|0",
+            minMax: "10 | 0",
             values: 0,
             confidence: "-",
             ratings: 100,
@@ -215,7 +215,7 @@ const Report = React.memo(function (props) {
         {
             columnName: "Churn Rate, %",
             weights: 1,
-            minMax: "15|0",
+            minMax: "15 | 0",
             values: 6.6,
             confidence: 8.5,
             ratings: 89.3,
@@ -223,12 +223,75 @@ const Report = React.memo(function (props) {
         {
             columnName: "Default Rate, %",
             weights: 4,
-            minMax: "5|0",
+            minMax: "5 | 0",
             values: 4.8,
             confidence: 9.8,
             ratings: 0,
         },
     ]
+
+    let energyAnalysis=[
+        {
+            name: '',
+            selector: 'columnName',
+        },
+        {
+            name: 'Fuel Energy consumption, k Wh',
+            selector: 'fuelEnergyCons',
+        },
+        {
+            name: 'Electric Energy consumption, k Wh',
+            selector: 'electricEnergyCons',
+        },
+        {
+            name: 'Fuel Energy Bill, €',
+            selector: 'fuelEnergyBill',
+        },
+        {
+            name: 'Electric Energy Bill',
+            selector: 'electricEnergyBill',
+        },
+        {
+            name: 'Energy Consumption, k Wh',
+            selector: 'energyConsumption',
+        },
+         {
+            name: 'Energy Bill, €',
+            selector: 'energyBill',
+        },
+
+    ];
+    const energyAnalysisValues = [
+        {
+            columnName: "current",
+            fuelEnergyCons: 288281.7,
+            electricEnergyCons:73073.7,
+            fuelEnergyBill: 29354.2,
+            electricEnergyBill: 17982.8,
+            energyConsumption: 361355.4,
+            energyBill: 47337,
+        },
+         {
+            columnName: "planned",
+            fuelEnergyCons: 103504.5,
+            electricEnergyCons: 26883.5,
+            fuelEnergyBill: 10589.2,
+            electricEnergyBill: 6615.8,
+            energyConsumption: 130388.1,
+            energyBill: 17205,
+        },
+         {
+            columnName: "savings",
+            fuelEnergyCons: 184777.2,
+            electricEnergyCons: 46190.2,
+            fuelEnergyBill: 18765,
+            electricEnergyBill: 11367,
+            energyConsumption: 230967.4,
+            energyBill: 301301.9,
+        },
+
+    ]
+
 
 
     return (
@@ -260,11 +323,21 @@ const Report = React.memo(function (props) {
                             />
                       </Card>
 
-                        <div className="mt-4">Project Rating</div>
+                      <div className="mt-4">Project Rating</div>
                       <Card className="mt-1">
                           <DataTable
                                 data={projectRatingValues}
                                 columns={projectRating}
+                                customStyles={styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                            />
+                      </Card>
+                       <div className="mt-4">Energy Analysis</div>
+                      <Card className="mt-1">
+                          <DataTable
+                                data={energyAnalysisValues}
+                                columns={energyAnalysis}
                                 customStyles={styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
