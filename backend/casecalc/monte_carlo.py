@@ -1,14 +1,17 @@
 import math
+import random
 
 from api.services.constants import get_heating_types_helper, get_plant_types_helper, get_plant_types_helper1, \
     get_plant_types_helper2
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.dispersed_heat import get_hdd_rad
+from casecalc.efficiency import get_effitiency_coefs
 from casecalc.variable_costs import get_fuel_cost
 from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 
 def execute_mc(cases, constants, project, year, vitamax):
+    noise_type = project.params["noise_flag"]
     index = 0
     noisematrix_result = {"current": {}, "planned": {}}
     noisematrix = {"confidence": {}, "changed": {}}
@@ -18,7 +21,7 @@ def execute_mc(cases, constants, project, year, vitamax):
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
         if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax)
+            noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)
         else:
             for i in range(1, 51):
                 noisematrix_result["current"][i] = noisematrix[case.id, i, case.current_params]
@@ -51,7 +54,7 @@ def param_diff(case, field):
     return case.current_params[field] != case.planned_params[field]
 
 
-def noise(constants, output, case, hdd_rad, vitamax):
+def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     change_list = define_changes(case)
     dwelling_count = case.common_params["dwelling_count"]
     # he -> From coefficients_constants.py
@@ -65,15 +68,18 @@ def noise(constants, output, case, hdd_rad, vitamax):
         "wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
         "floor_area", "total_surface_area_to_volume_ratio", "wall_height"
     ]
+    output["common"] = {}
     for tmp in common_params:
-        noise_server_common(output, case.common_params, tmp, "common", dwelling_count)
+        noise_server_common(output, case.common_params, tmp, "common", dwelling_count, noise_type)
 
     constant_params = [
         "he", "shadow", "alfa", "dhw_load", "eta_conv", "regul_eff", "distr_eff"
     ]
+    output["constants"] = {}
     coefficients = get_coefficients(constants)
+    coefficients.update(get_effitiency_coefs(constants))
     for tmp in constant_params:
-        noise_server_common(output, coefficients, tmp, "constants", dwelling_count)
+        noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type)
 
     noise_server(output, case, "window_transmittance_value", change_list["win_trans_changed"])
     noise_server(output, case, "window_to_surface_area_ratio", change_list["win_ratio_changed"])
@@ -115,13 +121,13 @@ def noise(constants, output, case, hdd_rad, vitamax):
         noise_server_dr(output, i, dr)
 
     for i in range(0, vitamax + 1):
-        noise_server_VC(output,
+        noise_server_vc(output,
                         get_fuel_cost(constants.variable_costs, case.common_params["country"], i),
                         "fuel_costs")
-        noise_server_VC(output,
+        noise_server_vc(output,
                         get_electric_cost(constants.variable_costs, case.common_params["country"], i),
                         "electric_costs")
-        noise_server_VC(output,
+        noise_server_vc(output,
                         get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
                         "pellet_costs")
 
@@ -215,15 +221,29 @@ def noise_server(output, case, value_name, changed):
     pass
 
 
-def noise_server_common(output, values_dict, value_name, target, dwelling_count):
+def noise_server_common(output, values_dict, value_name, target, dwelling_count, noise_type):
+    val = 0
+    if output["changed"][value_name]:
+        val = 1
     # todo call with values dict by case.id
     output[target][value_name] = \
-        rumore(values_dict[value_name] * output["confidence"][value_name] / math.sqrt(dwelling_count)) \
-        * output["changed"][value_name]
+        rumore(values_dict[value_name] * output["confidence"][value_name] / math.sqrt(dwelling_count), noise_type) \
+        * val
 
 
-def rumore(x):
-    return 1
+def rumore(conf_95, noise_type):
+    if noise_type == 1:
+        s = conf_95 / 1.96
+        val = (random.random() + random.random() + random.random() + random.random() + random.random()
+               + random.random() + random.random() + random.random() + random.random() + random.random()
+               + random.random() + random.random() - 6) * s
+    elif noise_type == 2:
+        s = conf_95 / 1.9
+        val = (random.random() + random.random() - 1) * s * math.sqrt(6)
+    else:  # noise_type == 3:
+        s = conf_95 / 1.645
+        val = (2 * random.random() - 1) * s * math.sqrt(3)
+    return val
 
 
 def noise_server_hdd(output, index, hdd):
@@ -243,7 +263,7 @@ def noise_server_dr(output, index, dr):
     pass
 
 
-def noise_server_VC(output, variable_cost, name):
+def noise_server_vc(output, variable_cost, name):
     pass
 
 
@@ -291,7 +311,6 @@ def set_variance(output, project, constants, vitamax):
                                 project.params["energy_cost_noise_check"], project.params["time_horizon_years"])
     assign_confidence_values_fixed(project.params["investment_confidence"], output, fixed_costs,
                                    project.params["investment_noise_check"])
-    x = 1
 
 
 def assign_confidence_values(conf_value, output, parmat_values, changed):
