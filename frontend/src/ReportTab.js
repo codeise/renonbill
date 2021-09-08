@@ -73,12 +73,14 @@ const ReportTab = React.memo(function (props) {
                                   placeholder=""/>
                     </Col>
                      <Col sm="6">
-
-                      <Col sm="6">
+                      <div className="d-flex mt-4 ml-4">
+                      <Col sm="3">
                         <div className="mt-1 mb-1">
                              <Button className="rb-button rb-purple-button">Report</Button>
-                             <div>
-                              <Form.Check key="key1"
+                        </div>
+                      </Col>
+                      <Col sm="9">
+                          <Form.Check key="key1"
                                                  type="radio"
                                                  id="radio1"
                                                  value=""
@@ -92,14 +94,8 @@ const ReportTab = React.memo(function (props) {
                                                  label="Full Report (xlsx file) + Sheet report"
                                                  checked={()=>{console.log("checked")}}
                                                  onChange={()=>{console.log("changed")}}/>
-                              </div>
-
-                        </div>
                       </Col>
-                      <Col sm="6">
-                      
-                      </Col>
-
+                    </div>
 
                     </Col>
                 </Row>
