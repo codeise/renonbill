@@ -38,7 +38,15 @@ def init_output(case):
         "current": {
         },
         "planned": {
-        }
+        },
+        "hdd": {
+        },
+        "rad": {
+        },
+        "tday": {
+        },
+        "dr": {
+        },
     }
     for common_name in case.common_params:
         output["common"][common_name] = 0
@@ -125,13 +133,13 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     noise_server_non_case(output, case, non_case_val, "electric_boiler_dhw_eff",
                           change_list["dhw_heating_changed"], noise_type)
     noise_server_non_case(output, case, non_case_val, "hp_dhw_eff", change_list["dhw_heating_changed"], noise_type)
-    x = 1
+
     dr = 0  # todo: dr needs to be changed with discount rate of country of the project
     for i in range(0, vitamax + 1):
-        noise_server_hdd(output, i, hdd_rad["hdd"])
-        noise_server_rad(output, i, hdd_rad["rad"])
-        noise_server_day(output, i, hdd_rad["tday"])
-        noise_server_dr(output, i, dr)
+        noise_server_hdd(output, i, hdd_rad["hdd"], case.id, noise_type)
+        noise_server_rad(output, i, hdd_rad["rad"], case.id, noise_type)
+        noise_server_tday(output, i, hdd_rad["tday"], case.id, noise_type)
+        noise_server_dr(output, i, dr, case.id, noise_type)
 
     for i in range(0, vitamax + 1):
         noise_server_vc(output,
@@ -302,21 +310,25 @@ def rumore(conf_95, noise_type):
     return val
 
 
-def noise_server_hdd(output, index, hdd):
-    pass
+def noise_server_hdd(output, year, hdd, case_id, noise_type):
+    output[case_id]["hdd"][year] = \
+        rumore(hdd * output["confidence"]["hdd"][year], noise_type) * output["changed"]["hdd"][year]
 
 
-def noise_server_rad(output, index, rad):
-    pass
+def noise_server_rad(output, year, rad, case_id, noise_type):
+    output[case_id]["rad"][year] = \
+        rumore(rad * output["confidence"]["rad"][year], noise_type) * output["changed"]["rad"][year]
 
 
-def noise_server_day(output, index, day):
-    pass
+def noise_server_tday(output, year, tday, case_id, noise_type):
+    output[case_id]["tday"][year] = \
+        rumore(tday * output["confidence"]["tday"][year], noise_type) * output["changed"]["tday"][year]
 
 
 # dr = discount rate from "Variable Costs" sheet. It can be different for each country
-def noise_server_dr(output, index, dr):
-    pass
+def noise_server_dr(output, year, dr, case_id, noise_type):
+    output[case_id]["dr"][year] = \
+        rumore(dr * output["confidence"]["dr"][year], noise_type) * output["changed"]["dr"][year]
 
 
 def noise_server_vc(output, variable_cost, name):
@@ -384,7 +396,7 @@ def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
         cb_95 = conf_value / 100
     output["confidence"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["confidence"]
     output["changed"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["changed"]
-    for i in range(1, vitamax + 1):
+    for i in range(0, vitamax + 1):
         output["confidence"]["hdd"][i] = cb_95
         output["changed"]["hdd"][i] = changed
         output["confidence"]["rad"][i] = cb_95
