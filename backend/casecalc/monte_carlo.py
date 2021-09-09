@@ -4,6 +4,7 @@ import random
 from api.services.constants import get_heating_types_helper, get_plant_types_helper, get_plant_types_helper1, \
     get_plant_types_helper2
 from casecalc.coefficients_constants import get_coefficients
+from casecalc.constants_helpers import get_value_from_sheet
 from casecalc.dispersed_heat import get_hdd_rad
 from casecalc.efficiency import get_effitiency_coefs
 from casecalc.variable_costs import get_fuel_cost
@@ -37,8 +38,6 @@ def init_output(case):
         "current": {
         },
         "planned": {
-        },
-        "constants": {
         }
     }
     for common_name in case.common_params:
@@ -68,9 +67,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
         "wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
         "floor_area", "total_surface_area_to_volume_ratio", "wall_height"
     ]
-    output["common"] = {}
     for tmp in common_params:
-        noise_server_common(output, case.common_params, tmp, "common", dwelling_count, noise_type)
+        noise_server_common(output, case.common_params, tmp, "common", dwelling_count, noise_type, case.id)
 
     constant_params = [
         "he", "shadow", "alfa", "dhw_load", "eta_conv", "regul_eff", "distr_eff"
@@ -79,40 +77,55 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     coefficients = get_coefficients(constants)
     coefficients.update(get_effitiency_coefs(constants))
     for tmp in constant_params:
-        noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type)
+        noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type, case.id)
+    pellet = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency')
+    hp = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'heat pump', 'efficiency')
+    elec_boilder_dhw = constants.heating_dhw["table2"][1-1]["efficiency"]
+    hp_dhw = get_value_from_sheet(constants.heating_dhw["table2"], 'plant_type', 'heat_pump', 'efficiency')
 
-    noise_server(output, case, "window_transmittance_value", change_list["win_trans_changed"])
-    noise_server(output, case, "window_to_surface_area_ratio", change_list["win_ratio_changed"])
+    # airchangecoeff -> From coefficients_constants.py
+    # pellet_eff -> From efficiency.py line 95
+    # hp_eff -> from efficiency.py line 96
+    # electric_boiler_dhw_eff -> efficiency.py line 51
+    # hp_dhw_eff -> efficiency.py line 97
+    non_case_val = {"airchangecoeff": coefficients["airchangecoeff"], "pellet_eff": pellet, "hp_eff": hp,
+                    "electric_boiler_dhw_eff": elec_boilder_dhw, "hp_dhw_eff": hp_dhw}
 
-    noise_server(output, case, "wall_envelope_thermal_conductivity", change_list["wall_insul_changed"])
-    noise_server(output, case, "wall_thickness", change_list["wall_insul_changed"])
-    noise_server(output, case, "roof_envelope_thermal_conductivity", change_list["roof_insul_changed"])
-    noise_server(output, case, "roof_thickness", change_list["roof_insul_changed"])
-    noise_server(output, case, "floor_envelope_thermal_conductivity", change_list["floor_insul_changed"])
-    noise_server(output, case, "floor_thickness", change_list["floor_insul_changed"])
+    noise_server(output, case, "window_transmittance_value", change_list["win_trans_changed"], noise_type)
+    noise_server(output, case, "window_to_surface_area_ratio", change_list["win_ratio_changed"], noise_type)
+
+    noise_server(output, case, "wall_envelope_thermal_conductivity", change_list["wall_insul_changed"], noise_type)
+    noise_server(output, case, "wall_thickness", change_list["wall_insul_changed"], noise_type)
+    noise_server(output, case, "roof_envelope_thermal_conductivity", change_list["roof_insul_changed"], noise_type)
+    noise_server(output, case, "roof_thickness", change_list["roof_insul_changed"], noise_type)
+    noise_server(output, case, "floor_envelope_thermal_conductivity", change_list["floor_insul_changed"], noise_type)
+    noise_server(output, case, "floor_thickness", change_list["floor_insul_changed"], noise_type)
 
     noise_server(output, case, "sun_factor",
-                 change_list["win_trans_changed"])  # From parameters.py validate_case_parameters()
-    noise_server(output, case, "airchangecoeff", change_list["win_trans_changed"])  # From coefficients_constants.py
+                 change_list["win_trans_changed"], noise_type)  # From parameters.py validate_case_parameters()
+    noise_server_non_case(output, case, non_case_val, "airchangecoeff", change_list["win_trans_changed"], noise_type)
 
-    # efficiency.py line 14
-    noise_server(output, case, "emitter_eff", change_list["emitter_changed"])
+    # from efficiency.py line 14
+    noise_server_types(output, case, constants, "emitter_eff", change_list["emitter_changed"], noise_type)
 
     # This value is set inside parameters.py after line 23
-    noise_server(output, case, "solar_frac", change_list["solar_changed"])
+    noise_server(output, case, "solar_frac", change_list["solar_changed"], noise_type)
 
-    noise_server(output, case, "generator_eff", change_list["heating_changed"])  # from efficiency.py line 16
-    noise_server(output, case, "pellet_eff", change_list["heating_changed"])  # from efficiency.py line 95
-    noise_server(output, case, "hp_eff", change_list["heating_changed"])  # from efficiency.py line 96
+    # from efficiency.py line 16
+    noise_server_types(output, case, constants, "generator_eff", change_list["heating_changed"], noise_type)
+    noise_server_non_case(output, case, non_case_val, "pellet_eff", change_list["heating_changed"], noise_type)
+    noise_server_non_case(output, case, non_case_val, "hp_eff", change_list["heating_changed"], noise_type)
 
     # This value is set inside parameters.py after line 27
-    noise_server(output, case, "DHW_solar_frac", change_list["dhw_solar_changed"])
+    noise_server(output, case, "DHW_solar_frac", change_list["dhw_solar_changed"], noise_type)
 
-    noise_server(output, case, "emitter_dhw_eff", change_list["dhw_heating_changed"])  # efficiency.py line 52
-    # constants.heating_dhw["table2"][params["DHW_burner_type"]+1-1]["efficiency"]
-    noise_server(output, case, "electric_boiler_dhw_eff", change_list["dhw_heating_changed"])  # efficiency.py line 51
-    noise_server(output, case, "hp_dhw_eff", change_list["dhw_heating_changed"])  # efficiency.py line 97
+    # efficiency.py line 52
+    noise_server_types(output, case, constants, "emitter_dhw_eff", change_list["dhw_heating_changed"], noise_type)
 
+    noise_server_non_case(output, case, non_case_val, "electric_boiler_dhw_eff",
+                          change_list["dhw_heating_changed"], noise_type)
+    noise_server_non_case(output, case, non_case_val, "hp_dhw_eff", change_list["dhw_heating_changed"], noise_type)
+    x = 1
     dr = 0  # todo: dr needs to be changed with discount rate of country of the project
     for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"])
@@ -215,20 +228,63 @@ def check_windows(case, change_list):
         change_list["win_ratio_changed"] = True
 
 
-def noise_server(output, case, value_name, changed):
+def noise_server(output, case, value_name, changed, noise_type):
+    val = 0
+    if output["changed"][value_name]:
+        val = 1
     ndwx = case.common_params["dwelling_count"]
-    # output["current"]["value"][value_name] = rumore(case.current_params[value_name] * output[])
-    pass
+    output[case.id]["current"][value_name] = \
+        rumore(case.current_params[value_name] * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
+    if changed:
+        output[case.id]["planned"][value_name] = \
+            rumore(case.planned_params[value_name] * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) \
+            * val
+    else:
+        output[case.id]["planned"][value_name] = output[case.id]["current"][value_name]
 
 
-def noise_server_common(output, values_dict, value_name, target, dwelling_count, noise_type):
+def noise_server_non_case(output, case, value_list, value_name, changed, noise_type):
+    val = 0
+    if output["changed"][value_name]:
+        val = 1
+    ndwx = case.common_params["dwelling_count"]
+    output[case.id]["current"][value_name] = \
+        rumore(value_list[value_name] * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
+    if changed:
+        output[case.id]["planned"][value_name] = \
+            rumore(value_list[value_name] * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) \
+            * val
+    else:
+        output[case.id]["planned"][value_name] = output[case.id]["current"][value_name]
+
+
+def noise_server_types(output, case, constants, value_name, changed, noise_type):
+    val = 0
+    if output["changed"][value_name]:
+        val = 1
+    ndwx = case.common_params["dwelling_count"]
+    current_tmp = constants.heating_dhw["table3"][case.current_params["emitter_type"] - 1]["efficiency"]
+    output[case.id]["current"][value_name] = \
+        rumore(current_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
+    if changed:
+        planned_tmp = constants.heating_dhw["table3"][case.planned_params["emitter_type"] - 1]["efficiency"]
+        output[case.id]["current"][value_name] = \
+            rumore(planned_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
+    else:
+        output[case.id]["planned"][value_name] = output[case.id]["current"][value_name]
+
+
+def noise_server_common(output, values_dict, value_name, target, dwelling_count, noise_type, case_id):
     val = 0
     if output["changed"][value_name]:
         val = 1
     # todo call with values dict by case.id
-    output[target][value_name] = \
-        rumore(values_dict[value_name] * output["confidence"][value_name] / math.sqrt(dwelling_count), noise_type) \
-        * val
+    tmp = \
+        rumore(values_dict[value_name] * output["confidence"][value_name] / math.sqrt(dwelling_count), noise_type) * val
+    if target == "constants":
+        output[target][value_name] = tmp
+    else:
+        output[case_id][target][value_name] = tmp
 
 
 def rumore(conf_95, noise_type):
