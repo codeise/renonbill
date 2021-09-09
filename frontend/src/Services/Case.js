@@ -63,8 +63,8 @@ function fetchCases(project_id, dispatch) {
 }
 
 function setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
+    console.log("td_defaults", caseInfoConstants.data.td_defaults)
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
-    console.log("setting tt defaults: ", country, td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
@@ -103,12 +103,16 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
 }
 
 function loadDefaultInput(caseInfoConstants, dispatch, cases) {
+    console.log("loadDefaultInput", cases)
     let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
+        const default_country = Object.keys(caseInfoConstants.data.countries)[0]
         if (cases.data.length === 0) {
-            country = Object.keys(caseInfoConstants.data.countries)[0]
-        } else {
+            country = default_country
+        } else if (cases.data[0].common_params.country) {
             country = cases.data[0].common_params.country
+        } else {
+            country = default_country
         }
 
         onChangeCountry(country, caseInfoConstants, dispatch)
@@ -159,7 +163,9 @@ function setHeating(dispatch, current, planned) {
             floor_thickness: obj.floor_thickness ?? 0,
             wall_envelope_thermal_conductivity: obj.wall_envelope_thermal_conductivity ?? 0,
             roof_envelope_thermal_conductivity: obj.roof_envelope_thermal_conductivity ?? 0,
-            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity ?? 0
+            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity ?? 0,
+            window_transmittance_value: obj.window_transmittance_value ?? 0,
+            window_to_surface_area_ratio: obj.window_to_surface_area_ratio ?? 0,
         }
     }
 

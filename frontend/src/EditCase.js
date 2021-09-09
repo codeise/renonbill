@@ -137,6 +137,7 @@ function EditCase(props) {
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
+                                              console.log("setTTDefaults", country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               setEnvelopeDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
@@ -198,19 +199,23 @@ function EditCase(props) {
                                 <Form.Check checked={thermal_transmittance_check}
                                             id="thermalTransmittanceCheck"
                                             onChange={e => {
-                                                dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                    "thermal_transmittance_check", e.target.checked)
                                                 if (!e.target.checked) {
-                                                    Swal.fire({
+                                                    const checked = e.target.checked
+                                                    MySwal.fire({
                                                         title: 'Do you want to restore the default values?',
                                                         showDenyButton: true,
                                                         confirmButtonText: 'Save',
                                                         denyButtonText: `Don't save`,
                                                     }).then((result) => {
                                                         if (result.isConfirmed) {
+                                                            dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                                "thermal_transmittance_check", checked)
                                                             setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
                                                         }
                                                     })
+                                                } else {
+                                                    dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                        "thermal_transmittance_check", e.target.checked)
                                                 }
                                             }}
                                             disabled={props.inputsDisabled}
