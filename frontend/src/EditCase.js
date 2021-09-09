@@ -102,10 +102,13 @@ function EditCase(props) {
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTTDefaults(country, e.target.value, building_year, caseInfoConstants, dispatch)
-                                              setEnvelopeDefaults(country, e.target.value, building_year, caseInfoConstants, dispatch)
-                                              dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                  "building_type", e.target.value)
+                                              const _building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
+                                              dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+                                                  building_type: e.target.value,
+                                                  building_year: _building_year,
+                                              }))
+                                              setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
+                                              setEnvelopeDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
                                           }}
                                           value={building_type}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
@@ -137,14 +140,13 @@ function EditCase(props) {
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              console.log("setTTDefaults", country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               setEnvelopeDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_year", e.target.value)
                                           }}
                                           value={building_year}
-                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
+                                          options={caseInfoConstants.data.td_defaults[country] && caseInfoConstants.data.td_defaults[country][building_type] ? Object.keys(caseInfoConstants.data.td_defaults[country][building_type]) : []}/>
                             </Col>
                         </Form.Group>
                         <Form.Group as={Row}>

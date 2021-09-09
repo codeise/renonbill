@@ -88,7 +88,7 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
     if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
-        const building_year = caseInfoConstants.data.countries[country]['building_years'][0]
+        const building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
         dispatch(keyValueUpdateAction("Project_country", country))
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
