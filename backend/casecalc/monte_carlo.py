@@ -141,16 +141,22 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
         noise_server_tday(output, i, hdd_rad["tday"], case.id, noise_type)
         noise_server_dr(output, i, dr, case.id, noise_type)
 
+    output["costs"] = {
+        "fixed_costs": {},
+        "fuel_costs": {},
+        "electric_costs": {},
+        "pellet_costs": {}
+    }
     for i in range(0, vitamax + 1):
         noise_server_vc(output,
                         get_fuel_cost(constants.variable_costs, case.common_params["country"], i),
-                        "fuel_costs")
+                        "fuel_costs", i, noise_type)
         noise_server_vc(output,
                         get_electric_cost(constants.variable_costs, case.common_params["country"], i),
-                        "electric_costs")
+                        "electric_costs", i, noise_type)
         noise_server_vc(output,
                         get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
-                        "pellet_costs")
+                        "pellet_costs", i, noise_type)
 
     # todo fixed costs needs noise function
     # noise_server_fix in VB code
@@ -331,8 +337,9 @@ def noise_server_dr(output, year, dr, case_id, noise_type):
         rumore(dr * output["confidence"]["dr"][year], noise_type) * output["changed"]["dr"][year]
 
 
-def noise_server_vc(output, variable_cost, name):
-    pass
+def noise_server_vc(output, variable_cost, name, year, noise_type):
+    output["costs"][name][year] = \
+        rumore(variable_cost * output["confidence"][name][year], noise_type) * output["changed"][name][year]
 
 
 def set_variance(output, project, constants, vitamax):
@@ -413,15 +420,15 @@ def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vita
     if changed:
         cb_95_today = conf_value_today / 100
         cb_95_final = conf_value_final / 100
-    output["confidence"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["confidence"]
-    output["changed"] = {"fuel_cost": {}, "electric_cost": {}, "pellet_cost": {}} | output["changed"]
+    output["confidence"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["confidence"]
+    output["changed"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["changed"]
     for i in range(0, vitamax + 1):
-        output["confidence"]["fuel_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vitamax
-        output["changed"]["fuel_cost"][i] = changed
-        output["confidence"]["electric_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["electric_cost"][i] = changed
-        output["confidence"]["pellet_cost"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["pellet_cost"][i] = changed
+        output["confidence"]["fuel_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vitamax
+        output["changed"]["fuel_costs"][i] = changed
+        output["confidence"]["electric_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
+        output["changed"]["electric_costs"][i] = changed
+        output["confidence"]["pellet_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
+        output["changed"]["pellet_costs"][i] = changed
 
 
 def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
