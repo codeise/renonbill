@@ -62,9 +62,9 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-function setTDDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
+function setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
-    console.log("td_defaults", td_defaults)
+    console.log("setting tt defaults: ", country, td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
@@ -72,6 +72,10 @@ function setTDDefaults(country, building_type, building_year, caseInfoConstants,
         floor_thermal_transmittance: parseFloat(td_defaults["floor_trans"]),
         total_surface_area_to_volume_ratio: parseFloat(td_defaults["disp_v_ratio"]),
     }))
+}
+
+function setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
+    const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
     const envelope_td_default = {
         window_transmittance_value: parseFloat(td_defaults["windows_trans"]),
         window_to_surface_area_ratio: parseFloat(td_defaults["win_floor_ratio"]),
@@ -92,13 +96,22 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
             building_type: building_type,
             building_year: building_year,
         }))
-        setTDDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+
+        setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+        setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
 }
 
-function loadDefaultInput(caseInfoConstants, dispatch) {
+function loadDefaultInput(caseInfoConstants, dispatch, cases) {
+    let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
-        onChangeCountry(Object.keys(caseInfoConstants.data.countries)[0], caseInfoConstants, dispatch)
+        if (cases.data.length === 0) {
+            country = Object.keys(caseInfoConstants.data.countries)[0]
+        } else {
+            country = cases.data[0].common_params.country
+        }
+
+        onChangeCountry(country, caseInfoConstants, dispatch)
     }
 
     for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
@@ -170,5 +183,6 @@ export {
     onChangeCountry,
     loadDefaultInput,
     setHeating,
-    setTDDefaults
+    setTTDefaults,
+    setEnvelopeDefaults
 }

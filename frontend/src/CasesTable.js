@@ -65,7 +65,7 @@ const CasesTable = React.memo(function (props) {
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
-            loadDefaultInput(caseInfoConstants, dispatch)
+            loadDefaultInput(caseInfoConstants, dispatch, cases)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
@@ -109,7 +109,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, dispatch)
+                            loadDefaultInput(caseInfoConstants, dispatch, cases)
                             dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
@@ -122,7 +122,7 @@ const CasesTable = React.memo(function (props) {
     function onClickCancel(e = null) {
         const caseToEdit = cases.selected[0];
         deselectAllCases(dispatch, prefix)
-        loadDefaultInput(caseInfoConstants, dispatch)
+        loadDefaultInput(caseInfoConstants, dispatch, cases)
         const lastAddedCaseID = state["lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {
