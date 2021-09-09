@@ -406,7 +406,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-      let nonEnergyBenefits=[
+    let nonEnergyBenefits=[
         {
             name: 'score',
             selector: 'score',
@@ -418,6 +418,84 @@ const Report = React.memo(function (props) {
 
     ];
     const nonEnergyBenefitsValues = [
+        {
+            score: "47.28%",
+            benefits: 325864.57,
+        },
+    ]
+
+    let dwelling=[
+        {
+            name: 'dwelling indices',
+            selector: 'indices',
+        },
+        {
+            name: 'num of dwelling',
+            selector: 'numOfDwellings',
+        },
+        {
+            name: 'n floors',
+            selector: 'nFloors',
+        },
+        {
+            name: 'Country',
+            selector: 'country',
+        },
+        {
+            name: 'City',
+            selector: 'city',
+        },
+        {
+            name: 'Building',
+            selector: 'building',
+        },
+        {
+            name: 'Age',
+            selector: 'age',
+        },
+        {
+            name: 'Plant Area',
+            selector: 'building',
+        },
+        {
+            name: 'Costs',
+            selector: 'costs',
+        },
+        {
+            name: 'Investment',
+            selector: 'investment',
+        },
+        {
+            name: 'NPV',
+            selector: 'npv',
+        },
+        {
+            name: 'NPV/m2',
+            selector: 'npvm2',
+        },
+        {
+            name: 'IRR',
+            selector: 'irr',
+        },
+        {
+            name: 'IRR-Drate',
+            selector: 'irrDrate',
+        },
+        {
+            name: 'Drate',
+            selector: 'drate',
+        },
+        {
+            name: 'PI',
+            selector: 'pi',
+        },
+        {
+            name: 'DPBP',
+            selector: 'dpbp',
+        },
+
+    ];
+    const dwellingValues = [
         {
             score: "47.28%",
             benefits: 325864.57,
