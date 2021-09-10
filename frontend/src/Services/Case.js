@@ -63,7 +63,6 @@ function fetchCases(project_id, dispatch) {
 }
 
 function setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
-    console.log("td_defaults", caseInfoConstants.data.td_defaults)
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),

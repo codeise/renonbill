@@ -284,10 +284,6 @@ const FinancialAnalysisTab = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const showMonteCarlo = state["showMonteCarloSetup"]
 
-    useEffect(() => {
-        console.log("FinancialAnalysisTab rendered!")
-    })
-
     return (
         <div>
             <UpperGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
