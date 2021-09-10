@@ -25,7 +25,7 @@ def fixed_costs_main(project, cases, constants, report):
 
     for case in cases:
         # Call writeparam(irecord)
-        calc_dispersed_eff = heating_efficiency(case, constants)
+        calc_dispersed_eff = heating_efficiency(case, constants, None)
         fixed_costs = calculate_costs(
             case.current_params,
             case.planned_params,

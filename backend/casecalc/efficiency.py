@@ -108,7 +108,7 @@ def get_effitiency_coefs(constants):
     return p
 
 
-def heating_efficiency(case, constants):
+def heating_efficiency(case, constants, noisematrix):
     calc_dispersed_eff = {}
     for params_type in ["current_params", "planned_params"]:
         calc_dispersed_eff[params_type] = {}
@@ -117,7 +117,7 @@ def heating_efficiency(case, constants):
         params = getattr(case, params_type)
         validate_case_parameters(params)  # modifies params
         # dhr = dispersed_heat_result
-        dhr = calculate(params, case.common_params, constants)
+        dhr = calculate(params, case, constants, noisematrix)
         # rper = read_param_eff_result
         rper = read_param_eff(params, case.common_params, constants)
         cdec["selq_d"] = \

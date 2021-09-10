@@ -1,4 +1,4 @@
-from casecalc.dispersed_heat import calculate
+from casecalc.dispersed_heat import calculate, get_hdd_rad
 from casecalc.efficiency import heating_efficiency
 from casecalc.financial import total_investment_costs, new_van
 from casecalc.fixed_costs_inner import calculate_costs
@@ -7,26 +7,26 @@ from casecalc.ui_format import heating_values, dhw_values, heating_details, save
     heating_difference
 from casecalc.variable_costs import selected_variable_costs
 
-from casecalc.monte_carlo import execute_mc
+from casecalc.monte_carlo import set_variance, init_output, noise
 
 
 def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
             outflag):
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year)
+                                                                          ui_output, vita, year, None)
     consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variables, ui_output, year)
 
 
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
-                   vita, year):
+                   vita, year, noisematrix):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
         total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
-        calc_dispersed_eff, index, vc_e, vc_f = consumi_dispersed_and_validate(case, constants, dispersed_heat_values,
-                                                                               index, total_sel_variables,
-                                                                               total_vc_variables, vc_variables, year)
+        calc_dispersed_eff, index, vc_e, vc_f = \
+            consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
+                                           total_vc_variables, vc_variables, year, noisematrix)
         if year == 0:
             fixed_costs, schurn, schurn95, sdefau, sdefau95 = consumi_year0_per_case(calc_dispersed_eff, case,
                                                                                      constants, fixed_costs, report,
@@ -84,7 +84,7 @@ def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, rep
 
 
 def consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
-                                   total_vc_variables, vc_variables, year):
+                                   total_vc_variables, vc_variables, year, noisematrix):
     index += 1
     validate_case_parameters(case.current_params)
     validate_case_parameters(case.planned_params)
@@ -94,7 +94,7 @@ def consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index
     vc_variables[case.id] = {}
     tmp_vc_variables = vc_variables[case.id]
     calc_dispersed_eff, vc_e, vc_f = consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables,
-                                                         total_sel_variables, total_vc_variables, year)
+                                                         total_sel_variables, total_vc_variables, year, noisematrix)
     return calc_dispersed_eff, index, vc_e, vc_f
 
 
@@ -144,12 +144,12 @@ def consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variab
 
 
 def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, total_sel_variables, total_vc_variables,
-                        year):
+                        year, noisematrix):
     for params_type in ["current_params", "planned_params"]:
         params = getattr(case, params_type)
 
-        tmp_dh_variables[params_type] = calculate(params, case.common_params, constants)
-        calc_dispersed_eff = heating_efficiency(case, constants)
+        tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix)
+        calc_dispersed_eff = heating_efficiency(case, constants, noisematrix)
         tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
 
         tmp_total_sel = total_sel_variables[params_type]
@@ -188,18 +188,25 @@ def init_consumi_variables():
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
 
 
-def consumi_mc(cases, constants, project, year, vitamax):
+def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output, vita,
+               year, vitamax):
+    noise_type = project.params["noise_flag"]
+    index = 0
+    noisematrix = {"confidence": {}, "changed": {}}
+    set_variance(noisematrix, project, constants, vitamax)
     for case in cases:
-        execute_mc(cases, constants, project, year, vitamax)
-        # todo: According to monte_carlo value. mc_noise and other functions will be implemented here
+        noisematrix[case.id] = init_output(case)
+        index += 1
+        hdd_rad = get_hdd_rad(case.common_params, constants)
+        if year == 0:
+            noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)
 
-        # THIS WAS in NEW_VAN function
-        # TODO monte carlo part will be imlemented later
-        #  else:
-        # TODO If with 3 conditions for monte carlo will be implemented here
+    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+                                                                          pub_rating, report, statics, statics_per_case,
+                                                                          ui_output, vita, year, noisematrix)
 
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
-    #       VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
+    # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
 
 def consumi_van(cases, constants, irun, outflag, project,

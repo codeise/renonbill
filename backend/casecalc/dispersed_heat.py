@@ -1,4 +1,4 @@
-from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_value_from_sheet
+from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_noise_value
 from casecalc.coefficients_constants import get_coefficients
 
 
@@ -17,7 +17,8 @@ def lateral(common_params, s_tot):
     return dispersed_lateral
 
 
-def calculate(params, common_params, constants):
+def calculate(params, case, constants, noisematrix):
+    common_params = case.common_params
     qfloor = 0
     qroof = 0
     nfloor = common_params["floor_count"]
@@ -39,14 +40,14 @@ def calculate(params, common_params, constants):
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
     fixed_constants = get_coefficients(constants)
-    airchangecoeff =fixed_constants["airchangecoeff"]
+    airchangecoeff = fixed_constants["airchangecoeff"]
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
     tday = hdd_rad_params["tday"]
     rad = hdd_rad_params["rad"]
     u_win = params["window_transmittance_value"]
-    u_w = transmittance_params["uwall"]
+    u_w = transmittance_params["uwall"] + get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
     cp_air = fixed_constants["cp_air"]

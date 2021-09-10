@@ -148,3 +148,9 @@ def planned_current_fn(params, fn):
     for key in params["current_params"]:
         result[key] = fn(params["current_params"][key], params["planned_params"][key])
     return result
+
+
+def get_noise_value(noisematrix, case, param_type, key):
+    if noisematrix is None:
+        return 0
+    return noisematrix[case.id][param_type][key]

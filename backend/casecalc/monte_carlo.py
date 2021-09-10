@@ -1,35 +1,12 @@
 import math
 import random
 
-from api.services.constants import get_heating_types_helper, get_plant_types_helper, get_plant_types_helper1, \
-    get_plant_types_helper2
+from api.services.constants import get_heating_types_helper, get_plant_types_helper1
 from casecalc.coefficients_constants import get_coefficients
-from casecalc.constants_helpers import get_value_from_sheet, get_fixed_cost_from_sheet_by_key, \
-    get_fixed_cost_by_key_from_sheet
-from casecalc.dispersed_heat import get_hdd_rad
+from casecalc.constants_helpers import get_value_from_sheet, get_fixed_cost_by_key_from_sheet
 from casecalc.efficiency import get_effitiency_coefs
-from casecalc.variable_costs import get_fuel_cost, get_discount_rate
 from casecalc.variable_costs import get_electric_cost, get_pellet_cost
-
-
-def execute_mc(cases, constants, project, year, vitamax):
-    noise_type = project.params["noise_flag"]
-    index = 0
-    noisematrix_result = {"current": {}, "planned": {}}
-    noisematrix = {"confidence": {}, "changed": {}}
-    set_variance(noisematrix, project, constants, vitamax)
-    for case in cases:
-        noisematrix[case.id] = init_output(case)
-        index += 1
-        hdd_rad = get_hdd_rad(case.common_params, constants)
-        if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)
-        else:
-            for i in range(1, 51):
-                noisematrix_result["current"][i] = noisematrix[case.id, i, case.current_params]
-                noisematrix_result["planned"][i] = noisematrix[case.id, i, case.planned_params]
-    return noisematrix
-    # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s), VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
+from casecalc.variable_costs import get_fuel_cost, get_discount_rate
 
 
 def init_output(case):
@@ -196,7 +173,7 @@ def get_fixed_costs(constants, output, params):
             costs[name] = constants.envelope_windows["table2"][1 - 1]["value"]
         elif i == 25:
             costs[name] = constants.envelope_windows["table2"][2 - 1]["value"]
-        i = i + 1
+        i += 1
     return costs
 
 
