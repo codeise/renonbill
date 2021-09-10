@@ -10,6 +10,17 @@ import Button from "react-bootstrap/Button";
 import {Tab, Tabs} from "react-bootstrap";
 import Header from "./Header";
 import DataTable from "react-data-table-component";
+import {
+  ScatterChart,
+  Scatter,
+  XAxis,
+  YAxis,
+  ZAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
 
 
 function getVarsFromState(state, prefix) {
@@ -603,7 +614,7 @@ const Report = React.memo(function (props) {
         },
         {
             year: 4,
-            npv: -103765.0, 
+            npv: -103765.0,
             cbPlus: "0.0",
             cbMinus: "0.0",
         },
@@ -735,6 +746,37 @@ const Report = React.memo(function (props) {
         },
     ]
 
+    const data = [
+  {
+    x: 2400,
+    y: 2400,
+  },
+  {
+    x: 1398,
+    y: 2400,
+  },
+  {
+    pv: 9800,
+    y: 2400,
+  },
+  {
+    x: 3908,
+    y: 2400,
+  },
+  {
+    x: 4800,
+    y: 2400,
+  },
+  {
+    x: 3800,
+    y: 2400,
+  },
+  {
+    x: 4300,
+    y: 2400,
+  },
+];
+
 
     return (
        <Container className="pt-3">
@@ -836,7 +878,32 @@ const Report = React.memo(function (props) {
                                 />
                            </Card>
                         </Col>
-                        <Col sm="6"></Col>
+                        <Col sm="6">
+                        <div className="mt-4">Net Present Value, €</div>
+                        <Card className="mt-1">
+                           <Card.Body>
+                               <ScatterChart
+                                  width={500}
+                                  height={300}
+                                  data={data}
+                                  margin={{
+                                    top: 5,
+                                    right: 30,
+                                    left: 20,
+                                    bottom: 5,
+                                  }}
+                                >
+                                  <CartesianGrid strokeDasharray="3 3" />
+                                  <XAxis type="number" dataKey="x" name="stature" />
+                                  <YAxis type="number" dataKey="y" name="weight" />
+                                  <Tooltip  />
+                                  <Legend />
+                                  <Scatter name="A school" data={data} fill="#8884d8" line shape="cross" />
+                                </ScatterChart>
+                            </Card.Body>
+                        </Card>
+
+                        </Col>
                       </Row>
 
                 </Card.Body>
