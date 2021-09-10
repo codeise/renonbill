@@ -9,6 +9,7 @@ import {setEnvelopeDefaults} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {Project_EquipmentSetup_envelope_default} from "./defaultState";
+import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
     return {
@@ -42,7 +43,6 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                         key={checkbox.id}
                         id={checkbox.id}
                         value={checkbox.value}
-                        disabled={isDefault}
                         checked={state[type][checkbox.value]}
                         onChange={e => dispatchSetField(dispatch,
                             envelope_prefix + type, checkbox.value, e.target.checked)}
@@ -161,9 +161,16 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                                         }).then((result) => {
                                             if (result.isConfirmed) {
                                                 dispatch(keyValueUpdateAction(envelope_prefix + "default", checked))
-                                                dispatch(prefixUpdateAction(envelope_prefix + "current", Project_EquipmentSetup_envelope_default))
-                                                dispatch(prefixUpdateAction(envelope_prefix + "planned", Project_EquipmentSetup_envelope_default))
-                                                setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+                                                let reset_values = _.pick(Project_EquipmentSetup_envelope_default,
+                                                    ['wall_thickness', 'roof_thickness', 'floor_thickness',
+                                                        'wall_envelope_thermal_conductivity',
+                                                        'roof_envelope_thermal_conductivity',
+                                                        'floor_envelope_thermal_conductivity'
+                                                    ])
+                                                dispatch(prefixUpdateAction(envelope_prefix + "current", reset_values))
+                                                dispatch(prefixUpdateAction(envelope_prefix + "planned", reset_values))
+                                                setEnvelopeDefaults(country, building_type, building_year,
+                                                    caseInfoConstants, dispatch)
                                             }
                                         })
                                     } else {
