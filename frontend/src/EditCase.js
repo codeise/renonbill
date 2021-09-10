@@ -107,6 +107,10 @@ function EditCase(props) {
                                                   building_type: e.target.value,
                                                   building_year: _building_year,
                                               }))
+                                              if(e.target.value !== "multistorey") {
+                                                  dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+                                                      "floor_count", 1)
+                                              }
                                               setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
                                               setEnvelopeDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
                                           }}
@@ -206,8 +210,8 @@ function EditCase(props) {
                                                     MySwal.fire({
                                                         title: 'Do you want to restore the default values?',
                                                         showDenyButton: true,
-                                                        confirmButtonText: 'Save',
-                                                        denyButtonText: `Don't save`,
+                                                        confirmButtonText: 'Yes',
+                                                        denyButtonText: `No`,
                                                     }).then((result) => {
                                                         if (result.isConfirmed) {
                                                             dispatchSetField(dispatch, prefix + "temporaryCase",

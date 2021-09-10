@@ -103,7 +103,6 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
 }
 
 function loadDefaultInput(caseInfoConstants, dispatch, cases) {
-    console.log("loadDefaultInput", cases)
     let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
         const default_country = Object.keys(caseInfoConstants.data.countries)[0]
