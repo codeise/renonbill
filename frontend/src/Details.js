@@ -317,23 +317,23 @@ const Details = React.memo(function (props) {
         },
         {
             row_name: "DHW Ed = needed thermal energy",
-            current: details_dhw_current_ed,
-            planned: details_dhw_planned_ed,
-            difference: details_dhw_difference_ed,
+            current: current_dhw_en_losses,
+            planned: planned_dhw_en_losses,
+            difference: saved_dhw_en_losses,
             unit: unit_name
         },
         {
             row_name: "DHW Ef = consumed fuel energy",
-            current: details_dhw_current_ef,
-            planned: details_dhw_planned_ef,
-            difference: details_dhw_difference_ef,
+            current: current_dhw_fuel_en_consumption,
+            planned: planned_dhw_fuel_en_consumption,
+            difference: saved_dhw_fuel_en_consumption,
             unit: unit_name
         },
         {
             row_name: "DHW Eel = consumed electric energy",
-            current: details_dhw_current_eel,
-            planned: details_dhw_planned_eel,
-            difference: details_dhw_difference_eel,
+            current: current_dhw_electric_en_consumption,
+            planned: planned_heating_electric_en_consumption,
+            difference: saved_heating_electric_en_consumption,
             unit: unit_name
         },
     ]
