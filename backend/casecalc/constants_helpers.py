@@ -54,7 +54,12 @@ def get_value_from_sheet_multi(sheet, search_columns, find_column):
     for row in sheet:
         matches = 0
         for search_column in search_columns:
-            if row[search_column[0]] == search_column[1]:
+            row_val = row[search_column[0]]
+            search_column_val = search_column[1]
+            if isinstance(row_val, str) and isinstance(search_column[1], str):
+                row_val = row_val.lower()
+                search_column_val = search_column_val.lower()
+            if row_val == search_column_val:
                 matches += 1
         if matches == len(search_columns):
             return row[find_column]
