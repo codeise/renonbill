@@ -4,10 +4,11 @@ import random
 from api.services.constants import get_heating_types_helper, get_plant_types_helper, get_plant_types_helper1, \
     get_plant_types_helper2
 from casecalc.coefficients_constants import get_coefficients
-from casecalc.constants_helpers import get_value_from_sheet
+from casecalc.constants_helpers import get_value_from_sheet, get_fixed_cost_from_sheet_by_key, \
+    get_fixed_cost_by_key_from_sheet
 from casecalc.dispersed_heat import get_hdd_rad
 from casecalc.efficiency import get_effitiency_coefs
-from casecalc.variable_costs import get_fuel_cost
+from casecalc.variable_costs import get_fuel_cost, get_discount_rate
 from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 
 
@@ -88,7 +89,7 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
         noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type, case.id)
     pellet = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency')
     hp = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'heat pump', 'efficiency')
-    elec_boilder_dhw = constants.heating_dhw["table2"][1-1]["efficiency"]
+    elec_boilder_dhw = constants.heating_dhw["table2"][1 - 1]["efficiency"]
     hp_dhw = get_value_from_sheet(constants.heating_dhw["table2"], 'plant_type', 'heat_pump', 'efficiency')
 
     # airchangecoeff -> From coefficients_constants.py
@@ -134,7 +135,7 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
                           change_list["dhw_heating_changed"], noise_type)
     noise_server_non_case(output, case, non_case_val, "hp_dhw_eff", change_list["dhw_heating_changed"], noise_type)
 
-    dr = 0  # todo: dr needs to be changed with discount rate of country of the project
+    dr = get_discount_rate(constants.variable_costs, case.common_params["country"])
     for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"], case.id, noise_type)
         noise_server_rad(output, i, hdd_rad["rad"], case.id, noise_type)
@@ -158,9 +159,45 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
                         get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
                         "pellet_costs", i, noise_type)
 
-    # todo fixed costs needs noise function
-    # noise_server_fix in VB code
+    fixed_costs = get_fixed_costs(constants, output, case.planned_params)
+    for tmp in fixed_costs:
+        noise_server_fix(output, case, tmp, fixed_costs[tmp], noise_type)
     return output
+
+
+def get_fixed_costs(constants, output, params):
+    costs = {}
+    i = 1
+    for name in output["confidence"]["fixed_costs"]:
+        tmp = name
+        if name.startswith("dhw_"):
+            tmp = name.replace("dhw_", "")
+        elif name not in ["solar_heating", "electric_boiler"]:
+            tmp = name.replace("_", " ")
+        if i < 10:
+            costs[name] = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", tmp)
+        elif i < 16:
+            costs[name] = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table3"], "heatingemittertype", tmp)
+        elif i < 21:
+            costs[name] = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", tmp)
+        elif i == 21:
+            costs[name] = (constants.envelope_windows["table1"][1 - 1]["material_cost"] *
+                           params["wall_thickness"] / params["wall_envelope_thermal_conductivity"] * 0.03 / 0.1) + \
+                          constants.envelope_windows["table1"][1 - 1]["installation_cost"]
+        elif i == 22:
+            costs[name] = (constants.envelope_windows["table1"][2 - 1]["material_cost"] *
+                           params["roof_thickness"] / params["roof_envelope_thermal_conductivity"] * 0.03 / 0.1) + \
+                          constants.envelope_windows["table1"][2 - 1]["installation_cost"]
+        elif i == 23:
+            costs[name] = (constants.envelope_windows["table1"][3 - 1]["material_cost"] *
+                           params["floor_thickness"] / params["floor_envelope_thermal_conductivity"] * 0.03 / 0.1) + \
+                          constants.envelope_windows["table1"][3 - 1]["installation_cost"]
+        elif i == 24:
+            costs[name] = constants.envelope_windows["table2"][1 - 1]["value"]
+        elif i == 25:
+            costs[name] = constants.envelope_windows["table2"][2 - 1]["value"]
+        i = i + 1
+    return costs
 
 
 def define_changes(case):
@@ -342,6 +379,13 @@ def noise_server_vc(output, variable_cost, name, year, noise_type):
         rumore(variable_cost * output["confidence"][name][year], noise_type) * output["changed"][name][year]
 
 
+def noise_server_fix(output, case, name, cost, noise_type):
+    ndwx = case.common_params["dwelling_count"]
+    output["costs"]["fixed_costs"][name] = \
+        rumore(cost * output["confidence"]["fixed_costs"][name] / ndwx, noise_type) * \
+        output["changed"]["fixed_costs"][name]
+
+
 def set_variance(output, project, constants, vitamax):
     geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
                        "window_to_surface_area_ratio", "shadow"]
@@ -357,11 +401,11 @@ def set_variance(output, project, constants, vitamax):
     enviroment_values = ["he"]
     heating_types = get_heating_types_helper(constants.heating_dhw)
     fixed_costs = {
-        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heater"},
-        "heating_dhw_means": {1: "heat_pump", 2: "solar_heater"},
+        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
         "heating_types_burner": heating_types["burner_types"],
         "heating_types_emitter": heating_types["emitter_types"],
         "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
+        "heating_dhw_means": {1: "electric_boiler", 2: "dhw_heat_pump", 3: "dhw_solar_heater"},
         "envelope_and_windows": {
             1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
             4: "single_glazed_cost", 5: "double_glazed_cost"
@@ -441,4 +485,3 @@ def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
         for val_name in fixed_costs[arrays]:
             output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
             output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed
-

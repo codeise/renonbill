@@ -25,6 +25,8 @@ def get_fixed_cost_from_sheet_by_key(sheet, row):
 def get_fixed_cost_by_key_from_sheet(sheet, search_name, search_value):
     cost1 = get_value_from_sheet(sheet, search_name, search_value, 'cost')
     cost2 = get_value_from_sheet(sheet, search_name, search_value, 'installation_cost')
+    if cost2 == "":
+        cost2 = 0
     return cost1 + cost2
 
 
