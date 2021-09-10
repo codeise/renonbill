@@ -748,32 +748,108 @@ const Report = React.memo(function (props) {
 
     const data = [
   {
-    x: 2400,
-    y: 2400,
+    x: 0,
+    y: -100500,
   },
   {
-    x: 1398,
-    y: 2400,
+    x: 1,
+    y: -100550,
   },
   {
-    pv: 9800,
-    y: 2400,
+    x: 2,
+    y: -100580,
   },
   {
-    x: 3908,
-    y: 2400,
+    x: 3,
+    y: -100550,
   },
   {
-    x: 4800,
-    y: 2400,
+    x: 4,
+    y: -100500,
   },
   {
-    x: 3800,
-    y: 2400,
+    x: 5,
+    y: -100300,
   },
   {
-    x: 4300,
-    y: 2400,
+    x: 6,
+    y: -98500,
+  },
+  {
+    x: 7,
+    y: -96000,
+  },
+  {
+    x: 8,
+    y: -95000,
+  },
+  {
+    x: 9,
+    y: -93000,
+  },
+  {
+    x: 10,
+    y: -92000,
+  },
+  {
+    x: 11,
+    y: -90000,
+  },
+  {
+    x: 12,
+    y: -88000,
+  },
+   {
+    x: 13,
+    y: -87000,
+  },
+  {
+    x: 14,
+    y: -85000,
+  },
+  {
+    x: 15,
+    y: -83000,
+  },
+   {
+    x: 16,
+    y: -92000,
+  },
+   {
+    x: 17,
+    y: -103000,
+  },
+  {
+    x: 18,
+    y: -112000,
+  },
+  {
+    x: 19,
+    y: -116000,
+  },
+  {
+    x: 20,
+    y: -120000,
+  },
+  {
+    x: 21,
+    y: -113000,
+  },
+  {
+    x: 22,
+    y: -107000,
+  },
+  {
+    x: 23,
+    y: -95000,
+  },
+  {
+    x: 24,
+    y: -90000,
+  },
+  {
+    x: 25,
+    y: -80000,
   },
 ];
 
@@ -894,11 +970,11 @@ const Report = React.memo(function (props) {
                                   }}
                                 >
                                   <CartesianGrid strokeDasharray="3 3" />
-                                  <XAxis type="number" dataKey="x" name="stature" />
-                                  <YAxis type="number" dataKey="y" name="weight" />
+                                  <XAxis type="number" dataKey="x" name="stature" domain={[0, 25]} />
+                                  <YAxis type="number" dataKey="y" name="weight" domain={[-140000, -20000]} />
                                   <Tooltip  />
                                   <Legend />
-                                  <Scatter name="A school" data={data} fill="#8884d8" line shape="cross" />
+                                  <Scatter name="A school" data={data} fill="#8884d8" line shape="dots" />
                                 </ScatterChart>
                             </Card.Body>
                         </Card>
