@@ -9,6 +9,7 @@ import Project from "./Project";
 import {AuthenticatedRoute, OnlyGuestRoute} from "./AuthRoutes";
 import Home from "./Home";
 import Logout from "./Logout";
+import Report from "./Report";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
@@ -27,6 +28,9 @@ function App() {
                                         component={Projects} dispatch={dispatch} state={state}/>
                     <AuthenticatedRoute exact path="/project/:id"
                                         component={Project} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path="/report"
+                                        component={Report} dispatch={dispatch} state={state}/>
+
                 </Switch>
             </Router> : null
     );
