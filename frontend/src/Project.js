@@ -1,4 +1,4 @@
-import React, {useEffect} from "react"
+import React, {useEffect, useState} from "react"
 import Container from "react-bootstrap/Container";
 import EditCase from "./EditCase";
 import EquipmentSetup from "./EquipmentSetup";
@@ -23,9 +23,10 @@ function Project(props) {
     const project_id = props.match.params.id;
     const cases = state[prefix + "cases"]
     const inputsDisabled = cases.selected.length !== 1;
+    const [casesFetched, setCasesFetched] = useState(false)
 
     useEffect(() => {
-        if (dispatch) fetchCases(project_id, dispatch, prefix)
+        if (dispatch) fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
     }, [project_id, dispatch, prefix])
 
     return (
@@ -43,10 +44,11 @@ function Project(props) {
                             <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
                             <Row className="mt-3">
                                 <Col sm="5">
-                                    <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
-                                              dispatch={dispatch} state={state}
-                                              inputsDisabled={inputsDisabled}
-                                              prefix={prefix}/>
+                                    {casesFetched ?
+                                        <EditCase caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
+                                                  dispatch={dispatch} state={state}
+                                                  inputsDisabled={inputsDisabled}
+                                                  prefix={prefix}/> : null}
                                 </Col>
                                 <Col sm="7">
                                     <EquipmentSetup caseToEdit={cases.selected.length === 1 ? cases.selected[0] : null}
@@ -70,13 +72,13 @@ function Project(props) {
                             <EngineeringAnalysis/>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
-                            <FinancialAnalysisTab/>
+                            <FinancialAnalysisTab state={props.state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating">
                             <ProjectRatingTab/>
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
-                          <NonEnergyBenefitsTab/>
+                            <NonEnergyBenefitsTab/>
                         </Tab>
                         <Tab eventKey="report" title="Report">
                             <Row>

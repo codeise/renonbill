@@ -4,13 +4,19 @@ import Row from "react-bootstrap/Row";
 import React from "react";
 import Form from "react-bootstrap/Form";
 import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
-import {keyValueUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {setEnvelopeDefaults} from "./Services/Case";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
+import {Project_EquipmentSetup_envelope_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
         default: state[prefix + "default"],
         current: state[prefix + "current"],
         planned: state[prefix + "planned"],
+        temporaryCase: state["Project_EditCase_temporaryCase"],
+        caseInfoConstants: state["Project_EditCase_caseInfoConstants"]
     }
 }
 
@@ -19,18 +25,13 @@ function getPrefix(prefix = null) {
 }
 
 const EquipmentEnvelopeModal = React.memo(function (props) {
+    const MySwal = withReactContent(Swal)
     const envelope_prefix = getPrefix()
+    const dispatch = props.dispatch
     const state = getVarsFromState(props.state, envelope_prefix)
-    const check_values = [
-        state["current"].wall_insulation_check,
-        state["current"].roof_insulation_check,
-        state["current"].floor_insulation_check,
-        state["planned"].wall_insulation_check,
-        state["planned"].roof_insulation_check,
-        state["planned"].floor_insulation_check,
-    ]
-
-    const isDefault = state["default"] || !check_values.reduce((a, v) => a || v)
+    const isDefault = state["default"]
+    const {country, building_type, building_year} = state["temporaryCase"]
+    const caseInfoConstants = state["caseInfoConstants"];
 
     function getCheckboxGroup(type, checkboxes) {
         return checkboxes ? checkboxes.map((checkbox, i) => <div key={i} className="d-flex"
@@ -43,7 +44,7 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                         value={checkbox.value}
                         disabled={isDefault}
                         checked={state[type][checkbox.value]}
-                        onChange={e => dispatchSetField(props.dispatch,
+                        onChange={e => dispatchSetField(dispatch,
                             envelope_prefix + type, checkbox.value, e.target.checked)}
                     />
                 </div>
@@ -58,10 +59,10 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                 <div className="small-text letter-next-symbol">{l2}</div>
             </div>
             <div className="envelope-input">
-                <Form.Control size="sm" type="number" min={0} max={0} onChange={
-                    e => dispatchSetField(props.dispatch, envelope_prefix + type, alias, _parseInputFloat(e.target.value))
+                <Form.Control size="sm" type="number" min={0} onChange={
+                    e => dispatchSetField(dispatch, envelope_prefix + type, alias, _parseInputFloat(e.target.value))
                 }
-                              value={state[type][alias] || ""}
+                              value={state[type][alias]}
                               disabled={disabled || isDefault}/>
             </div>
             {small_text ? <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> {small_text}
@@ -79,11 +80,11 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                             <div className="small-text letter-next-symbol">win =</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="number" min={0} max={0}
+                            <Form.Control size="sm" type="number" min={0}
                                           onChange={e =>
-                                              dispatchSetField(props.dispatch, envelope_prefix + type, "window_transmittance_value",
+                                              dispatchSetField(dispatch, envelope_prefix + type, "window_transmittance_value",
                                                   _parseInputFloat(e.target.value))}
-                                          value={state[type]["window_transmittance_value"] || ""}
+                                          value={state[type]["window_transmittance_value"]}
                                           disabled={isDefault}/>
                         </div>
                         <div className="mt-2 small-text-13 important-text" style={{marginLeft: "7.5px"}}> single glazed
@@ -100,11 +101,11 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                             <div className="small-text s-small-text">floor</div>
                         </div>
                         <div className="envelope-input">
-                            <Form.Control size="sm" type="number" min={0} max={0}
+                            <Form.Control size="sm" type="number" min={0}
                                           onChange={e =>
-                                              dispatchSetField(props.dispatch, envelope_prefix + type, "window_to_surface_area_ratio",
+                                              dispatchSetField(dispatch, envelope_prefix + type, "window_to_surface_area_ratio",
                                                   _parseInputFloat(e.target.value))}
-                                          value={state[type]["window_to_surface_area_ratio"] || ""}
+                                          value={state[type]["window_to_surface_area_ratio"]}
                                           disabled={isDefault}/>
                         </div>
                     </div>
@@ -149,7 +150,26 @@ const EquipmentEnvelopeModal = React.memo(function (props) {
                                 id={"windowFlagCheck"}
                                 label={"default"}
                                 checked={isDefault}
-                                onChange={e => props.dispatch(keyValueUpdateAction(envelope_prefix + "default", e.target.checked))}
+                                onChange={e => {
+                                    const checked = e.target.checked
+                                    if (checked) {
+                                        MySwal.fire({
+                                            title: 'Do you want to restore the default values?',
+                                            showDenyButton: true,
+                                            confirmButtonText: 'Yes',
+                                            denyButtonText: `No`,
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                dispatch(keyValueUpdateAction(envelope_prefix + "default", checked))
+                                                dispatch(prefixUpdateAction(envelope_prefix + "current", Project_EquipmentSetup_envelope_default))
+                                                dispatch(prefixUpdateAction(envelope_prefix + "planned", Project_EquipmentSetup_envelope_default))
+                                                setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+                                            }
+                                        })
+                                    } else {
+                                        dispatch(keyValueUpdateAction(envelope_prefix + "default", checked))
+                                    }
+                                }}
                             />
                         </div>
                         <div className="center font-weight-bold" style={{marginLeft: "135px"}}>Planned</div>

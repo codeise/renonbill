@@ -4,11 +4,14 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch} from "./commonFunctions";
+import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch, getErrorsHTML} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
-import {loadDefaultInput, onChangeCountry, setTDDefaults} from "./Services/Case";
+import {loadDefaultInput, onChangeCountry, setEnvelopeDefaults, setTTDefaults} from "./Services/Case";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function EditCase(props) {
+    const MySwal = withReactContent(Swal)
     const prefix = props.prefix + "EditCase_";
     const dispatch = props.dispatch
     const state = props.state
@@ -57,7 +60,7 @@ function EditCase(props) {
     }, [dispatch, prefix, caseToEdit])
 
     useEffect(() => {
-        loadDefaultInput(caseInfoConstants, dispatch)
+        loadDefaultInput(caseInfoConstants, dispatch, all_cases)
     }, [caseInfoConstants, dispatch])
 
     return (
@@ -99,9 +102,17 @@ function EditCase(props) {
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTDDefaults(country, e.target.value, building_year, city, caseInfoConstants, dispatch)
-                                              dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                  "building_type", e.target.value)
+                                              const _building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
+                                              dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+                                                  building_type: e.target.value,
+                                                  building_year: _building_year,
+                                              }))
+                                              if(e.target.value !== "multistorey") {
+                                                  dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+                                                      "floor_count", 1)
+                                              }
+                                              setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
+                                              setEnvelopeDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
                                           }}
                                           value={building_type}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
@@ -133,12 +144,13 @@ function EditCase(props) {
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTDDefaults(country, building_type, e.target.value, city, caseInfoConstants, dispatch)
+                                              setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
+                                              setEnvelopeDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_year", e.target.value)
                                           }}
                                           value={building_year}
-                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_years : []}/>
+                                          options={caseInfoConstants.data.td_defaults[country] && caseInfoConstants.data.td_defaults[country][building_type] ? Object.keys(caseInfoConstants.data.td_defaults[country][building_type]) : []}/>
                             </Col>
                         </Form.Group>
                         <Form.Group as={Row}>
@@ -192,8 +204,26 @@ function EditCase(props) {
                             <Col sm="7" className="mt-2">
                                 <Form.Check checked={thermal_transmittance_check}
                                             id="thermalTransmittanceCheck"
-                                            onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                "thermal_transmittance_check", e.target.checked)}
+                                            onChange={e => {
+                                                if (!e.target.checked) {
+                                                    const checked = e.target.checked
+                                                    MySwal.fire({
+                                                        title: 'Do you want to restore the default values?',
+                                                        showDenyButton: true,
+                                                        confirmButtonText: 'Yes',
+                                                        denyButtonText: `No`,
+                                                    }).then((result) => {
+                                                        if (result.isConfirmed) {
+                                                            dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                                "thermal_transmittance_check", checked)
+                                                            setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+                                                        }
+                                                    })
+                                                } else {
+                                                    dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                        "thermal_transmittance_check", e.target.checked)
+                                                }
+                                            }}
                                             disabled={props.inputsDisabled}
                                             label="Thermal Transmittance"/>
                             </Col>

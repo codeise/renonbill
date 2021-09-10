@@ -58,10 +58,6 @@ const CasesTable = React.memo(function (props) {
     const inputsDisabled = cases.selected.length !== 1;
 
     useEffect(() => {
-        console.log("CasesTable render!")
-    })
-
-    useEffect(() => {
         if (props.disableUI) return;
         dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
@@ -69,7 +65,7 @@ const CasesTable = React.memo(function (props) {
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
-            loadDefaultInput(caseInfoConstants, dispatch)
+            loadDefaultInput(caseInfoConstants, dispatch, cases)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
@@ -113,7 +109,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, dispatch)
+                            loadDefaultInput(caseInfoConstants, dispatch, cases)
                             dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
@@ -126,8 +122,7 @@ const CasesTable = React.memo(function (props) {
     function onClickCancel(e = null) {
         const caseToEdit = cases.selected[0];
         deselectAllCases(dispatch, prefix)
-        loadDefaultInput(caseInfoConstants, dispatch)
-        console.log("onClickCancel", state)
+        loadDefaultInput(caseInfoConstants, dispatch, cases)
         const lastAddedCaseID = state["lastAddedCaseID"];
         if (lastAddedCaseID) {
             deleteCase(lastAddedCaseID).then(r => {

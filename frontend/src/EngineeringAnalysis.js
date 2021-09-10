@@ -18,10 +18,6 @@ function getVarsFromState(state, prefix) {
 }
 
 const EngineeringAnalysis = React.memo(function (props) {
-    useEffect(() => {
-        console.log("EngineeringAnalysis render!")
-    })
-
     return (
         <Row>
             <Col sm="7">

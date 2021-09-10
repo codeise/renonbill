@@ -62,25 +62,32 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-function setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch) {
+function setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
-    console.log("td_defaults", td_defaults)
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         wall_height: parseFloat(td_defaults["height"]),
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
         wall_thermal_transmittance: parseFloat(td_defaults["wall_trans"]),
         floor_thermal_transmittance: parseFloat(td_defaults["floor_trans"]),
         total_surface_area_to_volume_ratio: parseFloat(td_defaults["disp_v_ratio"]),
+    }))
+}
+
+function setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
+    const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    const envelope_td_default = {
         window_transmittance_value: parseFloat(td_defaults["windows_trans"]),
         window_to_surface_area_ratio: parseFloat(td_defaults["win_floor_ratio"]),
-    }))
+    }
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", envelope_td_default))
+    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_td_default))
 }
 
 function onChangeCountry(country, caseInfoConstants, dispatch) {
     if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
-        const building_year = caseInfoConstants.data.countries[country]['building_years'][0]
+        const building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
         dispatch(keyValueUpdateAction("Project_country", country))
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
@@ -88,13 +95,25 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
             building_type: building_type,
             building_year: building_year,
         }))
-        setTDDefaults(country, building_type, building_year, city, caseInfoConstants, dispatch)
+
+        setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+        setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
 }
 
-function loadDefaultInput(caseInfoConstants, dispatch) {
+function loadDefaultInput(caseInfoConstants, dispatch, cases) {
+    let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
-        onChangeCountry(Object.keys(caseInfoConstants.data.countries)[0], caseInfoConstants, dispatch)
+        const default_country = Object.keys(caseInfoConstants.data.countries)[0]
+        if (cases.data.length === 0) {
+            country = default_country
+        } else if (cases.data[0].common_params.country) {
+            country = cases.data[0].common_params.country
+        } else {
+            country = default_country
+        }
+
+        onChangeCountry(country, caseInfoConstants, dispatch)
     }
 
     for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
@@ -142,7 +161,9 @@ function setHeating(dispatch, current, planned) {
             floor_thickness: obj.floor_thickness ?? 0,
             wall_envelope_thermal_conductivity: obj.wall_envelope_thermal_conductivity ?? 0,
             roof_envelope_thermal_conductivity: obj.roof_envelope_thermal_conductivity ?? 0,
-            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity ?? 0
+            floor_envelope_thermal_conductivity: obj.floor_envelope_thermal_conductivity ?? 0,
+            window_transmittance_value: obj.window_transmittance_value ?? 0,
+            window_to_surface_area_ratio: obj.window_to_surface_area_ratio ?? 0,
         }
     }
 
@@ -166,5 +187,6 @@ export {
     onChangeCountry,
     loadDefaultInput,
     setHeating,
-    setTDDefaults
+    setTTDefaults,
+    setEnvelopeDefaults
 }
