@@ -180,7 +180,7 @@ const EngineeringAnalysis = React.memo(function (props) {
 
                     </Col>
                     <Col sm="4">
-                        <Form.Control size="sm" type="number" min={0}
+                        <Form.Control size="sm" type="number" min={0} value="1000"
                                       placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">
