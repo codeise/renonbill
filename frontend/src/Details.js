@@ -89,10 +89,6 @@ const Details = React.memo(function (props) {
         details_heating_current_ev,
         details_heating_current_eis,
         details_heating_current_eswin,
-        details_dhw_current_ed,
-        details_dhw_current_ef,
-        details_dhw_current_eel,
-        details_dhw_current_ep,
         details_heating_planned_ewall,
         details_heating_planned_ewin,
         details_heating_planned_efloor,
@@ -100,10 +96,7 @@ const Details = React.memo(function (props) {
         details_heating_planned_ev,
         details_heating_planned_eis,
         details_heating_planned_eswin,
-        details_dhw_planned_ed,
-        details_dhw_planned_ef,
-        details_dhw_planned_eel,
-        details_dhw_planned_ep,
+        intervention_cost,
         details_heating_difference_ewall,
         details_heating_difference_ewin,
         details_heating_difference_efloor,
@@ -111,10 +104,6 @@ const Details = React.memo(function (props) {
         details_heating_difference_ev,
         details_heating_difference_eis,
         details_heating_difference_eswin,
-        details_dhw_difference_ed,
-        details_dhw_difference_ef,
-        details_dhw_difference_eel,
-        details_dhw_difference_ep,
     } = consumptionData;
 
     const detailsData = [
@@ -215,7 +204,7 @@ const Details = React.memo(function (props) {
             planned_heating: "",
             planned_dhw: "",
             savings_heating: "",
-            savings_dhw: "21618 ",
+            savings_dhw: intervention_cost,
             unit: currency_name
         },
         {
@@ -332,8 +321,8 @@ const Details = React.memo(function (props) {
         {
             row_name: "DHW Eel = consumed electric energy",
             current: current_dhw_electric_en_consumption,
-            planned: planned_heating_electric_en_consumption,
-            difference: saved_heating_electric_en_consumption,
+            planned: planned_dhw_electric_en_consumption,
+            difference: saved_dhw_electric_en_consumption,
             unit: unit_name
         },
     ]

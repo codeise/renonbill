@@ -83,7 +83,7 @@ function setEnvelopeDefaults(country, building_type, building_year, caseInfoCons
     dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_td_default))
 }
 
-function onChangeCountry(country, caseInfoConstants, dispatch) {
+function onChangeCountry(country, caseInfoConstants, dispatch, tt_update = true) {
     if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
@@ -96,7 +96,10 @@ function onChangeCountry(country, caseInfoConstants, dispatch) {
             building_year: building_year,
         }))
 
-        setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+        if (tt_update) {
+            setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+        }
+    
         setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
 }

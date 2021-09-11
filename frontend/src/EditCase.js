@@ -77,7 +77,7 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch)}
+                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch, !thermal_transmittance_check)}
                                           value={country}
                                           options={countryOptions}/>
 
@@ -107,11 +107,13 @@ function EditCase(props) {
                                                   building_type: e.target.value,
                                                   building_year: _building_year,
                                               }))
-                                              if(e.target.value !== "multistorey") {
+                                              if (e.target.value !== "multistorey") {
                                                   dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
                                                       "floor_count", 1)
                                               }
-                                              setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
+                                              if (!thermal_transmittance_check) {
+                                                  setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
+                                              }
                                               setEnvelopeDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
                                           }}
                                           value={building_type}
@@ -144,7 +146,9 @@ function EditCase(props) {
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
-                                              setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
+                                              if (!thermal_transmittance_check) {
+                                                  setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
+                                              }
                                               setEnvelopeDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_year", e.target.value)
