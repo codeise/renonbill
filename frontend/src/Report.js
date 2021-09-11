@@ -957,14 +957,13 @@ const Report = React.memo(function (props) {
                            </Card>
                         </Col>
                         <Col sm="6">
-                        <div className="mt-4">Net Present Value, €</div>
-                        <Card className="mt-1">
+                        <Card className="mt-4">
                            <Card.Body>
                                <ScatterChart
                                   width={500}
                                   height={350}
                                   margin={{
-                                    top: 5,
+                                    top: 35,
                                     right: 30,
                                     left: 20,
                                     bottom: 15,
@@ -972,10 +971,10 @@ const Report = React.memo(function (props) {
                                 >
                                   <CartesianGrid strokeDasharray="3 3" />
                                   <XAxis type="number" dataKey="x" name="yrs" tickCount={5} domain={[0, 30]}    >
-                                   <Label value="yrs"  position="insideBottomRight" />
+                                   <Label value="yrs"  position="insideBottomRight" offset={-10}/>
                                   </XAxis>
                                   <YAxis type="number" dataKey="y" name="NPV" domain={[-140000, -20000]}>
-                                         <Label value="NPV"  position="insideTopLeft" angle={270} />
+                                         <Label value="Net Present Value, €"  position="insideTopLeft" /*angle={-90}*/ offset={-25} dx={20} dy={-10} />
                                   </YAxis>
                                    <ZAxis type="number" range={[100]} />
                                   <Tooltip  />
