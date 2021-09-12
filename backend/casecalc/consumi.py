@@ -149,7 +149,7 @@ def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, tot
     for params_type in ["current_params", "planned_params"]:
         params = getattr(case, params_type)
 
-        tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix)
+        tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix, params_type)
         calc_dispersed_eff = heating_efficiency(case, constants, noisematrix)
         tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
 

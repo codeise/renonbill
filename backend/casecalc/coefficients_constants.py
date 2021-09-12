@@ -1,11 +1,11 @@
-from casecalc.constants_helpers import get_value_from_sheet, get_noise_value_constants
+from casecalc.constants_helpers import get_value_from_sheet, get_noise_value_constants, get_noise_value
 
 
 # example of taking variable from constants
 # shadow = get_value_from_constants_sheet(constants.other_thermal_data, "description", "shadow", "value")
 # example of taking variable from constants by indices
 # heating_dhw = get_value_from_constants_sheet_by_indices(constants.heating_dhw["table3"], 2, 2)
-def get_coefficients(constants, noisematrix):
+def get_coefficients(constants, param_type, noisematrix, case):
     alfa = get_value_from_sheet(constants.other_thermal_data, 'description', 'alfa (plaster)', 'value') + \
         get_noise_value_constants(noisematrix, "alfa")
     shadow = get_value_from_sheet(constants.other_thermal_data, 'description', 'shadow', 'value') + \
@@ -17,7 +17,7 @@ def get_coefficients(constants, noisematrix):
                                       'sun factor (glass transmission coeff.)', 'value')
     airchangecoeff = get_value_from_sheet(constants.other_thermal_data, 'description',
                                           'Airchangecoeff   [1/h]',
-                                          'value')
+                                          'value') + get_noise_value(noisematrix, case, param_type, "airchangecoeff")
     he = 23 + get_noise_value_constants(noisematrix, "he")
     eta_conv = 0.5 + get_noise_value_constants(noisematrix, "eta_conv")
     fixed_constants = {

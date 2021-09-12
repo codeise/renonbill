@@ -18,7 +18,7 @@ def lateral(common_params, s_tot, case, noisematrix):
     return dispersed_lateral
 
 
-def calculate(params, case, constants, noisematrix):
+def calculate(params, case, constants, noisematrix, param_type):
     common_params = case.common_params
     qfloor = 0
     qroof = 0
@@ -42,7 +42,7 @@ def calculate(params, case, constants, noisematrix):
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
-    fixed_constants = get_coefficients(constants, noisematrix)
+    fixed_constants = get_coefficients(constants, param_type, noisematrix, case)
     airchangecoeff = fixed_constants["airchangecoeff"]
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto

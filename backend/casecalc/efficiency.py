@@ -7,7 +7,7 @@ from casecalc.parameters import validate_case_parameters
 
 def read_param_eff(params, common_params, constants, params_type, noisematrix, case):
     tmp = get_noise_type(params_type)
-    coefficients = get_coefficients(constants, noisematrix)
+    coefficients = get_coefficients(constants, params_type, noisematrix, case)
     efficiency_coefficients = get_effitiency_coefs(constants, params_type, noisematrix, case)
     conversion = coefficients["eta_conv"]
     regulation_eff = efficiency_coefficients["regul_eff"]
@@ -125,7 +125,7 @@ def heating_efficiency(case, constants, noisematrix):
         params = getattr(case, params_type)
         validate_case_parameters(params)  # modifies params
         # dhr = dispersed_heat_result
-        dhr = calculate(params, case, constants, noisematrix)
+        dhr = calculate(params, case, constants, noisematrix, params_type)
         # rper = read_param_eff_result
         rper = read_param_eff(params, case.common_params, constants, params_type, noisematrix, case)
         cdec["selq_d"] = \
