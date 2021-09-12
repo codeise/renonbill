@@ -7,7 +7,7 @@ from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 from casecalc.efficiency import get_effitiency_coefs
 
 
-def calculate_costs(current_params, planned_params, common_params, constants, e_disp, report):
+def calculate_costs(current_params, planned_params, common_params, constants, e_disp, report, case, noisematrix):
     hdd_rad_params = get_hdd_rad(common_params, constants)
     coefficients = get_coefficients(constants)
     efficiency_coefficients = get_effitiency_coefs(constants)
@@ -42,7 +42,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     sf_ = s_floor
     vol_ = h * s_floor * nfloor
     s_tot_ = s_v * vol_
-    lateral_params = lateral(common_params, s_tot_)
+    lateral_params = lateral(common_params, s_tot_, case, noisematrix)
     s_lat = lateral_params["lateral_area"]
     swin_ = min(s_floor * s_winratio * nfloor, s_lat)
     sw_ = s_lat

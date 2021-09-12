@@ -28,10 +28,9 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
             consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
                                            total_vc_variables, vc_variables, year, noisematrix)
         if year == 0:
-            fixed_costs, schurn, schurn95, sdefau, sdefau95 = consumi_year0_per_case(calc_dispersed_eff, case,
-                                                                                     constants, fixed_costs, report,
-                                                                                     schurn, schurn95, sdefau, sdefau95,
-                                                                                     total_costs, vc_variables)
+            fixed_costs, schurn, schurn95, sdefau, sdefau95 = \
+                consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95,
+                                       sdefau, sdefau95, total_costs, vc_variables, noisematrix)
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
@@ -62,14 +61,16 @@ def consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_
 
 
 def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95, sdefau, sdefau95,
-                           total_costs, vc_variables):
+                           total_costs, vc_variables, noisematrix):
     fixed_costs = calculate_costs(
         case.current_params,
         case.planned_params,
         case.common_params,
         constants,
         calc_dispersed_eff["planned_params"]["selq_d"],
-        report
+        report,
+        case,
+        noisematrix
     )
     total_investment_costs(case, fixed_costs, total_costs)
     billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +

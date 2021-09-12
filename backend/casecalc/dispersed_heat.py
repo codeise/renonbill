@@ -2,16 +2,17 @@ from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_n
 from casecalc.coefficients_constants import get_coefficients
 
 
-def lateral(common_params, s_tot):
+def lateral(common_params, s_tot, case, noisematrix):
+    floor_area = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")
     dispersed_lateral = {}
     if common_params["building_type"] == "multistorey":
-        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - 2 * floor_area
     elif common_params["building_type"] == "detached house":
-        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - 2 * floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
-        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
-        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "mid":
         dispersed_lateral["lateral_area"] = s_tot
     return dispersed_lateral
@@ -23,10 +24,10 @@ def calculate(params, case, constants, noisematrix):
     qroof = 0
     nfloor = common_params["floor_count"]
     ndw = common_params["dwelling_count"]
-    s_floor = common_params["floor_area"]
+    s_floor = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")
     wh = common_params["wall_height"]
 
-    transmittance_params = get_transmittance(params, common_params)
+    transmittance_params = get_transmittance(params, common_params, case, noisematrix)
     hdd_rad_params = get_hdd_rad(common_params, constants)
     s_roof = s_floor
     vol = s_floor * wh * nfloor
@@ -34,7 +35,7 @@ def calculate(params, case, constants, noisematrix):
     s_netta = s_floor * 0.85
     v_netto = s_netta * (wh - 0.3)
     s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
-    lateral_params = lateral(common_params, s_tot)
+    lateral_params = lateral(common_params, s_tot, case, noisematrix)
     s_win = min(params["window_to_surface_area_ratio"] * s_floor, lateral_params["lateral_area"])
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
@@ -47,7 +48,7 @@ def calculate(params, case, constants, noisematrix):
     tday = hdd_rad_params["tday"]
     rad = hdd_rad_params["rad"]
     u_win = params["window_transmittance_value"]
-    u_w = transmittance_params["uwall"] + get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
+    u_w = transmittance_params["uwall"]
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
     cp_air = fixed_constants["cp_air"]
@@ -122,9 +123,11 @@ def get_hhours(hdd):
         return 18
 
 
-def get_transmittance(params, common_params):
+def get_transmittance(params, common_params, case, noisematrix):
+    uw = common_params["wall_thermal_transmittance"] + get_noise_value(noisematrix, case, "common",
+                                                                       "wall_thermal_transmittance")
     p = {
-        "uwall": 1 / (1 / max(common_params["wall_thermal_transmittance"], 0.001) + params["wall_thickness"] /
+        "uwall": 1 / (1 / max(uw, 0.001) + params["wall_thickness"] /
                       params["wall_envelope_thermal_conductivity"]),
         "uroof": 1 / (1 / max(common_params["roof_thermal_transmittance"], 0.001) + params["roof_thickness"] /
                       params["roof_envelope_thermal_conductivity"]),

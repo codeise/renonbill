@@ -6,7 +6,7 @@ from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import prepare_pp
 
 
-def fixed_costs_main(project, cases, constants, report):
+def fixed_costs_main(project, cases, constants, report, noisematrix):
     costifissi_case_values = {}
     proj_target = {}
     npv_values = {}
@@ -32,7 +32,9 @@ def fixed_costs_main(project, cases, constants, report):
             case.common_params,
             constants,
             calc_dispersed_eff["planned_params"]["selq_d"],
-            report
+            report,
+            case,
+            noisematrix
         )
         total_investment_costs(case, fixed_costs, total_costs)
         # italy_discount = get_discount_rate(vcs, "Italy")
