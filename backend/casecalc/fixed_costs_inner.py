@@ -1,6 +1,6 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_fixed_cost_by_key_from_sheet, is_number, \
-    get_fixed_cost_from_sheet_by_key
+    get_fixed_cost_from_sheet_by_key, get_noise_value
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
@@ -13,11 +13,12 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     efficiency_coefficients = get_effitiency_coefs(constants)
     position = common_params["storey_position"]
     ndw = common_params["dwelling_count"]
-    s_floor = common_params["floor_area"]
+    s_floor = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")
     buildtype = common_params["building_type"]
     nfloor = common_params["floor_count"]
-    s_v = common_params["total_surface_area_to_volume_ratio"]
-    h = common_params["wall_height"]
+    s_v = common_params["total_surface_area_to_volume_ratio"] + \
+        get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
+    h = common_params["wall_height"] + get_noise_value(noisematrix, case, "common", "wall_height")
     s_winratio = planned_params["window_to_surface_area_ratio"]
     dhw_vol = s_floor * nfloor * coefficients["dhw_load"] * 0.04
     mh2o = 12 / 60

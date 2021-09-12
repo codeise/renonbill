@@ -199,8 +199,7 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
         noisematrix[case.id] = init_output(case)
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants)
-        if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)
+        noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)  # mc is always called with year 0
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
