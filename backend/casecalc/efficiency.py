@@ -1,13 +1,14 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_value_from_sheet, \
-    get_value_from_sheet_no_header
+    get_value_from_sheet_no_header, get_noise_value, get_noise_type, get_noise_value_constants
 from casecalc.dispersed_heat import get_hdd_rad, calculate
 from casecalc.parameters import validate_case_parameters
 
 
-def read_param_eff(params, common_params, constants):
-    coefficients = get_coefficients(constants)
-    efficiency_coefficients = get_effitiency_coefs(constants)
+def read_param_eff(params, common_params, constants, params_type, noisematrix, case):
+    tmp = get_noise_type(params_type)
+    coefficients = get_coefficients(constants, noisematrix)
+    efficiency_coefficients = get_effitiency_coefs(constants, params_type, noisematrix, case)
     conversion = coefficients["eta_conv"]
     regulation_eff = efficiency_coefficients["regul_eff"]
     distribution_eff = efficiency_coefficients["distr_eff"]
@@ -48,7 +49,8 @@ def read_param_eff(params, common_params, constants):
     eta_e = regulation_eff * distribution_eff * eta_gene * emitter_eff / (1 - solar_fraction)
     eta_s = distribution_eff * emitter_eff / solar_fraction
 
-    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"]
+    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"] + \
+        get_noise_value(noisematrix, case.id, tmp, "electric_boiler_dhw_eff")
     emitter_dhw_eff = constants.heating_dhw["table2"][params["DHW_burner_type"]+1-1]["efficiency"]
     solar_dhw_fraction = params["DHW_solar_frac"]
 
@@ -89,12 +91,18 @@ def read_param_eff(params, common_params, constants):
     }
 
 
-def get_effitiency_coefs(constants):
-    regul_eff = get_value_from_sheet_no_header(constants.heating_dhw["table4"], 'regulation_mean_efficiency')
-    distr_eff = get_value_from_sheet_no_header(constants.heating_dhw["table4"], 'distribution_mean_efficiency')
-    pellet_eff = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency')
-    hp_eff = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'heat pump', 'efficiency')
-    hp_dhw_eff = get_value_from_sheet(constants.heating_dhw["table2"], 'plant_type', 'heat_pump', 'efficiency')
+def get_effitiency_coefs(constants, params_type, noisematrix, case):
+    tmp = get_noise_type(params_type)
+    regul_eff = get_value_from_sheet_no_header(constants.heating_dhw["table4"], 'regulation_mean_efficiency') + \
+        get_noise_value_constants(noisematrix, "regul_eff")
+    distr_eff = get_value_from_sheet_no_header(constants.heating_dhw["table4"], 'distribution_mean_efficiency') + \
+        get_noise_value_constants(noisematrix, "distr_eff")
+    pellet_eff = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency') + \
+        get_noise_value(noisematrix, case.id, tmp, "pellet_eff")
+    hp_eff = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'heat pump', 'efficiency') + \
+        get_noise_value(noisematrix, case.id, tmp, "hp_eff")
+    hp_dhw_eff = get_value_from_sheet(constants.heating_dhw["table2"], 'plant_type', 'heat_pump', 'efficiency') + \
+        get_noise_value(noisematrix, case.id, tmp, "hp_dhw_eff")
     t_base = get_value_from_sheet(constants.other_thermal_data, 'description', 'Tb-base temperature for HDD [°C]',
                                   'value')
     p = {
@@ -119,7 +127,7 @@ def heating_efficiency(case, constants, noisematrix):
         # dhr = dispersed_heat_result
         dhr = calculate(params, case, constants, noisematrix)
         # rper = read_param_eff_result
-        rper = read_param_eff(params, case.common_params, constants)
+        rper = read_param_eff(params, case.common_params, constants, params_type, noisematrix, case)
         cdec["selq_d"] = \
             dhr["q_v"] + dhr["q_w"] + dhr["q_floor"] + dhr["q_roof"] + dhr["q_win"] - dhr["qsg"] - dhr["q_is"]
         cdec["selq_p"] = cdec["selq_d"] / rper["eta_p"]

@@ -1,6 +1,6 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_fixed_cost_by_key_from_sheet, is_number, \
-    get_fixed_cost_from_sheet_by_key, get_noise_value
+    get_fixed_cost_from_sheet_by_key, get_noise_value, get_value_from_sheet
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
@@ -9,8 +9,8 @@ from casecalc.efficiency import get_effitiency_coefs
 
 def calculate_costs(current_params, planned_params, common_params, constants, e_disp, report, case, noisematrix):
     hdd_rad_params = get_hdd_rad(common_params, constants)
-    coefficients = get_coefficients(constants)
-    efficiency_coefficients = get_effitiency_coefs(constants)
+    coefficients = get_coefficients(constants, noisematrix)
+    efficiency_coefficients = get_effitiency_coefs(constants, "planned_params", noisematrix, case)
     position = common_params["storey_position"]
     ndw = common_params["dwelling_count"]
     s_floor = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")

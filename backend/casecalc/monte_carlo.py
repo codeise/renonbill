@@ -60,8 +60,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
         "he", "shadow", "alfa", "dhw_load", "eta_conv", "regul_eff", "distr_eff"
     ]
     output["constants"] = {}
-    coefficients = get_coefficients(constants)
-    coefficients.update(get_effitiency_coefs(constants))
+    coefficients = get_coefficients(constants, None)
+    coefficients.update(get_effitiency_coefs(constants, "none", None, case))
     for tmp in constant_params:
         noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type, case.id)
     pellet = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency')
