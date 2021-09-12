@@ -99,7 +99,7 @@ function onChangeCountry(country, caseInfoConstants, dispatch, tt_update = true)
         if (tt_update) {
             setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
         }
-    
+
         setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
 }

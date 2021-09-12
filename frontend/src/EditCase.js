@@ -107,8 +107,15 @@ function EditCase(props) {
                                                   building_type: e.target.value,
                                                   building_year: _building_year,
                                               }))
+                                              if (e.target.value !== "apartment") {
+                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                      "storey_position", "--")
+                                              } else {
+                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                      "storey_position", "mid")
+                                              }
                                               if (e.target.value !== "multistorey") {
-                                                  dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
                                                       "floor_count", 1)
                                               }
                                               if (!thermal_transmittance_check) {
@@ -132,10 +139,16 @@ function EditCase(props) {
                                 Floor Position
                             </Form.Label>
                             <Col sm="8">
-                                <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
-                                              "storey_position", e.target.value)}
-                                          value={storey_position} options={["mid", "top", "ground"]}/>
+                                <ComboBox disabled={props.inputsDisabled || storey_position === '--'}
+                                          onChange={e => {
+                                              let val = e.target.value
+                                              if (val === '--') {
+                                                  val = "mid"
+                                              }
+                                              dispatchSetField(dispatch, prefix + "temporaryCase",
+                                                  "storey_position", val)
+                                          }}
+                                          value={storey_position} options={["--", "mid", "top", "ground"]}/>
                             </Col>
                         </Form.Group>
 
