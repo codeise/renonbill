@@ -130,21 +130,27 @@ def get_hhours(hdd):
 
 def get_transmittance(params, common_params, case, noisematrix, params_type):
     tmp = get_noise_type(params_type)
+
     uw = common_params["wall_thermal_transmittance"] + \
-        get_noise_value(noisematrix, case, "common","wall_thermal_transmittance")
+        get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
     wall_cond = params["wall_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, tmp,"wall_thermal_transmittance")
+        get_noise_value(noisematrix, case, tmp, "wall_thermal_transmittance")
+    wall_thick = params["wall_thickness"] + get_noise_value(noisematrix, case, tmp, "wall_thickness")
 
     ur = common_params["roof_thermal_transmittance"] + \
         get_noise_value(noisematrix, case, "common", "roof_thermal_transmittance")
+    roof_cond = params["roof_envelope_thermal_conductivity"] + \
+        get_noise_value(noisematrix, case, tmp, "roof_envelope_thermal_conductivity")
+    roof_thick = params["roof_thickness"] + get_noise_value(noisematrix, case, tmp,"roof_thickness")
 
     uf = common_params["floor_thermal_transmittance"] + \
         get_noise_value(noisematrix, case, "common", "floor_thermal_transmittance")
+    floor_cond = params["floor_envelope_thermal_conductivity"] + \
+        get_noise_value(noisematrix, case, tmp, "floor_envelope_thermal_conductivity")
+    floor_thick = params["floor_thickness"] + get_noise_value(noisematrix, case, tmp, "floor_thickness")
     p = {
-        "uwall": 1 / (1 / max(uw, 0.001) + params["wall_thickness"] / wall_cond),
-        "uroof": 1 / (1 / max(ur, 0.001) + params["roof_thickness"] /
-                      params["roof_envelope_thermal_conductivity"]),
-        "ufloor": 1 / (1 / max(uf, 0.001) + params["floor_thickness"] /
-                       params["floor_envelope_thermal_conductivity"])
+        "uwall": 1 / (1 / max(uw, 0.001) + wall_thick / wall_cond),
+        "uroof": 1 / (1 / max(ur, 0.001) + roof_thick / roof_cond),
+        "ufloor": 1 / (1 / max(uf, 0.001) + floor_thick / floor_cond)
     }
     return p
