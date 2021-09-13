@@ -123,7 +123,7 @@ def heating_efficiency(case, constants, noisematrix):
         # cdec = calc_dispersed_eff_current
         cdec = calc_dispersed_eff[params_type]
         params = getattr(case, params_type)
-        validate_case_parameters(params, noisematrix, case, params_type)  # modifies params
+        validate_case_parameters(params)  # modifies params
         # dhr = dispersed_heat_result
         dhr = calculate(params, case, constants, noisematrix, params_type)
         # rper = read_param_eff_result

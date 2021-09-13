@@ -2,8 +2,7 @@ from casecalc.constants_helpers import get_value_from_sheet_multi, get_noise_val
 
 
 # modifies params
-def validate_case_parameters(params, noisematrix, case, param_type):
-    tmp = get_noise_type(param_type)
+def validate_case_parameters(params):
     # todo:
     # if global variable irun is 0 reset all arrays related to monte carlo
     # sensitivity is nonsense and can be ignored
@@ -29,8 +28,7 @@ def validate_case_parameters(params, noisematrix, case, param_type):
         params["DHW_solar_frac"] = max(min(params["DHW_solar_perc"], 1 - abs_min), abs_min)
     else:
         params["DHW_solar_frac"] = abs_min
-    windows_transmittance_value = params["window_transmittance_value"] + \
-        get_noise_value(noisematrix, case, tmp, "window_transmittance_value")
+    windows_transmittance_value = params["window_transmittance_value"]
     params["sun_factor"] = (windows_transmittance_value ** 3.5 + 10) / (windows_transmittance_value ** 3.5 + 25)
 
 

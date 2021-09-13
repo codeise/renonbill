@@ -87,8 +87,8 @@ def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, rep
 def consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
                                    total_vc_variables, vc_variables, year, noisematrix):
     index += 1
-    validate_case_parameters(case.current_params, noisematrix, case, "current_params")
-    validate_case_parameters(case.planned_params, noisematrix, case, "planned_params")
+    validate_case_parameters(case.current_params)
+    validate_case_parameters(case.planned_params)
     # if monte carlo=1 removed here
     dispersed_heat_values[case.id] = {}
     tmp_dh_variables = dispersed_heat_values[case.id]
