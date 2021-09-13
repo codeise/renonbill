@@ -126,11 +126,15 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                   * 0.03 / 0.1) +
                  floor_ins_cost) * sf_
 
-    if current_params["window_transmittance_value"] != planned_params["window_transmittance_value"] or \
+    curr_win = current_params["window_transmittance_value"] + \
+        get_noise_value(noisematrix, case, "current_params", "window_transmittance_value")
+    plan_win = planned_params["window_transmittance_value"] + \
+        get_noise_value(noisematrix, case, "planned_params", "window_transmittance_value")
+    if curr_win != plan_win or \
             current_params["window_to_surface_area_ratio"] != planned_params["window_to_surface_area_ratio"]:
-        if planned_params["window_transmittance_value"] >= 4:  # single glazed
+        if plan_win >= 4:  # single glazed
             cost8 = constants.envelope_windows["table2"][1 - 1]["value"] * swin_
-        if planned_params["window_transmittance_value"] < 4:  # double glazed
+        if plan_win < 4:  # double glazed
             cost8 = constants.envelope_windows["table2"][2 - 1]["value"] * swin_
 
     invest_heating = (cost + cost1 + cost2 + cost5 + cost6 + cost7 + cost8) * ndw

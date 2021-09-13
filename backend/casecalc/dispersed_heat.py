@@ -1,4 +1,4 @@
-from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_noise_value
+from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_noise_value, get_noise_type
 from casecalc.coefficients_constants import get_coefficients
 
 
@@ -19,6 +19,7 @@ def lateral(common_params, s_tot, case, noisematrix):
 
 
 def calculate(params, case, constants, noisematrix, param_type):
+    tmp = get_noise_type(param_type)
     common_params = case.common_params
     qfloor = 0
     qroof = 0
@@ -35,7 +36,7 @@ def calculate(params, case, constants, noisematrix, param_type):
     s_netta = s_floor * 0.85
     v_netto = s_netta * (wh - 0.3)
     total_surface_to_vol = common_params["total_surface_area_to_volume_ratio"] + \
-                           get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
+        get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
     s_tot = total_surface_to_vol * vol_risc
     lateral_params = lateral(common_params, s_tot, case, noisematrix)
     s_win = min(params["window_to_surface_area_ratio"] * s_floor, lateral_params["lateral_area"])
@@ -49,7 +50,7 @@ def calculate(params, case, constants, noisematrix, param_type):
     hdd = hdd_rad_params["hdd"]
     tday = hdd_rad_params["tday"]
     rad = hdd_rad_params["rad"]
-    u_win = params["window_transmittance_value"]
+    u_win = params["window_transmittance_value"] + get_noise_value(noisematrix, case, tmp, "window_transmittance_value")
     u_w = transmittance_params["uwall"]
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
