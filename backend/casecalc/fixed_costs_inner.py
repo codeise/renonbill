@@ -1,6 +1,7 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_fixed_cost_by_key_from_sheet, is_number, \
-    get_fixed_cost_from_sheet_by_key, get_noise_value
+    get_fixed_cost_from_sheet_by_key, get_noise_value, get_fixed_cost_from_sheet_by_key_noise, \
+    get_fixed_cost_by_key_from_sheet_noise
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
@@ -71,50 +72,55 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
             current_params["burner_type"] != planned_params["burner_type"]:
         if planned_params["heating_type"] == 1:
             burner_type = planned_params["burner_type"]
-            cost = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table1"], burner_type) * max(15, pgen)
+            cost = get_fixed_cost_from_sheet_by_key_noise(constants.heating_dhw["table1"], burner_type,
+                                                          noisematrix, "burner_type") * max(15, pgen)
         elif planned_params["heating_type"] == 2:
-            cost = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "pellet stove") \
-                   * max(10, pgen)
+            cost = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table1"], "heating", "pellet stove",
+                                                          noisematrix) * max(10, pgen)
         elif planned_params["heating_type"] == 3:
-            cost = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "heat pump") \
-                   * max(10, pgen_hp)
+            cost = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table1"], "heating", "heat pump",
+                                                          noisematrix) * max(10, pgen_hp)
 
     if current_params["emitter_type"] != planned_params["emitter_type"]:
         if planned_params["emitter_type"] == 2 and current_params["emitter_type"] == 1:
-            cost1 = (get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"], planned_params["emitter_type"])
+            cost1 = (get_fixed_cost_from_sheet_by_key_noise(constants.heating_dhw["table3"],
+                                                            planned_params["emitter_type"], noisematrix, "emitter_type")
                      - get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"],
                                                         current_params["emitter_type"])) \
                     * pgen
         else:
-            cost1 = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table3"],
-                                                     planned_params["emitter_type"]) * pgen
+            cost1 = get_fixed_cost_from_sheet_by_key_noise(
+                constants.heating_dhw["table3"], planned_params["emitter_type"], noisematrix, "emitter_type") * pgen
 
     solar_perc = current_params["solar_perc"]
     if not is_number(solar_perc):
         solar_perc = 0
 
     if bool(planned_params["solar_check"]):
-        cost2 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", "solar_heating") \
-                * ssun * max(0, (planned_params["solar_perc"] - solar_perc))
+        cost2 = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table1"], "heating", "solar_heating",
+                                                       noisematrix) * ssun * \
+                max(0, (planned_params["solar_perc"] - solar_perc))
 
     if current_params["DHW_type"] != planned_params["DHW_type"] or \
             current_params["DHW_burner_type"] != planned_params["DHW_burner_type"]:
         if planned_params["DHW_type"] == 1:
-            cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "electric_boiler") \
-                    * max(50, dhw_vol)
+            cost3 = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table2"], "plant_type",
+                                                           "electric_boiler", noisematrix) * max(50, dhw_vol)
         elif planned_params["DHW_type"] == 2:
-            cost3 = get_fixed_cost_from_sheet_by_key(constants.heating_dhw["table2"],
-                                                     planned_params["DHW_burner_type"] + 1) * max(19, pgen_dhw)
+            cost3 = get_fixed_cost_from_sheet_by_key_noise(
+                constants.heating_dhw["table2"], planned_params["DHW_burner_type"] + 1, noisematrix, "DHW_burner_type")\
+                    * max(19, pgen_dhw)
         elif planned_params["DHW_type"] == 3:
-            cost3 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "heat_pump") \
-                    * max(50, dhw_vol)
+            cost3 = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table2"], "plant_type", "heat_pump",
+                                                           noisematrix) * max(50, dhw_vol)
 
     dhw_solar_perc = current_params["DHW_solar_perc"]
     if not is_number(dhw_solar_perc):
         dhw_solar_perc = 0
     if bool(planned_params["DHW_solar_check"]):
-        cost4 = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table2"], "plant_type", "solar_heater") * \
-                s_sun_dhw * max(0, (planned_params["DHW_solar_perc"] - dhw_solar_perc))
+        cost4 = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table2"], "plant_type", "solar_heater",
+                                                       noisematrix) * s_sun_dhw * \
+                max(0, (planned_params["DHW_solar_perc"] - dhw_solar_perc))
 
     if current_params["wall_insulation_check"] != planned_params["wall_insulation_check"]:
         wall_mat_cost = constants.envelope_windows["table1"][1 - 1]["material_cost"]

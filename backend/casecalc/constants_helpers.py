@@ -22,12 +22,56 @@ def get_fixed_cost_from_sheet_by_key(sheet, row):
     return cost1 + cost2
 
 
+def get_fixed_cost_from_sheet_by_key_noise(sheet, row, noisematrix, value_type):
+    org_val = get_fixed_cost_from_sheet_by_key(sheet, row)
+    if noisematrix is None:
+        return org_val
+    burner_switcher = {
+        1: "1-Type B open chamber",
+        2: "2-Type C sealed chamber",
+        3: "3- Gas/diesel modulating",
+        4: "4- Condensing",
+        5: "5- Gas/diesel on-off",
+        6: "6- Air cooled"
+    }
+    emitter_switcher = {
+        1: "1- Radiators",
+        2: "2- Radiators  with Valve",
+        3: "3- Fan coil ",
+        4: "4- Floor panels",
+        5: "5- Ceiling and wall panels",
+        6: "6- Other types"
+    }
+    dhw_burner_switcher = {
+        1: "1- Open chamber centralized",
+        2: "2- Sealed chamber autonomous"
+    }
+    if value_type == "burner_type":
+        return  org_val + noisematrix["costs"]["fixed_costs"][burner_switcher[row]]
+    elif value_type == "emitter_type":
+        return org_val + noisematrix["costs"]["fixed_costs"][emitter_switcher[row]]
+    elif value_type == "DHW_burner_type":
+        return org_val + noisematrix["costs"]["fixed_costs"][dhw_burner_switcher[row - 1]]
+
+
 def get_fixed_cost_by_key_from_sheet(sheet, search_name, search_value):
     cost1 = get_value_from_sheet(sheet, search_name, search_value, 'cost')
     cost2 = get_value_from_sheet(sheet, search_name, search_value, 'installation_cost')
     if cost2 == "":
         cost2 = 0
     return cost1 + cost2
+
+
+def get_fixed_cost_by_key_from_sheet_noise(sheet, search_name, search_value, noisematrix):
+    org_val = get_fixed_cost_by_key_from_sheet(sheet, search_name, search_value)
+    if noisematrix is None:
+        return org_val
+
+    if search_name == "heating":
+        search_value = search_value.replace(" ", "_")
+    elif search_name == "plant_type" and search_value != "electric_boiler":
+        search_value = "dhw_" + search_value
+    return org_val + noisematrix["costs"]["fixed_costs"][search_value]
 
 
 def get_by_city_country(sheet, country, city, field):
