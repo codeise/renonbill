@@ -202,7 +202,6 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
         hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
         noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)  # mc is always called with year 0
 
-    consumi_mc_sum(case, noisematrix)
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
@@ -210,10 +209,6 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
 
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
-
-
-def consumi_mc_sum(case, noisematrix)
-    pass
 
 
 def consumi_van(cases, constants, irun, outflag, project,
