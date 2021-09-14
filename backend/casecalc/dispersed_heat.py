@@ -1,53 +1,59 @@
-from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_noise_value
+from casecalc.constants_helpers import calculate_rad, get_by_city_country, get_noise_value, get_noise_type
 from casecalc.coefficients_constants import get_coefficients
 
 
-def lateral(common_params, s_tot):
+def lateral(common_params, s_tot, case, noisematrix):
+    floor_area = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")
     dispersed_lateral = {}
     if common_params["building_type"] == "multistorey":
-        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - 2 * floor_area
     elif common_params["building_type"] == "detached house":
-        dispersed_lateral["lateral_area"] = s_tot - 2 * common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - 2 * floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
-        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
-        dispersed_lateral["lateral_area"] = s_tot - common_params["floor_area"]
+        dispersed_lateral["lateral_area"] = s_tot - floor_area
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "mid":
         dispersed_lateral["lateral_area"] = s_tot
     return dispersed_lateral
 
 
-def calculate(params, case, constants, noisematrix):
+def calculate(params, case, constants, noisematrix, param_type, year):
+    tmp = get_noise_type(param_type)
     common_params = case.common_params
     qfloor = 0
     qroof = 0
     nfloor = common_params["floor_count"]
     ndw = common_params["dwelling_count"]
-    s_floor = common_params["floor_area"]
-    wh = common_params["wall_height"]
+    s_floor = common_params["floor_area"] + get_noise_value(noisematrix, case, "common", "floor_area")
+    wh = common_params["wall_height"] + get_noise_value(noisematrix, case, "common", "wall_height")
 
-    transmittance_params = get_transmittance(params, common_params)
-    hdd_rad_params = get_hdd_rad(common_params, constants)
+    transmittance_params = get_transmittance(params, common_params, case, noisematrix, param_type)
+    hdd_rad_params = get_hdd_rad(common_params, constants, noisematrix, case, year)
     s_roof = s_floor
     vol = s_floor * wh * nfloor
     vol_risc = vol
     s_netta = s_floor * 0.85
     v_netto = s_netta * (wh - 0.3)
-    s_tot = common_params["total_surface_area_to_volume_ratio"] * vol_risc
-    lateral_params = lateral(common_params, s_tot)
-    s_win = min(params["window_to_surface_area_ratio"] * s_floor, lateral_params["lateral_area"])
+    total_surface_to_vol = common_params["total_surface_area_to_volume_ratio"] + \
+        get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
+    s_tot = total_surface_to_vol * vol_risc
+    lateral_params = lateral(common_params, s_tot, case, noisematrix)
+    win_to_sur_rat = params["window_to_surface_area_ratio"] + \
+        get_noise_value(noisematrix, case, tmp, "window_to_surface_area_ratio")
+    s_win = min(win_to_sur_rat * s_floor, lateral_params["lateral_area"])
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
     g_v = 0.011 * (0.04 * s_floor) * 3600
-    fixed_constants = get_coefficients(constants)
+    fixed_constants = get_coefficients(constants, tmp, noisematrix, case)
     airchangecoeff = fixed_constants["airchangecoeff"]
     sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
     tday = hdd_rad_params["tday"]
     rad = hdd_rad_params["rad"]
-    u_win = params["window_transmittance_value"]
-    u_w = transmittance_params["uwall"] + get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
+    u_win = params["window_transmittance_value"] + get_noise_value(noisematrix, case, tmp, "window_transmittance_value")
+    u_w = transmittance_params["uwall"]
     shadow = fixed_constants["shadow"]
     rho_air = fixed_constants["rho_air"]
     cp_air = fixed_constants["cp_air"]
@@ -95,14 +101,17 @@ def calculate(params, case, constants, noisematrix):
     }
 
 
-def get_hdd_rad(common_params, constants):
+def get_hdd_rad(common_params, constants, noisematrix, case, year):
     p = {}
     country = common_params["country"]
     city = common_params["city"]
     rads = calculate_rad(constants.city_climate)
-    p["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd")
-    p["tday"] = sum(get_by_city_country(rads, country, city, "rad_days"))
-    p["rad"] = get_by_city_country(rads, country, city, "rad")
+    p["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd") + \
+        get_noise_value(noisematrix, case, "hdd", year)
+    p["tday"] = sum(get_by_city_country(rads, country, city, "rad_days")) + \
+        get_noise_value(noisematrix, case, "tday", year)
+    p["rad"] = get_by_city_country(rads, country, city, "rad") + \
+        get_noise_value(noisematrix, case, "rad", year)
     p["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
     return p
 
@@ -122,13 +131,29 @@ def get_hhours(hdd):
         return 18
 
 
-def get_transmittance(params, common_params):
+def get_transmittance(params, common_params, case, noisematrix, params_type):
+    tmp = get_noise_type(params_type)
+
+    uw = common_params["wall_thermal_transmittance"] + \
+        get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
+    wall_cond = params["wall_envelope_thermal_conductivity"] + \
+        get_noise_value(noisematrix, case, tmp, "wall_envelope_thermal_conductivity")
+    wall_thick = params["wall_thickness"] + get_noise_value(noisematrix, case, tmp, "wall_thickness")
+
+    ur = common_params["roof_thermal_transmittance"] + \
+        get_noise_value(noisematrix, case, "common", "roof_thermal_transmittance")
+    roof_cond = params["roof_envelope_thermal_conductivity"] + \
+        get_noise_value(noisematrix, case, tmp, "roof_envelope_thermal_conductivity")
+    roof_thick = params["roof_thickness"] + get_noise_value(noisematrix, case, tmp,"roof_thickness")
+
+    uf = common_params["floor_thermal_transmittance"] + \
+        get_noise_value(noisematrix, case, "common", "floor_thermal_transmittance")
+    floor_cond = params["floor_envelope_thermal_conductivity"] + \
+        get_noise_value(noisematrix, case, tmp, "floor_envelope_thermal_conductivity")
+    floor_thick = params["floor_thickness"] + get_noise_value(noisematrix, case, tmp, "floor_thickness")
     p = {
-        "uwall": 1 / (1 / max(common_params["wall_thermal_transmittance"], 0.001) + params["wall_thickness"] /
-                      params["wall_envelope_thermal_conductivity"]),
-        "uroof": 1 / (1 / max(common_params["roof_thermal_transmittance"], 0.001) + params["roof_thickness"] /
-                      params["roof_envelope_thermal_conductivity"]),
-        "ufloor": 1 / (1 / max(common_params["floor_thermal_transmittance"], 0.001) + params["floor_thickness"] /
-                       params["floor_envelope_thermal_conductivity"])
+        "uwall": 1 / (1 / max(uw, 0.001) + wall_thick / wall_cond),
+        "uroof": 1 / (1 / max(ur, 0.001) + roof_thick / roof_cond),
+        "ufloor": 1 / (1 / max(uf, 0.001) + floor_thick / floor_cond)
     }
     return p

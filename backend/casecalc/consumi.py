@@ -28,10 +28,9 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
             consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
                                            total_vc_variables, vc_variables, year, noisematrix)
         if year == 0:
-            fixed_costs, schurn, schurn95, sdefau, sdefau95 = consumi_year0_per_case(calc_dispersed_eff, case,
-                                                                                     constants, fixed_costs, report,
-                                                                                     schurn, schurn95, sdefau, sdefau95,
-                                                                                     total_costs, vc_variables)
+            fixed_costs, schurn, schurn95, sdefau, sdefau95 = \
+                consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95,
+                                       sdefau, sdefau95, total_costs, vc_variables, noisematrix)
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
@@ -62,14 +61,17 @@ def consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_
 
 
 def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95, sdefau, sdefau95,
-                           total_costs, vc_variables):
+                           total_costs, vc_variables, noisematrix):
     fixed_costs = calculate_costs(
         case.current_params,
         case.planned_params,
         case.common_params,
         constants,
         calc_dispersed_eff["planned_params"]["selq_d"],
-        report
+        report,
+        case,
+        noisematrix,
+        0  # year
     )
     total_investment_costs(case, fixed_costs, total_costs)
     billnew = (vc_variables[case.id]["planned_params"]["selVC_f"] +
@@ -148,8 +150,8 @@ def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, tot
     for params_type in ["current_params", "planned_params"]:
         params = getattr(case, params_type)
 
-        tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix)
-        calc_dispersed_eff = heating_efficiency(case, constants, noisematrix)
+        tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix, params_type, year)
+        calc_dispersed_eff = heating_efficiency(case, constants, noisematrix, year)
         tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
 
         tmp_total_sel = total_sel_variables[params_type]
@@ -195,15 +197,15 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
     noisematrix = {"confidence": {}, "changed": {}}
     set_variance(noisematrix, project, constants, vitamax)
     for case in cases:
-        noisematrix[case.id] = init_output(case)
+        noisematrix[case.id] = init_output(case, vitamax)
         index += 1
-        hdd_rad = get_hdd_rad(case.common_params, constants)
-        if year == 0:
-            noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)
+        hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
+        noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)  # mc is always called with year 0
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
+    x = 1
 
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)

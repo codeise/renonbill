@@ -9,7 +9,7 @@ from casecalc.variable_costs import get_electric_cost, get_pellet_cost
 from casecalc.variable_costs import get_fuel_cost, get_discount_rate
 
 
-def init_output(case):
+def init_output(case, vitamax):
     output = {
         "common": {
         },
@@ -32,6 +32,11 @@ def init_output(case):
         output["current"][current_name] = 0
     for planned_name in case.planned_params:
         output["planned"][planned_name] = 0
+    for i in range (0, vitamax + 1):
+        output["hdd"][i] = 0
+        output["rad"][i] = 0
+        output["tday"][i] = 0
+        output["dr"][i] = 0
     return output
 
 
@@ -60,8 +65,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
         "he", "shadow", "alfa", "dhw_load", "eta_conv", "regul_eff", "distr_eff"
     ]
     output["constants"] = {}
-    coefficients = get_coefficients(constants)
-    coefficients.update(get_effitiency_coefs(constants))
+    coefficients = get_coefficients(constants, "none", None, case)
+    coefficients.update(get_effitiency_coefs(constants, "none", None, case))
     for tmp in constant_params:
         noise_server_common(output, coefficients, tmp, "constants", dwelling_count, noise_type, case.id)
     pellet = get_value_from_sheet(constants.heating_dhw["table1"], 'heating', 'pellet stove', 'efficiency')
@@ -296,7 +301,7 @@ def noise_server_types(output, case, constants, value_name, changed, noise_type)
         rumore(current_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
     if changed:
         planned_tmp = constants.heating_dhw["table3"][case.planned_params["emitter_type"] - 1]["efficiency"]
-        output[case.id]["current"][value_name] = \
+        output[case.id]["planned"][value_name] = \
             rumore(planned_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
     else:
         output[case.id]["planned"][value_name] = output[case.id]["current"][value_name]

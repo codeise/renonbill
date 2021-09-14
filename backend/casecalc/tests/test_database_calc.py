@@ -1,5 +1,6 @@
 from django.test import SimpleTestCase
 
+from casecalc.consumi import consumi_mc
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
@@ -40,9 +41,11 @@ class TestDatabaseCalc(SimpleTestCase):
 
         full_consumi(self.project, self.cases, self.constants, vitamax, statics, p, vita, report, pub_rating, ui_output,
                      outflag)
-        fixed_costs_main(self.project, self.cases, self.constants, report)
+        fixed_costs_main(self.project, self.cases, self.constants, report, None, 0)
         self.check_output(ui_output)
-        # execute_mc(self.cases, self.constants, self.project, 0, vitamax)
+        for irun in (0, 5): # self.project["number_of_monte_carlo_runs"]
+            consumi_mc(self.cases, self.constants, irun, outflag, self.project, pub_rating, report, statics,
+                       p, ui_output, vita, 0, vitamax) # year = 0 for MC, loop through year for VAN
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")

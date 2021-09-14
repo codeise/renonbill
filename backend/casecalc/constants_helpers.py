@@ -154,3 +154,16 @@ def get_noise_value(noisematrix, case, param_type, key):
     if noisematrix is None:
         return 0
     return noisematrix[case.id][param_type][key]
+
+
+def get_noise_value_constants(noisematrix, key):
+    if noisematrix is None:
+        return 0
+    return noisematrix["constants"][key]
+
+
+def get_noise_type(params_type):
+    if params_type == "current_params":
+        return "current"
+    else:
+        return "planned"
