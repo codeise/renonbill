@@ -4,6 +4,7 @@ import Button from "react-bootstrap/Button";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
+import Row from "react-bootstrap/Row";
 
 function DiscountRateManagerModal(props) {
 
@@ -90,9 +91,25 @@ function DiscountRateManagerModal(props) {
                         customStyles={props.styles}
                         noHeader={true}
                         conditionalRowStyles={props.conditionalRowStyles}
-
+                        selectableRows
+                        selectableRowsNoSelectAll
+                        selectableRowsHighlight
+                        selectableRowsSingle
+                        onSelectedRowsChange={()=>{console.log("hellodajdhs")}}
                     />
                 </Card>
+                 <Row className="mt-3">
+                 <Col sm="12">
+
+                                    <div className="form-group d-flex mt-2">
+                                     <Form.Label className="mr-2">Discount Rate</Form.Label>
+                                <div className="medium-input">
+                                    <Form.Control type="number" size="sm" min={0}/>
+                                </div>
+
+                            </div>
+                 </Col>
+                  </Row>
             </Modal.Body>
             <Modal.Footer>
                 <div className="float-right mt-2">
