@@ -2,6 +2,7 @@ from casecalc.dispersed_heat import calculate, get_hdd_rad
 from casecalc.efficiency import heating_efficiency
 from casecalc.financial import total_investment_costs, new_van
 from casecalc.fixed_costs_inner import calculate_costs
+from casecalc.mc_output_calcs import somme, vets
 from casecalc.parameters import validate_case_parameters
 from casecalc.ui_format import heating_values, dhw_values, heating_details, saved_heating, saved_dhw, \
     heating_difference
@@ -206,6 +207,11 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
     x = 1
+    somme(vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_p", "selqDHW_p"),
+          vets(total_sel_variables, "selq_f", "selqDHW_f"), vets(total_sel_variables, "selq_e", "selqDHW_e"),
+          vets(total_sel_variables, "selq_s", "selqDHW_s"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
+          vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
+          total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
 
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
