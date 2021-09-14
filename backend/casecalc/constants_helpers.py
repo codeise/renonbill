@@ -211,3 +211,9 @@ def get_noise_type(params_type):
         return "current"
     else:
         return "planned"
+
+
+def get_noise_value_fixed_cost_by_name(noisematrix, name):
+    if noisematrix is None:
+        return 0
+    return noisematrix["costs"]["fixed_costs"][name]

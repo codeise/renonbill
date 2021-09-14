@@ -1,7 +1,7 @@
 from casecalc.coefficients_constants import get_coefficients
 from casecalc.constants_helpers import get_fixed_cost_by_key_from_sheet, is_number, \
     get_fixed_cost_from_sheet_by_key, get_noise_value, get_fixed_cost_from_sheet_by_key_noise, \
-    get_fixed_cost_by_key_from_sheet_noise
+    get_fixed_cost_by_key_from_sheet_noise, get_noise_value_constants, get_noise_value_fixed_cost_by_name
 from casecalc.dispersed_heat import get_hdd_rad, get_hhours, lateral
 
 # this function only takes planned params, as it calculates planned costs
@@ -18,28 +18,28 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     buildtype = common_params["building_type"]
     nfloor = common_params["floor_count"]
     s_v = common_params["total_surface_area_to_volume_ratio"] + \
-        get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
+          get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
     h = common_params["wall_height"] + get_noise_value(noisematrix, case, "common", "wall_height")
     curr_win_sur_rat = current_params["window_to_surface_area_ratio"] + \
-        get_noise_value(noisematrix, case, "current", "window_to_surface_area_ratio")
+                       get_noise_value(noisematrix, case, "current", "window_to_surface_area_ratio")
     plan_win_sur_rat = planned_params["window_to_surface_area_ratio"] + \
-        get_noise_value(noisematrix, case, "planned", "window_to_surface_area_ratio")
+                       get_noise_value(noisematrix, case, "planned", "window_to_surface_area_ratio")
     s_winratio = plan_win_sur_rat
     dhw_vol = s_floor * nfloor * coefficients["dhw_load"] * 0.04
     mh2o = 12 / 60
 
     wall_cond = planned_params["wall_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, "planned", "wall_envelope_thermal_conductivity")
+                get_noise_value(noisematrix, case, "planned", "wall_envelope_thermal_conductivity")
     wall_thick = planned_params["wall_thickness"] + \
-        get_noise_value(noisematrix, case, "planned", "wall_thickness")
+                 get_noise_value(noisematrix, case, "planned", "wall_thickness")
     roof_cond = planned_params["roof_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, "planned", "roof_envelope_thermal_conductivity")
+                get_noise_value(noisematrix, case, "planned", "roof_envelope_thermal_conductivity")
     roof_thick = planned_params["roof_thickness"] + \
-        get_noise_value(noisematrix, case, "planned", "roof_thickness")
+                 get_noise_value(noisematrix, case, "planned", "roof_thickness")
     floor_cond = planned_params["floor_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, "planned", "floor_envelope_thermal_conductivity")
+                 get_noise_value(noisematrix, case, "planned", "floor_envelope_thermal_conductivity")
     floor_thick = planned_params["floor_thickness"] + \
-        get_noise_value(noisematrix, case, "planned", "floor_thickness")
+                  get_noise_value(noisematrix, case, "planned", "floor_thickness")
     uisolw = wall_cond / wall_thick
     uisolr = roof_cond / roof_thick
     uisolf = floor_cond / floor_thick
@@ -108,7 +108,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
                                                            "electric_boiler", noisematrix) * max(50, dhw_vol)
         elif planned_params["DHW_type"] == 2:
             cost3 = get_fixed_cost_from_sheet_by_key_noise(
-                constants.heating_dhw["table2"], planned_params["DHW_burner_type"] + 1, noisematrix, "DHW_burner_type")\
+                constants.heating_dhw["table2"], planned_params["DHW_burner_type"] + 1, noisematrix, "DHW_burner_type") \
                     * max(19, pgen_dhw)
         elif planned_params["DHW_type"] == 3:
             cost3 = get_fixed_cost_by_key_from_sheet_noise(constants.heating_dhw["table2"], "plant_type", "heat_pump",
@@ -125,28 +125,33 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     if current_params["wall_insulation_check"] != planned_params["wall_insulation_check"]:
         wall_mat_cost = constants.envelope_windows["table1"][1 - 1]["material_cost"]
         wall_ins_cost = constants.envelope_windows["table1"][1 - 1]["installation_cost"]
-        cost5 = (wall_mat_cost * (wall_thick / wall_cond * 0.03 / 0.1) + wall_ins_cost) * sw_
+        cost5 = ((wall_mat_cost * (wall_thick / wall_cond * 0.03 / 0.1) + wall_ins_cost) +
+                 get_noise_value_fixed_cost_by_name(noisematrix, "wall_insulation")) * sw_
 
     if current_params["roof_insulation_check"] != planned_params["roof_insulation_check"]:
         roof_mat_cost = constants.envelope_windows["table1"][2 - 1]["material_cost"]
         roof_ins_cost = constants.envelope_windows["table1"][2 - 1]["installation_cost"]
-        cost6 = (roof_mat_cost * (roof_thick / roof_cond * 0.03 / 0.1) + roof_ins_cost) * sr_
+        cost6 = ((roof_mat_cost * (roof_thick / roof_cond * 0.03 / 0.1) +
+                  get_noise_value_fixed_cost_by_name(noisematrix, "roof_insulation")) + roof_ins_cost) * sr_
 
     if current_params["floor_insulation_check"] != planned_params["floor_insulation_check"]:
         floor_mat_cost = constants.envelope_windows["table1"][3 - 1]["material_cost"]
         floor_ins_cost = constants.envelope_windows["table1"][3 - 1]["installation_cost"]
-        cost7 = (floor_mat_cost * (floor_thick / floor_cond * 0.03 / 0.1) + floor_ins_cost) * sf_
+        cost7 = ((floor_mat_cost * (floor_thick / floor_cond * 0.03 / 0.1) +
+                  get_noise_value_fixed_cost_by_name(noisematrix, "floor_insulation")) + floor_ins_cost) * sf_
 
     curr_win = current_params["window_transmittance_value"] + \
-        get_noise_value(noisematrix, case, "current", "window_transmittance_value")
+               get_noise_value(noisematrix, case, "current", "window_transmittance_value")
     plan_win = planned_params["window_transmittance_value"] + \
-        get_noise_value(noisematrix, case, "planned", "window_transmittance_value")
+               get_noise_value(noisematrix, case, "planned", "window_transmittance_value")
     if curr_win != plan_win or \
             curr_win_sur_rat != plan_win_sur_rat:
         if plan_win >= 4:  # single glazed
-            cost8 = constants.envelope_windows["table2"][1 - 1]["value"] * swin_
+            cost8 = (constants.envelope_windows["table2"][1 - 1]["value"] +
+                     get_noise_value_fixed_cost_by_name(noisematrix, "single_glazed_cost")) * swin_
         if plan_win < 4:  # double glazed
-            cost8 = constants.envelope_windows["table2"][2 - 1]["value"] * swin_
+            cost8 = (constants.envelope_windows["table2"][2 - 1]["value"] +
+                     get_noise_value_fixed_cost_by_name(noisematrix, "single_glazed_cost")) * swin_
 
     invest_heating = (cost + cost1 + cost2 + cost5 + cost6 + cost7 + cost8) * ndw
     invest_dhw = (cost3 + cost4) * ndw
