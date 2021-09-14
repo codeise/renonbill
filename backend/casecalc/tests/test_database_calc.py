@@ -34,6 +34,7 @@ class TestDatabaseCalc(SimpleTestCase):
         ui_output = {}
         p, statics, vita, vcs = get_npv_params(self.constants)
         p = {}
+        mc_values = {}
         vitamax = 30
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
@@ -43,9 +44,12 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag)
         fixed_costs_main(self.project, self.cases, self.constants, report, None, 0)
         self.check_output(ui_output)
-        for irun in (0, 5): # self.project["number_of_monte_carlo_runs"]
-            consumi_mc(self.cases, self.constants, irun, outflag, self.project, pub_rating, report, statics,
-                       p, ui_output, vita, 0, vitamax) # year = 0 for MC, loop through year for VAN
+        nrun = 5
+        for irun in (0, nrun):  # self.project["number_of_monte_carlo_runs"]
+            mc_values[irun] = {}
+            consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
+                       p, ui_output, vita, 0, vitamax, mc_values)
+            # year = 0 for MC, loop through year for VAN
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")

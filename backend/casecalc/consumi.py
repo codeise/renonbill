@@ -191,8 +191,8 @@ def init_consumi_variables():
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
 
 
-def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output, vita,
-               year, vitamax):
+def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output, vita,
+               year, vitamax, mc_values):
     noise_type = project.params["noise_flag"]
     index = 0
     noisematrix = {"confidence": {}, "changed": {}}
@@ -206,10 +206,10 @@ def consumi_mc(cases, constants, irun, outflag, project, pub_rating, report, sta
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
-    x = 1
-    somme(vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_p", "selqDHW_p"),
-          vets(total_sel_variables, "selq_f", "selqDHW_f"), vets(total_sel_variables, "selq_e", "selqDHW_e"),
-          vets(total_sel_variables, "selq_s", "selqDHW_s"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
+
+    somme(mc_values, irun, nrun,
+          vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_f", "selqDHW_f"),
+          vets(total_sel_variables, "selq_e", "selqDHW_e"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
           vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
           total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
 
