@@ -1,5 +1,6 @@
 import math
 
+from casecalc.constants_helpers import get_noise_value
 from casecalc.variable_costs import selected_variable_costs, get_vita
 
 
@@ -22,14 +23,14 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, ui_output, report, pub_rating, outflag):
+            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix):
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
     if year == 0:
         npv_year_eq_zero(statics, spc, project_params, total_cost)
     if year > 0:
-        new_van_year_gt_zero(statics, case, spc, vc_e, vc_f, year)
+        new_van_year_gt_zero(statics, case, spc, vc_e, vc_f, year, noisematrix)
     if year == vita and last_case:
         area = new_van_area(total_area, project_params)
         for inner_case in cases:
@@ -63,7 +64,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
         ui_output["Labvan"] = matrice_van[year][irun]
         pub_rating["van_mc_zero"] = matrice_van[year][irun]
         ui_output["Labelinvest"] = - matrice_van[0][irun]
-        qirr = irr(case, nvp["cashflow"], year)
+        qirr = irr(case, nvp["cashflow"], year, noisematrix)
         pub_rating["irr"] = qirr
         pub_rating["dpb_zero"] = dpb[0]
         if outflag:
@@ -98,7 +99,7 @@ def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
         statics[flag] = 1
 
 
-def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
+def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, noisematrix):
     p, statics, vita, vcs = get_npv_params(constants)
     npv = {}
     qirr = {}
@@ -109,10 +110,10 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
         if year == 0:
             npv_year_eq_zero(statics, p, project_params, total_cost)
         if year > 0:
-            npv_year_gt_zero(statics, case, p, vc_e, vc_f, vita, year)
+            npv_year_gt_zero(statics, case, p, vc_e, vc_f, vita, year, noisematrix)
         if year == vita:
             statics["qvan"] = p["van_mc"][year]
-            qirr = irr(case, p["cashflow"], year)
+            qirr = irr(case, p["cashflow"], year, noisematrix)
             for i in range(0, vita + 1):
                 npv[i] = p["van_mc"][i]
 
@@ -122,15 +123,15 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params):
     }
 
 
-def new_van_year_gt_zero(s, case, p, vc_e, vc_f, year):
-    year_gt_zero_common(case, p, s, vc_e, vc_f, year)
+def new_van_year_gt_zero(s, case, p, vc_e, vc_f, year, noisematrix):
+    year_gt_zero_common(case, p, s, vc_e, vc_f, year, noisematrix)
     if p["tasso_integrale"] != 0:
         p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
         p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year]
     p["van_MCPB"][year] = p["van_MCPB"][year - 1] + p["cashflow"][year]
 
 
-def year_gt_zero_common(case, p, s, vc_e, vc_f, year):
+def year_gt_zero_common(case, p, s, vc_e, vc_f, year, noisematrix):
     if year > s["return_time"]:
         rata = 0
     else:
@@ -142,12 +143,13 @@ def year_gt_zero_common(case, p, s, vc_e, vc_f, year):
     p["cashflow"][year] = \
         vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
         - vc_e["planned_params"] + rata - rata_loan
-    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"])
+    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"] +
+                                                   get_noise_value(noisematrix, case, "dr", year))
     return rata
 
 
-def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year):
-    rata = year_gt_zero_common(case, p, s, vc_e, vc_f, year)
+def npv_year_gt_zero(s, case, p, vc_e, vc_f, vita, year, noisematrix):
+    rata = year_gt_zero_common(case, p, s, vc_e, vc_f, year, noisematrix)
     if p["tasso_integrale"] != 0:
         p["cashflowAtt"][year] = p["cashflow"][year] / p["tasso_integrale"]
         p["van_mc"][year] = p["van_mc"][year - 1] + p["cashflowAtt"][year] + rata / p["tasso_integrale"]
@@ -203,11 +205,11 @@ def npv_year_eq_zero(s, p, project_params, total_cost):
         p["cashflow"][0] = -(fixc0 - p["loan"])
 
 
-def irr(case, cashflow, year):
+def irr(case, cashflow, year, noisematrix):
     # if year > project_params["time_horizon_years"]: return
     index, xv, fx0, dfdx0 = 0, 0, 0, 0
     irrflag = True
-    x0 = case.common_params["discount_rate"]
+    x0 = case.common_params["discount_rate"] + get_noise_value(noisematrix, case, "dr", year)
     x = x0
     while True:
         index += 1

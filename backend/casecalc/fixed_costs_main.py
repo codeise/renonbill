@@ -39,11 +39,12 @@ def fixed_costs_main(project, cases, constants, report, noisematrix, year):
         )
         total_investment_costs(case, fixed_costs, total_costs)
         # italy_discount = get_discount_rate(vcs, "Italy")
-        npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp)
+        npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp, noisematrix)
         costifissi_case_values[case.id] = \
             costifissi_cos_val(calc_dispersed_eff, npv_values, case, total_costs, loan, bonus)
         # esaved is here normally
-        proj_target[case.id] = costifissi_project_target(case, costifissi_case_values[case.id], npv_values, total_costs)
+        proj_target[case.id] = costifissi_project_target(case, costifissi_case_values[case.id], npv_values,
+                                                         total_costs, noisematrix, year)
 
     total_project_cost = total_costs["total_heating_cost"] + total_costs["total_dhw_cost"]
     total_project_cost_loan = total_project_cost * (1 - loan)
