@@ -123,8 +123,8 @@ def confidence_bound(verate, project):
     tmp = project.params["confidence_level"] / 100
     conf = tmp + (1 - tmp) / 2
     tmp_arr = sorted(verate.items(), key=operator.itemgetter(1), reverse=True)
-    index1 = round((1 - conf) * len(tmp_arr) + 0.5) - 1
-    index2 = round(conf * len(tmp_arr) + 0.5) - 1
+    index1 = round((1 - conf) * len(tmp_arr) + 0.5)
+    index2 = round(conf * len(tmp_arr) + 0.5)
     cb1 = tmp_arr[index1][1]
     cb2 = tmp_arr[index2][1]
     return abs(cb1 - cb2) / 2
