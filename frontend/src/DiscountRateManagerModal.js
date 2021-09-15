@@ -104,7 +104,7 @@ function DiscountRateManagerModal(props) {
                                     <div className="form-group d-flex mt-2">
                                      <Form.Label className="mr-2">Discount Rate</Form.Label>
                                 <div className="medium-input">
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0} value="0.08"/>
                                 </div>
 
                             </div>
