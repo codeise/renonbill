@@ -81,24 +81,26 @@ const CasesTable = React.memo(function (props) {
     }
 
     function onClickSave(e = null) {
-        const errors = validateCase(temporaryCase)
-        const caseToEdit = cases.selected[0];
-
         const {
             heating_current, heating_planned, dhw_current, dhw_planned,
             envelope_current, envelope_planned, envelope_default_flag
         } = state;
 
+        const current = {
+            ...heating_current, ...dhw_current, ...envelope_current,
+            window_flag: envelope_default_flag,
+        }
+        const planned = {
+            ...heating_planned, ...dhw_planned, ...envelope_planned,
+            window_flag: envelope_default_flag,
+        }
+
+        const errors = validateCase({...temporaryCase, ...current, ...planned})
+        const caseToEdit = cases.selected[0];
+
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-            const current = {
-                ...heating_current, ...dhw_current, ...envelope_current,
-                window_flag: envelope_default_flag,
-            }
-            const planned = {
-                ...heating_planned, ...dhw_planned, ...envelope_planned,
-                window_flag: envelope_default_flag,
-            }
+
             editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
                 if (r.status !== 200) {
                     MySwal.fire({
@@ -115,6 +117,15 @@ const CasesTable = React.memo(function (props) {
                 }
             })
         } else {
+            MySwal.fire({
+                title: "Validation errors!",
+                html: <div>
+                    {
+                        Object.keys(errors).map((key, index) => <p
+                            key={index}>{key}: {errors[key]}</p>)
+                    }
+                </div>
+            })
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", errors))
         }
     }

@@ -37,7 +37,6 @@ function EditCase(props) {
         volume
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
-    const validationErrors = state[prefix + "validationErrors"]
     const all_cases = state["Project_cases"]
     let countryOptions
     if (all_cases.data.length > 0 && all_cases.data[0].common_params.country && all_cases.data[0].common_params.country !== "") {
@@ -325,12 +324,6 @@ function EditCase(props) {
                             </Form.Group>
                         </div> : null}
                     </Form>
-                    <div>
-                        {
-                            Object.keys(validationErrors).map((key, index) => <p
-                                key={index}>{key}: {validationErrors[key]}</p>)
-                        }
-                    </div>
                 </Card.Body>
             </Card> : null
     )
