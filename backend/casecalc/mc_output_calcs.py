@@ -45,7 +45,7 @@ def init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e, mc_total_vc_
     }
 
 
-def somme(mc_values, irun, nrun, project, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
+def somme(mc_values, irun, nrun, cp, project, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
           mc_total_vc_f, mc_total_vc_e, mc_total_cost):
     mc_values[irun].update(init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
@@ -54,10 +54,10 @@ def somme(mc_values, irun, nrun, project, mc_total_selq_d, mc_total_selq_f, mc_t
 
     if irun == nrun:
         # todo graph function MCoutisto needs to be called again
-        mc_output_values(mc_values, nrun, project)
+        mc_output_values(mc_values, nrun, project, cp)
 
 
-def mc_output_values(mc_values, nrun, project):
+def mc_output_values(mc_values, nrun, project, cp):
     mm_values = init_mm_values()
     erate = 0
     verate = {}
@@ -80,18 +80,57 @@ def mc_output_values(mc_values, nrun, project):
     erate_cb952 = confidence_bound(verate, project)
     # todo put erate_cb952 into pubrating
     top_bottom_values = {
-        "top_five": calc_top_five(mc_values, mm_values, nrun, True, "mc_q_total", "mm_total", "e"),
-        "bottom_five": calc_top_five(mc_values, mm_values, nrun, False, "mc_q_total", "mm_total", "e")
+        "top_five": calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_q_total", "mm_total", "e"),
+        "bottom_five": calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_q_total", "mm_total", "e")
     }
     top_bottom_values["top_five"].update(
-        calc_top_five(mc_values, mm_values, nrun, True, "mc_vc_total", "mm_vc_total", "b"))
+        calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_vc_total", "mm_vc_total", "b"))
     top_bottom_values["bottom_five"].update(
-        calc_top_five(mc_values, mm_values, nrun, False, "mc_vc_total", "mm_vc_total", "b"))
+        calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_vc_total", "mm_vc_total", "b"))
     top_bottom_values["top_five"].update(
-        calc_top_five(mc_values, mm_values, nrun, True, "mc_total_cost", "mm_cost_total", "fix"))
+        calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_total_cost", "mm_cost_total", "fix"))
     top_bottom_values["bottom_five"].update(
-        calc_top_five(mc_values, mm_values, nrun, False, "mc_total_cost", "mm_cost_total", "fix"))
-    
+        calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_total_cost", "mm_cost_total", "fix"))
+
+    cb_values = {
+        "current": {
+            "cbd2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_q_d"), project),
+            "cbf2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_q_f"), project),
+            "cbe2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_q_e"), project),
+            "cbtot2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_q_total"), project),
+            "cbvcf2":confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_vc_f"), project),
+            "cbvce2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_vc_e"), project),
+            "cbvc2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_vc_total"), project),
+            "cbfixc2":
+                confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "current", "mc_total_cost"), project),
+
+        },
+        "planned": {
+            "cbd2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_q_d"), project),
+            "cbf2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_q_f"), project),
+            "cbe2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_q_e"), project),
+            "cbtot2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_q_total"), project),
+            "cbvcf2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_vc_f"), project),
+            "cbvce2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_vc_e"), project),
+            "cbvc2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_vc_total"), project),
+            "cbfixc2":
+                confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "planned", "mc_total_cost"), project),
+        },
+        "saving": {
+            "cbd2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_q_d"), project),
+            "cbf2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_q_f"), project),
+            "cbe2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_q_e"), project),
+            "cbtot2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_q_total"), project),
+            "cbvcf2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_vc_f"), project),
+            "cbvce2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_vc_e"), project),
+            "cbvc2": confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_vc_total"), project),
+            "cbfixc2":
+                confidence_bound(get_all_mc_values_with_type(mc_values, nrun, "saving", "mc_total_cost"), project),
+        }
+    }
+
+    # todo some values will be written to myreport here
+
     x = 1
 
 
@@ -141,7 +180,7 @@ def confidence_bound(verate, project):
     return abs(cb1 - cb2) / 2
 
 
-def calc_top_five(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name, return_prefix):
+def calc_top_and_bottom(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name, return_prefix):
     if top_bottom:
         nx = round(nrun * 0.95 + 0.5)
         n1 = nx
@@ -182,5 +221,8 @@ def calc_top_five(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name, retu
     }
 
 
-def calc_bot_five():
-    pass
+def get_all_mc_values_with_type(mc_values, nrun, type, variable_name):
+    tmp = {}
+    for i in range(1, nrun + 1):
+        tmp[i] = mc_values[i][type][variable_name]
+    return tmp

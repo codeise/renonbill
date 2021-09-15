@@ -206,8 +206,10 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
-
-    somme(mc_values, irun, nrun, project,
+    total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
+    unit_option = project.params["unit_option"]
+    cp = {"unit_type": unit_option, "ui_output": ui_output, "floor_area": total_floor_area}
+    somme(mc_values, irun, nrun, project, cp,
           vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_f", "selqDHW_f"),
           vets(total_sel_variables, "selq_e", "selqDHW_e"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
           vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
