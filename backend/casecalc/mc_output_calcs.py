@@ -1,5 +1,7 @@
 import operator
 
+from casecalc.ui_format import formato
+
 
 def vets(param, heating_value_name, dhw_value_name):
     return {
@@ -45,7 +47,7 @@ def init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e, mc_total_vc_
     }
 
 
-def somme(mc_values, irun, nrun, cp, project, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
+def somme(mc_values, irun, nrun, project, cp, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
           mc_total_vc_f, mc_total_vc_e, mc_total_cost):
     mc_values[irun].update(init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
@@ -130,8 +132,64 @@ def mc_output_values(mc_values, nrun, project, cp):
     }
 
     # todo some values will be written to myreport here
+    seperated_ui_output = {
+        "current": {},
+        "planned": {},
+        "saving": {},
+    }
+    for tmp_name in ["current", "planned", "saving"]:
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_d", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_f", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_e", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_total", True)
 
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_d", "cbd2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_f", "cbf2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_e", "cbe2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_total", "cbtot2")
+
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_vc_f", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_vc_e", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_vc_total", True)
+        format_mc_output(cp, tmp_name, mm_values, seperated_ui_output, "mm_cost_total", True)
+
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_vc_f", "cbvcf2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_vc_e", "cbvce2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_vc_total", "cbvc2")
+        formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_cost_total", "cbfixc2")
+
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "evar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "evar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "ecvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "ecvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bcvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bcvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar", False)
     x = 1
+
+
+def format_mc_output(cp, c_type, values_dict, seperated_ui_output, value_name, mm_flag):
+    name = c_type + "_" + value_name
+    if mm_flag:
+        tmp = values_dict[c_type][value_name]
+    else:
+        tmp = values_dict[value_name][c_type]
+    formato(cp, c_type, value_name, tmp)
+    seperated_ui_output[c_type][value_name] = cp["ui_output"][name]
+
+
+def formatx(c_type, mm_values, seperated_ui_output, cb_values, mm_name, cb_name):
+    if abs(mm_values[c_type][mm_name]) < 0.01:
+        seperated_ui_output[c_type][cb_name] = 0.0
+    else:
+        seperated_ui_output[c_type][cb_name] = \
+            "{:.1f}".format(cb_values[c_type][cb_name] / abs(mm_values[c_type][mm_name]) * 100)
+
 
 
 def init_mm_values():

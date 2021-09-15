@@ -28,13 +28,30 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_costifissi(self):
+    def test_consumi_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
         p, statics, vita, vcs = get_npv_params(self.constants)
         p = {}
+        vitamax = 30
+        for case in self.cases:
+            p[case.id] = get_npv_per_case_params()
+        outflag = 1
         mc_values = {}
+        nrun = 5
+        for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
+            mc_values[irun] = {}
+            consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
+                       p, ui_output, vita, 0, vitamax, mc_values)
+            # year = 0 for MC, loop through year for VAN
+
+    def atest_costifissi(self):
+        report = {}
+        pub_rating = {}
+        ui_output = {}
+        p, statics, vita, vcs = get_npv_params(self.constants)
+        p = {}
         vitamax = 30
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
@@ -44,12 +61,6 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag)
         fixed_costs_main(self.project, self.cases, self.constants, report, None, 0)
         self.check_output(ui_output)
-        nrun = 5
-        for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
-            mc_values[irun] = {}
-            consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
-                       p, ui_output, vita, 0, vitamax, mc_values)
-            # year = 0 for MC, loop through year for VAN
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")

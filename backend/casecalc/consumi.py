@@ -13,6 +13,9 @@ from casecalc.monte_carlo import set_variance, init_output, noise
 
 def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
             outflag):
+    for case in cases:
+        validate_case_parameters(case.current_params)
+        validate_case_parameters(case.planned_params)
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, None)
@@ -26,8 +29,8 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
     index = 0
     for case in cases:
         calc_dispersed_eff, index, vc_e, vc_f = \
-            consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
-                                           total_vc_variables, vc_variables, year, noisematrix)
+            consumi_dispersed(case, constants, dispersed_heat_values, index, total_sel_variables,
+                              total_vc_variables, vc_variables, year, noisematrix)
         if year == 0:
             fixed_costs, schurn, schurn95, sdefau, sdefau95 = \
                 consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95,
@@ -86,11 +89,9 @@ def consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, rep
     return fixed_costs, schurn, schurn95, sdefau, sdefau95
 
 
-def consumi_dispersed_and_validate(case, constants, dispersed_heat_values, index, total_sel_variables,
-                                   total_vc_variables, vc_variables, year, noisematrix):
+def consumi_dispersed(case, constants, dispersed_heat_values, index, total_sel_variables,
+                      total_vc_variables, vc_variables, year, noisematrix):
     index += 1
-    validate_case_parameters(case.current_params)
-    validate_case_parameters(case.planned_params)
     # if monte carlo=1 removed here
     dispersed_heat_values[case.id] = {}
     tmp_dh_variables = dispersed_heat_values[case.id]
@@ -198,6 +199,8 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     noisematrix = {"confidence": {}, "changed": {}}
     set_variance(noisematrix, project, constants, vitamax)
     for case in cases:
+        validate_case_parameters(case.current_params)
+        validate_case_parameters(case.planned_params)
         noisematrix[case.id] = init_output(case, vitamax)
         index += 1
         hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
