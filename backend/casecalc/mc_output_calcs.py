@@ -79,7 +79,18 @@ def mc_output_values(mc_values, nrun, project):
     # todo add erate into pubrating here
     erate_cb952 = confidence_bound(verate, project)
     # todo put erate_cb952 into pubrating
-
+    top_bottom_values = {
+        "top_five": calc_top_five(mc_values, mm_values, nrun, True, "mc_q_total", "mm_total", "e"),
+        "bottom_five": calc_top_five(mc_values, mm_values, nrun, False, "mc_q_total", "mm_total", "e")
+    }
+    top_bottom_values["top_five"].update(
+        calc_top_five(mc_values, mm_values, nrun, True, "mc_vc_total", "mm_vc_total", "b"))
+    top_bottom_values["bottom_five"].update(
+        calc_top_five(mc_values, mm_values, nrun, False, "mc_vc_total", "mm_vc_total", "b"))
+    top_bottom_values["top_five"].update(
+        calc_top_five(mc_values, mm_values, nrun, True, "mc_total_cost", "mm_cost_total", "fix"))
+    top_bottom_values["bottom_five"].update(
+        calc_top_five(mc_values, mm_values, nrun, False, "mc_total_cost", "mm_cost_total", "fix"))
     
     x = 1
 
@@ -123,8 +134,53 @@ def confidence_bound(verate, project):
     tmp = project.params["confidence_level"] / 100
     conf = tmp + (1 - tmp) / 2
     tmp_arr = sorted(verate.items(), key=operator.itemgetter(1), reverse=True)
-    index1 = round((1 - conf) * len(tmp_arr) + 0.5)
-    index2 = round(conf * len(tmp_arr) + 0.5)
+    index1 = round((1 - conf) * len(tmp_arr) + 0.5) - 1
+    index2 = round(conf * len(tmp_arr) + 0.5) - 1
     cb1 = tmp_arr[index1][1]
     cb2 = tmp_arr[index2][1]
     return abs(cb1 - cb2) / 2
+
+
+def calc_top_five(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name, return_prefix):
+    if top_bottom:
+        nx = round(nrun * 0.95 + 0.5)
+        n1 = nx
+        n2 = nrun
+    else:
+        nx = round(nrun * 0.05 + 0.5)
+        n1 = 1
+        n2 = nx
+    evar_bp = {
+        "current": mc_values[nx]["current"][mc_name],
+        "planned": mc_values[nx]["planned"][mc_name],
+        "saving": mc_values[nx]["saving"][mc_name]
+    }
+    evar = {
+        "current": -(mm_values["current"][mm_name] - evar_bp["current"]),
+        "planned": -(mm_values["planned"][mm_name] - evar_bp["planned"]),
+        "saving": -(mm_values["saving"][mm_name] - evar_bp["saving"]),
+    }
+    ecvar_bp = {
+        "current": 0,
+        "planned": 0,
+        "saving": 0
+    }
+    for i in range(n1, n2 + 1):
+        ecvar_bp["current"] += mc_values[i]["current"][mc_name] / (nrun - nx + 1)
+        ecvar_bp["planned"] += mc_values[i]["planned"][mc_name] / (nrun - nx + 1)
+        ecvar_bp["saving"] += mc_values[i]["saving"][mc_name] / (nrun - nx + 1)
+    ecvar = {
+        "current": -(mm_values["current"][mm_name] - ecvar_bp["current"]),
+        "planned": -(mm_values["planned"][mm_name] - ecvar_bp["planned"]),
+        "saving": -(mm_values["saving"][mm_name] - ecvar_bp["saving"])
+    }
+    return {
+        return_prefix + "var_bp": evar_bp,
+        return_prefix + "var": evar,
+        return_prefix + "cvar_bp": ecvar_bp,
+        return_prefix + "cvar": ecvar
+    }
+
+
+def calc_bot_five():
+    pass
