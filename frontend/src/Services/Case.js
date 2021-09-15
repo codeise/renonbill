@@ -10,15 +10,37 @@ import {
     Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_heating_default
 } from "../defaultState";
+import _ from "lodash"
 
 function validateCase(caseObj) {
-    let {numberOfApartments, floorPlantArea} = caseObj;
+    let {building_type, wall_height, floor_count, floor_area} = caseObj
+    let case_params = _.pick(caseObj,
+        ['dwelling_count', 'floor_count', 'wall_thermal_transmittance', 'total_surface_area_to_volume_ratio',
+            'roof_thermal_transmittance', 'wall_height', 'floor_thermal_transmittance',
+            'wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
+            'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity', 'window_transmittance_value',
+            'window_to_surface_area_ratio', 'solar_perc', 'DHW_solar_perc'
+        ])
+
     let errors = {};
-    if (numberOfApartments <= 0) {
-        errors.numberOfApartments = "Number of apartments must be positive"
-    }
-    if (floorPlantArea < 10) {
-        errors.floorPlantArea = "Floor plant area must be >= 10"
+    for (let [key, value] of Object.entries(case_params)) {
+        if (key === 'solar_perc' || key === 'DHW_solar_perc') {
+            if (value < 0) {
+                errors[key] = "must be greater than or equal to zero"
+            }
+        } else if (key === 'total_surface_area_to_volume_ratio') {
+            if (building_type === 'multistorey' || building_type === 'detached house') {
+                const s_v_min = 2 * (0.5 / (wall_height * floor_count) * 1.7724 / Math.sqrt(floor_area))
+                console.log(s_v_min)
+                if(value < s_v_min) {
+                    errors[key] = "minimum value is " + s_v_min
+                }
+            }
+        } else {
+            if (value <= 0) {
+                errors[key] = "must be positive"
+            }
+        }
     }
 
     return errors
