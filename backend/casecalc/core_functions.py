@@ -1,6 +1,6 @@
 from casecalc.consumi import consumi
 
-
+# Not called anymore
 def full_consumi(project, cases, constants, vitamax, statics, case_statics, vita, report, pub_rating, ui_output,
                  outflag):
     for year in range(0, vitamax + 1):

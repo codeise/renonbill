@@ -207,7 +207,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noisematrix)
 
-    somme(mc_values, irun, nrun,
+    somme(mc_values, irun, nrun, project,
           vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_f", "selqDHW_f"),
           vets(total_sel_variables, "selq_e", "selqDHW_e"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
           vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
