@@ -15,7 +15,7 @@ import _ from "lodash"
 function validateCase(caseObj) {
     let {building_type, wall_height, floor_count, floor_area} = caseObj
     let case_params = _.pick(caseObj,
-        ['dwelling_count', 'floor_count', 'wall_thermal_transmittance', 'total_surface_area_to_volume_ratio',
+        ['dwelling_count', 'floor_count', 'floor_area', 'wall_thermal_transmittance', 'total_surface_area_to_volume_ratio',
             'roof_thermal_transmittance', 'wall_height', 'floor_thermal_transmittance',
             'wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
             'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity', 'window_transmittance_value',
@@ -33,7 +33,7 @@ function validateCase(caseObj) {
                 const s_v_min = 2 * (0.5 / (wall_height * floor_count) * 1.7724 / Math.sqrt(floor_area))
                 console.log(s_v_min)
                 if(value < s_v_min) {
-                    errors[key] = "minimum value is " + s_v_min
+                    errors[key] = "minimum value is " + s_v_min.toFixed(3)
                 }
             }
         } else {
