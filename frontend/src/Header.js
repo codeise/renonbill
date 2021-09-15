@@ -1,10 +1,12 @@
-import React, {useEffect} from 'react'
+import React, {useEffect}  from 'react'
+import {useState}  from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunction, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
+import DiscountRateManagerModal from "./DiscountRateManagerModal";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -30,6 +32,46 @@ const Header = React.memo(function (props) {
     useEffect(() => {
         fetch("http://127.0.0.1:8000/api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
+
+    const [showDiscountRate, setShowDiscountRate] = useState(false);
+    const handleDiscountRateClose = () => {
+        setShowDiscountRate(false)
+    }
+    const handleDiscountRateShow = () => {
+        setShowDiscountRate(true)
+    };
+
+    const styles = {
+        table: {
+            style: {
+                backgroundColor: "transparent",
+            },
+        },
+        rows: {
+            style: {
+                backgroundColor: "transparent",
+                minHeight: '26px',
+            }
+        },
+        headCells: {
+            style: {
+                fontSize: '13px',
+                fontWeight: 500,
+            },
+        },
+        headRow: {
+            style: {
+                backgroundColor: '#e6ebff',
+                minHeight: '32px',
+            },
+        },
+        cells: {
+            style: {
+                backgroundColor: "transparent",
+                fontSize: '12px',
+            },
+        }
+    };
 
     function onChangeUnit(e) {
         const new_unit_option = getKeyByValue(unit_options, e.target.value)
@@ -59,6 +101,7 @@ const Header = React.memo(function (props) {
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
+                    <div className="ml-3"><Button className="rb-button rb-purple-button" onClick={handleDiscountRateShow}>Discount Rate Manager </Button></div>
                 </div>
             </Col>
             <Col>
@@ -71,6 +114,10 @@ const Header = React.memo(function (props) {
                     </Col>
                 </Row>
             </Col>
+            {
+                    showDiscountRate ? <DiscountRateManagerModal handleClose={handleDiscountRateClose}
+                                                                         styles={styles}/> : null
+            }
         </Row>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))

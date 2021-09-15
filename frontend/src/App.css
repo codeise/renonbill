@@ -420,6 +420,9 @@ body {
 .sm-input{
     width: 40px;
 }
+.medium-input{
+    width: 150px !important;
+}
 .extra-sm-input{
     width: 40px !important;
 }
