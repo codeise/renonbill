@@ -63,7 +63,7 @@ function EditCase(props) {
     useEffect(() => {
         loadDefaultInput(caseInfoConstants, dispatch, all_cases)
     }, [caseInfoConstants, dispatch])
-    
+
     return (
         caseInfoConstants.data && caseInfoConstants.data.countries ?
             <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">

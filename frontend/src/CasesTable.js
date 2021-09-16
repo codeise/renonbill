@@ -95,7 +95,7 @@ const CasesTable = React.memo(function (props) {
             window_flag: envelope_default_flag,
         }
 
-        const errors = validateCase({...temporaryCase, ...current, ...planned})
+        const errors = validateCase({common: temporaryCase, current: current, planned: planned})
         const caseToEdit = cases.selected[0];
 
         if (Object.keys(errors).length === 0) {
