@@ -6,7 +6,6 @@ import ComboBox from "./ComboBox";
 import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunction, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
-import DiscountRateManagerModal from "./DiscountRateManagerModal";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -101,7 +100,7 @@ const Header = React.memo(function (props) {
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
-                    <div className="ml-3"><Button className="rb-button rb-purple-button" onClick={handleDiscountRateShow}>Discount Rate Manager </Button></div>
+                    
                 </div>
             </Col>
             <Col>
@@ -114,10 +113,6 @@ const Header = React.memo(function (props) {
                     </Col>
                 </Row>
             </Col>
-            {
-                    showDiscountRate ? <DiscountRateManagerModal handleClose={handleDiscountRateClose}
-                                                                         styles={styles}/> : null
-            }
         </Row>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
