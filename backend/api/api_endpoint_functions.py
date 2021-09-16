@@ -129,6 +129,8 @@ def get_consumption_data(request):
         cases = case_service.get_by_project_id(project_id)
     else:
         cases = case_service.get_by_ids(case_ids)
+    if len(cases) == 0:
+        return Response({}, status=status.HTTP_200_OK)
     report = {}
     pub_rating = {}
     ui_output = {}
