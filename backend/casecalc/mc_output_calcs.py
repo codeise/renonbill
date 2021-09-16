@@ -52,11 +52,9 @@ def somme(mc_values, irun, nrun, project, cp, mc_total_selq_d, mc_total_selq_f, 
     mc_values[irun].update(init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
 
-    # todo graph function MCoutisto for each 300th run
-
     if irun == nrun:
         # todo graph function MCoutisto needs to be called again
-        mc_output_values(mc_values, nrun, project, cp)
+        return mc_output_values(mc_values, nrun, project, cp)
 
 
 def mc_output_values(mc_values, nrun, project, cp):
@@ -170,7 +168,7 @@ def mc_output_values(mc_values, nrun, project, cp):
         format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixvar", False)
         format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar_bp", False)
         format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar", False)
-    x = 1
+    return seperated_ui_output
 
 
 def format_mc_output(cp, c_type, values_dict, seperated_ui_output, value_name, mm_flag):

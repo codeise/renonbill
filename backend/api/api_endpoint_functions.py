@@ -1,13 +1,10 @@
-import stat
-
-from django.contrib.auth.models import User
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project
+from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
@@ -15,9 +12,9 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.consumi import consumi
-from casecalc.core_functions import full_consumi
+from casecalc.consumi import consumi, consumi_mc
 from casecalc.financial import get_npv_params, get_npv_per_case_params
+from casecalc.tests.data_provider import create_constants, create_project, create_cases
 
 
 @api_view(['POST'])
@@ -166,3 +163,29 @@ def get_unit_currencies(request):
                      "optionmj": "€",
                      "optionkwhm": "€/m2",
                      "optionkwh": "€"}, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def run_monte_carlo(request):
+    user = request.user
+    constants = create_constants(user)
+    project = create_project(user)
+    cases = create_cases(project)
+
+    report = {}
+    pub_rating = {}
+    ui_output = {}
+    p, statics, vita, vcs = get_npv_params(constants)
+    p = {}
+    vitamax = 30
+    for case in cases:
+        p[case.id] = get_npv_per_case_params()
+    outflag = 1
+    mc_values = {}
+    nrun = 5  # TODO self.project.params["number_of_monte_carlo_runs"]
+    for irun in range(1, nrun + 1):
+        mc_values[irun] = {}
+        consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,
+                   p, ui_output, vita, 0, vitamax, mc_values)
+        # year = 0 for MC, loop through year for VAN
+    return Response(ui_output, status=status.HTTP_200_OK)

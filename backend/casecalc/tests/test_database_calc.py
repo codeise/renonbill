@@ -39,12 +39,13 @@ class TestDatabaseCalc(SimpleTestCase):
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         mc_values = {}
-        nrun = 5
+        nrun = 5  # self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
             mc_values[irun] = {}
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, 0, vitamax, mc_values)
             # year = 0 for MC, loop through year for VAN
+        x = 1
 
     def atest_costifissi(self):
         report = {}

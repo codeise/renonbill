@@ -25,7 +25,7 @@ def consumi(project, cases, constants, year, irun, statics, statics_per_case, vi
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
                    vita, year, noisematrix):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
-        total_vc_variables, vc_variables = init_consumi_variables()
+    total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
         calc_dispersed_eff, index, vc_e, vc_f = \
@@ -192,7 +192,8 @@ def init_consumi_variables():
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
 
 
-def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output, vita,
+def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
+               vita,
                year, vitamax, mc_values):
     noise_type = project.params["noise_flag"]
     index = 0
@@ -208,16 +209,22 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year, noisematrix)
+                                                                          {}, vita, year, noisematrix)
     total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
     unit_option = project.params["unit_option"]
-    cp = {"unit_type": unit_option, "ui_output": ui_output, "floor_area": total_floor_area}
-    somme(mc_values, irun, nrun, project, cp,
-          vets(total_sel_variables, "selq_d", "selqDHW_d"), vets(total_sel_variables, "selq_f", "selqDHW_f"),
-          vets(total_sel_variables, "selq_e", "selqDHW_e"), vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
-          vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
-          total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
-
+    cp = {"unit_type": unit_option, "ui_output": {}, "floor_area": total_floor_area}
+    output = somme(mc_values, irun, nrun, project, cp,
+                      vets(total_sel_variables, "selq_d", "selqDHW_d"),
+                      vets(total_sel_variables, "selq_f", "selqDHW_f"),
+                      vets(total_sel_variables, "selq_e", "selqDHW_e"),
+                      vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
+                      vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
+                      total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
+    if output is not None:
+        ui_output['current'] = output['current']
+        ui_output['planned'] = output['planned']
+        ui_output['saving'] = output['saving']
+    x = 1
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
