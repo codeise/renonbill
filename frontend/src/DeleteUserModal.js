@@ -2,11 +2,12 @@ import {Modal} from "react-bootstrap";
 import React from "react";
 import Button from "react-bootstrap/Button";
 import {fetch} from "./commonFunctions";
+import {BASE_URL} from "./environment_vars";
 
 function DeleteUserModal(props) {
     function onDelete(e) {
         e.preventDefault()
-        fetch('http://127.0.0.1:8000/api/users/' + props.deleteID, "DELETE")
+        fetch(BASE_URL + 'api/users/' + props.deleteID, "DELETE")
             .then(r => {
                 props.handleDelete(r)
             })

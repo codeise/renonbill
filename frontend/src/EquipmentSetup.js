@@ -9,6 +9,7 @@ import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {fetch, getPropsAreEqualFunction} from "./commonFunctions"
 import {setHeating} from "./Services/Case";
+import {BASE_URL} from "./environment_vars";
 
 const heatingCurrentRadios = [
     {id: "heatingCurrentRadiosBurner", value: 1, label: "burner"},
@@ -75,9 +76,9 @@ const EquipmentSetup = React.memo(function (props) {
     const plantTypes = state["plantTypes"];
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+        fetch(BASE_URL + 'api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
             dispatch, prefix + "heatingTypes")
-            .then(r => fetch('http://127.0.0.1:8000/api/plant_types/', 'GET', {user_id: localStorage.getItem("user_id")},
+            .then(r => fetch(BASE_URL + 'api/plant_types/', 'GET', {user_id: localStorage.getItem("user_id")},
                     dispatch, prefix + "plantTypes"))
     }, [dispatch, prefix])
 

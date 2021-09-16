@@ -7,6 +7,7 @@ import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunctio
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 import DiscountRateManagerModal from "./DiscountRateManagerModal";
+import {BASE_URL} from "./environment_vars";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -30,7 +31,7 @@ const Header = React.memo(function (props) {
     const unit_option = project_params.unit_option
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
+        fetch(BASE_URL + "api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
 
     const [showDiscountRate, setShowDiscountRate] = useState(false);

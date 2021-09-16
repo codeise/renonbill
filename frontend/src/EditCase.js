@@ -9,6 +9,7 @@ import {prefixUpdateAction} from "./actions";
 import {loadDefaultInput, onChangeCountry, setEnvelopeDefaults, setTTDefaults} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import {BASE_URL} from "./environment_vars";
 
 function EditCase(props) {
     const MySwal = withReactContent(Swal)
@@ -48,7 +49,7 @@ function EditCase(props) {
     }
 
     useEffect(() => {
-        if (dispatch) fetch('http://127.0.0.1:8000/api/case_info_constants/' + localStorage.getItem("user_id"),
+        if (dispatch) fetch(BASE_URL + 'api/case_info_constants/' + localStorage.getItem("user_id"),
             "GET", {}, dispatch, prefix + "caseInfoConstants")
     }, [dispatch, prefix])
 

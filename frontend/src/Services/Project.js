@@ -1,7 +1,8 @@
 import {fetch} from "../commonFunctions";
+import {BASE_URL} from "../environment_vars";
 
 function editProjectParams(project_id, params) {
-    return fetch('http://127.0.0.1:8000/api/project_params/' + project_id, "PUT", {params: params})
+    return fetch(BASE_URL + 'api/project_params/' + project_id, "PUT", {params: params})
 }
 
 export {

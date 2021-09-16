@@ -11,6 +11,7 @@ import {
     Project_EquipmentSetup_heating_default
 } from "../defaultState";
 import _ from "lodash"
+import {BASE_URL} from "../environment_vars";
 
 function validateCase(caseObj) {
     let {building_type, wall_height, floor_count, floor_area} = caseObj
@@ -47,7 +48,7 @@ function validateCase(caseObj) {
 }
 
 function addCase(project_id) {
-    return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
+    return fetch(BASE_URL + 'api/cases/', "POST", {
         project_id: project_id,
         common_params: default_case_common_params,
         current_params: default_case_current_params,
@@ -56,7 +57,7 @@ function addCase(project_id) {
 }
 
 function editCase(id, project_id, common, current, planned) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + id, "PUT", {
+    return fetch(BASE_URL + 'api/cases/' + id, "PUT", {
         project_id: project_id,
         common_params: common,
         current_params: current,
@@ -65,7 +66,7 @@ function editCase(id, project_id, common, current, planned) {
 }
 
 function deleteCase(id) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + id, "DELETE")
+    return fetch(BASE_URL + 'api/cases/' + id, "DELETE")
 }
 
 function updateSelectedCases(dispatch, selectedCount, selectedRows) {
@@ -80,7 +81,7 @@ function deselectAllCases(dispatch) {
 }
 
 function fetchCases(project_id, dispatch) {
-    return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
+    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET", {}, dispatch,
         "Project_cases")
 }
 
