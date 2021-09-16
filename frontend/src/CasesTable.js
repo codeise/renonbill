@@ -13,11 +13,11 @@ import {
 } from "./Services/Case";
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
-import {keyValueUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {dispatchSetField, getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {fetchConsumptionData} from "./CoreFunctions";
+import {calculate_shape, calculate_volume, fetchConsumptionData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {

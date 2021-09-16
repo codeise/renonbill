@@ -10,4 +10,12 @@ function fetchConsumptionData(dispatch, project_id, case_ids = null) {
     }).then(r => dispatch(prefixUpdateAction("Project_Details_consumptionData", r.data)))
 }
 
-export {fetchConsumptionData}
+function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
+    return (s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)
+}
+
+function calculate_volume(floor_area, floor_count, wall_height) {
+    return floor_area * floor_count * wall_height
+}
+
+export {fetchConsumptionData, calculate_shape, calculate_volume}

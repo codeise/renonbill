@@ -10,6 +10,7 @@ import {loadDefaultInput, onChangeCountry, setEnvelopeDefaults, setTTDefaults} f
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {BASE_URL} from "./environment_vars";
+import {calculate_shape, calculate_volume} from "./CoreFunctions";
 
 function EditCase(props) {
     const MySwal = withReactContent(Swal)
@@ -62,7 +63,7 @@ function EditCase(props) {
     useEffect(() => {
         loadDefaultInput(caseInfoConstants, dispatch, all_cases)
     }, [caseInfoConstants, dispatch])
-
+    
     return (
         caseInfoConstants.data && caseInfoConstants.data.countries ?
             <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
@@ -202,14 +203,18 @@ function EditCase(props) {
                                 <div className="d-flex flex-row-reverse">
                                     <div style={{width: "50px"}} className="ml-2">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
-                                                      value={volume || ""}/>
+                                                      value={floor_area && floor_count && wall_height ?
+                                                          calculate_volume(floor_area, floor_count, wall_height) : ""}/>
                                     </div>
                                     <Form.Label className="pr-0 pt-0">
                                         Vol
                                     </Form.Label>
                                     <div style={{width: "50px"}} className="ml-2 mr-3">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
-                                                      value={shape || ""}/>
+                                                      value={total_surface_area_to_volume_ratio && wall_height &&
+                                                      floor_count && floor_area ?
+                                                          calculate_shape(total_surface_area_to_volume_ratio,
+                                                              wall_height, floor_count, floor_area) : ""}/>
                                     </div>
                                     <Form.Label className="pr-0 pt-0">
                                         Shape

@@ -31,7 +31,7 @@ function validateCase(caseObj) {
             }
         } else if (key === 'total_surface_area_to_volume_ratio') {
             if (building_type === 'multistorey' || building_type === 'detached house') {
-                const s_v_min = 2 * (0.5 / (wall_height * floor_count) * 1.7724 / Math.sqrt(floor_area))
+                const s_v_min = 2 * (0.5 / (wall_height * floor_count) + 1.7724 / Math.sqrt(floor_area))
                 console.log(s_v_min)
                 if(value < s_v_min) {
                     errors[key] = "minimum value is " + s_v_min.toFixed(3)
