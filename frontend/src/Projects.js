@@ -1,11 +1,12 @@
 import React, {useCallback, useEffect, useState} from "react"
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
-import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
+import {BoxArrowUp, FolderSymlink, ShieldFillX, X, XCircle, XCircleFill} from "react-bootstrap-icons";
 import {fetch} from "./commonFunctions"
 import AddProjectModal from "./AddProjectModal";
 import {Redirect} from "react-router-dom";
 import {BASE_URL} from "./environment_vars";
+import {deleteProject} from "./Services/Project";
 
 const customStyles = {
     table: {
@@ -64,7 +65,8 @@ function Projects(props) {
         },
         {
             name: 'Open',
-            cell: row => <Button variant="success" size="sm" className="rb-icon" onClick={() => setRedirectProjectID(row.id)}>
+            cell: row => <Button variant="success" size="sm" className="rb-icon"
+                                 onClick={() => setRedirectProjectID(row.id)}>
                 <FolderSymlink/>
             </Button>,
             allowOverflow: true,
@@ -74,6 +76,12 @@ function Projects(props) {
         {
             name: 'Export',
             cell: row => <Button variant="warning" size="sm" className="rb-icon"><BoxArrowUp/></Button>,
+            allowOverflow: true,
+            button: true,
+        },
+        {
+            name: 'Delete',
+            cell: row => <Button variant="danger" size="sm" className="rb-icon" onClick={() => delProject(row.id)}><XCircle/></Button>,
             allowOverflow: true,
             button: true,
         }];
@@ -88,7 +96,8 @@ function Projects(props) {
         setShow(true)
     };
     const actions = (
-        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add Project</Button>
+        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add
+            Project</Button>
     );
 
     const fetchProjects = useCallback(() => {
@@ -99,6 +108,10 @@ function Projects(props) {
     useEffect(() => {
         if (dispatch) fetchProjects()
     }, [dispatch, fetchProjects])
+
+    function delProject(id) {
+        deleteProject(id).then(r => fetchProjects())
+    }
 
     return (
         redirectProjectID ? <Redirect to={"/project/" + redirectProjectID}/> : (
