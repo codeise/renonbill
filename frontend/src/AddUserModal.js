@@ -3,6 +3,7 @@ import Button from "react-bootstrap/Button";
 import {fetch} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
 import React, {useState} from "react";
+import {BASE_URL} from "./environment_vars";
 
 function AddUserModal(props) {
     const [username, setUsermame] = useState("");
@@ -11,7 +12,7 @@ function AddUserModal(props) {
 
     function onSubmit(e) {
         e.preventDefault()
-        fetch('http://127.0.0.1:8000/api/users/', "POST", {
+        fetch( BASE_URL + 'api/users/', "POST", {
             "username": username,
             "email": email,
             "password": password,

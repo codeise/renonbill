@@ -8,6 +8,7 @@ import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, table
 import CasesTable from "./CasesTable";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
+import {BASE_URL} from "./environment_vars";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -328,7 +329,7 @@ const Details = React.memo(function (props) {
     ]
 
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/api/unit_currencies/", "GET", null, dispatch,
+        fetch(BASE_URL + "api/unit_currencies/", "GET", null, dispatch,
             prefix + "unitCurrencies")
     }, [dispatch, prefix])
 

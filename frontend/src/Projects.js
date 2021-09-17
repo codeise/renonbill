@@ -5,6 +5,7 @@ import {BoxArrowUp, FolderSymlink} from "react-bootstrap-icons";
 import {fetch} from "./commonFunctions"
 import AddProjectModal from "./AddProjectModal";
 import {Redirect} from "react-router-dom";
+import {BASE_URL} from "./environment_vars";
 
 const customStyles = {
     table: {
@@ -91,7 +92,7 @@ function Projects(props) {
     );
 
     const fetchProjects = useCallback(() => {
-        return fetch('http://127.0.0.1:8000/api/user_projects/' + localStorage.getItem("user_id"),
+        return fetch(BASE_URL + 'api/user_projects/' + localStorage.getItem("user_id"),
             "GET", {}, dispatch, prefix + "projects")
     }, [dispatch, prefix])
 

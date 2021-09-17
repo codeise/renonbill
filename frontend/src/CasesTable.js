@@ -13,11 +13,11 @@ import {
 } from "./Services/Case";
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
-import {keyValueUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {dispatchSetField, getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {fetchConsumptionData} from "./CoreFunctions";
+import {calculate_shape, calculate_volume, fetchConsumptionData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -95,7 +95,7 @@ const CasesTable = React.memo(function (props) {
             window_flag: envelope_default_flag,
         }
 
-        const errors = validateCase({...temporaryCase, ...current, ...planned})
+        const errors = validateCase({common: temporaryCase, current: current, planned: planned})
         const caseToEdit = cases.selected[0];
 
         if (Object.keys(errors).length === 0) {

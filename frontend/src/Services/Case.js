@@ -11,34 +11,50 @@ import {
     Project_EquipmentSetup_heating_default
 } from "../defaultState";
 import _ from "lodash"
+import {BASE_URL} from "../environment_vars";
 
 function validateCase(caseObj) {
-    let {building_type, wall_height, floor_count, floor_area} = caseObj
-    let case_params = _.pick(caseObj,
+    let {common, current, planned} = caseObj
+    let {building_type, wall_height, floor_count, floor_area} = common
+    let common_params = _.pick(common,
         ['dwelling_count', 'floor_count', 'floor_area', 'wall_thermal_transmittance', 'total_surface_area_to_volume_ratio',
-            'roof_thermal_transmittance', 'wall_height', 'floor_thermal_transmittance',
-            'wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
-            'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity', 'window_transmittance_value',
-            'window_to_surface_area_ratio', 'solar_perc', 'DHW_solar_perc'
-        ])
+            'roof_thermal_transmittance', 'wall_height', 'floor_thermal_transmittance'])
+    let current_params = _.pick(current, ['wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
+        'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity', 'window_transmittance_value',
+        'window_to_surface_area_ratio', 'solar_perc', 'DHW_solar_perc'
+    ])
+    let planned_params = _.pick(planned, ['wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
+        'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity', 'window_transmittance_value',
+        'window_to_surface_area_ratio', 'solar_perc', 'DHW_solar_perc'
+    ])
+
+    let params = {
+        common: common_params,
+        current: current_params,
+        planned: planned_params
+    }
 
     let errors = {};
-    for (let [key, value] of Object.entries(case_params)) {
-        if (key === 'solar_perc' || key === 'DHW_solar_perc') {
-            if (value < 0) {
-                errors[key] = "must be greater than or equal to zero"
-            }
-        } else if (key === 'total_surface_area_to_volume_ratio') {
-            if (building_type === 'multistorey' || building_type === 'detached house') {
-                const s_v_min = 2 * (0.5 / (wall_height * floor_count) * 1.7724 / Math.sqrt(floor_area))
-                console.log(s_v_min)
-                if(value < s_v_min) {
-                    errors[key] = "minimum value is " + s_v_min.toFixed(3)
+    for (let [param_key, param_value] of Object.entries(params)) {
+        for (let [key, value] of Object.entries(param_value)) {
+            if (key === 'solar_perc' || key === 'DHW_solar_perc') {
+                if (value < 0) {
+                    errors[key] = "must be greater than or equal to zero"
                 }
-            }
-        } else {
-            if (value <= 0) {
-                errors[key] = "must be positive"
+            } else {
+                if (key === 'total_surface_area_to_volume_ratio' &&
+                    (building_type === 'multistorey' || building_type === 'detached house')) {
+                    const s_v_min = 2 * (0.5 / (wall_height * floor_count) + 1.7724 / Math.sqrt(floor_area))
+                    if (value < s_v_min) {
+                        errors[key] = "minimum value is " + s_v_min.toFixed(3)
+                    }
+                }
+                if (value <= 0) {
+                    errors[key] = "must be positive"
+                    if (param_key !== "common") {
+                        errors[key] += " (" + param_key + ")"
+                    }
+                }
             }
         }
     }
@@ -47,7 +63,7 @@ function validateCase(caseObj) {
 }
 
 function addCase(project_id) {
-    return fetch('http://127.0.0.1:8000/api/cases/', "POST", {
+    return fetch(BASE_URL + 'api/cases/', "POST", {
         project_id: project_id,
         common_params: default_case_common_params,
         current_params: default_case_current_params,
@@ -56,7 +72,7 @@ function addCase(project_id) {
 }
 
 function editCase(id, project_id, common, current, planned) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + id, "PUT", {
+    return fetch(BASE_URL + 'api/cases/' + id, "PUT", {
         project_id: project_id,
         common_params: common,
         current_params: current,
@@ -65,7 +81,7 @@ function editCase(id, project_id, common, current, planned) {
 }
 
 function deleteCase(id) {
-    return fetch('http://127.0.0.1:8000/api/cases/' + id, "DELETE")
+    return fetch(BASE_URL + 'api/cases/' + id, "DELETE")
 }
 
 function updateSelectedCases(dispatch, selectedCount, selectedRows) {
@@ -80,7 +96,7 @@ function deselectAllCases(dispatch) {
 }
 
 function fetchCases(project_id, dispatch) {
-    return fetch('http://127.0.0.1:8000/api/project_cases/' + project_id, "GET", {}, dispatch,
+    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET", {}, dispatch,
         "Project_cases")
 }
 

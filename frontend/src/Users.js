@@ -13,6 +13,7 @@ import {Col} from "react-bootstrap";
 import {tableStyles} from "./common_styles";
 import {keyValueUpdateAction} from "./actions";
 import ConstantsTabs from "./ConstantsTabs";
+import {BASE_URL} from "./environment_vars";
 
 function Users(props) {
     const MySwal = withReactContent(Swal)
@@ -33,7 +34,7 @@ function Users(props) {
     const browseFileRef = useRef(null);
 
     const fetchConstants = useCallback(() => {
-        fetch('http://127.0.0.1:8000/api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
+        fetch(BASE_URL + 'api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
             dispatch, prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
@@ -82,11 +83,11 @@ function Users(props) {
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
-        fetch('http://127.0.0.1:8000/api/upload_constants/', 'POST', formData).then(r => fetchConstants())
+        fetch(BASE_URL + 'api/upload_constants/', 'POST', formData).then(r => fetchConstants())
     }
 
     function onClickDownloadConstants() {
-        fetch('http://127.0.0.1:8000/api/download_constants/' + localStorage.getItem("user_id"), 'GET',
+        fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
             null, null, null, null, true).then(r => {
             const url = window.URL.createObjectURL(new Blob([r.data]));
             const link = document.createElement('a');
@@ -130,12 +131,12 @@ function Users(props) {
         }];
 
     const fetchUsers = useCallback(() => {
-        return fetch('http://127.0.0.1:8000/api/users/', "GET", {}, dispatch,
+        return fetch(BASE_URL + 'api/users/', "GET", {}, dispatch,
             prefix + "users")
     }, [dispatch, prefix])
 
     useEffect(() => {
-        fetch('http://127.0.0.1:8000/api/users/' + localStorage.getItem("user_id"), "GET", {},
+        fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
             dispatch, prefix + "current_user").then(() => fetchUsers())
     }, [dispatch, prefix, fetchUsers])
 

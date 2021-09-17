@@ -1,9 +1,10 @@
 import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
+import {BASE_URL} from "./environment_vars";
 
 function getNewTokens(username, password) {
-    return axios.post('http://127.0.0.1:8000/api/token/', {"username": username, "password": password},
+    return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
         {headers: {'Accept': 'application/json; indent=4'}})
 }
 
@@ -13,7 +14,7 @@ function getRefreshedTokens() {
         refresh_token = ""
     }
 
-    return axios.post('http://127.0.0.1:8000/api/token/refresh/', {"refresh": refresh_token},
+    return axios.post(BASE_URL + 'api/token/refresh/', {"refresh": refresh_token},
         {headers: {'Accept': 'application/json; indent=4'}})
 }
 
