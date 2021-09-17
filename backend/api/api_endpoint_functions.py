@@ -167,12 +167,21 @@ def get_unit_currencies(request):
                      "optionkwh": "€"}, status=status.HTTP_200_OK)
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 def run_monte_carlo(request):
-    user = request.user
-    constants = create_constants(user)
-    project = create_project(user)
-    cases = create_cases(project)
+    user_id = request.data["user_id"]
+    project_id = request.data["project_id"]
+    case_ids = request.data["case_ids"]
+
+    constants = constants_service.get_by_user_id(user_id)
+    project = project_service.get_by_id(project_id)
+
+    if not case_ids:
+        cases = case_service.get_by_project_id(project_id)
+    else:
+        cases = case_service.get_by_ids(case_ids)
+    if len(cases) == 0:
+        return Response({}, status=status.HTTP_200_OK)
 
     report = {}
     pub_rating = {}

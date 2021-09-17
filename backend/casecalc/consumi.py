@@ -223,7 +223,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     if output is not None:
         ui_output['current'] = output['current']
         ui_output['planned'] = output['planned']
-        ui_output['saving'] = output['saving']
+        ui_output['savings'] = output['saving']
     x = 1
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)

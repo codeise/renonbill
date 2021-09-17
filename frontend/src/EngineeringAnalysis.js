@@ -12,12 +12,37 @@ import DataTable from "react-data-table-component";
 import {billColumns, energyColumns, investColumns} from "./tables_columns";
 import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
+import {fetchMonteCarloData} from "./CoreFunctions";
+import {keyValueUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
-    return state
+    return {
+        monteCarloData: state[prefix + "monteCarloData"],
+        type: state[prefix + "type"]
+    }
+}
+
+function getPrefix(prefix) {
+    return prefix + "EngineeringAnalysis_"
 }
 
 const EngineeringAnalysis = React.memo(function (props) {
+    const prefix = getPrefix(props.prefix)
+    const {dispatch, project_id} = props
+    const state = getVarsFromState(props.state, prefix)
+    console.log("state", state)
+    const monteCarloData = state["monteCarloData"]
+    const type = state["type"]
+    const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
+
+    useEffect(() => {
+        fetchMonteCarloData(dispatch, project_id)
+    }, [dispatch, project_id])
+
+    useEffect(() => {
+        console.log("data", monteCarloData)
+    }, [type])
+
     return (
         <Row>
             <Col sm="7">
@@ -176,8 +201,6 @@ const EngineeringAnalysis = React.memo(function (props) {
                                 onClick={() => {
                                     console.log("Monte Carlo Analysis ran")
                                 }}>Run Monte Carlo Analysis</Button>
-
-
                     </Col>
                     <Col sm="4">
                         <Form.Control size="sm" type="number" min={0} value="1000"
@@ -186,8 +209,8 @@ const EngineeringAnalysis = React.memo(function (props) {
                     <Col sm="4">
                         <div className="d-flex">
                             <div className="small-combobox">
-                                <ComboBox
-                                    options={["current", "planned", "savings"]}/>
+                                <ComboBox value={type} onChange={e => setType(e.target.value)}
+                                          options={["current", "planned", "savings"]}/>
 
                             </div>
                         </div>
@@ -226,6 +249,6 @@ const EngineeringAnalysis = React.memo(function (props) {
 
         </Row>
     );
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default EngineeringAnalysis

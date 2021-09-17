@@ -209,7 +209,9 @@ const defaultState = {
     Project_EquipmentSetup_envelope_default: Project_EquipmentSetup_envelope_default_default,
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
-    Project_Details_consumptionData: {}
+    Project_Details_consumptionData: {},
+    Project_EngineeringAnalysis_monteCarloData: {},
+    Project_EngineeringAnalysis_type: "current",
 }
 
 const default_case_common_params = {

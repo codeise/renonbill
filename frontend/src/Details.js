@@ -4,7 +4,7 @@ import DataTable from "react-data-table-component";
 import Row from "react-bootstrap/Row";
 import React, {useCallback, useEffect} from "react";
 import {detailsColumns, energyBalanceColumns} from "./tables_columns";
-import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles, tableStyles} from "./common_styles";
+import {conditionalDetailsCellStyles, conditionalRowStyles, detailsStyles} from "./common_styles";
 import CasesTable from "./CasesTable";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
