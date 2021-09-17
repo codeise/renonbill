@@ -1,13 +1,17 @@
 import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import {fetch} from "./commonFunctions"
+import {fetch, isErrorStatusCode, isSuccessStatusCode} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import React, {useState} from "react";
 import {default_project_params} from "./defaultState";
 import {BASE_URL} from "./environment_vars";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function AddProjectModal(props) {
+    const MySwal = withReactContent(Swal)
+
     const [name, setName] = useState("");
 
     function onSubmit(e) {
@@ -16,8 +20,21 @@ function AddProjectModal(props) {
             "name": name,
             "user_id": localStorage.getItem("user_id"),
             "params": default_project_params
-        }).then(() => {
-            props.handleSave()
+        }).then(r => {
+            if (isErrorStatusCode(r.status)) {
+                let error_msg = ""
+                for (let [key, value] of Object.entries(r.data)) {
+                    error_msg += key + ": " + value + "\n"
+                }
+                MySwal.fire({
+                    title: "Adding project failed!",
+                    text: error_msg,
+                    showConfirmButton: true,
+                })
+                props.handleClose()
+            } else {
+                props.handleSave()
+            }
         })
     }
 

@@ -156,7 +156,18 @@ function _parseInputInt(val, default_val = "") {
     return !isNaN(int_val) ? int_val : default_val
 }
 
+function isSuccessStatusCode(status_code) {
+    if (typeof status_code === 'string' || status_code instanceof String) parseInt(status_code)
+    return Math.floor(status_code / 100) === 2
+}
+
+function isErrorStatusCode(status_code) {
+    if (typeof status_code === 'string' || status_code instanceof String) parseInt(status_code)
+    return Math.floor(status_code / 100) === 4
+}
+
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
-    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue
+    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
+    isSuccessStatusCode, isErrorStatusCode
 }

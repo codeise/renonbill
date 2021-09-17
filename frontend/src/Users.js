@@ -64,7 +64,7 @@ function Users(props) {
             fetchUsers().then(() => handleDeleteClose())
         } else {
             MySwal.fire({
-                title: "Invalid Operation!",
+                title: "Deleting failed!",
                 text: "The user has projects related to it and it can't be deleted!"
             })
         }

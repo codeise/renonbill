@@ -5,12 +5,16 @@ import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
-import {login} from "./commonFunctions";
+import {isErrorStatusCode, isSuccessStatusCode, login} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {home_route} from "./constants";
 import {Image} from "react-bootstrap";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function Login(props) {
+    const MySwal = withReactContent(Swal)
+
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
     const [authRedirect, setAuthRedirect] = useState(false)
@@ -22,8 +26,20 @@ function Login(props) {
             localStorage.setItem("user_id", r.user_id)
             setAuthRedirect(true)
         }).catch(error => {
-            if (error.response && error.response.status === 401) {
-                window.location.reload() //TODO: display an error message that the login failed instead of refreshing the page
+            if (error.response) {
+                let error_msg = ""
+                if (error.response.status === 401) {
+                    error_msg = error.response.data.detail
+                } else if (isErrorStatusCode(error.response.status)) {
+                    for (let [key, value] of Object.entries(error.response.data)) {
+                        error_msg += key + ": " + value + "\n"
+                    }
+                }
+                MySwal.fire({
+                    title: "Login failed!",
+                    text: error_msg,
+                    showConfirmButton: true,
+                })
             }
         })
     }
@@ -42,7 +58,7 @@ function Login(props) {
 
                                 <Form onSubmit={onSubmit}>
                                     <Form.Group controlId="formBasicEmail">
-                                        <Form.Label>Email address</Form.Label>
+                                        <Form.Label>Username</Form.Label>
                                         <Form.Control type="text" name="username" placeholder="Enter email"
                                                       onChange={e => setUsername(e.target.value)} value={username}/>
                                     </Form.Group>

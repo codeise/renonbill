@@ -1,24 +1,42 @@
 import {Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import {fetch} from "./commonFunctions"
+import {fetch, isErrorStatusCode} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
 import React, {useState} from "react";
 import {BASE_URL} from "./environment_vars";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function AddUserModal(props) {
+    const MySwal = withReactContent(Swal)
+
     const [username, setUsermame] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
     function onSubmit(e) {
+        console.log("onSubmit")
         e.preventDefault()
-        fetch( BASE_URL + 'api/users/', "POST", {
+        fetch(BASE_URL + 'api/users/', "POST", {
             "username": username,
             "email": email,
             "password": password,
             "params": {}
-        }).then(() => {
-            props.handleSave()
+        }).then(r => {
+            if (isErrorStatusCode(r.status)) {
+                let error_msg = ""
+                for (let [key, value] of Object.entries(r.data)) {
+                    error_msg += key + ": " + value + "\n"
+                }
+                MySwal.fire({
+                    title: "Adding user failed!",
+                    text: error_msg,
+                    showConfirmButton: true,
+                })
+                props.handleClose()
+            } else {
+                props.handleSave()
+            }
         })
     }
 
