@@ -44,18 +44,6 @@ const Project_EditCase_temporaryCase_default = {
     volume: null,
 }
 
-const default_project_params = {
-    "loan_rate": 5,
-    "loan_check": true,
-    "return_time": 0,
-    "unit_option": "optionkwh",
-    "loan_amount_%": 85,
-    "incentives_check": true,
-    "loan_refund_years": 20,
-    "incentives_amount_%": 60,
-    "incentives_refund_years": 15
-};
-
 const MonteCarlo_default = {
     //simplified
     geometry_noise_check: true,
@@ -165,6 +153,45 @@ const MonteCarlo_default = {
     heating_solar_fraction_noise_check: false,
     heating_solar_fraction_confidence: 10,
 }
+
+const default_project_params = {
+    loan_rate: 5,
+    loan_check: true,
+    unit_option: "optionkwh",
+    "loan_amount_%": 85,
+    incentives_check: true,
+    loan_refund_years: 20,
+    "incentives_amount_%": 60,
+    incentives_refund_years: 15,
+    min_Dpayback: 20,
+    max_Dpayback: 7,
+    min_Epsav: "",
+    max_Epsav: "",
+    min_Esav: 5,
+    max_Esav: 60,
+    min_IRR: 7,
+    max_IRR: 15,
+    min_loss_risk: 10,
+    max_loss_risk: 0,
+    min_NPV: 0,
+    max_NPV: 10000,
+    min_churn_rate: 15,
+    max_churn_rate: 0,
+    min_default_rate: 5,
+    max_default_rate: 0,
+    number_of_monte_carlo_runs: 1000,
+    time_horizon_years: 20,
+    uncertainty_advanced_flag: 0,
+    weight_churn_rate: 1,
+    weight_default_rate: 1,
+    weight_Dpayback: 1,
+    weight_Epsav: "",
+    weight_Esav: 1,
+    weight_IRR: 1,
+    weight_loss_risk: 1,
+    weight_NPV: 1,
+    ...MonteCarlo_default,
+};
 
 const defaultState = {
     refreshTokensFailed: false,

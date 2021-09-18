@@ -131,6 +131,13 @@ const conditionalRowStyles = [
 
     },
     {
+        when: row => row.energy === "Energy At Risk",
+        style: {
+            backgroundColor: '#f0f3fd',
+        },
+
+    },
+    {
         when: row => row.vertical_column,
         style: {
             minWidth: "350px"

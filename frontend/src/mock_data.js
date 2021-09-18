@@ -77,6 +77,9 @@ const energyData = [
     {energy: "fuel", exp: 0, confidence: "70%"},
     {energy: "electric", exp: 0, confidence: "70%"},
     {energy: "Total", exp: 0, confidence: "70%"},
+    {energy: "Energy At Risk"},
+    {energy: "VaR", exp: "0 [0]"},
+    {energy: "CVaR", exp: "0 [0]"},
 ]
 const billData = [
     {bill: "fuel", exp: 0, confidence: "--%"},
