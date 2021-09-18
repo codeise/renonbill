@@ -102,7 +102,7 @@ const Header = React.memo(function (props) {
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
-                    <div className="ml-3"><Button className="rb-button rb-purple-button" onClick={handleDiscountRateShow}>Discount Rate Manager </Button></div>
+
                 </div>
             </Col>
             <Col>
@@ -115,10 +115,6 @@ const Header = React.memo(function (props) {
                     </Col>
                 </Row>
             </Col>
-            {
-                    showDiscountRate ? <DiscountRateManagerModal handleClose={handleDiscountRateClose}
-                                                                         styles={styles}/> : null
-            }
         </Row>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
