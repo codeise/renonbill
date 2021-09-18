@@ -11,14 +11,15 @@ import ComboBox from "./ComboBox";
 import DataTable from "react-data-table-component";
 import {billColumns, energyColumns, investColumns} from "./tables_columns";
 import {conditionalRowStyles, energyStyles} from "./common_styles";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
     return {
         monteCarloData: state[prefix + "monteCarloData"],
-        type: state[prefix + "type"]
+        type: state[prefix + "type"],
+        project_params: state["Project_params"]
     }
 }
 
@@ -30,18 +31,11 @@ const EngineeringAnalysis = React.memo(function (props) {
     const prefix = getPrefix(props.prefix)
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
-    console.log("state", state)
     const monteCarloData = state["monteCarloData"]
+    const numberOfRuns = state["project_params"]["number_of_monte_carlo_runs"]
+    const setNumberOfRuns = value => dispatchSetField(dispatch, "Project_params", "number_of_monte_carlo_runs", value)
     const type = state["type"]
     const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
-
-    useEffect(() => {
-        fetchMonteCarloData(dispatch, project_id)
-    }, [dispatch, project_id])
-
-    useEffect(() => {
-        console.log("data", monteCarloData)
-    }, [type])
 
     return (
         <Row>
@@ -198,12 +192,12 @@ const EngineeringAnalysis = React.memo(function (props) {
                 <Row className="mt-1">
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
-                                onClick={() => {
-                                    console.log("Monte Carlo Analysis ran")
-                                }}>Run Monte Carlo Analysis</Button>
+                                onClick={() => fetchMonteCarloData(dispatch, project_id)}>Run Monte Carlo Analysis
+                        </Button>
                     </Col>
                     <Col sm="4">
-                        <Form.Control size="sm" type="number" min={0} value="1000"
+                        <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
+                                      onChange={e => setNumberOfRuns(parseInt(e.target.value))}
                                       placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">

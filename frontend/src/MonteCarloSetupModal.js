@@ -12,8 +12,8 @@ import _ from "lodash";
 
 function getVarsFromState(state, prefix) {
     return {
-        current: state["MonteCarlo_current"],
-        previous: state["MonteCarlo_previous"],
+        current: state[prefix + "current"],
+        previous: state[prefix + "previous"],
         project_params: state["Project_params"]
     }
 }
@@ -25,7 +25,7 @@ function getPrefix(prefix = null) {
 const MonteCarloSetupModal = React.memo(function (props) {
     const prefix = getPrefix()
     const {dispatch, project_id} = props
-    const state = getVarsFromState(props.state, null)
+    const state = getVarsFromState(props.state, prefix)
     const {current, previous, project_params} = state
     const handleMonteCarloClose = () => dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
     const handleMonteCarloCancel = () => {
@@ -35,11 +35,18 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const handleMonteCarloSave = () => {
         dispatch(prefixUpdateAction(prefix + "previous", current))
         dispatch(prefixUpdateAction(prefix + "current", current))
-        if(!_.isEqual(current, previous)){
+        if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
         }
         handleMonteCarloClose()
     }
+    const uncertainty_advanced_flag = state["project_params"]["uncertainty_advanced_flag"]
+    const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, "Project_params",
+        "uncertainty_advanced_flag", value)
+
+    useEffect(() => {
+        console.log("MonteCarloModal render!")
+    })
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
@@ -127,8 +134,12 @@ const MonteCarloSetupModal = React.memo(function (props) {
                 <Modal.Title className="rb-modal-header-title">Uncertainty manager</Modal.Title>
             </Modal.Header>
             <Modal.Body>
-                <Tabs defaultActiveKey="profile" id="uncontrolled-tab-example" className="border-bottom mb-3 ml-0 mr-0">
-                    <Tab eventKey="home" title="simplified">
+                <Tabs defaultActiveKey="profile"
+                      id="uncontrolled-tab-example"
+                      className="border-bottom mb-3 ml-0 mr-0"
+                      activeKey={uncertainty_advanced_flag}
+                      onSelect={v => set_uncertainty_advanced_flag(parseInt(v))}>
+                    <Tab eventKey={0} title="simplified">
                         <div className="group-border pl-4 pt-4">
                             <div className="d-flex">
                             </div>
@@ -186,7 +197,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
                             </div>
                         </div>
                     </Tab>
-                    <Tab eventKey="profile" title="advanced">
+                    <Tab eventKey={-1} title="advanced">
                         <Row>
                             <Col sm={6}>
                                 {getAdvancedCategory(monte_carlo_desc_obj.thermal_prop, "Thermal prop.")}

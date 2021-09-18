@@ -38,7 +38,8 @@ import {
 function getVarsFromState(state, prefix) {
     return {
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
-        monteCarloParams: state["MonteCarlo_current"]
+        monteCarloParams: state["MonteCarlo_current"],
+        project_params: state["Project_params"]
     }
 }
 
