@@ -72,28 +72,6 @@ const uvData = [
         amt: 2500,
     },
 ];
-const energyData = [
-    {energy: "lost", exp: 0, confidence: "90%"},
-    {energy: "fuel", exp: 0, confidence: "70%"},
-    {energy: "electric", exp: 0, confidence: "70%"},
-    {energy: "Total", exp: 0, confidence: "70%"},
-    {energy: "Energy At Risk"},
-    {energy: "VaR", exp: "0 [0]"},
-    {energy: "CVaR", exp: "0 [0]"},
-]
-const billData = [
-    {bill: "fuel", exp: 0, confidence: "--%"},
-    {bill: "electric", exp: 0, confidence: "--%"},
-    {bill: "Total", exp: 0, confidence: "--%"},
-    {bill: "Bill At Risk"},
-    {bill: "VaR", exp: "0 [0]"},
-    {bill: "CVaR", exp: "0 [0]"},
-]
-const investData = [
-    {invest: "intervention cost", exp: 0, confidence: "--%"},
-    {invest: "VaR", exp: "0 [0]"},
-    {invest: "CVaR", exp: "0 [0]"}
-]
 
 const negativeData = [
     {
@@ -466,7 +444,6 @@ const styles = {
 };
 
 export {
-    uvData, energyData, billData, investData,
-    negativeData, verticalData, dotsData, greenDotsData, values, mcValues,
+    uvData, negativeData, verticalData, dotsData, greenDotsData, values, mcValues,
     mcRiskValues, npvColumns, mcNpvColumns, mcNpvRiskColumns, styles
 }

@@ -8,7 +8,7 @@ import {
     _parseInputFloat,
     digitValidation,
     dispatchSetField, getKeyByValue,
-    getPropsAreEqualFunction,
+    getPropsAreEqualFunction, getValues,
     minMaxValidation
 } from "./commonFunctions";
 
@@ -43,14 +43,14 @@ const EquipmentDHWModal = React.memo(function (props) {
                                                          dispatchSetField(props.dispatch, dhw_prefix + type,
                                                              "DHW_type", parseInt(e.target.value))
                                                      }}/>
-                        return radio.value !== "2" ? form_jsx : <div>
+                        return radio.value !== 2 ? form_jsx : <div>
                             {form_jsx}
                             <ComboBox className="mb-3 modal-input"
                                       value={plant_types[state[type].DHW_burner_type]}
-                                      disabled={state[type].DHW_type !== "2"}
+                                      disabled={state[type].DHW_type !== 2}
                                       onChange={e => dispatchSetField(props.dispatch, dhw_prefix + type,
-                                          "DHW_burner_type", getKeyByValue(plant_types, parseInt(e.target.value)))}
-                                      options={props.plant_types}/>
+                                          "DHW_burner_type", parseInt(getKeyByValue(plant_types, e.target.value)))}
+                                      options={getValues(props.plant_types)}/>
                         </div>
                     }
                 ) : null}
@@ -65,7 +65,7 @@ const EquipmentDHWModal = React.memo(function (props) {
                         <Form.Control className="input-style" size="sm" type="number" min={0} max={0}
                                       onChange={e =>
                                           minMaxValidation(() => dispatchSetField(props.dispatch, dhw_prefix + type,
-                                          "DHW_solar_perc", _parseInputFloat(e.target.value)), e.target.value, 0, 1)}
+                                              "DHW_solar_perc", _parseInputFloat(e.target.value)), e.target.value, 0, 1)}
                                       value={state[type].DHW_solar_perc ?? ""}
                                       disabled={!state[type].DHW_solar_check}
                                       placeholder="0...1"/>

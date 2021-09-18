@@ -1,11 +1,11 @@
-import React, {useEffect} from "react"
+import React from "react"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import Typography from "@material-ui/core/Typography";
 import Card from "react-bootstrap/Card";
 import {Bar, BarChart} from "recharts";
-import {billData, energyData, investData, uvData} from "./mock_data";
+import {uvData} from "./mock_data";
 import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
 import DataTable from "react-data-table-component";
@@ -31,18 +31,44 @@ const EngineeringAnalysis = React.memo(function (props) {
     const prefix = getPrefix(props.prefix)
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
-    const monteCarloData = state["monteCarloData"]
     const numberOfRuns = state["project_params"]["number_of_monte_carlo_runs"]
     const setNumberOfRuns = value => dispatchSetField(dispatch, "Project_params", "number_of_monte_carlo_runs", value)
     const type = state["type"]
     const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
+    const {
+        mm_d, cbd2, mm_f, cbf2, mm_e, cbe2, mm_total, cbtot2, evar_bp, evar, ecvar_bp, ecvar, mm_vc_f, cbvcf2, mm_vc_e,
+        cbvce2, mm_vc_total, cbvc2, bvar_bp, bvar, bcvar_bp, bcvar, mm_cost_total, cbfixc2, fixvar_bp, fixvar,
+        fixcvar_bp, fixcvar
+    } = (state["monteCarloData"][type] ?? state["monteCarloData"])
+
+    const energyData = [
+        {energy: "lost", exp: mm_d, confidence: cbd2},
+        {energy: "fuel", exp: mm_f, confidence: cbf2},
+        {energy: "electric", exp: mm_e, confidence: cbe2},
+        {energy: "Total", exp: mm_total, confidence: cbtot2},
+        {energy: "Energy At Risk"},
+        {energy: "VaR", exp: evar_bp && evar ? `${evar_bp} [${evar}]` : ""},
+        {energy: "CVaR", exp: ecvar_bp && ecvar ? `${ecvar_bp} [${ecvar}]` : ""},
+    ]
+    const billData = [
+        {bill: "fuel", exp: mm_vc_f, confidence: cbvcf2},
+        {bill: "electric", exp: mm_vc_e, confidence: cbvce2},
+        {bill: "Total", exp: mm_vc_total, confidence: cbvc2},
+        {bill: "Bill At Risk"},
+        {bill: "VaR", exp: bvar_bp && bvar ? `${bvar_bp} [${bvar}]` : ""},
+        {bill: "CVaR", exp: bcvar_bp && bcvar ? `${bcvar_bp} [${bcvar}]` : ""},
+    ]
+    const investData = [
+        {invest: "intervention cost", exp: mm_cost_total, confidence: cbfixc2},
+        {invest: "VaR", exp: fixvar_bp && fixvar ? `${fixvar_bp} [${fixvar}]` : ""},
+        {invest: "CVaR", exp: fixcvar_bp && fixcvar ? `${fixcvar_bp} [${fixcvar}]` : ""}
+    ]
 
     return (
         <Row>
             <Col sm="7">
                 <div className="graphs-title">Energy (Planned)</div>
                 <Row>
-
                     <Col sm="4">
                         <Typography color="textSecondary" className="graph-small-title">
                             needed
