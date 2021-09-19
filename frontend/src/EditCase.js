@@ -108,7 +108,7 @@ function EditCase(props) {
                                                   building_type: e.target.value,
                                                   building_year: _building_year,
                                               }))
-                                              if (e.target.value !== "apartment") {
+                                              if (e.target.value === "multistorey") {
                                                   dispatchSetField(dispatch, prefix + "temporaryCase",
                                                       "storey_position", "--")
                                               } else {
