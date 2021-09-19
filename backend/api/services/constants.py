@@ -337,7 +337,7 @@ def get_heating_types_helper(heating_and_dhw):
     for i, v in enumerate(burner_types):
         result["burner_types"][i + 1] = v
     for i, v in enumerate(emitter_types):
-        result["emitter_types"][i] = v
+        result["emitter_types"][i + 1] = v
     return result
 
 

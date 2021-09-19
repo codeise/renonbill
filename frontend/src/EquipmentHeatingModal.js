@@ -6,7 +6,6 @@ import React from "react";
 import ComboBox from "./ComboBox";
 import {
     _parseInputFloat,
-    digitValidation,
     dispatchSetField,
     getKeyByValue,
     getPropsAreEqualFunction, getValues,
