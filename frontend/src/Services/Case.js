@@ -130,9 +130,8 @@ function onChangeCountry(country, caseInfoConstants, dispatch, tt_update = true)
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: city,
-            building_type: building_type,
-            building_year: building_year,
         }))
+        onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update)
 
         if (tt_update) {
             setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
@@ -140,6 +139,29 @@ function onChangeCountry(country, caseInfoConstants, dispatch, tt_update = true)
 
         setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
+}
+
+function onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update) {
+    const _building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
+    dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
+        building_type: building_type,
+        building_year: _building_year,
+    }))
+    if (building_type === "multistorey") {
+        dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+            "storey_position", "--")
+    } else {
+        dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+            "storey_position", "mid")
+    }
+    if (building_type !== "multistorey") {
+        dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
+            "floor_count", 1)
+    }
+    if (tt_update) {
+        setTTDefaults(country, building_type, _building_year, caseInfoConstants, dispatch)
+    }
+    setEnvelopeDefaults(country, building_type, _building_year, caseInfoConstants, dispatch)
 }
 
 function loadDefaultInput(caseInfoConstants, dispatch, cases) {
@@ -229,5 +251,6 @@ export {
     loadDefaultInput,
     setHeating,
     setTTDefaults,
-    setEnvelopeDefaults
+    setEnvelopeDefaults,
+    onBuildingTypeChange
 }

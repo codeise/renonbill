@@ -6,7 +6,13 @@ import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
 import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
-import {loadDefaultInput, onChangeCountry, setEnvelopeDefaults, setTTDefaults} from "./Services/Case";
+import {
+    loadDefaultInput,
+    onBuildingTypeChange,
+    onChangeCountry,
+    setEnvelopeDefaults,
+    setTTDefaults
+} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {BASE_URL} from "./environment_vars";
@@ -100,28 +106,9 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => {
-                                              const _building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
-                                              dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
-                                                  building_type: e.target.value,
-                                                  building_year: _building_year,
-                                              }))
-                                              if (e.target.value === "multistorey") {
-                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                      "storey_position", "--")
-                                              } else {
-                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                      "storey_position", "mid")
-                                              }
-                                              if (e.target.value !== "multistorey") {
-                                                  dispatchSetField(dispatch, prefix + "temporaryCase",
-                                                      "floor_count", 1)
-                                              }
-                                              if (!thermal_transmittance_check) {
-                                                  setTTDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
-                                              }
-                                              setEnvelopeDefaults(country, e.target.value, _building_year, caseInfoConstants, dispatch)
-                                          }}
+
+                                          onChange={e => onBuildingTypeChange(country, e.target.value,
+                                              caseInfoConstants, dispatch, !thermal_transmittance_check)}
                                           value={building_type}
                                           options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
                             </Col>

@@ -23,6 +23,7 @@ def get_case_data(user_id):
     td_defaults = {}
 
     for td in constants.thermal_data:
+        td["building_type"] = td["building_type"].lower()
         if td["country"] not in countries:
             countries[td["country"]] = {}
 
