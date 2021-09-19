@@ -141,7 +141,8 @@ function Users(props) {
     }, [dispatch, prefix, fetchUsers])
 
     return (
-        (users && !users.isLoading && current_user && !current_user.isLoading) ?
+        (users && !users.isLoading && current_user && !current_user.isLoading &&
+            current_user.data && current_user.data.username) ?
             <div>
                 <div className="row">
                     {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose}
