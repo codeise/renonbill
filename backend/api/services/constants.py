@@ -335,9 +335,9 @@ def get_heating_types_helper(heating_and_dhw):
     emitter_types = map(lambda h: h['heatingemittertype'], table3)
     result = {"burner_types": {}, "emitter_types": {}}
     for i, v in enumerate(burner_types):
-        result["burner_types"][i + 1] = v
+        result["burner_types"][i + 1] = ' '.join(v.split())
     for i, v in enumerate(emitter_types):
-        result["emitter_types"][i + 1] = v
+        result["emitter_types"][i + 1] = ' '.join(v.split())
     return result
 
 

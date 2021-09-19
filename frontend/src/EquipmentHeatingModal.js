@@ -2,7 +2,7 @@ import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
-import React from "react";
+import React, {useEffect} from "react";
 import ComboBox from "./ComboBox";
 import {
     _parseInputFloat,
@@ -30,7 +30,7 @@ const EquipmentHeatingModal = React.memo(function (props) {
     const emitter_types = props.emitter_types || []
 
     function getGroup(type, radios) {
-        return <Col sm={6} className="font-size-95 pl-4 mt-3">
+        return <Col key={type} sm={6} className="font-size-95 pl-4 mt-3">
             {radios ? radios.map((radio, i) => {
                     let first_radio = i === 0;
                     const form_jsx = <Form.Check key={i}
@@ -45,7 +45,7 @@ const EquipmentHeatingModal = React.memo(function (props) {
                                                          "heating_type", parseInt(e.target.value))
                                                  }}/>
 
-                    return !first_radio ? form_jsx : <div>
+                    return !first_radio ? form_jsx : <div key={i}>
                         {form_jsx}
                         <ComboBox className="mb-3 modal-input"
                                   value={burner_types[state[type].burner_type]}
@@ -97,10 +97,10 @@ const EquipmentHeatingModal = React.memo(function (props) {
                 <Row className="mb-2 mt-2">
                     <Col sm={7}>
                         <Row>
-                            <Col sm={6}>
+                            <Col sm={6} key="current">
                                 <div style={{textAlign: "center"}} className="font-weight-bold">Current</div>
                             </Col>
-                            <Col sm={6}>
+                            <Col sm={6} key="planned">
                                 <div style={{textAlign: "center"}} className="font-weight-bold">Planned</div>
                             </Col>
                         </Row>
