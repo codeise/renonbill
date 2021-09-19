@@ -38,7 +38,6 @@ function Users(props) {
             dispatch, prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
-                    console.log("setConstantsFileName", r.data.file_name)
                     setConstantsFileName(r.data.file_name)
                 } else if (r.status === 204) {
                     setConstantsFileName("No file uploaded")

@@ -13,11 +13,11 @@ import {
 } from "./Services/Case";
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {dispatchSetField, getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
+import {keyValueUpdateAction} from "./actions";
+import {getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {calculate_shape, calculate_volume, fetchConsumptionData} from "./CoreFunctions";
+import {fetchConsumptionData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -56,9 +56,10 @@ const CasesTable = React.memo(function (props) {
         })
     }
     const inputsDisabled = cases.selected.length !== 1;
+    const disableUI = props.disableUI
 
     useEffect(() => {
-        if (props.disableUI) return;
+        if (disableUI) return;
         dispatch(keyValueUpdateAction(prefix + "disabled",
             cases.selected.length === 1 && !_.isEqual(cases.selected[0].common_params, temporaryCase)))
     }, [cases.selected, dispatch, prefix, temporaryCase])
@@ -145,7 +146,7 @@ const CasesTable = React.memo(function (props) {
     }
 
     const actions = (
-        props.disableUI ? null : <div style={{zIndex: 1000}}>
+        disableUI ? null : <div style={{zIndex: 1000}}>
             {!inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
                         className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}

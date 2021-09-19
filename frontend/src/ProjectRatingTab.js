@@ -8,7 +8,6 @@ import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 
 function getVarsFromState(state, prefix) {

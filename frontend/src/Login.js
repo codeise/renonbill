@@ -5,7 +5,7 @@ import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
-import {isErrorStatusCode, isSuccessStatusCode, login} from "./commonFunctions";
+import {isErrorStatusCode, login} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {home_route} from "./constants";
 import {Image} from "react-bootstrap";

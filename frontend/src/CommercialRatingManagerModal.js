@@ -1,5 +1,5 @@
-import React, {useState} from "react";
-import {Col, Modal} from "react-bootstrap";
+import React from "react";
+import {Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";

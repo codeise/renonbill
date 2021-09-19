@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
@@ -6,14 +6,12 @@ import {
     ScatterChart,
     BarChart,
     Bar,
-    Cell,
     XAxis,
     YAxis,
     CartesianGrid,
     Tooltip,
-    Legend,
     ReferenceLine,
-    ResponsiveContainer, Area, Scatter,
+    Scatter,
 } from 'recharts';
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
@@ -21,7 +19,7 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import {conditionalRowStyles} from "./common_styles";
-import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {
     dotsData,

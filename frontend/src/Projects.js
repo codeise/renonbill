@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useState} from "react"
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
-import {BoxArrowUp, FolderSymlink, ShieldFillX, X, XCircle, XCircleFill} from "react-bootstrap-icons";
+import {BoxArrowUp, FolderSymlink, XCircle} from "react-bootstrap-icons";
 import {fetch} from "./commonFunctions"
 import AddProjectModal from "./AddProjectModal";
 import {Redirect} from "react-router-dom";

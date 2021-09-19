@@ -1,13 +1,10 @@
-import React, {useState} from "react"
+import React from "react"
 import Container from "react-bootstrap/Container";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import {getPropsAreEqualFunction} from "./commonFunctions";
 import {conditionalRowStyles} from "./common_styles";
-import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
-import {Tab, Tabs} from "react-bootstrap";
 import Header from "./Header";
 import DataTable from "react-data-table-component";
 import {
@@ -18,11 +15,8 @@ import {
   ZAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
   Label,
-  ResponsiveContainer,
 } from 'recharts';
-import CustomizedLabel from "./CustomizedLabel";
 
 function getVarsFromState(state, prefix) {
     return state

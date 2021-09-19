@@ -1,6 +1,6 @@
 import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import {fetch, isErrorStatusCode, isSuccessStatusCode} from "./commonFunctions"
+import {fetch, isErrorStatusCode} from "./commonFunctions"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import React, {useState} from "react";

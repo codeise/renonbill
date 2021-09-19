@@ -1,12 +1,10 @@
-import { Link } from 'react-router-dom';
-import React, {useState} from "react"
+import {Link} from 'react-router-dom';
+import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import {conditionalRowStyles} from "./common_styles";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 
 
 function getVarsFromState(state, prefix) {

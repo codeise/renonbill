@@ -4,7 +4,7 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Col} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch, getErrorsHTML} from "./commonFunctions";
+import {_parseInputFloat, _parseInputInt, dispatchSetField, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {loadDefaultInput, onChangeCountry, setEnvelopeDefaults, setTTDefaults} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
@@ -35,8 +35,6 @@ function EditCase(props) {
         floor_thermal_transmittance,
         total_surface_area_to_volume_ratio,
         wall_height,
-        shape,
-        volume
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
     const all_cases = state["Project_cases"]

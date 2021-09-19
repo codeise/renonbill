@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React from "react";
 import {Col, Modal, Tab, Tabs} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
@@ -43,10 +43,6 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const uncertainty_advanced_flag = state["project_params"]["uncertainty_advanced_flag"]
     const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, "Project_params",
         "uncertainty_advanced_flag", value)
-
-    useEffect(() => {
-        console.log("MonteCarloModal render!")
-    })
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>

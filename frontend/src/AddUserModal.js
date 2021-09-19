@@ -15,7 +15,6 @@ function AddUserModal(props) {
     const [password, setPassword] = useState("");
 
     function onSubmit(e) {
-        console.log("onSubmit")
         e.preventDefault()
         fetch(BASE_URL + 'api/users/', "POST", {
             "username": username,

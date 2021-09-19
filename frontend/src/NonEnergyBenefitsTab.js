@@ -1,4 +1,4 @@
-import React, {useState} from "react"
+import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -84,12 +84,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         }
     ]
 
-    let ifActions = false;
+    // let ifActions = false;
     let energyBenefitsColumn = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => (row.weight != '' ? (<div className="mt-1 mb-1">
+            cell: row => (row.weight !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -111,7 +111,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: '',
             selector: 'slide',
-            cell: row => (row.slide != '' ?
+            cell: row => (row.slide !== '' ?
                 (<Slider
                     defaultValue={row.slide}
                     aria-labelledby="discrete-slider-restrict"
@@ -129,7 +129,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: '',
             selector: 'textBox',
-            cell: row => (row.textBox != '' ? (<div className="mt-1 mb-1">
+            cell: row => (row.textBox !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -144,9 +144,9 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: '',
             selector: 'actions',
-            cell: row => (row.actions == "Edit" ? (<div className="mt-1 mb-1"><Button
+            cell: row => (row.actions === "Edit" ? (<div className="mt-1 mb-1"><Button
                     className="rb-button rb-purple-button width-65">{row.actions}</Button></div>) : ("")
-                || row.actions == "Cancel" ? (<div className="mt-1 mb-1"><Button
+                || row.actions === "Cancel" ? (<div className="mt-1 mb-1"><Button
                     className="rb-button rb-red-button width-65">{row.actions}</Button></div>) : ""
 
             )
