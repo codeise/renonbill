@@ -212,7 +212,7 @@ function EditCase(props) {
                                     <div style={{width: "60px"}} className="ml-2 mr-3">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
                                                       value={total_surface_area_to_volume_ratio && wall_height &&
-                                                      floor_count && floor_area && building_type === 'apartment' ?
+                                                      floor_count && floor_area && building_type !== 'apartment' ?
                                                           calculate_shape(total_surface_area_to_volume_ratio,
                                                               wall_height, floor_count, floor_area) : ""}/>
                                     </div>
