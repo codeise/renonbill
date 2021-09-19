@@ -20,7 +20,7 @@ function fetchMonteCarloData(dispatch, project_id, case_ids = null) {
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
-    return (s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)
+    return ((s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)).toFixed(2)
 }
 
 function calculate_volume(floor_area, floor_count, wall_height) {
