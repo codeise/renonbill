@@ -7,6 +7,8 @@ import AddProjectModal from "./AddProjectModal";
 import {Redirect} from "react-router-dom";
 import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 const customStyles = {
     table: {
@@ -47,12 +49,14 @@ const customStyles = {
 };
 
 function Projects(props) {
+    const MySwal = withReactContent(Swal)
     const prefix = props.prefix + "Projects_";
     const dispatch = props.dispatch
     const state = props.state
     const [show, setShow] = useState(false);
     const projects = state[prefix + "projects"];
     const [redirectProjectID, setRedirectProjectID] = useState(null)
+    const constants = props.state["Home_Users_constants"]
 
     const columns = [
         {
@@ -66,7 +70,13 @@ function Projects(props) {
         {
             name: 'Open',
             cell: row => <Button variant="success" size="sm" className="rb-icon"
-                                 onClick={() => setRedirectProjectID(row.id)}>
+                                 onClick={() => {
+                                     if (constants.data) setRedirectProjectID(row.id)
+                                     else MySwal.fire({
+                                         title: "Operation failed!",
+                                         text: "You must upload constants in order to be able to open projects!"
+                                     })
+                                 }}>
                 <FolderSymlink/>
             </Button>,
             allowOverflow: true,
@@ -81,7 +91,8 @@ function Projects(props) {
         },
         {
             name: 'Delete',
-            cell: row => <Button variant="danger" size="sm" className="rb-icon" onClick={() => delProject(row.id)}><XCircle/></Button>,
+            cell: row => <Button variant="danger" size="sm" className="rb-icon"
+                                 onClick={() => delProject(row.id)}><XCircle/></Button>,
             allowOverflow: true,
             button: true,
         }];
