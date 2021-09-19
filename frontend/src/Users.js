@@ -27,7 +27,7 @@ function Users(props) {
     const users = state[prefix + "users"];
     const current_user = state[prefix + "current_user"]
     const constantsFileName = state[prefix + "constants_file_name"];
-    const setConstantsFileName = useCallback(name => () =>
+    const setConstantsFileName = useCallback(name =>
         dispatch(keyValueUpdateAction(prefix + "constants_file_name", name)), [dispatch, prefix])
     const constants = state[prefix + "constants"]
 
@@ -38,6 +38,7 @@ function Users(props) {
             dispatch, prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
+                    console.log("setConstantsFileName", r.data.file_name)
                     setConstantsFileName(r.data.file_name)
                 } else if (r.status === 204) {
                     setConstantsFileName("No file uploaded")
@@ -87,14 +88,19 @@ function Users(props) {
     }
 
     function onClickDownloadConstants() {
-        fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
-            null, null, null, null, true).then(r => {
-            const url = window.URL.createObjectURL(new Blob([r.data]));
-            const link = document.createElement('a');
-            link.href = url;
-            link.setAttribute('download', constantsFileName); //or any other extension
-            document.body.appendChild(link);
-            link.click();
+        if (constants.data) {
+            fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
+                null, null, null, null, true).then(r => {
+                const url = window.URL.createObjectURL(new Blob([r.data]));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', constantsFileName); //or any other extension
+                document.body.appendChild(link);
+                link.click();
+            })
+        } else MySwal.fire({
+            title: "Operation failed!",
+            text: "No constants uploaded!"
         })
     }
 
