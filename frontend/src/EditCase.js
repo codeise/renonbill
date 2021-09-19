@@ -201,7 +201,7 @@ function EditCase(props) {
                             </Col>
                             <Col sm="6">
                                 <div className="d-flex flex-row-reverse">
-                                    <div style={{width: "50px"}} className="ml-2">
+                                    <div style={{width: "55px"}} className="ml-2">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
                                                       value={floor_area && floor_count && wall_height ?
                                                           calculate_volume(floor_area, floor_count, wall_height) : ""}/>
@@ -209,10 +209,10 @@ function EditCase(props) {
                                     <Form.Label className="pr-0 pt-0">
                                         Vol
                                     </Form.Label>
-                                    <div style={{width: "50px"}} className="ml-2 mr-3">
+                                    <div style={{width: "60px"}} className="ml-2 mr-3">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
                                                       value={total_surface_area_to_volume_ratio && wall_height &&
-                                                      floor_count && floor_area ?
+                                                      floor_count && floor_area && building_type !== 'apartment' ?
                                                           calculate_shape(total_surface_area_to_volume_ratio,
                                                               wall_height, floor_count, floor_area) : ""}/>
                                     </div>
