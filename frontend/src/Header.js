@@ -1,12 +1,10 @@
-import React, {useEffect}  from 'react'
-import {useState}  from 'react'
+import React, {useEffect} from 'react'
 import Row from "react-bootstrap/Row";
 import {Col, Image, Button} from "react-bootstrap";
 import ComboBox from "./ComboBox";
-import {dispatchSetField, fetch, getKeyByValue, getKeys, getPropsAreEqualFunction, getValues} from "./commonFunctions";
+import {dispatchSetField, fetch, getKeyByValue, getPropsAreEqualFunction, getValues} from "./commonFunctions";
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
-import DiscountRateManagerModal from "./DiscountRateManagerModal";
 import {BASE_URL} from "./environment_vars";
 
 function getVarsFromState(state, prefix) {
@@ -33,46 +31,6 @@ const Header = React.memo(function (props) {
     useEffect(() => {
         fetch(BASE_URL + "api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
-
-    const [showDiscountRate, setShowDiscountRate] = useState(false);
-    const handleDiscountRateClose = () => {
-        setShowDiscountRate(false)
-    }
-    const handleDiscountRateShow = () => {
-        setShowDiscountRate(true)
-    };
-
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
-        }
-    };
 
     function onChangeUnit(e) {
         const new_unit_option = getKeyByValue(unit_options, e.target.value)
@@ -102,6 +60,10 @@ const Header = React.memo(function (props) {
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
+                    {props.show_back_to_home ? <div className="ml-3"><Button className="rb-button rb-purple-button"
+                                                                             onClick={() => window.location.href = "/"}>Go
+                            back to Home</Button></div>
+                        : null}
 
                 </div>
             </Col>
