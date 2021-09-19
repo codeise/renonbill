@@ -156,6 +156,8 @@ def get_fixed_costs(constants, output, params):
             tmp = name.replace("dhw_", "")
         elif name not in ["solar_heating", "electric_boiler"]:
             tmp = name.replace("_", " ")
+        if name == "2- Radiators with Valve":
+            tmp = "2- Radiators  with Valve"
         if i < 10:
             costs[name] = get_fixed_cost_by_key_from_sheet(constants.heating_dhw["table1"], "heating", tmp)
         elif i < 16:
