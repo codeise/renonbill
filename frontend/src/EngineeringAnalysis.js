@@ -221,6 +221,7 @@ const EngineeringAnalysis = React.memo(function (props) {
                 <Row className="mt-1">
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
+                                disabled={monteCarloLabel === "Running..."}
                                 onClick={() => {
                                     setMonteCarloLabel("Running...")
                                     fetchMonteCarloData(dispatch, project_id, numberOfRuns).then(() => setMonteCarloLabel("Run Monte Carlo Analysis"))
