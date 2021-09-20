@@ -47,7 +47,6 @@ const MonteCarloSetupModal = React.memo(function (props) {
         "uncertainty_advanced_flag", value)
 
     useEffect(() => {
-        console.log(project_params, _.pick(project_params, Object.keys(MonteCarlo_default)))
         dispatch(prefixUpdateAction(prefix + "previous", _.pick(project_params, Object.keys(MonteCarlo_default))))
         dispatch(prefixUpdateAction(prefix + "current", _.pick(project_params, Object.keys(MonteCarlo_default))))
     }, [project_params])

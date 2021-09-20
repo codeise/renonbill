@@ -113,7 +113,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             selector: 'slide',
             cell: row => (row.slide !== '' ?
                 (<Slider
-                    defaultValue={row.slide}
+                    defaultValue={parseInt(row.slide)}
                     aria-labelledby="discrete-slider-restrict"
                     step={1}
                     min={0}

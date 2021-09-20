@@ -15,59 +15,63 @@ const ReportTab = React.memo(function (props) {
 
     return (
         <div>
-        <Card>
-             <Card.Body>
-                <Row>
-                    <Col sm="6">
-                        <Form.Label>Header</Form.Label>
-                        <Form.Control className="input-style" size="sm" type="text"
-                                  onChange={() => {
-                                      console.log("changed")
-                                  }}
-                                  value="Ren On Bill Feasibility Report"
-                                  disabled=""
-                                  placeholder=""/>
-                        <Form.Label className="mt-3">Sub Header</Form.Label>
-                        <Form.Control className="input-style" size="sm" type="text"
-                                  onChange={() => {
-                                      console.log("changed")
-                                  }}
-                                  value="AlterFlex Energy Ltd"
-                                  disabled=""
-                                  placeholder=""/>
-                    </Col>
-                     <Col sm="6">
-                      <div className="d-flex mt-4 ml-4">
-                      <Col sm="3">
-                        <div className="mt-1 mb-1">
-                             <Link to="/report" className="rb-button rb-purple-button">Report</Link>
-                        </div>
-                      </Col>
-                      <Col sm="9">
-                          <Form.Check key="key1"
-                                                 type="radio"
-                                                 id="radio1"
-                                                 value=""
-                                                 label="Sheet Report only"
-                                                 checked={()=>{console.log("checked")}}
-                                                 onChange={()=>{console.log("changed")}}/>
-                                <Form.Check key="key2"
-                                                 type="radio"
-                                                 id="radio2"
-                                                 value=""
-                                                 label="Full Report (xlsx file) + Sheet report"
-                                                 checked={()=>{console.log("checked")}}
-                                                 onChange={()=>{console.log("changed")}}/>
-                      </Col>
-                    </div>
+            <Card>
+                <Card.Body>
+                    <Row>
+                        <Col sm="6">
+                            <Form.Label>Header</Form.Label>
+                            <Form.Control className="input-style" size="sm" type="text"
+                                          onChange={() => {
+                                              console.log("changed")
+                                          }}
+                                          value="Ren On Bill Feasibility Report"
+                                          disabled=""
+                                          placeholder=""/>
+                            <Form.Label className="mt-3">Sub Header</Form.Label>
+                            <Form.Control className="input-style" size="sm" type="text"
+                                          onChange={() => {
+                                              console.log("changed")
+                                          }}
+                                          value="AlterFlex Energy Ltd"
+                                          disabled=""
+                                          placeholder=""/>
+                        </Col>
+                        <Col sm="6">
+                            <div className="d-flex mt-4 ml-4">
+                                <Col sm="3">
+                                    <div className="mt-1 mb-1">
+                                        <Link to="/report" className="rb-button rb-purple-button">Report</Link>
+                                    </div>
+                                </Col>
+                                <Col sm="9">
+                                    <Form.Check key="key1"
+                                                type="radio"
+                                                id="radio1"
+                                                value=""
+                                                label="Sheet Report only"
+                                                checked={true}
+                                                onChange={() => {
+                                                    console.log("changed")
+                                                }}/>
+                                    <Form.Check key="key2"
+                                                type="radio"
+                                                id="radio2"
+                                                value=""
+                                                label="Full Report (xlsx file) + Sheet report"
+                                                checked={true}
+                                                onChange={() => {
+                                                    console.log("changed")
+                                                }}/>
+                                </Col>
+                            </div>
 
-                    </Col>
-                </Row>
-                 <Row className="mt-3">
+                        </Col>
+                    </Row>
+                    <Row className="mt-3">
 
-                </Row>
-             </Card.Body>
-        </Card>
+                    </Row>
+                </Card.Body>
+            </Card>
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, () => null))
