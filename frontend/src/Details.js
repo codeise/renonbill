@@ -15,7 +15,8 @@ function getVarsFromState(state, prefix) {
         consumptionData: state[prefix + "consumptionData"],
         unit_option: state["Project_params"].unit_option,
         unit_options: state["Header_unitOptions"],
-        unit_currencies: state[prefix + "unitCurrencies"]
+        unit_currencies: state[prefix + "unitCurrencies"],
+        cases: state["Project_cases"],
     }
 }
 

@@ -179,7 +179,7 @@ const default_project_params = {
     max_churn_rate: 0,
     min_default_rate: 5,
     max_default_rate: 0,
-    number_of_monte_carlo_runs: 1000,
+    number_of_monte_carlo_runs: 100,
     time_horizon_years: 20,
     uncertainty_advanced_flag: 0,
     weight_churn_rate: 1,
