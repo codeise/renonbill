@@ -162,7 +162,13 @@ def get_rad_days(row, days):
     return rad_days
 
 
+calculate_rad_memo = None
+
+
 def calculate_rad(city_climate_sheet):
+    global calculate_rad_memo
+    if calculate_rad_memo:
+        return calculate_rad_memo
     rad_values = []  # RAD array in VB code
     days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     for row in city_climate_sheet:
@@ -184,6 +190,7 @@ def calculate_rad(city_climate_sheet):
                 "rad_days": rad_days
             }
         )
+    calculate_rad_memo = rad_values
     return rad_values
 
 

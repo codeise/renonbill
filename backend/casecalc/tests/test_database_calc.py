@@ -39,7 +39,7 @@ class TestDatabaseCalc(SimpleTestCase):
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         mc_values = {}
-        nrun = 5  # self.project.params["number_of_monte_carlo_runs"]
+        nrun = 30  # self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
             mc_values[irun] = {}
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
