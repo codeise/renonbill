@@ -36,7 +36,7 @@ def get_fixed_cost_from_sheet_by_key_noise(sheet, row, noisematrix, value_type):
     }
     emitter_switcher = {
         1: "1- Radiators",
-        2: "2- Radiators  with Valve",
+        2: "2- Radiators with Valve",
         3: "3- Fan coil",
         4: "4- Floor panels",
         5: "5- Ceiling and wall panels",
