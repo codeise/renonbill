@@ -16,6 +16,9 @@ import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
+import {fetch} from "./commonFunctions";
+import {BASE_URL} from "./environment_vars";
+import {prefixUpdateAction} from "./actions";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -27,7 +30,13 @@ function Project(props) {
     const [casesFetched, setCasesFetched] = useState(false)
 
     useEffect(() => {
-        if (dispatch) fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
+        fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
+        fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
+            .then(r => {
+                if (Object.keys(r.data.params).length > 0) {
+                    dispatch(prefixUpdateAction("Project_params", r.data.params))
+                }
+            })
     }, [project_id, dispatch, prefix])
 
     return (
@@ -39,7 +48,8 @@ function Project(props) {
 
                 <Card.Body className="h-100 card-min-height"
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Header show_back_to_home={true} dispatch={dispatch} state={state} project_id={project_id} comboboxVisible={true}/>
+                    <Header show_back_to_home={true} dispatch={dispatch} state={state} project_id={project_id}
+                            comboboxVisible={true}/>
                     <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
@@ -70,7 +80,8 @@ function Project(props) {
                             <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
                         </Tab>
                         <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
-                            <EngineeringAnalysis prefix={prefix} state={state} dispatch={dispatch} project_id={project_id}/>
+                            <EngineeringAnalysis prefix={prefix} state={state} dispatch={dispatch}
+                                                 project_id={project_id}/>
                         </Tab>
                         <Tab eventKey="financialAnalysis" title="Financial Analysis">
                             <FinancialAnalysisTab state={state} dispatch={dispatch} project_id={project_id}/>
@@ -82,7 +93,7 @@ function Project(props) {
                             <NonEnergyBenefitsTab/>
                         </Tab>
                         <Tab eventKey="report" title="Report">
-                           <ReportTab/>
+                            <ReportTab/>
                         </Tab>
                     </Tabs>
                 </Card.Body>

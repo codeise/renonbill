@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {Col, Modal, Tab, Tabs} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
@@ -9,6 +9,7 @@ import {monte_carlo_desc_obj} from "./constants";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
+import {MonteCarlo_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -35,14 +36,21 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const handleMonteCarloSave = () => {
         dispatch(prefixUpdateAction(prefix + "previous", current))
         dispatch(prefixUpdateAction(prefix + "current", current))
+        dispatch(prefixUpdateAction("Project_params", {...project_params, ...current}))
         if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
         }
         handleMonteCarloClose()
     }
-    const uncertainty_advanced_flag = state["project_params"]["uncertainty_advanced_flag"]
+    const uncertainty_advanced_flag = project_params["uncertainty_advanced_flag"]
     const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, "Project_params",
         "uncertainty_advanced_flag", value)
+
+    useEffect(() => {
+        console.log(project_params, _.pick(project_params, Object.keys(MonteCarlo_default)))
+        dispatch(prefixUpdateAction(prefix + "previous", _.pick(project_params, Object.keys(MonteCarlo_default))))
+        dispatch(prefixUpdateAction(prefix + "current", _.pick(project_params, Object.keys(MonteCarlo_default))))
+    }, [project_params])
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
@@ -179,9 +187,9 @@ const MonteCarloSetupModal = React.memo(function (props) {
                                         <div className="small-combobox">
                                             <ComboBox
                                                 onChange={e => dispatchSetField(dispatch, prefix + "current", "confidence_level",
-                                                    e.target.value)}
+                                                    parseInt(e.target.value))}
                                                 value={current["confidence_level"]}
-                                                options={["99", "98", "90"]}/>
+                                                options={["95", "99", "68", "50"]}/>
                                         </div>
                                         <div className="ml-2">%</div>
                                     </div>

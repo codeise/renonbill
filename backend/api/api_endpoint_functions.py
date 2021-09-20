@@ -193,7 +193,7 @@ def run_monte_carlo(request):
         p[case.id] = get_npv_per_case_params()
     outflag = 1
     mc_values = {}
-    nrun = 5  # TODO self.project.params["number_of_monte_carlo_runs"]
+    nrun = request.data["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
         mc_values[irun] = {}
         consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,

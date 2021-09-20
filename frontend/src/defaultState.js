@@ -62,7 +62,7 @@ const MonteCarlo_default = {
     energy_cost_confidence_today: 1,
     energy_cost_confidence_final: 10,
     noise_flag: 1, //1, 2 or 3
-    confidence_level: 1, // 95
+    confidence_level: 95, // 95
     //advanced
     //geometry
     Sfloor_noise_check: true,

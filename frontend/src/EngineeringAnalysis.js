@@ -218,7 +218,7 @@ const EngineeringAnalysis = React.memo(function (props) {
                 <Row className="mt-1">
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
-                                onClick={() => fetchMonteCarloData(dispatch, project_id)}>Run Monte Carlo Analysis
+                                onClick={() => fetchMonteCarloData(dispatch, project_id, numberOfRuns)}>Run Monte Carlo Analysis
                         </Button>
                     </Col>
                     <Col sm="4">
