@@ -239,6 +239,7 @@ const defaultState = {
     Project_Details_consumptionData: {},
     Project_EngineeringAnalysis_monteCarloData: {},
     Project_EngineeringAnalysis_type: "current",
+    Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
 }
 
 const default_case_common_params = {

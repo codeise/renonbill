@@ -19,7 +19,8 @@ function getVarsFromState(state, prefix) {
     return {
         monteCarloData: state[prefix + "monteCarloData"],
         type: state[prefix + "type"],
-        project_params: state["Project_params"]
+        project_params: state["Project_params"],
+        monte_carlo_label: state[prefix + "monteCarloLabel"]
     }
 }
 
@@ -35,6 +36,8 @@ const EngineeringAnalysis = React.memo(function (props) {
     const setNumberOfRuns = value => dispatchSetField(dispatch, "Project_params", "number_of_monte_carlo_runs", value)
     const type = state["type"]
     const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
+    const monteCarloLabel = state["monte_carlo_label"]
+    const setMonteCarloLabel = l => dispatch(keyValueUpdateAction(prefix + "monteCarloLabel", l))
     const {
         mm_d, cbd2, mm_f, cbf2, mm_e, cbe2, mm_total, cbtot2, evar_bp, evar, ecvar_bp, ecvar, mm_vc_f, cbvcf2, mm_vc_e,
         cbvce2, mm_vc_total, cbvc2, bvar_bp, bvar, bcvar_bp, bcvar, mm_cost_total, cbfixc2, fixvar_bp, fixvar,
@@ -218,7 +221,10 @@ const EngineeringAnalysis = React.memo(function (props) {
                 <Row className="mt-1">
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
-                                onClick={() => fetchMonteCarloData(dispatch, project_id, numberOfRuns)}>Run Monte Carlo Analysis
+                                onClick={() => {
+                                    setMonteCarloLabel("Running...")
+                                    fetchMonteCarloData(dispatch, project_id, numberOfRuns).then(() => setMonteCarloLabel("Run Monte Carlo Analysis"))
+                                }}>{monteCarloLabel}
                         </Button>
                     </Col>
                     <Col sm="4">
