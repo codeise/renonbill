@@ -45,7 +45,8 @@ function EditCase(props) {
     const caseToEdit = props.caseToEdit;
     const all_cases = state["Project_cases"]
     let countryOptions
-    if (all_cases.data.length > 0 && all_cases.data[0].common_params.country && all_cases.data[0].common_params.country !== "") {
+    if (all_cases.data.length > 0 && all_cases.data[0].common_params.country &&
+        all_cases.data[0].common_params.country !== "") {
         countryOptions = [all_cases.data[0].common_params.country]
     } else if (caseInfoConstants.data.countries) {
         countryOptions = Object.keys(caseInfoConstants.data.countries)
@@ -82,7 +83,8 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants, dispatch, !thermal_transmittance_check)}
+                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants,
+                                              dispatch, !thermal_transmittance_check)}
                                           value={country}
                                           options={countryOptions}/>
 
@@ -97,7 +99,8 @@ function EditCase(props) {
                                           onChange={e => dispatchSetField(dispatch, prefix + "temporaryCase",
                                               "city", e.target.value)}
                                           value={city}
-                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].cities : []}/>
+                                          options={caseInfoConstants.data.countries[country] ?
+                                              caseInfoConstants.data.countries[country].cities : []}/>
                             </Col>
                         </Form.Group>
                         <Form.Group as={Row}>
@@ -110,7 +113,8 @@ function EditCase(props) {
                                           onChange={e => onBuildingTypeChange(country, e.target.value,
                                               caseInfoConstants, dispatch, !thermal_transmittance_check)}
                                           value={building_type}
-                                          options={caseInfoConstants.data.countries[country] ? caseInfoConstants.data.countries[country].building_types : []}/>
+                                          options={caseInfoConstants.data.countries[country] ?
+                                              caseInfoConstants.data.countries[country].building_types : []}/>
                             </Col>
 
                             <Col sm="3">
@@ -146,14 +150,18 @@ function EditCase(props) {
                                 <ComboBox disabled={props.inputsDisabled}
                                           onChange={e => {
                                               if (!thermal_transmittance_check) {
-                                                  setTTDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
+                                                  setTTDefaults(country, building_type, e.target.value,
+                                                      caseInfoConstants, dispatch)
                                               }
-                                              setEnvelopeDefaults(country, building_type, e.target.value, caseInfoConstants, dispatch)
+                                              setEnvelopeDefaults(country, building_type, e.target.value,
+                                                  caseInfoConstants, dispatch)
                                               dispatchSetField(dispatch, prefix + "temporaryCase",
                                                   "building_year", e.target.value)
                                           }}
                                           value={building_year}
-                                          options={caseInfoConstants.data.td_defaults[country] && caseInfoConstants.data.td_defaults[country][building_type] ? Object.keys(caseInfoConstants.data.td_defaults[country][building_type]) : []}/>
+                                          options={caseInfoConstants.data.td_defaults[country] &&
+                                          caseInfoConstants.data.td_defaults[country][building_type]
+                                              ? Object.keys(caseInfoConstants.data.td_defaults[country][building_type]) : []}/>
                             </Col>
                         </Form.Group>
                         <Form.Group as={Row}>
@@ -223,7 +231,8 @@ function EditCase(props) {
                                                         if (result.isConfirmed) {
                                                             dispatchSetField(dispatch, prefix + "temporaryCase",
                                                                 "thermal_transmittance_check", checked)
-                                                            setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+                                                            setTTDefaults(country, building_type, building_year,
+                                                                caseInfoConstants, dispatch)
                                                         }
                                                     })
                                                 } else {

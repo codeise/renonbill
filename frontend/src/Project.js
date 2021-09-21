@@ -24,7 +24,7 @@ function Project(props) {
     const dispatch = props.dispatch
     const state = props.state
     const prefix = "Project_"
-    const project_id = props.match.params.id;
+    const project_id = parseInt(props.match.params.id);
     const cases = state[prefix + "cases"]
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
