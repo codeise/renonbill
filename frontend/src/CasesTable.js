@@ -3,7 +3,7 @@ import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
 import React, {useEffect} from "react";
 import {
-    addCase, deleteCase,
+    addCase,
     deselectAllCases,
     editCase,
     fetchCases,
@@ -142,10 +142,13 @@ const CasesTable = React.memo(function (props) {
     }
 
     function onClickCancel(e = null) {
+        const other_data = [...cases.data]
+        const last_case = other_data.pop()
+
         dispatch(prefixUpdateAction("Project_cases", {
             selected: [],
             selectedCount: 0,
-            data: cases.data.slice(0, -1)
+            data: last_case.id ? cases.data : other_data
         }))
         loadDefaultInput(caseInfoConstants, dispatch, cases)
         dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
