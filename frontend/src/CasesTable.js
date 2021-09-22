@@ -3,7 +3,7 @@ import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
 import React, {useEffect} from "react";
 import {
-    addCase, deleteCase,
+    addCase,
     deselectAllCases,
     editCase,
     fetchCases,
@@ -13,11 +13,12 @@ import {
 } from "./Services/Case";
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
-import {keyValueUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
+import {default_case_common_params, default_case_current_params, default_case_planned_params} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -32,7 +33,6 @@ function getVarsFromState(state, prefix) {
         envelope_current: state["Project_EquipmentSetup_envelope_current"],
         envelope_planned: state["Project_EquipmentSetup_envelope_planned"],
         envelope_default: state["Project_EquipmentSetup_envelope_default"],
-        lastAddedCaseID: state[prefix + "lastAddedCaseID"]
     }
 }
 
@@ -73,12 +73,17 @@ const CasesTable = React.memo(function (props) {
     }
 
     function addEmptyCase() {
-        addCase(props.project_id).then(r => {
-            if (r.status === 201) {
-                updateSelectedCases(dispatch, cases.selectedCount + 1, cases.selected.concat(r.data), prefix)
-                dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", r.data.id))
-            }
-        }).then(() => fetchCases(props.project_id, dispatch, prefix))
+        const new_case = {
+            project_id: props.project_id,
+            common_params: default_case_common_params,
+            current_params: default_case_current_params,
+            planned_params: default_case_planned_params,
+        }
+        dispatch(prefixUpdateAction("Project_cases", {
+            selectedCount: cases.selectedCount + 1,
+            selected: cases.selected.concat(new_case),
+            data: cases.data.concat(new_case)
+        }))
     }
 
     function onClickSave(e = null) {
@@ -102,8 +107,8 @@ const CasesTable = React.memo(function (props) {
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
 
-            editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(r => {
-                if (r.status !== 200) {
+            const continuation = r => {
+                if (!isSuccessStatusCode(r.status)) {
                     MySwal.fire({
                         title: "Errors occurred!",
                         html: getErrorsHTML(r.data)
@@ -113,10 +118,15 @@ const CasesTable = React.memo(function (props) {
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
                             loadDefaultInput(caseInfoConstants, dispatch, cases)
-                            dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
-            })
+            }
+
+            if (caseToEdit.id) {
+                editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
+            } else {
+                addCase(caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
+            }
         } else {
             MySwal.fire({
                 title: "Validation errors!",
@@ -132,17 +142,16 @@ const CasesTable = React.memo(function (props) {
     }
 
     function onClickCancel(e = null) {
-        const caseToEdit = cases.selected[0];
-        deselectAllCases(dispatch, prefix)
+        const other_data = [...cases.data]
+        const last_case = other_data.pop()
+
+        dispatch(prefixUpdateAction("Project_cases", {
+            selected: [],
+            selectedCount: 0,
+            data: last_case.id ? cases.data : other_data
+        }))
         loadDefaultInput(caseInfoConstants, dispatch, cases)
-        const lastAddedCaseID = state["lastAddedCaseID"];
-        if (lastAddedCaseID) {
-            deleteCase(lastAddedCaseID).then(r => {
-                dispatch(keyValueUpdateAction(prefix + "lastAddedCaseID", null))
-                dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
-                fetchCases(caseToEdit.project_id, dispatch, prefix)
-            })
-        }
+        dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
     }
 
     const actions = (

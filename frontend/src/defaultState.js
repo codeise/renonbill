@@ -217,7 +217,6 @@ const defaultState = {
         selected: []
     },
     Project_country: null,
-    Project_CasesTable_lastAddedCaseID: null,
     Project_CasesTable_disabled: false,
     Project_EditCase_caseInfoConstants: {
         data: [],

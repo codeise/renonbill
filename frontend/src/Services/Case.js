@@ -62,12 +62,12 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(project_id) {
+function addCase(project_id, common, current, planned) {
     return fetch(BASE_URL + 'api/cases/', "POST", {
         project_id: project_id,
-        common_params: default_case_common_params,
-        current_params: default_case_current_params,
-        planned_params: default_case_planned_params
+        common_params: common,
+        current_params: current,
+        planned_params: planned
     })
 }
 
