@@ -53,8 +53,8 @@ def somme(mc_values, irun, nrun, project, cp, mc_total_selq_d, mc_total_selq_f, 
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
 
     if irun == nrun:
-        # todo graph function MCoutisto needs to be called again
-        return mc_output_values(mc_values, nrun, project, cp)
+        return {"print_values": mc_output_values(mc_values, nrun, project, cp),
+                "graph_values": mc_out_isto(nrun, mc_values)}
 
 
 def mc_output_values(mc_values, nrun, project, cp):
@@ -189,7 +189,6 @@ def formatx(c_type, mm_values, seperated_ui_output, cb_values, mm_name, cb_name)
             "{:.1f}".format(cb_values[c_type][cb_name] / abs(mm_values[c_type][mm_name]) * 100)
 
 
-
 def init_mm_values():
     return {
         "current": {
@@ -277,8 +276,68 @@ def calc_top_and_bottom(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name
     }
 
 
-def get_all_mc_values_with_type(mc_values, nrun, type, variable_name):
+def get_all_mc_values_with_type(mc_values, nrun, value_type, variable_name):
     tmp = {}
     for i in range(1, nrun + 1):
-        tmp[i] = mc_values[i][type][variable_name]
+        tmp[i] = mc_values[i][value_type][variable_name]
     return tmp
+
+
+def mc_out_isto(nrun, mc_values):
+    graph_full_values = {
+        "current": {},
+        "planned": {},
+        "saving": {}
+    }
+    m = 39
+    for tmp in ["current", "planned", "saving"]:
+        graph_full_values[tmp]["mc_q_d"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_d"), m)
+        graph_full_values[tmp]["mc_q_f"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_f"), m)
+        graph_full_values[tmp]["mc_q_e"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_e"), m)
+        graph_full_values[tmp]["mc_vc_f"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_f"), m)
+        graph_full_values[tmp]["mc_vc_e"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_e"), m)
+        graph_full_values[tmp]["mc_vc_total"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_total"), m)
+        graph_full_values[tmp]["mc_total_cost"] = \
+            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_total_cost"), m)
+    return graph_full_values
+
+
+def calc_graph_value(nrun, mc_value_dict, m):
+    isto = {}
+    for i in range(1, m + 1):
+        isto[i] = 0
+
+    max_val = mc_value_dict[1]
+    min_val = mc_value_dict[1]
+    total = 0
+    for tmp in mc_value_dict:
+        if mc_value_dict[tmp] > max_val:
+            max_val = mc_value_dict[tmp]
+        if mc_value_dict[tmp] < min_val:
+            min_val = mc_value_dict[tmp]
+        total += mc_value_dict[tmp]
+    avg = total / nrun
+    if total == 0:
+        return isto
+    if max_val == min_val:
+        return isto
+
+    if abs(max_val - min_val) < 0.01 and avg != 0:
+        min_val = avg - 0.5 * avg
+        max_val = avg + 0.5 * avg
+    if abs(avg) < 0.01:
+        max_val = 100
+        min_val = -100
+
+    for i in range(1, nrun + 1):
+        tmp = mc_value_dict[i]
+        indice = int((tmp - min_val) * m / (max_val - min_val))
+        if m >= indice >= 1:
+            isto[indice] += 1
+    return isto

@@ -221,12 +221,9 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
                       vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
                       total_costs["total_heating_cost"] + total_costs["total_dhw_cost"])
     if output is not None:
-        ui_output['current'] = output['current']
-        ui_output['planned'] = output['planned']
-        ui_output['savings'] = output['saving']
-    x = 1
-    # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
-    # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
+        ui_output['print_values'] = output['print_values']
+        ui_output['graph_values'] = output['graph_values']
+    
 
 
 def consumi_van(cases, constants, irun, outflag, project,
