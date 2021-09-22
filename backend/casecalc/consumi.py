@@ -223,7 +223,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     if output is not None:
         ui_output['print_values'] = output['print_values']
         ui_output['graph_values'] = output['graph_values']
-    
+
 
 
 def consumi_van(cases, constants, irun, outflag, project,
