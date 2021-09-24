@@ -372,18 +372,7 @@ def noise_server_fix(output, case, name, cost, noise_type):
 
 def set_variance(output, project, constants, vitamax):
     dhw_load_values, efficiency_values, enviroment_values, geometry_values, thermal_prop_values = get_value_names(False)
-    heating_types = get_heating_types_helper(constants.heating_dhw)
-    fixed_costs = {
-        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
-        "heating_types_burner": heating_types["burner_types"],
-        "heating_types_emitter": heating_types["emitter_types"],
-        "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
-        "heating_dhw_means": {1: "electric_boiler", 2: "dhw_heat_pump", 3: "dhw_solar_heater"},
-        "envelope_and_windows": {
-            1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
-            4: "single_glazed_cost", 5: "double_glazed_cost"
-        }
-    }
+    fixed_costs = get_fixed_cost_values(constants)
 
     assign_confidence_values(project.params["geometry_confidence"], output, geometry_values,
                              project.params["geometry_noise_check"])
@@ -405,6 +394,22 @@ def set_variance(output, project, constants, vitamax):
                                    project.params["investment_noise_check"])
 
 
+def get_fixed_cost_values(constants):
+    heating_types = get_heating_types_helper(constants.heating_dhw)
+    fixed_costs = {
+        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
+        "heating_types_burner": heating_types["burner_types"],
+        "heating_types_emitter": heating_types["emitter_types"],
+        "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
+        "heating_dhw_means": {1: "electric_boiler", 2: "dhw_heat_pump", 3: "dhw_solar_heater"},
+        "envelope_and_windows": {
+            1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
+            4: "single_glazed_cost", 5: "double_glazed_cost"
+        }
+    }
+    return fixed_costs
+
+
 def set_advanced_variance(noisematrix, project, constants, vitamax):
     value_list = get_value_names(True)
     for tmp in value_list:
@@ -415,7 +420,17 @@ def set_advanced_variance(noisematrix, project, constants, vitamax):
     init_hdd_rad_values(noisematrix)
     assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax)
     assign_advanced_confidence_vc(noisematrix, project, vitamax)
-    x = 1
+    assign_advanced_confidence_fixed(noisematrix, project, constants)
+
+
+def assign_advanced_confidence_fixed(noisematrix, project, constants):
+    init_fixed_cost_values(noisematrix)
+    fixed_costs = get_fixed_cost_values(constants)
+    changed, conf_value = get_changed_conf_value(project, "fixed_costs")
+    cb_95 = get_cb(changed, conf_value)
+    for arrays in fixed_costs:
+        for val_name in fixed_costs[arrays]:
+            assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, noisematrix, val_name)
 
 
 def assign_advanced_confidence_vc(noisematrix, project, vitamax):
@@ -493,7 +508,8 @@ def get_changed_conf_value(project, name):
         "hdd": "HDD",
         "rad": "solar_RAD",
         "tday": "heating_days",
-        "dr": "discount_rate"
+        "dr": "discount_rate",
+        "fixed_costs": "fixed_costs"
     }
     return project.params[project_param_map[name] + "_noise_check"],\
         project.params[project_param_map[name] + "_confidence"]
@@ -580,12 +596,18 @@ def init_vc_values(output):
 
 
 def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
-    cb_95 = 0
-    if changed:
-        cb_95 = conf_value / 100
-    output["confidence"] = {"fixed_costs": {}} | output["confidence"]
-    output["changed"] = {"fixed_costs": {}} | output["changed"]
+    cb_95 = get_cb(changed, conf_value)
+    init_fixed_cost_values(output)
     for arrays in fixed_costs:
         for val_name in fixed_costs[arrays]:
-            output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
-            output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed
+            assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, output, val_name)
+
+
+def init_fixed_cost_values(output):
+    output["confidence"] = {"fixed_costs": {}} | output["confidence"]
+    output["changed"] = {"fixed_costs": {}} | output["changed"]
+
+
+def assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, output, val_name):
+    output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
+    output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed
