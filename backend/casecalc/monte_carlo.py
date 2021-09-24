@@ -412,9 +412,21 @@ def set_advanced_variance(noisematrix, project, constants, vitamax):
         cb_95 = get_cb(changed, conf_value)
         assign_single_confidence(cb_95, changed, noisematrix, tmp)
 
+    init_hdd_rad_values(noisematrix)
+    assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax)
+    x = 1
+
+
+def assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax):
+    for tmp in ["hdd", "rad", "tday", "dr"]:
+        changed, conf = get_changed_conf_value(project, tmp)
+        cb_95 = get_cb(changed, conf)
+        for i in range(0, vitamax + 1):
+            assign_hdd_rad_values(cb_95, changed, i, noisematrix, tmp)
+
 
 def get_changed_conf_value(project, name):
-    if name == "eta_conv":
+    if name == "eta_conv":  # they are missing eta_conv on Visual Basic project. This can be added later on
         return 0, 0
     project_param_map = {
         "floor_area": "Sfloor",
@@ -448,7 +460,11 @@ def get_changed_conf_value(project, name):
         "electric_boiler_dhw_eff": "DHW_electric_boiler_eff",
         "hp_dhw_eff": "DHW_heat_pump_COP",
         "dhw_load": "advanced_DHW_load",
-        "he": "he_conv"
+        "he": "he_conv",
+        "hdd": "HDD",
+        "rad": "solar_RAD",
+        "tday": "heating_days",
+        "dr": "discount_rate"
     }
     return project.params[project_param_map[name] + "_noise_check"],\
         project.params[project_param_map[name] + "_confidence"]
@@ -491,20 +507,21 @@ def assign_single_confidence(cb_95, changed, output, tmp):
 
 
 def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
-    cb_95 = 0
-    if changed:
-        cb_95 = conf_value / 100
+    cb_95 = get_cb(changed, conf_value)
+    init_hdd_rad_values(output)
+    for tmp in ["hdd", "rad", "tday", "dr"]:
+        for i in range(0, vitamax + 1):
+            assign_hdd_rad_values(cb_95, changed, i, output, tmp)
+
+
+def assign_hdd_rad_values(cb_95, changed, i, output, name):
+    output["confidence"][name][i] = cb_95
+    output["changed"][name][i] = changed
+
+
+def init_hdd_rad_values(output):
     output["confidence"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["confidence"]
     output["changed"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["changed"]
-    for i in range(0, vitamax + 1):
-        output["confidence"]["hdd"][i] = cb_95
-        output["changed"]["hdd"][i] = changed
-        output["confidence"]["rad"][i] = cb_95
-        output["changed"]["rad"][i] = changed
-        output["confidence"]["tday"][i] = cb_95
-        output["changed"]["tday"][i] = changed
-        output["confidence"]["dr"][i] = cb_95
-        output["changed"]["dr"][i] = changed
 
 
 def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vitamax, changed, vita):
