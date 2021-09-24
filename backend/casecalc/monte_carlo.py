@@ -371,18 +371,7 @@ def noise_server_fix(output, case, name, cost, noise_type):
 
 
 def set_variance(output, project, constants, vitamax):
-    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
-                       "window_to_surface_area_ratio", "shadow"]
-    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
-                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
-                           "roof_envelope_thermal_conductivity", "roof_thickness",
-                           "floor_envelope_thermal_conductivity", "floor_thickness",
-                           "sun_factor", "alfa", "airchangecoeff"]
-    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
-                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
-                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
-    dhw_load_values = ["dhw_load"]
-    enviroment_values = ["he"]
+    dhw_load_values, efficiency_values, enviroment_values, geometry_values, thermal_prop_values = get_value_names(False)
     heating_types = get_heating_types_helper(constants.heating_dhw)
     fixed_costs = {
         "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
@@ -416,13 +405,89 @@ def set_variance(output, project, constants, vitamax):
                                    project.params["investment_noise_check"])
 
 
+def set_advanced_variance(noisematrix, project, constants, vitamax):
+    value_list = get_value_names(True)
+    for tmp in value_list:
+        changed, conf_value = get_changed_conf_value(project, tmp)
+        cb_95 = get_cb(changed, conf_value)
+        assign_single_confidence(cb_95, changed, noisematrix, tmp)
+
+
+def get_changed_conf_value(project, name):
+    if name == "eta_conv":
+        return 0, 0
+    project_param_map = {
+        "floor_area": "Sfloor",
+        "total_surface_area_to_volume_ratio": "sd_vol_ratio",
+        "wall_height": "wall_height",
+        "window_to_surface_area_ratio": "window_floor_ratio",
+        "shadow": "shadow",
+        "wall_thermal_transmittance": "Uwall",
+        "roof_thermal_transmittance": "Uroof",
+        "floor_thermal_transmittance": "Ufloor",
+        "window_transmittance_value": "Uwindows",
+        "wall_envelope_thermal_conductivity": "wall_thermal_conductivity",
+        "wall_thickness": "wall_thickness",
+        "roof_envelope_thermal_conductivity": "roof_thermal_conductivity",
+        "roof_thickness": "roof_thickness",
+        "floor_envelope_thermal_conductivity": "floor_thermal_conductivity",
+        "floor_thickness": "floor_thickness",
+        "sun_factor": "sun_factor",
+        "alfa": "alfa_plaster",
+        "airchangecoeff": "air_change",
+        "eta_conv": "",
+        "regul_eff": "regulation_eff",
+        "distr_eff": "distribution_eff",
+        "emitter_eff": "emission_eff",
+        "solar_frac": "heating_solar_fraction",
+        "generator_eff": "heating_burner_eff",
+        "pellet_eff": "heating_pellet_eff",
+        "hp_eff": "heating_heat_pump_COP",
+        "DHW_solar_frac": "DHW_solar_fraction",
+        "emitter_dhw_eff": "DHW_burner_eff",
+        "electric_boiler_dhw_eff": "DHW_electric_boiler_eff",
+        "hp_dhw_eff": "DHW_heat_pump_COP",
+        "dhw_load": "advanced_DHW_load",
+        "he": "he_conv"
+    }
+    return project.params[project_param_map[name] + "_noise_check"],\
+        project.params[project_param_map[name] + "_confidence"]
+
+
+def get_value_names(advanced_flag):
+    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
+                       "window_to_surface_area_ratio", "shadow"]
+    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
+                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
+                           "roof_envelope_thermal_conductivity", "roof_thickness",
+                           "floor_envelope_thermal_conductivity", "floor_thickness",
+                           "sun_factor", "alfa", "airchangecoeff"]
+    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
+                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
+                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
+    dhw_load_values = ["dhw_load"]
+    enviroment_values = ["he"]
+    if advanced_flag:
+        return geometry_values + thermal_prop_values + efficiency_values + dhw_load_values + enviroment_values
+    return dhw_load_values, efficiency_values, enviroment_values, geometry_values, thermal_prop_values
+
+
 def assign_confidence_values(conf_value, output, parmat_values, changed):
+    cb_95 = get_cb(changed, conf_value)
+    for tmp in parmat_values:
+        assign_single_confidence(cb_95, changed, output, tmp)
+
+
+def get_cb(changed, conf_value):
     cb_95 = 0
     if changed:
         cb_95 = conf_value / 100
-    for tmp in parmat_values:
-        output["confidence"][tmp] = cb_95
-        output["changed"][tmp] = changed
+    return cb_95
+
+
+def assign_single_confidence(cb_95, changed, output, tmp):
+    output["confidence"][tmp] = cb_95
+    output["changed"][tmp] = changed
 
 
 def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
