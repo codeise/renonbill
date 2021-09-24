@@ -414,7 +414,36 @@ def set_advanced_variance(noisematrix, project, constants, vitamax):
 
     init_hdd_rad_values(noisematrix)
     assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax)
+    assign_advanced_confidence_vc(noisematrix, project, vitamax)
     x = 1
+
+
+def assign_advanced_confidence_vc(noisematrix, project, vitamax):
+    init_vc_values(noisematrix)
+    for tmp in ["fuel_costs", "electric_costs", "pellet_costs"]:
+        cb_95_today, cb_95_final, changed = get_cb_changed_vc(project, tmp)
+        if tmp == "fuel_costs":
+            v = vitamax
+        else:
+            v = project.params["time_horizon_years"]
+        for i in range(0, vitamax + 1):
+            assign_cost(cb_95_final, cb_95_today, changed, i, noisematrix, v, tmp)
+    pass
+
+
+def get_cb_changed_vc(project, value_name):
+    project_params_map = {
+        "fuel_costs": "fuel_cost",
+        "electric_costs": "electric_cost",
+        "pellet_costs": "pellet_cost"
+    }
+    cb_95_today = 0
+    cb_95_final = 0
+    changed = project.params[project_params_map[value_name] + "_noise_check"]
+    if changed:
+        cb_95_today = project.params[project_params_map[value_name] + "_confidence_today"] / 100
+        cb_95_final = project.params[project_params_map[value_name] + "_confidence_final"] / 100
+    return cb_95_today, cb_95_final, changed
 
 
 def assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax):
@@ -530,15 +559,24 @@ def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vita
     if changed:
         cb_95_today = conf_value_today / 100
         cb_95_final = conf_value_final / 100
+    init_vc_values(output)
+    for tmp in ["fuel_costs", "electric_costs", "pellet_costs"]:
+        if tmp == "fuel_costs":
+            v = vitamax
+        else:
+            v = vita
+        for i in range(0, vitamax + 1):
+            assign_cost(cb_95_final, cb_95_today, changed, i, output, v, tmp)
+
+
+def assign_cost(cb_95_final, cb_95_today, changed, i, output, v, cost_type):
+    output["confidence"][cost_type][i] = cb_95_today + (cb_95_final - cb_95_today) * i / v
+    output["changed"][cost_type][i] = changed
+
+
+def init_vc_values(output):
     output["confidence"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["confidence"]
     output["changed"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["changed"]
-    for i in range(0, vitamax + 1):
-        output["confidence"]["fuel_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vitamax
-        output["changed"]["fuel_costs"][i] = changed
-        output["confidence"]["electric_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["electric_costs"][i] = changed
-        output["confidence"]["pellet_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["pellet_costs"][i] = changed
 
 
 def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
