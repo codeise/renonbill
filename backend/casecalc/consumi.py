@@ -198,7 +198,10 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     noise_type = project.params["noise_flag"]
     index = 0
     noisematrix = {"confidence": {}, "changed": {}}
-    set_advanced_variance(noisematrix, project, constants, vitamax)
+    if project.params["uncertainty_advanced_flag"]:
+        set_variance(noisematrix, project, constants, vitamax)
+    else:
+        set_advanced_variance(noisematrix, project, constants, vitamax)
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
@@ -224,7 +227,6 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
         ui_output['current'] = output['current']
         ui_output['planned'] = output['planned']
         ui_output['savings'] = output['saving']
-    x = 1
     # somme(VetS(sqDHW_d, sq_d), VetS(sqDHW_p, sq_p), VetS(sqDHW_f, sq_f), VetS(sqDHW_e, sq_e), VetS(sqDHW_s, sq_s),
     # VetS(sVCDHW_f, sVC_f), VetS(sVCDHW_e, sVC_e), sFixCDHW + sFixC)
 
