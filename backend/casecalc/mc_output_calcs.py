@@ -291,20 +291,10 @@ def mc_out_isto(nrun, mc_values):
     }
     m = 39
     for tmp in ["current", "planned", "saving"]:
-        graph_full_values[tmp]["mc_q_d"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_d"), m)
-        graph_full_values[tmp]["mc_q_f"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_f"), m)
-        graph_full_values[tmp]["mc_q_e"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_q_e"), m)
-        graph_full_values[tmp]["mc_vc_f"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_f"), m)
-        graph_full_values[tmp]["mc_vc_e"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_e"), m)
-        graph_full_values[tmp]["mc_vc_total"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_vc_total"), m)
-        graph_full_values[tmp]["mc_total_cost"] = \
-            calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, "mc_total_cost"), m)
+        for val_name in ["mc_q_d", "mc_q_f", "mc_q_e", "mc_vc_f", "mc_vc_e", "mc_vc_total", "mc_total_cost"]:
+            graph_full_values[tmp][val_name] = \
+                convert_graph_to_array(
+                    calc_graph_value(nrun, get_all_mc_values_with_type(mc_values, nrun, tmp, val_name), m))
     return graph_full_values
 
 
@@ -341,3 +331,11 @@ def calc_graph_value(nrun, mc_value_dict, m):
         if m >= indice >= 1:
             isto[indice] += 1
     return isto
+
+
+def convert_graph_to_array(graph_dict):
+    tmp = list(graph_dict.items())
+    val_arr = []
+    for i in tmp:
+        val_arr.append(i[1])
+    return val_arr
