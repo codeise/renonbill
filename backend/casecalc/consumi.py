@@ -198,7 +198,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     noise_type = project.params["noise_flag"]
     index = 0
     noisematrix = {"confidence": {}, "changed": {}}
-    if project.params["uncertainty_advanced_flag"]:
+    if not project.params["uncertainty_advanced_flag"]:
         set_variance(noisematrix, project, constants, vitamax)
     else:
         set_advanced_variance(noisematrix, project, constants, vitamax)
