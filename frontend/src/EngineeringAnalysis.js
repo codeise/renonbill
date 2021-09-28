@@ -42,7 +42,7 @@ const EngineeringAnalysis = React.memo(function (props) {
         mm_d, cbd2, mm_f, cbf2, mm_e, cbe2, mm_total, cbtot2, evar_bp, evar, ecvar_bp, ecvar, mm_vc_f, cbvcf2, mm_vc_e,
         cbvce2, mm_vc_total, cbvc2, bvar_bp, bvar, bcvar_bp, bcvar, mm_cost_total, cbfixc2, fixvar_bp, fixvar,
         fixcvar_bp, fixcvar
-    } = (state["monteCarloData"][type] ?? state["monteCarloData"])
+    } = state["monteCarloData"]["print_values"][type]
 
     const energyData = [
         {energy: "lost", exp: mm_d, confidence: cbd2},
@@ -67,156 +67,51 @@ const EngineeringAnalysis = React.memo(function (props) {
         {invest: "CVaR", exp: fixcvar_bp && fixcvar ? `${fixcvar_bp} [${fixcvar}]` : ""}
     ]
 
+    function getGraph(data, label = null) {
+        return <Col sm="4">
+            {label ? <Typography color="textSecondary" className="graph-small-title">
+                {label}
+            </Typography> : null}
+            <Card style={{width: "100%"}}>
+                <BarChart width={180} height={180} data={data}>
+                    <Bar dataKey="uv" fill="#8884d8"/>
+                </BarChart>
+            </Card>
+        </Col>
+    }
+
+    function getDataTable(data, columns, styles, rowStyles) {
+        return <Card className="mt-4">
+            <DataTable
+                data={data}
+                columns={columns}
+                customStyles={styles}
+                noHeader={true}
+                conditionalRowStyles={rowStyles}
+            />
+        </Card>
+    }
+
     return (
         <Row>
             <Col sm="7">
                 <div className="graphs-title">Energy (Planned)</div>
                 <Row>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            needed
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            <Typography color="textSecondary" className="graph-small-title">
-                                {/*<div className="d-flex">*/}
-                                {/*    <div className="mr-2">mean</div>*/}
-                                {/*    <div className="mr-3 important-results">3132</div>*/}
-                                {/*    <div className="mr-2">CB95%</div>*/}
-                                {/*    <div className="important-results">3132</div>*/}
-                                {/*</div>*/}
-                            </Typography>
-                        </div>
-                    </Col>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            fuel
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            <Typography color="textSecondary" className="graph-small-title">
-                                {/*<div className="d-flex">*/}
-                                {/*    <div className="mr-2">mean</div>*/}
-                                {/*    <div className="mr-3 important-results">3132</div>*/}
-                                {/*    <div className="mr-2">CB95%</div>*/}
-                                {/*    <div className="important-results">3132</div>*/}
-                                {/*</div>*/}
-                            </Typography>
-                        </div>
-                    </Col>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            electric
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            <Typography color="textSecondary" className="graph-small-title">
-                                {/*<div className="d-flex">*/}
-                                {/*    <div className="mr-2">mean</div>*/}
-                                {/*    <div className="mr-3 important-results">3132</div>*/}
-                                {/*    <div className="mr-2">CB95%</div>*/}
-                                {/*    <div className="important-results">3132</div>*/}
-                                {/*</div>*/}
-                            </Typography>
-                        </div>
-                    </Col>
+                    {getGraph(uvData, "needed")}
+                    {getGraph(uvData, "fuel")}
+                    {getGraph(uvData, "electric")}
                 </Row>
                 <div className="graphs-title mt-2">Bill (Planned)</div>
                 <Row>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            fuel
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            {/*<Typography color="textSecondary" className="graph-small-title">*/}
-                            {/*    <div className="d-flex">*/}
-                            {/*        <div className="mr-2">mean</div>*/}
-                            {/*        <div className="mr-3 important-results">3132</div>*/}
-                            {/*        <div className="mr-2">CB95%</div>*/}
-                            {/*        <div className="important-results">3132</div>*/}
-                            {/*    </div>*/}
-                            {/*</Typography>*/}
-                        </div>
-                    </Col>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            electric
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            {/*<Typography color="textSecondary" className="graph-small-title">*/}
-                            {/*    <div className="d-flex">*/}
-                            {/*        <div className="mr-2">mean</div>*/}
-                            {/*        <div className="mr-3 important-results">3132</div>*/}
-                            {/*        <div className="mr-2">CB95%</div>*/}
-                            {/*        <div className="important-results">3132</div>*/}
-                            {/*    </div>*/}
-                            {/*</Typography>*/}
-                        </div>
-                    </Col>
-                    <Col sm="4">
-                        <Typography color="textSecondary" className="graph-small-title">
-                            energy bill
-                        </Typography>
-                        <Card style={{width: "100%"}}>
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            {/*<Typography color="textSecondary" className="graph-small-title">*/}
-                            {/*    <div className="d-flex">*/}
-                            {/*        <div className="mr-2">mean</div>*/}
-                            {/*        <div className="mr-3 important-results">3132</div>*/}
-                            {/*        <div className="mr-2">CB95%</div>*/}
-                            {/*        <div className="important-results">3132</div>*/}
-                            {/*    </div>*/}
-                            {/*</Typography>*/}
-                        </div>
-                    </Col>
+                    {getGraph(uvData, "fuel")}
+                    {getGraph(uvData, "electric")}
+                    {getGraph(uvData, "energy bill")}
                 </Row>
                 <div className="graphs-title mt-2">Intervention costs</div>
                 <Row>
-                    <Col sm="4">
-                        <Card style={{width: "100%"}} className="mt-2">
-                            <BarChart width={180} height={180} data={uvData}>
-                                <Bar dataKey="uv" fill="#8884d8"/>
-                            </BarChart>
-                        </Card>
-                        <div className="d-flex">
-                            <Typography color="textSecondary" className="graph-small-title">
-                                {/*<div className="d-flex">*/}
-                                {/*    <div className="mr-2">mean</div>*/}
-                                {/*    <div className="mr-3 important-results">3132</div>*/}
-                                {/*    <div className="mr-2">CB95%</div>*/}
-                                {/*    <div className="important-results">3132</div>*/}
-                                {/*</div>*/}
-                            </Typography>
-                        </div>
-                    </Col>
-                </Row></Col>
+                    {getGraph(uvData)}
+                </Row>
+            </Col>
             <Col sm="5">
                 <Row className="mt-1">
                     <Col sm="4">
@@ -244,36 +139,11 @@ const EngineeringAnalysis = React.memo(function (props) {
                     </Col>
                 </Row>
                 <div className="mt-4">
-                    <Card>
-                        <DataTable
-                            data={energyData}
-                            columns={energyColumns}
-                            customStyles={energyStyles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <Card className="mt-4">
-                        <DataTable
-                            data={billData}
-                            columns={billColumns}
-                            customStyles={energyStyles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <Card className="mt-4">
-                        <DataTable
-                            data={investData}
-                            columns={investColumns}
-                            customStyles={energyStyles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
+                    {getDataTable(energyData, energyColumns, energyStyles, conditionalRowStyles)}
+                    {getDataTable(billData, billColumns, energyStyles, conditionalRowStyles)}
+                    {getDataTable(investData, investColumns, energyStyles, conditionalRowStyles)}
                 </div>
             </Col>
-
         </Row>
     );
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))

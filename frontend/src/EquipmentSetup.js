@@ -4,7 +4,7 @@ import EquipmentRadioBoxes from "./EquipmentRadioBoxes";
 import EquipmentCheckboxBox from "./EquipmentCheckboxBox";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
-import EquipmentHeatingModal from "./EquipmentHeatingModal"; 
+import EquipmentHeatingModal from "./EquipmentHeatingModal";
 import EquipmentDHWModal from "./EquipmentDHWModal";
 import EquipmentEnvelopeModal from "./EquipmentEnvelopeModal";
 import {fetch, getPropsAreEqualFunction} from "./commonFunctions"
@@ -134,7 +134,8 @@ const EquipmentSetup = React.memo(function (props) {
                                      button="dhw" handleShow={handleDHWShow} state={props.state}
                                      dispatch={dispatch} prefix={prefix + "dhw_"}/>
                 <EquipmentCheckboxBox inputsDisabled={props.inputsDisabled}
-                                      current_checkboxes={envelope_current} planned_checkboxes={envelope_planned}
+                                      current_checkboxes={envelope_current}
+                                      planned_checkboxes={envelope_planned}
                                       currentCheckbox={envelopeCurrentCheckbox}
                                       plannedCheckbox={envelopePlannedCheckbox} button="envelope & wins"
                                       handleShow={handleEnvelopeShow} dispatch={dispatch}

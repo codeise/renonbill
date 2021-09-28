@@ -10,16 +10,17 @@ function EquipmentCheckboxBox(props) {
 
     function getGroup(type, checkboxes) {
         return <Col sm={4}>
-            {checkboxes ? checkboxes.map((checkbox, i) =>
-                <Form.Check key={i}
-                            id={checkbox.id}
-                            disabled={props.inputsDisabled}
-                            value={checkbox.value}
-                            label={checkbox.label}
-                            checked={props[type + "_checkboxes"][checkbox.value]}
-                            onChange={e => dispatchSetField(props.dispatch,
-                                prefix + type, checkbox.value, e.target.checked)}
-                />
+            {checkboxes ? checkboxes.map((checkbox, i) => {
+                return <Form.Check key={i}
+                                id={checkbox.id}
+                                disabled={props.inputsDisabled}
+                                value={checkbox.value}
+                                label={checkbox.label}
+                                checked={props[type + "_checkboxes"][checkbox.value]}
+                                onChange={e => dispatchSetField(props.dispatch,
+                                    prefix + type, checkbox.value, e.target.checked)}
+                    />
+                }
             ) : null}
         </Col>
     }

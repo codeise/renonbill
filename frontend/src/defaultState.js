@@ -236,7 +236,18 @@ const defaultState = {
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
     Project_Details_consumptionData: {},
-    Project_EngineeringAnalysis_monteCarloData: {},
+    Project_EngineeringAnalysis_monteCarloData: {
+        print_values: {
+            current: {},
+            planned: {},
+            saving: {},
+        },
+        graph_values: {
+            current: {},
+            planned: {},
+            saving: {},
+        },
+    },
     Project_EngineeringAnalysis_type: "current",
     Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
 }

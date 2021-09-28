@@ -168,7 +168,7 @@ def get_unit_currencies(request):
 
 
 @api_view(['POST'])
-def run_monte_carlo(request):
+def     run_monte_carlo(request):
     user_id = request.data["user_id"]
     project_id = request.data["project_id"]
     case_ids = request.data["case_ids"]
