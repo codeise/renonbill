@@ -1,6 +1,6 @@
 from django.test import SimpleTestCase
 
-from casecalc.consumi import consumi_mc
+from casecalc.consumi import consumi_mc, consumi_van
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
@@ -28,7 +28,24 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_consumi_mc(self):
+
+    def test_consumi_van(self):
+        report = {}
+        pub_rating = {}
+        ui_output = {}
+        p, statics, vita, vcs = get_npv_params(self.constants)
+        p = {}
+        vitamax = 30
+        for case in self.cases:
+            p[case.id] = get_npv_per_case_params()
+        outflag = 1
+        for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
+            consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
+                       p, ui_output, vita, year)
+            # 0 is irun
+
+
+    def atest_consumi_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}

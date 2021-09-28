@@ -228,13 +228,15 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
         ui_output['graph_values'] = output['graph_values']
 
 
-
 def consumi_van(cases, constants, irun, outflag, project,
                 pub_rating, report, statics, statics_per_case,
                 ui_output, vita, year):
+    for case in cases:
+        validate_case_parameters(case.current_params)
+        validate_case_parameters(case.planned_params)
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year)
+                                                                          ui_output, vita, year, None)
 
 
 def consumi_van_mc(cases, constants, irun, outflag, project,
