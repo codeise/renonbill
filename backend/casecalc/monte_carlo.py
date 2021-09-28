@@ -371,30 +371,8 @@ def noise_server_fix(output, case, name, cost, noise_type):
 
 
 def set_variance(output, project, constants, vitamax):
-    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
-                       "window_to_surface_area_ratio", "shadow"]
-    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
-                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
-                           "roof_envelope_thermal_conductivity", "roof_thickness",
-                           "floor_envelope_thermal_conductivity", "floor_thickness",
-                           "sun_factor", "alfa", "airchangecoeff"]
-    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
-                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
-                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
-    dhw_load_values = ["dhw_load"]
-    enviroment_values = ["he"]
-    heating_types = get_heating_types_helper(constants.heating_dhw)
-    fixed_costs = {
-        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
-        "heating_types_burner": heating_types["burner_types"],
-        "heating_types_emitter": heating_types["emitter_types"],
-        "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
-        "heating_dhw_means": {1: "electric_boiler", 2: "dhw_heat_pump", 3: "dhw_solar_heater"},
-        "envelope_and_windows": {
-            1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
-            4: "single_glazed_cost", 5: "double_glazed_cost"
-        }
-    }
+    dhw_load_values, efficiency_values, enviroment_values, geometry_values, thermal_prop_values = get_value_names(False)
+    fixed_costs = get_fixed_cost_values(constants)
 
     assign_confidence_values(project.params["geometry_confidence"], output, geometry_values,
                              project.params["geometry_noise_check"])
@@ -416,30 +394,179 @@ def set_variance(output, project, constants, vitamax):
                                    project.params["investment_noise_check"])
 
 
+def get_fixed_cost_values(constants):
+    heating_types = get_heating_types_helper(constants.heating_dhw)
+    fixed_costs = {
+        "heating_means": {1: "pellet_stove", 2: "heat_pump", 3: "solar_heating"},
+        "heating_types_burner": heating_types["burner_types"],
+        "heating_types_emitter": heating_types["emitter_types"],
+        "heating_dhw_plant_types": get_plant_types_helper1(constants.heating_dhw),
+        "heating_dhw_means": {1: "electric_boiler", 2: "dhw_heat_pump", 3: "dhw_solar_heater"},
+        "envelope_and_windows": {
+            1: "wall_insulation", 2: "roof_insulation", 3: "floor_insulation",
+            4: "single_glazed_cost", 5: "double_glazed_cost"
+        }
+    }
+    return fixed_costs
+
+
+def set_advanced_variance(noisematrix, project, constants, vitamax):
+    value_list = get_value_names(True)
+    for tmp in value_list:
+        changed, conf_value = get_changed_conf_value(project, tmp)
+        cb_95 = get_cb(changed, conf_value)
+        assign_single_confidence(cb_95, changed, noisematrix, tmp)
+
+    init_hdd_rad_values(noisematrix)
+    assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax)
+    assign_advanced_confidence_vc(noisematrix, project, vitamax)
+    assign_advanced_confidence_fixed(noisematrix, project, constants)
+
+
+def assign_advanced_confidence_fixed(noisematrix, project, constants):
+    init_fixed_cost_values(noisematrix)
+    fixed_costs = get_fixed_cost_values(constants)
+    changed, conf_value = get_changed_conf_value(project, "fixed_costs")
+    cb_95 = get_cb(changed, conf_value)
+    for arrays in fixed_costs:
+        for val_name in fixed_costs[arrays]:
+            assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, noisematrix, val_name)
+
+
+def assign_advanced_confidence_vc(noisematrix, project, vitamax):
+    init_vc_values(noisematrix)
+    for tmp in ["fuel_costs", "electric_costs", "pellet_costs"]:
+        cb_95_today, cb_95_final, changed = get_cb_changed_vc(project, tmp)
+        if tmp == "fuel_costs":
+            v = vitamax
+        else:
+            v = project.params["time_horizon_years"]
+        for i in range(0, vitamax + 1):
+            assign_cost(cb_95_final, cb_95_today, changed, i, noisematrix, v, tmp)
+    pass
+
+
+def get_cb_changed_vc(project, value_name):
+    project_params_map = {
+        "fuel_costs": "fuel_cost",
+        "electric_costs": "electric_cost",
+        "pellet_costs": "pellet_cost"
+    }
+    cb_95_today = 0
+    cb_95_final = 0
+    changed = project.params[project_params_map[value_name] + "_noise_check"]
+    if changed:
+        cb_95_today = project.params[project_params_map[value_name] + "_confidence_today"] / 100
+        cb_95_final = project.params[project_params_map[value_name] + "_confidence_final"] / 100
+    return cb_95_today, cb_95_final, changed
+
+
+def assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax):
+    for tmp in ["hdd", "rad", "tday", "dr"]:
+        changed, conf = get_changed_conf_value(project, tmp)
+        cb_95 = get_cb(changed, conf)
+        for i in range(0, vitamax + 1):
+            assign_hdd_rad_values(cb_95, changed, i, noisematrix, tmp)
+
+
+def get_changed_conf_value(project, name):
+    if name == "eta_conv":  # they are missing eta_conv on Visual Basic project. This can be added later on
+        return 0, 0
+    project_param_map = {
+        "floor_area": "Sfloor",
+        "total_surface_area_to_volume_ratio": "sd_vol_ratio",
+        "wall_height": "wall_height",
+        "window_to_surface_area_ratio": "window_floor_ratio",
+        "shadow": "shadow",
+        "wall_thermal_transmittance": "Uwall",
+        "roof_thermal_transmittance": "Uroof",
+        "floor_thermal_transmittance": "Ufloor",
+        "window_transmittance_value": "Uwindows",
+        "wall_envelope_thermal_conductivity": "wall_thermal_conductivity",
+        "wall_thickness": "wall_thickness",
+        "roof_envelope_thermal_conductivity": "roof_thermal_conductivity",
+        "roof_thickness": "roof_thickness",
+        "floor_envelope_thermal_conductivity": "floor_thermal_conductivity",
+        "floor_thickness": "floor_thickness",
+        "sun_factor": "sun_factor",
+        "alfa": "alfa_plaster",
+        "airchangecoeff": "air_change",
+        "eta_conv": "",
+        "regul_eff": "regulation_eff",
+        "distr_eff": "distribution_eff",
+        "emitter_eff": "emission_eff",
+        "solar_frac": "heating_solar_fraction",
+        "generator_eff": "heating_burner_eff",
+        "pellet_eff": "heating_pellet_eff",
+        "hp_eff": "heating_heat_pump_COP",
+        "DHW_solar_frac": "DHW_solar_fraction",
+        "emitter_dhw_eff": "DHW_burner_eff",
+        "electric_boiler_dhw_eff": "DHW_electric_boiler_eff",
+        "hp_dhw_eff": "DHW_heat_pump_COP",
+        "dhw_load": "advanced_DHW_load",
+        "he": "he_conv",
+        "hdd": "HDD",
+        "rad": "solar_RAD",
+        "tday": "heating_days",
+        "dr": "discount_rate",
+        "fixed_costs": "fixed_costs"
+    }
+    return project.params[project_param_map[name] + "_noise_check"],\
+        project.params[project_param_map[name] + "_confidence"]
+
+
+def get_value_names(advanced_flag):
+    geometry_values = ["floor_area", "total_surface_area_to_volume_ratio", "wall_height",
+                       "window_to_surface_area_ratio", "shadow"]
+    thermal_prop_values = ["wall_thermal_transmittance", "roof_thermal_transmittance", "floor_thermal_transmittance",
+                           "window_transmittance_value", "wall_envelope_thermal_conductivity", "wall_thickness",
+                           "roof_envelope_thermal_conductivity", "roof_thickness",
+                           "floor_envelope_thermal_conductivity", "floor_thickness",
+                           "sun_factor", "alfa", "airchangecoeff"]
+    efficiency_values = ["eta_conv", "regul_eff", "distr_eff", "emitter_eff", "solar_frac", "generator_eff",
+                         "pellet_eff", "hp_eff", "DHW_solar_frac", "emitter_dhw_eff",
+                         "electric_boiler_dhw_eff", "hp_dhw_eff"]
+    dhw_load_values = ["dhw_load"]
+    enviroment_values = ["he"]
+    if advanced_flag:
+        return geometry_values + thermal_prop_values + efficiency_values + dhw_load_values + enviroment_values
+    return dhw_load_values, efficiency_values, enviroment_values, geometry_values, thermal_prop_values
+
+
 def assign_confidence_values(conf_value, output, parmat_values, changed):
+    cb_95 = get_cb(changed, conf_value)
+    for tmp in parmat_values:
+        assign_single_confidence(cb_95, changed, output, tmp)
+
+
+def get_cb(changed, conf_value):
     cb_95 = 0
     if changed:
         cb_95 = conf_value / 100
-    for tmp in parmat_values:
-        output["confidence"][tmp] = cb_95
-        output["changed"][tmp] = changed
+    return cb_95
+
+
+def assign_single_confidence(cb_95, changed, output, tmp):
+    output["confidence"][tmp] = cb_95
+    output["changed"][tmp] = changed
 
 
 def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
-    cb_95 = 0
-    if changed:
-        cb_95 = conf_value / 100
+    cb_95 = get_cb(changed, conf_value)
+    init_hdd_rad_values(output)
+    for tmp in ["hdd", "rad", "tday", "dr"]:
+        for i in range(0, vitamax + 1):
+            assign_hdd_rad_values(cb_95, changed, i, output, tmp)
+
+
+def assign_hdd_rad_values(cb_95, changed, i, output, name):
+    output["confidence"][name][i] = cb_95
+    output["changed"][name][i] = changed
+
+
+def init_hdd_rad_values(output):
     output["confidence"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["confidence"]
     output["changed"] = {"hdd": {}, "rad": {}, "tday": {}, "dr": {}} | output["changed"]
-    for i in range(0, vitamax + 1):
-        output["confidence"]["hdd"][i] = cb_95
-        output["changed"]["hdd"][i] = changed
-        output["confidence"]["rad"][i] = cb_95
-        output["changed"]["rad"][i] = changed
-        output["confidence"]["tday"][i] = cb_95
-        output["changed"]["tday"][i] = changed
-        output["confidence"]["dr"][i] = cb_95
-        output["changed"]["dr"][i] = changed
 
 
 def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vitamax, changed, vita):
@@ -448,24 +575,39 @@ def assign_confidence_values_vc(conf_value_today, conf_value_final, output, vita
     if changed:
         cb_95_today = conf_value_today / 100
         cb_95_final = conf_value_final / 100
+    init_vc_values(output)
+    for tmp in ["fuel_costs", "electric_costs", "pellet_costs"]:
+        if tmp == "fuel_costs":
+            v = vitamax
+        else:
+            v = vita
+        for i in range(0, vitamax + 1):
+            assign_cost(cb_95_final, cb_95_today, changed, i, output, v, tmp)
+
+
+def assign_cost(cb_95_final, cb_95_today, changed, i, output, v, cost_type):
+    output["confidence"][cost_type][i] = cb_95_today + (cb_95_final - cb_95_today) * i / v
+    output["changed"][cost_type][i] = changed
+
+
+def init_vc_values(output):
     output["confidence"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["confidence"]
     output["changed"] = {"fuel_costs": {}, "electric_costs": {}, "pellet_costs": {}} | output["changed"]
-    for i in range(0, vitamax + 1):
-        output["confidence"]["fuel_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vitamax
-        output["changed"]["fuel_costs"][i] = changed
-        output["confidence"]["electric_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["electric_costs"][i] = changed
-        output["confidence"]["pellet_costs"][i] = cb_95_today + (cb_95_final - cb_95_today) * i / vita
-        output["changed"]["pellet_costs"][i] = changed
 
 
 def assign_confidence_values_fixed(conf_value, output, fixed_costs, changed):
-    cb_95 = 0
-    if changed:
-        cb_95 = conf_value / 100
-    output["confidence"] = {"fixed_costs": {}} | output["confidence"]
-    output["changed"] = {"fixed_costs": {}} | output["changed"]
+    cb_95 = get_cb(changed, conf_value)
+    init_fixed_cost_values(output)
     for arrays in fixed_costs:
         for val_name in fixed_costs[arrays]:
-            output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
-            output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed
+            assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, output, val_name)
+
+
+def init_fixed_cost_values(output):
+    output["confidence"] = {"fixed_costs": {}} | output["confidence"]
+    output["changed"] = {"fixed_costs": {}} | output["changed"]
+
+
+def assign_single_fixed_cost(arrays, cb_95, changed, fixed_costs, output, val_name):
+    output["confidence"]["fixed_costs"][fixed_costs[arrays][val_name]] = cb_95
+    output["changed"]["fixed_costs"][fixed_costs[arrays][val_name]] = changed

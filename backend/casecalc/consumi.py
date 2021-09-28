@@ -8,7 +8,7 @@ from casecalc.ui_format import heating_values, dhw_values, heating_details, save
     heating_difference
 from casecalc.variable_costs import selected_variable_costs
 
-from casecalc.monte_carlo import set_variance, init_output, noise
+from casecalc.monte_carlo import set_variance, init_output, noise, set_advanced_variance
 
 
 def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
@@ -198,7 +198,10 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     noise_type = project.params["noise_flag"]
     index = 0
     noisematrix = {"confidence": {}, "changed": {}}
-    set_variance(noisematrix, project, constants, vitamax)
+    if project.params["uncertainty_advanced_flag"]:
+        set_variance(noisematrix, project, constants, vitamax)
+    else:
+        set_advanced_variance(noisematrix, project, constants, vitamax)
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
