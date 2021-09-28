@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
@@ -14,6 +14,7 @@ import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
+import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
     return {
@@ -38,11 +39,20 @@ const EngineeringAnalysis = React.memo(function (props) {
     const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
     const monteCarloLabel = state["monte_carlo_label"]
     const setMonteCarloLabel = l => dispatch(keyValueUpdateAction(prefix + "monteCarloLabel", l))
+    const {print_values} = state["monteCarloData"]
     const {
         mm_d, cbd2, mm_f, cbf2, mm_e, cbe2, mm_total, cbtot2, evar_bp, evar, ecvar_bp, ecvar, mm_vc_f, cbvcf2, mm_vc_e,
         cbvce2, mm_vc_total, cbvc2, bvar_bp, bvar, bcvar_bp, bcvar, mm_cost_total, cbfixc2, fixvar_bp, fixvar,
         fixcvar_bp, fixcvar
-    } = state["monteCarloData"]["print_values"][type]
+    } = print_values[type]
+
+    let graph_values = {}
+    for (let [key, value] of Object.entries(state["monteCarloData"]["graph_values"][type])) {
+        graph_values[key] = value.map(e => {
+            return {y: e}
+        })
+    }
+    console.log("graph_values", graph_values)
 
     const energyData = [
         {energy: "lost", exp: mm_d, confidence: cbd2},
@@ -67,14 +77,14 @@ const EngineeringAnalysis = React.memo(function (props) {
         {invest: "CVaR", exp: fixcvar_bp && fixcvar ? `${fixcvar_bp} [${fixcvar}]` : ""}
     ]
 
-    function getGraph(data, label = null) {
+    function getGraph(data, label = null, dataKey = 'y') {
         return <Col sm="4">
             {label ? <Typography color="textSecondary" className="graph-small-title">
                 {label}
             </Typography> : null}
             <Card style={{width: "100%"}}>
                 <BarChart width={180} height={180} data={data}>
-                    <Bar dataKey="uv" fill="#8884d8"/>
+                    <Bar dataKey={dataKey} fill="#8884d8"/>
                 </BarChart>
             </Card>
         </Col>
@@ -97,19 +107,19 @@ const EngineeringAnalysis = React.memo(function (props) {
             <Col sm="7">
                 <div className="graphs-title">Energy (Planned)</div>
                 <Row>
-                    {getGraph(uvData, "needed")}
-                    {getGraph(uvData, "fuel")}
-                    {getGraph(uvData, "electric")}
+                    {getGraph(graph_values["mc_q_d"] ?? [], "needed")}
+                    {getGraph(graph_values["mc_q_f"] ?? [], "fuel")}
+                    {getGraph(graph_values["mc_q_e"] ?? [], "electric")}
                 </Row>
                 <div className="graphs-title mt-2">Bill (Planned)</div>
                 <Row>
-                    {getGraph(uvData, "fuel")}
-                    {getGraph(uvData, "electric")}
-                    {getGraph(uvData, "energy bill")}
+                    {getGraph(graph_values["mc_vc_f"] ?? [], "fuel")}
+                    {getGraph(graph_values["mc_vc_e"] ?? [], "electric")}
+                    {getGraph(graph_values["mc_vc_total"] ?? [], "energy bill")}
                 </Row>
                 <div className="graphs-title mt-2">Intervention costs</div>
                 <Row>
-                    {getGraph(uvData)}
+                    {getGraph(graph_values["mc_total_cost"] ?? [])}
                 </Row>
             </Col>
             <Col sm="5">
