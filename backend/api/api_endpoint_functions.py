@@ -186,9 +186,10 @@ def     run_monte_carlo(request):
     report = {}
     pub_rating = {}
     ui_output = {}
-    p, statics, vita, vcs = get_npv_params(constants)
+    p, statics, vcs = get_npv_params(constants)
     p = {}
     vitamax = 30
+    vita = min(project.params["time_horizon_years"], vitamax)
     for case in cases:
         p[case.id] = get_npv_per_case_params()
     outflag = 1
