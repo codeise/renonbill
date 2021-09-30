@@ -71,7 +71,7 @@ function EditCase(props) {
 
     return (
         caseInfoConstants.data && caseInfoConstants.data.countries ?
-            <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+            <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius h-100">
                 <Card.Header className="my-card-header bold-headers">
                     Case details
                 </Card.Header>
@@ -193,7 +193,7 @@ function EditCase(props) {
                                 </div> : null}
                             </Col>
                             <Col sm="6">
-                                <div className="d-flex flex-row-reverse">
+                                <div className="d-flex flex-row-reverse mt-1">
                                     <div style={{width: "55px"}} className="ml-2">
                                         <Form.Control disabled={true} className="input-style" size="sm" type="text"
                                                       value={floor_area && floor_count && wall_height ?
@@ -216,7 +216,7 @@ function EditCase(props) {
                             </Col>
                         </Form.Group>
                         <Form.Group as={Row}>
-                            <Col sm="7" className="mt-2">
+                            <Col sm="7" className="mt-3">
                                 <Form.Check checked={thermal_transmittance_check}
                                             id="thermalTransmittanceCheck"
                                             onChange={e => {

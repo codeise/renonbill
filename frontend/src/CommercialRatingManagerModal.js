@@ -6,50 +6,7 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 
 function CommercialRatingManagerModal(props) {
-    let rateColumn = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'Churn Rate',
-            selector: 'churnRate',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.churnRate}
-                              disabled=""
-                              placeholder=""/>
-            </div>
-        },
-        {
-            name: 'Default Rate',
-            selector: 'defaultRate',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.defaultRate}
-                              disabled=""
-                              placeholder=""/>
-            </div>
-        }
-    ];
-    const rateData=[
-        {
-            columnName:'exp. val',
-            churnRate: '0',
-            defaultRate: '0',
-        },
-        {
-            columnName:'95% c.b.',
-            churnRate: '0',
-            defaultRate: '0',
-        },
-    ]
+
 
     let commercialRatingColumns = [
         {
@@ -147,16 +104,6 @@ function CommercialRatingManagerModal(props) {
                     <DataTable
                         data={commercialRatingData}
                         columns={commercialRatingColumns}
-                        customStyles={props.styles}
-                        noHeader={true}
-                        conditionalRowStyles={props.conditionalRowStyles}
-
-                    />
-                </Card>
-                <Card className="mt-3">
-                    <DataTable
-                        data={rateData}
-                        columns={rateColumn}
                         customStyles={props.styles}
                         noHeader={true}
                         conditionalRowStyles={props.conditionalRowStyles}

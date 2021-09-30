@@ -19,6 +19,9 @@ import ReportTab from "./ReportTab";
 import {fetch} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {prefixUpdateAction} from "./actions";
+import DataTable from "react-data-table-component";
+import Form from "react-bootstrap/Form";
+import {conditionalRowStyles} from "./common_styles";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -28,6 +31,81 @@ function Project(props) {
     const cases = state[prefix + "cases"]
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
+    let rateColumn = [
+        {
+            name: '',
+            selector: 'columnName',
+        },
+        {
+            name: 'Churn Rate',
+            selector: 'churnRate',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.churnRate}
+                              disabled=""
+                              placeholder=""/>
+            </div>
+        },
+        {
+            name: 'Default Rate',
+            selector: 'defaultRate',
+            cell: row => <div className="mt-1 mb-1">
+                <Form.Control className="input-style" size="sm" type="text"
+                              onChange={() => {
+                                  console.log("changed")
+                              }}
+                              value={row.defaultRate}
+                              disabled=""
+                              placeholder=""/>
+            </div>
+        }
+    ];
+    const rateData=[
+        {
+            columnName:'exp. val',
+            churnRate: '0',
+            defaultRate: '0',
+        },
+        {
+            columnName:'95% c.b.',
+            churnRate: '0',
+            defaultRate: '0',
+        },
+    ]
+    const styles = {
+        table: {
+            style: {
+                backgroundColor: "transparent",
+            },
+        },
+        rows: {
+            style: {
+                backgroundColor: "transparent",
+                minHeight: '26px',
+            }
+        },
+        headCells: {
+            style: {
+                fontSize: '13px',
+                fontWeight: 500,
+            },
+        },
+        headRow: {
+            style: {
+                backgroundColor: '#e6ebff',
+                minHeight: '32px',
+            },
+        },
+        cells: {
+            style: {
+                backgroundColor: "transparent",
+                fontSize: '12px',
+            },
+        }
+    };
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
@@ -67,8 +145,23 @@ function Project(props) {
                                                     inputsDisabled={inputsDisabled}/>
                                 </Col>
                             </Row>
-                            <Row className="mt-3">
+                            <Row className="mt-3 ">
                                 <Col sm="5">
+                                    <Card className="small-border-radius">
+                                        <Card.Body>
+                                            <Card>
+                                                <DataTable
+                                                    data={rateData}
+                                                    columns={rateColumn}
+                                                    customStyles={styles}
+                                                    noHeader={true}
+                                                    conditionalRowStyles={conditionalRowStyles}
+
+                                                />
+                                            </Card>
+                                        </Card.Body>
+                                    </Card>
+
                                 </Col>
                                 <Col sm="7">
                                     <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}

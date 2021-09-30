@@ -512,4 +512,13 @@ body {
 .width-65{
     width: 65px !important;
 }
+/*.row.equal {
+    display: flex;
+    flex-wrap: wrap;
+}
+.equal {
+    display: flex;
+    display: -webkit-flex;
+    flex-wrap: wrap;
+}*/
 

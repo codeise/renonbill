@@ -248,9 +248,6 @@ const ProjectRatingTab = React.memo(function (props) {
         }
     };
 
-
-
-
     return (
         <div>
             <Row>
