@@ -131,9 +131,10 @@ def get_consumption_data(request):
     report = {}
     pub_rating = {}
     ui_output = {}
-    p, statics, vita, vcs = get_npv_params(constants)
+    p, statics, vcs = get_npv_params(constants)
     p = {}
     vitamax = 30
+    vita = min(project.params["time_horizon_years"], vitamax)
 
     for case in cases:
         p[case.id] = get_npv_per_case_params()
@@ -168,7 +169,7 @@ def get_unit_currencies(request):
 
 
 @api_view(['POST'])
-def     run_monte_carlo(request):
+def run_monte_carlo(request):
     user_id = request.data["user_id"]
     project_id = request.data["project_id"]
     case_ids = request.data["case_ids"]
