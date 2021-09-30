@@ -104,8 +104,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Dimension to Evaluate',
             selector: 'dimToEval',
-            minWidth: "320px",
-            maxWidth: "320px",
+            minWidth: "350px",
+            maxWidth: "350px",
             wrap: 'yes'
         },
         {
@@ -140,19 +140,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             </div>) : ""),
             minWidth: "100px",
             maxWidth: "100px"
-        },
-        {
-            name: '',
-            selector: 'actions',
-            cell: row => (row.actions === "Edit" ? (<div className="mt-1 mb-1"><Button
-                    className="rb-button rb-purple-button width-65">{row.actions}</Button></div>) : ("")
-                || row.actions === "Cancel" ? (<div className="mt-1 mb-1"><Button
-                    className="rb-button rb-red-button width-65">{row.actions}</Button></div>) : ""
-
-            )
-            ,
-            minWidth: "120px",
-            maxWidth: "120px"
         },
     ];
     const energyBenefitsData = [
