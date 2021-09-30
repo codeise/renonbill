@@ -1,11 +1,10 @@
-import React, {useEffect} from "react"
+import React from "react"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import Typography from "@material-ui/core/Typography";
 import Card from "react-bootstrap/Card";
 import {Bar, BarChart} from "recharts";
-import {uvData} from "./mock_data";
 import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
 import DataTable from "react-data-table-component";
@@ -14,7 +13,6 @@ import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
-import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
     return {

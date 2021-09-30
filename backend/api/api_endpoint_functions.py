@@ -12,7 +12,7 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.consumi import consumi, consumi_mc
+from casecalc.consumi import consumi, consumi_mc, consumi_van
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.tests.data_provider import create_constants, create_project, create_cases
 
@@ -202,3 +202,34 @@ def run_monte_carlo(request):
                    p, ui_output, vita, 0, vitamax, mc_values)
         # year = 0 for MC, loop through year for VAN
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_financial_analysis(request):
+    user_id = request.data["user_id"]
+    project_id = request.data["project_id"]
+    case_ids = request.data["case_ids"]
+
+    constants = constants_service.get_by_user_id(user_id)
+    project = project_service.get_by_id(project_id)
+
+    if not case_ids:
+        cases = case_service.get_by_project_id(project_id)
+    else:
+        cases = case_service.get_by_ids(case_ids)
+    if len(cases) == 0:
+        return Response({}, status=status.HTTP_200_OK)
+
+    report = {}
+    pub_rating = {}
+    ui_output = {}
+    p, statics, vcs = get_npv_params(constants)
+    p = {}
+    vitamax = 30
+    vita = min(project.params["time_horizon_years"], vitamax)
+    for case in cases:
+        p[case.id] = get_npv_per_case_params()
+    outflag = 1
+    for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
+        consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
+                    p, ui_output, vita, year)
