@@ -28,14 +28,14 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-
     def test_consumi_van(self):
         report = {}
         pub_rating = {}
         ui_output = {}
-        p, statics, vita, vcs = get_npv_params(self.constants)
+        p, statics, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = 30
+        vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
@@ -43,15 +43,16 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year)
             # 0 is irun
-
+        x = 1
 
     def atest_consumi_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
-        p, statics, vita, vcs = get_npv_params(self.constants)
+        p, statics, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = 30
+        vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
@@ -62,15 +63,15 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, 0, vitamax, mc_values)
             # year = 0 for MC, loop through year for VAN
-        x = 1
 
     def atest_costifissi(self):
         report = {}
         pub_rating = {}
         ui_output = {}
-        p, statics, vita, vcs = get_npv_params(self.constants)
+        p, statics, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = 30
+        vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1

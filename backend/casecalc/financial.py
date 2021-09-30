@@ -1,20 +1,18 @@
 import math
 
 from casecalc.constants_helpers import get_noise_value
+from casecalc.mc_output_calcs import convert_graph_to_array
 from casecalc.variable_costs import selected_variable_costs, get_vita
 
 
 def get_npv_params(constants):
     vcs = constants.variable_costs
-    # Because of the bug in VB project_params["time_horizon_years"] is replaced with 20
-    # todo: replace with project_params["time_horizon_years"] when done with testing
-    vita = 25  # min(20, get_vita(vcs))
     statics_keys = [
         "tasso_integrale", "return_time", "rata0", "loanyrs", "rataloan0", "qpb", "qvan", "flagdpb", "flagpb"
     ]
     statics = dict.fromkeys(statics_keys, 0)
     p = get_npv_per_case_params()
-    return p, statics, vita, vcs
+    return p, statics, vcs
 
 
 def get_npv_per_case_params():
@@ -56,26 +54,38 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                         calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
                     if statics["flagpb"] == 0:
                         calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
+
+        # todo check if we are in npv or mc_npv
         report["qNPV"] = {}
-        # original code clears report here, probably we will nor need it
         for i in range(0, vita + 1):
             report["qNPV"][i] = matrice_van[i][irun]
-        ui_output["Area"] = area
-        ui_output["Labvan"] = matrice_van[year][irun]
+        y_min, y_max = calc_y_values(vita, nvp["n_mc"])
+        ui_output["npv_vector"] = convert_graph_to_array(nvp["n_mc"])
+        ui_output["Labvan"] = format_s(matrice_van[year][irun], area)
         pub_rating["van_mc_zero"] = matrice_van[year][irun]
-        ui_output["Labelinvest"] = - matrice_van[0][irun]
+        ui_output["Labelinvest"] = format_s(- matrice_van[0][irun], area)
         qirr = irr(case, nvp["cashflow"], year, noisematrix)
         pub_rating["irr"] = qirr
         pub_rating["dpb_zero"] = dpb[0]
         if outflag:
-            ui_output["LabIRR"] = qirr * 100
-            # max and min y values taken from plot vector is put into ui_values here. We might not need it
-            ui_output["pb_zero"] = pb[0]
-            ui_output["dpb_zero"] = dpb[0]
+            ui_output["LabIRR"] = "{:.2f}".format(qirr * 100)
+            ui_output["Labvan_max"] = format_s(y_max, area)
+            ui_output["Labvan_min"] = format_s(y_min, area)
+            ui_output["pb_zero"] = "{:.1f}".format(pb[0])
+            ui_output["dpb_zero"] = "{:.1f}".format(dpb[0])
             if matrice_van[0][irun] != 0:
-                ui_output["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
+                ui_output["LabPI"] = "{:.2f}".format(1 - matrice_van[year][irun] / matrice_van[0][irun])
                 report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
         report["DPBP"] = dpb[0]
+
+
+def format_s(val, area):
+    if area == 0:
+        return ""
+    elif area == 1:
+        return round(val / area)
+    else:
+        return "{:.1f}".format(val / area)
 
 
 def init_nvp_locals(vita):
@@ -90,6 +100,22 @@ def init_nvp_locals(vita):
         matrice_van[inner_year] = {}
         matrice_cash[inner_year] = {}
     return nvp, matrice_van, matrice_cash
+
+
+def calc_y_values(vita, van_mc):
+    y_min = van_mc[1]
+    y_max = van_mc[1]
+    for i in range(0, vita+1):
+        if van_mc[i] > y_max:
+            y_max = van_mc[i]
+        if van_mc[i] < y_min:
+            y_min = van_mc[i]
+    if y_min == y_max:
+        return 0, 0
+    delta = y_max - y_min
+    y_min = y_min - delta * 0.2
+    y_max = y_max + delta * 0.1
+    return y_min, y_max
 
 
 def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
