@@ -1,10 +1,11 @@
 from django.test import SimpleTestCase
 
-from casecalc.consumi import consumi_mc, consumi_van
+from casecalc.consumi import consumi_mc, consumi_van, consumi_van_mc, generate_noise
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases
+from casecalc.variable_costs import get_vita
 
 
 class TestDatabaseCalc(SimpleTestCase):
@@ -28,13 +29,35 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_consumi_van(self):
+    def test_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
         p, statics, vcs = get_npv_params(self.constants)
         p = {}
-        vitamax = 30
+        vitamax = get_vita(vcs)
+        vita = min(self.project.params["time_horizon_years"], vitamax)
+        for case in self.cases:
+            p[case.id] = get_npv_per_case_params()
+        outflag = 1
+        mc_values = {}
+        nrun = self.project.params["number_of_monte_carlo_runs"]
+        for irun in range(1, nrun + 1):
+            mc_values[irun] = {}
+            noise_matrix = generate_noise(self.cases, self.constants, self.project, vitamax, 0)
+            for year in range(0, vita + 1):
+                consumi_van_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report,
+                               statics,
+                               p, ui_output, vita, year, vitamax, mc_values, noise_matrix)
+        x = 1
+
+    def atest_consumi_van(self):
+        report = {}
+        pub_rating = {}
+        ui_output = {}
+        p, statics, vcs = get_npv_params(self.constants)
+        p = {}
+        vitamax = get_vita(vcs)
         vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
@@ -42,8 +65,6 @@ class TestDatabaseCalc(SimpleTestCase):
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year)
-            # 0 is irun
-        x = 1
 
     def atest_consumi_mc(self):
         report = {}
@@ -57,7 +78,7 @@ class TestDatabaseCalc(SimpleTestCase):
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         mc_values = {}
-        nrun = 1000  # self.project.params["number_of_monte_carlo_runs"]
+        nrun = self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
             mc_values[irun] = {}
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
