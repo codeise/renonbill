@@ -235,22 +235,21 @@ const LowerGraphs = React.memo(function (props) {
             <div className="mb-4">
                 <Card>
                     <Card.Body>
-                        <div className="d-flex mb-3">
+                        <div className="d-flex">
                             <div className="fa-title">Monte Carlo Analysis</div>
-                            <div style={{width: "70px"}} className="ml-4 mr-2">
+                            <div style={{width: "70px"}} className="ml-3 mr-2">
                                 <Form.Control value="1500" size="sm" type="number" min={0} onChange={() => {
                                     console.log("changed")
                                 }}/>
                             </div>
+                            <Button className="ml-2 fa-small-button rb-button rb-purple-button"
+                                    onClick={() => {
+                                        console.log("hello")
+                                    }}>
+                                Run
+                            </Button>
                         </div>
-                        <Button className="fa-small-button rb-button rb-purple-button"
-                                onClick={() => {
-                                    console.log("hello")
-                                }}>Run</Button>
-                        <Button className="fa-small-button rb-button rb-purple-button ml-3"
-                                onClick={() => {
-                                    console.log("hello")
-                                }}>Stop</Button>
+
                     </Card.Body>
                 </Card>
             </div>
@@ -289,7 +288,8 @@ const FinancialAnalysisTab = React.memo(function (props) {
             <Row>
                 <LowerGraphs/>
                 {
-                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state} project_id={props.project_id}/> : null
+                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
+                                                           project_id={props.project_id}/> : null
                 }
             </Row>
         </div>

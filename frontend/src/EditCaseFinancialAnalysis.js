@@ -11,7 +11,7 @@ function EditCaseFinancialAnalysis(props) {
     const setDiscountRate = dr => dispatchSetField(props.dispatch, "Project_EditCase_temporaryCase", "discount_rate", dr)
 
     return (
-        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius">
+        <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius h-100">
             <Card.Header className="my-card-header bold-headers">
                 Financial Analysis
             </Card.Header>

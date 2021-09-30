@@ -148,6 +148,9 @@ function Project(props) {
                             <Row className="mt-3 ">
                                 <Col sm="5">
                                     <Card className="small-border-radius">
+                                        <Card.Header className="my-card-header bold-headers">
+                                           Commercial Rating
+                                        </Card.Header>
                                         <Card.Body>
                                             <Card>
                                                 <DataTable

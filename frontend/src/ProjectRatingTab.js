@@ -267,10 +267,9 @@ const ProjectRatingTab = React.memo(function (props) {
                 <Col sm="12" className="mt-3 d-flex">
                     <Card className="w-100">
                         <Card.Body className="p-10">
-                            <Button className="rb-button rb-purple-button mr-3" onClick={handleCommercialRatingShow}>Commercial
-                                Rating Manager</Button>
                             For values less than the minimum value the rating is 0 and for values larger than max value
-                            rating is 100</Card.Body>
+                            rating is 100
+                        </Card.Body>
                     </Card>
                 </Col>
                 {
