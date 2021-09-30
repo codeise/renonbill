@@ -123,6 +123,9 @@ def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
         dpb[irun] = ((inner_year - 1) * mc_var[inner_year] - inner_year * mc_var[inner_year - 1]) / (
                 mc_var[inner_year] - mc_var[inner_year - 1])
         statics[flag] = 1
+    else:
+        dpb[irun] = 0
+        statics[flag] = 0
 
 
 def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, noisematrix):
