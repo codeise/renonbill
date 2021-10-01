@@ -2,7 +2,7 @@ import {Col, Modal} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";
 import Form from "react-bootstrap/Form";
-import React, {useEffect} from "react";
+import React from "react";
 import ComboBox from "./ComboBox";
 import {
     _parseInputFloat,
