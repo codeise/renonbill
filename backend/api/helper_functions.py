@@ -1,10 +1,36 @@
-def append_if_not_existent(l, v):
-    if v not in l:
-        l.append(v)
+from rest_framework import status
+from rest_framework.response import Response
+
+from api.services import case as case_service
+from api.services import project as project_service
+from api.services import constants as constants_service
+
+from casecalc.financial import get_npv_params, get_npv_per_case_params
 
 
-def safe_append(d, k, v):
-    if k not in d:
-        d[k] = list()
-    append_if_not_existent(d[k], v)
+def get_endpoint_common_data(request):
+    user_id = request.data["user_id"]
+    project_id = request.data["project_id"]
+    case_ids = request.data["case_ids"]
 
+    constants = constants_service.get_by_user_id(user_id)
+    project = project_service.get_by_id(project_id)
+
+    if not case_ids:
+        cases = case_service.get_by_project_id(project_id)
+    else:
+        cases = case_service.get_by_ids(case_ids)
+    if len(cases) == 0:
+        return Response({}, status=status.HTTP_200_OK)
+
+    report = {}
+    pub_rating = {}
+    ui_output = {}
+    p, statics, vcs = get_npv_params(constants)
+    p = {}
+    vitamax = 30
+    vita = min(project.params["time_horizon_years"], vitamax)
+    for case in cases:
+        p[case.id] = get_npv_per_case_params()
+    outflag = 1
+    return vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita

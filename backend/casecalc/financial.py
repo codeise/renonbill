@@ -2,7 +2,7 @@ import math
 
 from casecalc.constants_helpers import get_noise_value
 from casecalc.mc_output_calcs import convert_graph_to_array
-from casecalc.variable_costs import selected_variable_costs, get_vita
+from casecalc.variable_costs import selected_variable_costs
 
 
 def get_npv_params(constants):

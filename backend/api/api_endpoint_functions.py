@@ -3,6 +3,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
+from api.helper_functions import get_endpoint_common_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -13,8 +14,6 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.consumi import consumi, consumi_mc, consumi_van
-from casecalc.financial import get_npv_params, get_npv_per_case_params
-from casecalc.tests.data_provider import create_constants, create_project, create_cases
 
 
 @api_view(['POST'])
@@ -115,30 +114,8 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    user_id = request.data["user_id"]
-    project_id = request.data["project_id"]
-    case_ids = request.data["case_ids"]
-
-    constants = constants_service.get_by_user_id(user_id)
-    project = project_service.get_by_id(project_id)
-
-    if not case_ids:
-        cases = case_service.get_by_project_id(project_id)
-    else:
-        cases = case_service.get_by_ids(case_ids)
-    if len(cases) == 0:
-        return Response({}, status=status.HTTP_200_OK)
-    report = {}
-    pub_rating = {}
-    ui_output = {}
-    p, statics, vcs = get_npv_params(constants)
-    p = {}
-    vitamax = 30
-    vita = min(project.params["time_horizon_years"], vitamax)
-
-    for case in cases:
-        p[case.id] = get_npv_per_case_params()
-    outflag = 1
+    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+        get_endpoint_common_data(request)
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag)
     return Response(ui_output, status=status.HTTP_200_OK)
@@ -170,30 +147,8 @@ def get_unit_currencies(request):
 
 @api_view(['POST'])
 def run_monte_carlo(request):
-    user_id = request.data["user_id"]
-    project_id = request.data["project_id"]
-    case_ids = request.data["case_ids"]
-
-    constants = constants_service.get_by_user_id(user_id)
-    project = project_service.get_by_id(project_id)
-
-    if not case_ids:
-        cases = case_service.get_by_project_id(project_id)
-    else:
-        cases = case_service.get_by_ids(case_ids)
-    if len(cases) == 0:
-        return Response({}, status=status.HTTP_200_OK)
-
-    report = {}
-    pub_rating = {}
-    ui_output = {}
-    p, statics, vcs = get_npv_params(constants)
-    p = {}
-    vitamax = 30
-    vita = min(project.params["time_horizon_years"], vitamax)
-    for case in cases:
-        p[case.id] = get_npv_per_case_params()
-    outflag = 1
+    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+        get_endpoint_common_data(request)
     mc_values = {}
     nrun = request.data["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
@@ -206,30 +161,8 @@ def run_monte_carlo(request):
 
 @api_view(['POST'])
 def run_financial_analysis(request):
-    user_id = request.data["user_id"]
-    project_id = request.data["project_id"]
-    case_ids = request.data["case_ids"]
-
-    constants = constants_service.get_by_user_id(user_id)
-    project = project_service.get_by_id(project_id)
-
-    if not case_ids:
-        cases = case_service.get_by_project_id(project_id)
-    else:
-        cases = case_service.get_by_ids(case_ids)
-    if len(cases) == 0:
-        return Response({}, status=status.HTTP_200_OK)
-
-    report = {}
-    pub_rating = {}
-    ui_output = {}
-    p, statics, vcs = get_npv_params(constants)
-    p = {}
-    vitamax = 30
-    vita = min(project.params["time_horizon_years"], vitamax)
-    for case in cases:
-        p[case.id] = get_npv_per_case_params()
-    outflag = 1
-    for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
+    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+        get_endpoint_common_data(request)
+    for year in range(0, vitamax + 1):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
                     p, ui_output, vita, year)

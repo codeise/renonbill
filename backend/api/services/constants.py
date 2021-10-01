@@ -1,10 +1,16 @@
-from api.helper_functions import safe_append
 from api.models import Constants
 from api.repositories import constants as constants_repo
 from openpyxl import load_workbook
 
 from api.serializers import ConstantsSerializer
 from api.services.excel_import import import_standard_table
+
+
+def safe_append(d, k, v):
+    if k not in d:
+        d[k] = list()
+    if v not in d[k]:
+        d[k].append(v)
 
 
 def get_by_user_id(user_id):
