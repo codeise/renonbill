@@ -37,7 +37,8 @@ function getVarsFromState(state, prefix) {
     return {
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
         monteCarloParams: state["MonteCarlo_current"],
-        project_params: state["Project_params"]
+        project_params: state["Project_params"],
+        taxCheck: state[prefix + "taxCheck"]
     }
 }
 
@@ -47,6 +48,18 @@ function getPrefix(prefix = null) {
 
 const UpperGraphs = React.memo(function (props) {
     const handleMonteCarloShow = () => props.dispatch(keyValueUpdateAction(props.prefix + "showMonteCarloSetup", true))
+    const setTaxCheck = () => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "taxCheck", !taxCheck))
+    }
+    const setTaxAmount = (value) => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "taxAmount", value))
+    }
+    const setTaxRefundTime = (value) => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "taxRefundTime", value))
+    }
+    const state = getVarsFromState(props.state, props.prefix)
+    const taxCheck = state["taxCheck"]
+    console.log(state)
 
     return <div>
         <Row>
@@ -109,18 +122,17 @@ const UpperGraphs = React.memo(function (props) {
                 <div className="d-flex mt-4">
                     <div className="flex-even">
                         <Card className="p-3 mr-3">
-                            <Form.Check checked='' onChange={() => {
-                                console.log("changed")
-                            }} label="Tax Incentive" className="mb-1"/>
+                            <Form.Check checked={taxCheck} onChange={setTaxCheck} label="Tax Incentive"
+                                        className="mb-1"/>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxAmount(parseInt(e.target.value))}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxRefundTime(parseInt(e.target.value))}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
@@ -162,8 +174,7 @@ const UpperGraphs = React.memo(function (props) {
             </Col>
         </Row>
     </div>
-}, getPropsAreEqualFunction(() => {
-}, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 
 const LowerGraphs = React.memo(function (props) {
