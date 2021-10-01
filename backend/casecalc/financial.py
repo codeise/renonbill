@@ -128,10 +128,11 @@ def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
         statics[flag] = 0
 
 
-def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, noisematrix):
-    p, statics, vita, vcs = get_npv_params(constants)
+def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, noisematrix, vitamax):
+    p, statics, vcs = get_npv_params(constants)
     npv = {}
     qirr = {}
+    vita = min(project_params["time_horizon_years"], vitamax)
     vc_separated = {}
     for year in range(0, vita + 1):
         vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, vcs, year)

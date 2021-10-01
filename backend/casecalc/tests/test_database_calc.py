@@ -99,7 +99,7 @@ class TestDatabaseCalc(SimpleTestCase):
 
         full_consumi(self.project, self.cases, self.constants, vitamax, statics, p, vita, report, pub_rating, ui_output,
                      outflag)
-        fixed_costs_main(self.project, self.cases, self.constants, report, None, 0)
+        fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         self.check_output(ui_output)
 
     def check_output(self, ui_output):

@@ -6,7 +6,7 @@ from casecalc.fixed_costs_inner import calculate_costs
 from casecalc.parameters import prepare_pp
 
 
-def fixed_costs_main(project, cases, constants, report, noisematrix, year):
+def fixed_costs_main(project, cases, constants, report, noisematrix, year, vitamax):
     costifissi_case_values = {}
     proj_target = {}
     npv_values = {}
@@ -39,7 +39,7 @@ def fixed_costs_main(project, cases, constants, report, noisematrix, year):
         )
         total_investment_costs(case, fixed_costs, total_costs)
         # italy_discount = get_discount_rate(vcs, "Italy")
-        npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp, noisematrix)
+        npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp, noisematrix, vitamax)
         costifissi_case_values[case.id] = \
             costifissi_cos_val(calc_dispersed_eff, npv_values, case, total_costs, loan, bonus)
         # esaved is here normally
