@@ -230,6 +230,7 @@ const defaultState = {
     FinancialAnalysis_taxAmount: 0,
     FinancialAnalysis_taxRefundTime: 0,
     FinancialAnalysis_loanCheck: false,
+    FinancialAnalysis_loanRate: 0,
     FinancialAnalysis_loanAmount: 0,
     FinancialAnalysis_loanRefundTime: 0,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,

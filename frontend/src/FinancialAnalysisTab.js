@@ -38,7 +38,13 @@ function getVarsFromState(state, prefix) {
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
         monteCarloParams: state["MonteCarlo_current"],
         project_params: state["Project_params"],
-        taxCheck: state[prefix + "taxCheck"]
+        taxCheck: state[prefix + "taxCheck"],
+        taxAmount: state[prefix + "taxAmount"],
+        taxRefundTime: state[prefix + "taxRefundTime"],
+        loanCheck: state[prefix + "loanCheck"],
+        loanRate: state[prefix + "loanRate"],
+        loanAmount: state[prefix + "loanAmount"],
+        loanRefundTime: state[prefix + "loanRefundTime"]
     }
 }
 
@@ -57,9 +63,26 @@ const UpperGraphs = React.memo(function (props) {
     const setTaxRefundTime = (value) => {
         props.dispatch(keyValueUpdateAction(props.prefix + "taxRefundTime", value))
     }
+    const setLoanCheck = () => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "loanCheck", !loanCheck))
+    }
+    const setLoanRate = (value) => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "loanRate", value))
+    }
+    const setLoanAmount = (value) => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "loanAmount", value))
+    }
+    const setLoanRefundTime = (value) => {
+        props.dispatch(keyValueUpdateAction(props.prefix + "loanRefundTime", value))
+    }
     const state = getVarsFromState(props.state, props.prefix)
     const taxCheck = state["taxCheck"]
-    console.log(state)
+    const taxAmount = state["taxAmount"]
+    const taxRefundTIme = state["taxRefundTime"]
+    const loanCheck = state["loanCheck"]
+    const loanRate = state["loanRate"]
+    const loanAmount = state["loanAmount"]
+    const loanRefundTime = state["loanRefundTime"]
 
     return <div>
         <Row>
@@ -126,13 +149,17 @@ const UpperGraphs = React.memo(function (props) {
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxAmount(parseInt(e.target.value))}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setTaxAmount(parseInt(e.target.value))}
+                                                  value={taxAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxRefundTime(parseInt(e.target.value))}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setTaxRefundTime(parseInt(e.target.value))}
+                                                  value={taxRefundTIme}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
@@ -141,23 +168,27 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="flex-even">
                         <Card className="p-3">
                             <div className="d-flex">
-                                <Form.Check checked='' onChange={() => {
-                                    console.log("changed")
-                                }} label="Loan" className="mr-4"/>
+                                <Form.Check checked={loanCheck} onChange={setLoanCheck} label="Loan" className="mr-4"/>
                                 <div style={{width: "50px", marginTop: "-5px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setLoanRate(parseInt(e.target.value))}
+                                                  value={loanRate}/>
                                 </div>
                                 <Form.Label className="ml-2">loan rate, %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setLoanAmount(parseInt(e.target.value))}
+                                                  value={loanAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">loan amount, %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setLoanRefundTime(parseInt(e.target.value))}
+                                                  value={loanRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
