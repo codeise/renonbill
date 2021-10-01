@@ -195,20 +195,7 @@ def init_consumi_variables():
 def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
                vita,
                year, vitamax, mc_values):
-    noise_type = project.params["noise_flag"]
-    index = 0
-    noisematrix = {"confidence": {}, "changed": {}}
-    if not project.params["uncertainty_advanced_flag"]:
-        set_variance(noisematrix, project, constants, vitamax)
-    else:
-        set_advanced_variance(noisematrix, project, constants, vitamax)
-    for case in cases:
-        validate_case_parameters(case.current_params)
-        validate_case_parameters(case.planned_params)
-        noisematrix[case.id] = init_output(case, vitamax)
-        index += 1
-        hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
-        noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)  # mc is always called with year 0
+    noisematrix = generate_noise(cases, constants, project, vitamax, year)
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
@@ -228,6 +215,24 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
         ui_output['graph_values'] = output['graph_values']
 
 
+def generate_noise(cases, constants, project, vitamax, year):
+    noise_type = project.params["noise_flag"]
+    index = 0
+    noisematrix = {"confidence": {}, "changed": {}}
+    if not project.params["uncertainty_advanced_flag"]:
+        set_variance(noisematrix, project, constants, vitamax)
+    else:
+        set_advanced_variance(noisematrix, project, constants, vitamax)
+    for case in cases:
+        validate_case_parameters(case.current_params)
+        validate_case_parameters(case.planned_params)
+        noisematrix[case.id] = init_output(case, vitamax)
+        index += 1
+        hdd_rad = get_hdd_rad(case.common_params, constants, None, case, year)
+        noise(constants, noisematrix, case, hdd_rad, vitamax, noise_type)  # mc is always called with year 0
+    return noisematrix
+
+
 def consumi_van(cases, constants, irun, outflag, project,
                 pub_rating, report, statics, statics_per_case,
                 ui_output, vita, year):
@@ -239,9 +244,10 @@ def consumi_van(cases, constants, irun, outflag, project,
                                                                           ui_output, vita, year, None)
 
 
-def consumi_van_mc(cases, constants, irun, outflag, project,
+def consumi_van_mc(cases, constants, irun, nrun, outflag, project,
                    pub_rating, report, statics, statics_per_case,
-                   ui_output, vita, year):
+                   ui_output, vita, year, vitamax, npv_mc_values, noise_matrix):
+
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year)
+                                                                          ui_output, vita, year, npv_mc_values)
