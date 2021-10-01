@@ -150,7 +150,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxAmount(parseInt(e.target.value))}
+                                                  onChange={e => setTaxAmount(parseInt(e.target.value) || "")}
                                                   value={taxAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
@@ -158,7 +158,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxRefundTime(parseInt(e.target.value))}
+                                                  onChange={e => setTaxRefundTime(parseInt(e.target.value) || "")}
                                                   value={taxRefundTIme}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
@@ -171,7 +171,7 @@ const UpperGraphs = React.memo(function (props) {
                                 <Form.Check checked={loanCheck} onChange={setLoanCheck} label="Loan" className="mr-4"/>
                                 <div style={{width: "50px", marginTop: "-5px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRate(parseInt(e.target.value))}
+                                                  onChange={e => setLoanRate(parseInt(e.target.value) || "")}
                                                   value={loanRate}/>
                                 </div>
                                 <Form.Label className="ml-2">loan rate, %</Form.Label>
@@ -179,7 +179,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanAmount(parseInt(e.target.value))}
+                                                  onChange={e => setLoanAmount(parseInt(e.target.value) || "")}
                                                   value={loanAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">loan amount, %</Form.Label>
@@ -187,7 +187,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRefundTime(parseInt(e.target.value))}
+                                                  onChange={e => setLoanRefundTime(parseInt(e.target.value) || "")}
                                                   value={loanRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
