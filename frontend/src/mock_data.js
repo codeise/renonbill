@@ -320,10 +320,6 @@ const greenDotsData = [
     {x: 82, y: -415, z: 500},
 
 ];
-const values = [
-    {npv: -119788 + " Є", irr: ".%", pi: "-.16", pbp: 11.1, dpbp: -1.2},
-
-]
 const mcValues = [
     {type: "NPV", expValues: -119560, confidence: "± " + 7919, symbol: "Є"},
     {type: "IRR", expValues: -.1, confidence: "±.", symbol: "%"},
@@ -358,8 +354,6 @@ let npvColumns = [
         name: 'DPBP',
         selector: 'dpbp',
     },
-
-
 ];
 let mcNpvColumns = [
     {
@@ -444,6 +438,6 @@ const styles = {
 };
 
 export {
-    uvData, negativeData, verticalData, dotsData, greenDotsData, values, mcValues,
+    uvData, negativeData, verticalData, dotsData, greenDotsData, mcValues,
     mcRiskValues, npvColumns, mcNpvColumns, mcNpvRiskColumns, styles
 }
