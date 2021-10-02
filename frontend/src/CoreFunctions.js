@@ -25,7 +25,7 @@ function fetchFinancialAnalysisData(dispatch, project_id, case_ids = null) {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction("Project_FinancialAnalysis_financialData", r.data)))
+    }).then(r => dispatch(prefixUpdateAction("FinancialAnalysis_financialData", r.data)))
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {

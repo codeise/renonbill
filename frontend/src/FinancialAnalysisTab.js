@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
@@ -19,7 +19,7 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import {conditionalRowStyles} from "./common_styles";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {
     dotsData,
@@ -45,7 +45,7 @@ function getVarsFromState(state, prefix) {
         loanCheck: state[prefix + "loanCheck"],
         loanRate: state[prefix + "loanRate"],
         loanAmount: state[prefix + "loanAmount"],
-        loanRefundTime: state[prefix + "loanRefundTime"]
+        loanRefundTime: state[prefix + "loanRefundTime"],
         financialLabel: state[prefix + "financialLabel"],
         consumptionData: state["Project_Details_consumptionData"]
     }
@@ -89,6 +89,9 @@ const UpperGraphs = React.memo(function (props) {
     const loanRate = state["loanRate"]
     const loanAmount = state["loanAmount"]
     const loanRefundTime = state["loanRefundTime"]
+    const npv_graph_data = npv_vector.map(e => {
+        return {pv: e}
+    })
 
     return <div>
         <Row>
@@ -96,10 +99,10 @@ const UpperGraphs = React.memo(function (props) {
                 <Card className="npv-graph">
                     <Card.Header className="graph-header">NPV</Card.Header>
                     <div className="mt-3">
-                        <BarChart width={500} height={350} data={npv_vector}>
+                        <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
-                            <XAxis dataKey="name" height={8} tick={false}/>
-                            <YAxis domain={[-4500, -500]}/>
+                            <XAxis dataKey="pv" height={8} tick={false}/>
+                            <YAxis domain={[Labvan_min, Labvan_max]}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
                             <Bar dataKey="pv" fill="#8884d8"/>
@@ -125,7 +128,7 @@ const UpperGraphs = React.memo(function (props) {
             <Col sm="6">
                 <div className="d-flex">
                     <Button className="fa-small-button rb-button rb-purple-button"
-                            onClick={() => fetchFinancialAnalysisData()}>Run</Button>
+                            onClick={() => fetchFinancialAnalysisData(props.dispatch, props.project_id)}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
                         <Form.Control placeholder="0" size="sm" onChange={() => {
                             console.log("changed")
@@ -160,7 +163,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxAmount(parseInt(e.target.value) || "")}
+                                                  onChange={e => setTaxAmount(safeN(e.target.value))}
                                                   value={taxAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
@@ -168,7 +171,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxRefundTime(parseInt(e.target.value) || "")}
+                                                  onChange={e => setTaxRefundTime(safeN(e.target.value))}
                                                   value={taxRefundTIme}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
@@ -181,7 +184,7 @@ const UpperGraphs = React.memo(function (props) {
                                 <Form.Check checked={loanCheck} onChange={setLoanCheck} label="Loan" className="mr-4"/>
                                 <div style={{width: "50px", marginTop: "-5px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRate(parseInt(e.target.value) || "")}
+                                                  onChange={e => setLoanRate(safeN(e.target.value))}
                                                   value={loanRate}/>
                                 </div>
                                 <Form.Label className="ml-2">loan rate, %</Form.Label>
@@ -189,7 +192,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanAmount(parseInt(e.target.value) || "")}
+                                                  onChange={e => setLoanAmount(safeN(e.target.value))}
                                                   value={loanAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">loan amount, %</Form.Label>
@@ -197,7 +200,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRefundTime(parseInt(e.target.value) || "")}
+                                                  onChange={e => setLoanRefundTime(safeN(e.target.value))}
                                                   value={loanRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
@@ -344,9 +347,9 @@ const FinancialAnalysisTab = React.memo(function (props) {
 
     return (
         <div>
-            <UpperGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
+            <UpperGraphs dispatch={dispatch} project_id={props.project_id} state={props.state} prefix={prefix}/>
             <Row>
-                <LowerGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
+                <LowerGraphs dispatch={dispatch} project_id={props.project_id} state={props.state} prefix={prefix}/>
                 {
                     showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
                                                            project_id={props.project_id}/> : null
