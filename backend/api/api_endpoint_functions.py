@@ -114,8 +114,12 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+    common_data = \
         get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag)
     return Response(ui_output, status=status.HTTP_200_OK)
@@ -147,8 +151,12 @@ def get_unit_currencies(request):
 
 @api_view(['POST'])
 def run_monte_carlo(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+    common_data = \
         get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
     mc_values = {}
     nrun = request.data["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
@@ -156,13 +164,21 @@ def run_monte_carlo(request):
         consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,
                    p, ui_output, vita, 0, vitamax, mc_values)
         # year = 0 for MC, loop through year for VAN
+    ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
+    ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
+
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_financial_analysis(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
+    common_data = \
         get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
     for year in range(0, vitamax + 1):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
                     p, ui_output, vita, year)
+    return Response(ui_output, status=status.HTTP_200_OK)
