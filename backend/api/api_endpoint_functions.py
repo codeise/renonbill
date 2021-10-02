@@ -114,8 +114,7 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    common_data = \
-        get_endpoint_common_data(request)
+    common_data = get_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
@@ -151,8 +150,7 @@ def get_unit_currencies(request):
 
 @api_view(['POST'])
 def run_monte_carlo(request):
-    common_data = \
-        get_endpoint_common_data(request)
+    common_data = get_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
@@ -172,8 +170,7 @@ def run_monte_carlo(request):
 
 @api_view(['POST'])
 def run_financial_analysis(request):
-    common_data = \
-        get_endpoint_common_data(request)
+    common_data = get_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:

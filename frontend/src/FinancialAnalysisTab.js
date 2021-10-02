@@ -32,6 +32,7 @@ import {
 } from "./mock_data";
 import {fetchFinancialAnalysisData} from "./CoreFunctions";
 import {FinancialAnalysis_financialLabel_default} from "./defaultState";
+import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -79,12 +80,13 @@ const UpperGraphs = React.memo(function (props) {
         props.dispatch(keyValueUpdateAction(props.prefix + "loanRefundTime", value))
     }
     const state = getVarsFromState(props.state, props.prefix)
+    const project_params = state["project_params"]
     const taxCheck = state["taxCheck"]
     const financialData = state["financialData"]
     const intervention_cost = state["consumptionData"]["intervention_cost"]
     const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = financialData
     const taxAmount = state["taxAmount"]
-    const taxRefundTIme = state["taxRefundTime"]
+    const taxRefundTime = state["taxRefundTime"]
     const loanCheck = state["loanCheck"]
     const loanRate = state["loanRate"]
     const loanAmount = state["loanAmount"]
@@ -128,7 +130,16 @@ const UpperGraphs = React.memo(function (props) {
             <Col sm="6">
                 <div className="d-flex">
                     <Button className="fa-small-button rb-button rb-purple-button"
-                            onClick={() => fetchFinancialAnalysisData(props.dispatch, props.project_id)}>Run</Button>
+                            onClick={() => editProjectParams(props.project_id, {
+                                ...project_params,
+                                incentives_check: taxCheck,
+                                'incentives_amount_%': taxAmount,
+                                incentives_refund_years: taxRefundTime,
+                                loan_check: loanCheck,
+                                'loan_amount_%': loanAmount,
+                                loan_refund_years: loanRefundTime,
+                                loan_rate: loanRate,
+                            }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
                         <Form.Control placeholder="0" size="sm" onChange={() => {
                             console.log("changed")
@@ -172,7 +183,7 @@ const UpperGraphs = React.memo(function (props) {
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
                                                   onChange={e => setTaxRefundTime(safeN(e.target.value))}
-                                                  value={taxRefundTIme}/>
+                                                  value={taxRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
