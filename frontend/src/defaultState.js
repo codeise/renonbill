@@ -247,6 +247,7 @@ const defaultState = {
         dpb_zero: 0.0
     },
     FinancialAnalysis_financialLabel: FinancialAnalysis_financialLabel_default,
+    FinancialAnalysis_loanRate: 0,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,

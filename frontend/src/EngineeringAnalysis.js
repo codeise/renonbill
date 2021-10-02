@@ -135,7 +135,7 @@ const EngineeringAnalysis = React.memo(function (props) {
                     </Col>
                     <Col sm="4">
                         <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
-                                      onChange={e => setNumberOfRuns(parseInt(e.target.value))}
+                                      onChange={e => setNumberOfRuns(parseInt(e.target.value) || "")}
                                       placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">
