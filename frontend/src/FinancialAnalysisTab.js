@@ -111,6 +111,7 @@ const UpperGraphs = React.memo(function (props) {
                                 loan_check: loanCheck,
                                 'loan_amount_%': loanAmount,
                                 loan_refund_years: loanRefundTime,
+                                time_horizon_years: timeHorizonYears,
                                 loan_rate: loanRate,
                             }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
