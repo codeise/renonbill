@@ -235,7 +235,6 @@ const defaultState = {
         loanRate: 0,
         loanAmount: 0,
         loanRefundTime: 0,
-
     },
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
