@@ -57,31 +57,8 @@ const UpperGraphs = React.memo(function (props) {
         loanCheck, loanAmount, loanRate, loanRefundTime
     } = params
 
-    const handleMonteCarloShow = () => props.dispatch(keyValueUpdateAction(props.prefix + "showMonteCarloSetup", true))
-
-    const setTaxCheck = () => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxCheck: !taxCheck}))
-    }
-    const setTaxAmount = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxAmount: value}))
-    }
-    const setTaxRefundTime = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxRefundTime: value}))
-    }
-    const setLoanCheck = () => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanCheck: !loanCheck}))
-    }
-    const setLoanRate = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanRate: value}))
-    }
-    const setLoanAmount = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanAmount: value}))
-    }
-    const setLoanRefundTime = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanRefundTime: value}))
-    }
-    const setTimeHorizonYears = (value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {timeHorizonYears: value}))
+    const setParam = (key, value) => {
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
     }
     const project_params = state["project_params"]
     const financialData = state["financialData"]
@@ -138,13 +115,13 @@ const UpperGraphs = React.memo(function (props) {
                             }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
                         <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
-                                      onChange={e => setTimeHorizonYears(parseInt(e.target.value) || "")}
+                                      onChange={e => setParam("timeHorizonYears", parseInt(e.target.value) || "")}
                                       type="number" min={0}/>
                     </div>
                     <Form.Label>time horizon, yrs.</Form.Label>
                     <div className="ml-auto">
                         <Button className="rb-button rb-purple-button"
-                                onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
+                                onClick={() => setParam("showMonteCarloSetup", true)}>Monte Carlo Setup</Button>
                     </div>
 
                 </div>
@@ -166,12 +143,13 @@ const UpperGraphs = React.memo(function (props) {
                 <div className="d-flex mt-4">
                     <div className="flex-even">
                         <Card className="p-3 mr-3">
-                            <Form.Check checked={taxCheck} onChange={setTaxCheck} label="Tax Incentive"
+                            <Form.Check checked={taxCheck} onChange={() => setParam("taxCheck", !taxCheck)}
+                                        label="Tax Incentive"
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxAmount(safeN(e.target.value))}
+                                                  onChange={e => setParam("taxAmount", safeN(e.target.value))}
                                                   value={taxAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
@@ -179,7 +157,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setTaxRefundTime(safeN(e.target.value))}
+                                                  onChange={e => setParam("taxRefundTime", safeN(e.target.value))}
                                                   value={taxRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
@@ -189,10 +167,11 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="flex-even">
                         <Card className="p-3">
                             <div className="d-flex">
-                                <Form.Check checked={loanCheck} onChange={setLoanCheck} label="Loan" className="mr-4"/>
+                                <Form.Check checked={loanCheck} onChange={() => setParam("loanCheck", !loanCheck)}
+                                            label="Loan" className="mr-4"/>
                                 <div style={{width: "50px", marginTop: "-5px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRate(safeN(e.target.value))}
+                                                  onChange={e => setParam("loanRate", safeN(e.target.value))}
                                                   value={loanRate}/>
                                 </div>
                                 <Form.Label className="ml-2">loan rate, %</Form.Label>
@@ -200,7 +179,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanAmount(safeN(e.target.value))}
+                                                  onChange={e => setParam("loanAmount", safeN(e.target.value))}
                                                   value={loanAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">loan amount, %</Form.Label>
@@ -208,7 +187,7 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
                                     <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setLoanRefundTime(safeN(e.target.value))}
+                                                  onChange={e => setParam("loanRefundTime", safeN(e.target.value))}
                                                   value={loanRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
