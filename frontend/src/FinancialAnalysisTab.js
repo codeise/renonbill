@@ -20,7 +20,7 @@ import DataTable from "react-data-table-component";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
-import {keyValueUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {
     dotsData,
     greenDotsData,
@@ -36,17 +36,10 @@ import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
-        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
         monteCarloParams: state["MonteCarlo_current"],
         financialData: state[prefix + "financialData"],
         project_params: state["Project_params"],
-        taxCheck: state[prefix + "taxCheck"],
-        taxAmount: state[prefix + "taxAmount"],
-        taxRefundTime: state[prefix + "taxRefundTime"],
-        loanCheck: state[prefix + "loanCheck"],
-        loanRate: state[prefix + "loanRate"],
-        loanAmount: state[prefix + "loanAmount"],
-        loanRefundTime: state[prefix + "loanRefundTime"],
+        params: state[prefix + "params"],
         financialLabel: state[prefix + "financialLabel"],
         consumptionData: state["Project_Details_consumptionData"]
     }
@@ -57,40 +50,43 @@ function getPrefix(prefix = null) {
 }
 
 const UpperGraphs = React.memo(function (props) {
+    const state = getVarsFromState(props.state, props.prefix)
+    const params = state["params"]
+    const {
+        timeHorizonYears, taxCheck, taxAmount, taxRefundTime,
+        loanCheck, loanAmount, loanRate, loanRefundTime
+    } = params
+
     const handleMonteCarloShow = () => props.dispatch(keyValueUpdateAction(props.prefix + "showMonteCarloSetup", true))
+
     const setTaxCheck = () => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxCheck", !taxCheck))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxCheck: !taxCheck}))
     }
     const setTaxAmount = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxAmount", value))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxAmount: value}))
     }
     const setTaxRefundTime = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxRefundTime", value))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {taxRefundTime: value}))
     }
     const setLoanCheck = () => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "loanCheck", !loanCheck))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanCheck: !loanCheck}))
     }
     const setLoanRate = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "loanRate", value))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanRate: value}))
     }
     const setLoanAmount = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "loanAmount", value))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanAmount: value}))
     }
     const setLoanRefundTime = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "loanRefundTime", value))
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {loanRefundTime: value}))
     }
-    const state = getVarsFromState(props.state, props.prefix)
+    const setTimeHorizonYears = (value) => {
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {timeHorizonYears: value}))
+    }
     const project_params = state["project_params"]
-    const taxCheck = state["taxCheck"]
     const financialData = state["financialData"]
     const intervention_cost = state["consumptionData"]["intervention_cost"]
     const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = financialData
-    const taxAmount = state["taxAmount"]
-    const taxRefundTime = state["taxRefundTime"]
-    const loanCheck = state["loanCheck"]
-    const loanRate = state["loanRate"]
-    const loanAmount = state["loanAmount"]
-    const loanRefundTime = state["loanRefundTime"]
     const npv_graph_data = npv_vector.map(e => {
         return {pv: e}
     })
@@ -141,9 +137,10 @@ const UpperGraphs = React.memo(function (props) {
                                 loan_rate: loanRate,
                             }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
-                        <Form.Control placeholder="0" size="sm" onChange={() => {
-                            console.log("changed")
-                        }} type="number" min={0}/></div>
+                        <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
+                                      onChange={e => setTimeHorizonYears(parseInt(e.target.value) || "")}
+                                      type="number" min={0}/>
+                    </div>
                     <Form.Label>time horizon, yrs.</Form.Label>
                     <div className="ml-auto">
                         <Button className="rb-button rb-purple-button"
@@ -354,7 +351,8 @@ const FinancialAnalysisTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const showMonteCarlo = state["showMonteCarloSetup"]
+    const params = state["params"]
+    const {showMonteCarloSetup} = params
 
     return (
         <div>
@@ -362,8 +360,8 @@ const FinancialAnalysisTab = React.memo(function (props) {
             <Row>
                 <LowerGraphs dispatch={dispatch} project_id={props.project_id} state={props.state} prefix={prefix}/>
                 {
-                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
-                                                           project_id={props.project_id}/> : null
+                    showMonteCarloSetup ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
+                                                                project_id={props.project_id}/> : null
                 }
             </Row>
         </div>
