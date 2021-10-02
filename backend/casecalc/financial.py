@@ -55,7 +55,6 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                     if statics["flagpb"] == 0:
                         calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
 
-        # todo check if we are in npv or mc_npv
         if not mc_van:
             report["qNPV"] = {}
             for i in range(0, vita + 1):
@@ -79,11 +78,11 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                     report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
             report["DPBP"] = dpb[0]
         else:
-            calculate_mc_van_output()
+            calculate_mc_van_output(ui_output, vita, nrun)
             # todo calculation of UI output for mc_van will be done here
 
 
-def calculate_mc_van_output():
+def calculate_mc_van_output(ui_output, vita, nrun):
     pass
 
 
