@@ -3,7 +3,7 @@ import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
 import React, {useEffect} from "react";
 import {
-    addCase,
+    addCase, deleteCase,
     deselectAllCases,
     editCase,
     fetchCases,
@@ -19,6 +19,8 @@ import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {default_case_common_params, default_case_current_params, default_case_planned_params} from "./defaultState";
+import {XCircle} from "react-bootstrap-icons";
+import {deleteProject} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -57,6 +59,60 @@ const CasesTable = React.memo(function (props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
     const disableUI = props.disableUI
+
+    function delCase(id) {
+        deleteCase(id).then(r => fetchCases(props.project_id, dispatch))
+    }
+
+    let cases_table_columns = [
+        {
+            name: 'n',
+            selector: 'table_index',
+            sortable: true
+        },
+        {
+            name: 'n dw',
+            selector: 'common_params.dwelling_count',
+            sortable: true
+        },
+        {
+            name: 'n flo',
+            selector: 'common_params.floor_count',
+            sortable: true
+        },
+        {
+            name: 'Country',
+            selector: 'common_params.country',
+            sortable: true
+        },
+        {
+            name: 'City',
+            selector: 'common_params.city',
+            sortable: true
+        },
+        {
+            name: 'Build. Type',
+            selector: 'common_params.building_type',
+            sortable: true
+        },
+        {
+            name: 'Year',
+            selector: 'common_params.building_year',
+            sortable: true
+        },
+        {
+            name: 'Floor Area',
+            selector: 'common_params.floor_area',
+            sortable: true
+        },
+        {
+            name: 'Delete',
+            cell: row => <Button variant="danger" size="sm" className="rb-icon"
+                                 onClick={() => delCase(row.id)}><XCircle/></Button>,
+            allowOverflow: true,
+            button: true,
+        }
+    ];
 
     useEffect(() => {
         if (disableUI) return;
