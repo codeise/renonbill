@@ -246,12 +246,12 @@ const defaultState = {
         print_values: {
             current: {},
             planned: {},
-            saving: {},
+            savings: {},
         },
         graph_values: {
             current: {},
             planned: {},
-            saving: {},
+            savings: {},
         },
     },
     Project_EngineeringAnalysis_type: "current",
