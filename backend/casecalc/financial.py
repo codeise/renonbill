@@ -21,7 +21,7 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van):
+            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van, tot_area):
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -78,12 +78,15 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                     report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
             report["DPBP"] = dpb[0]
         else:
-            calculate_mc_van_output(ui_output, vita, nrun)
+            nrun = project_params["number_of_monte_carlo_runs"]
+            calculate_mc_van_output(ui_output, vita, nrun, cases, tot_area)
             # todo calculation of UI output for mc_van will be done here
 
 
-def calculate_mc_van_output(ui_output, vita, nrun):
-    pass
+def calculate_mc_van_output(ui_output, vita, nrun, cases, total_area):
+    if nrun < 2:
+        return
+    Area = 1
 
 
 def format_s(val, area):

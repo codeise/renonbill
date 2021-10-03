@@ -38,7 +38,7 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
-                pub_rating, outflag, noisematrix, mc_van)
+                pub_rating, outflag, noisematrix, mc_van, total_sel_variables["current_params"]["s_floor_area"])
     if year == 0:
         consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables)
     if year == 0 or year == 1:
