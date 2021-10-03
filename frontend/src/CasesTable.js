@@ -17,7 +17,12 @@ import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode} from "./co
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
-import {default_case_common_params, default_case_current_params, default_case_planned_params} from "./defaultState";
+import {
+    default_case_common_params,
+    default_case_current_params,
+    default_case_fixed_costs,
+    default_case_planned_params
+} from "./defaultState";
 import {XCircle} from "react-bootstrap-icons";
 
 function getVarsFromState(state, prefix) {
@@ -52,7 +57,7 @@ const CasesTable = React.memo(function (props) {
     const indexless_cases = state["cases"]
     const cases = {
         ...indexless_cases, data: indexless_cases.data.map((c, i) => {
-            return {...c, table_index: i + 1, fixed_costs: {}}
+            return {...c, table_index: i + 1}
         })
     }
     const inputsDisabled = cases.selected.length !== 1;
@@ -176,6 +181,7 @@ const CasesTable = React.memo(function (props) {
             common_params: default_case_common_params,
             current_params: default_case_current_params,
             planned_params: default_case_planned_params,
+            fixed_costs: default_case_fixed_costs,
         }
         dispatch(prefixUpdateAction("Project_cases", {
             selectedCount: cases.selectedCount + 1,

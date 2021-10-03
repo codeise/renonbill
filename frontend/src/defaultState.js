@@ -279,6 +279,8 @@ const default_case_planned_params = {
     ...Project_EquipmentSetup_envelope_default
 }
 
+const default_case_fixed_costs = {}
+
 export {
     Project_EquipmentSetup_heating_default,
     Project_EquipmentSetup_dhw_default,
@@ -290,5 +292,6 @@ export {
     default_case_common_params,
     default_case_current_params,
     default_case_planned_params,
+    default_case_fixed_costs,
     default_project_params
 }

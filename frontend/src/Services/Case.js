@@ -96,7 +96,7 @@ function deselectAllCases(dispatch) {
 }
 
 function fetchCases(project_id, dispatch) {
-    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET", {}, dispatch,
+    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET", {user_id: localStorage.getItem('user_id')}, dispatch,
         "Project_cases")
 }
 
