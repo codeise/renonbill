@@ -6,3 +6,4 @@ In consumi, why we are filling selection array with jsel? Isn't jsel integer?
 Why when variable cost are calculated, Values of year 1 is used at year 0. And at year 1 again year 1 values are used
 When we enter a case that we dont use a certain type of resource(fuel or electricity), monte carlo graphs turns out to a
 single bar at the middle. Is it an expected output
+When we click after loading a case, It gives wrong results because vita is still default one (20). When we click again it gets fixed

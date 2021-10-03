@@ -29,7 +29,14 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_consumi_van_mc(self):
+    def test_costifissie(self):
+        report = {}
+        p, statics, vcs = get_npv_params(self.constants)
+        vitamax = get_vita(vcs)
+        sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
+        x =1
+
+    def atest_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
