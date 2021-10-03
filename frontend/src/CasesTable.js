@@ -1,5 +1,4 @@
 import Table from "./Table";
-import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
 import React, {useEffect} from "react";
 import {
@@ -20,7 +19,6 @@ import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {default_case_common_params, default_case_current_params, default_case_planned_params} from "./defaultState";
 import {XCircle} from "react-bootstrap-icons";
-import {deleteProject} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -54,7 +52,7 @@ const CasesTable = React.memo(function (props) {
     const indexless_cases = state["cases"]
     const cases = {
         ...indexless_cases, data: indexless_cases.data.map((c, i) => {
-            return {...c, table_index: i + 1}
+            return {...c, table_index: i + 1, fixed_costs: {}}
         })
     }
     const inputsDisabled = cases.selected.length !== 1;
@@ -68,48 +66,92 @@ const CasesTable = React.memo(function (props) {
         {
             name: 'n',
             selector: 'table_index',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'n dw',
             selector: 'common_params.dwelling_count',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'n flo',
             selector: 'common_params.floor_count',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'Country',
             selector: 'common_params.country',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'City',
             selector: 'common_params.city',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'Build. Type',
             selector: 'common_params.building_type',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'Year',
             selector: 'common_params.building_year',
-            sortable: true
+            sortable: true,
         },
         {
             name: 'Floor Area',
             selector: 'common_params.floor_area',
-            sortable: true
+            sortable: true,
+        },
+        {
+            name: 'Invest.',
+            selector: 'fixed_costs.total_case_cost',
+            sortable: true,
+        },
+        {
+            name: 'Net Inv.',
+            selector: 'fixed_costs.cost_loan_bonus',
+            sortable: true,
+        },
+        {
+            name: 'NPV',
+            selector: 'fixed_costs.qvan',
+            sortable: true,
+        },
+        {
+            name: 'NPV/m2',
+            selector: 'fixed_costs.qvan_m2',
+            sortable: true,
+        },
+        {
+            name: 'IRR',
+            selector: 'fixed_costs.qirr',
+            sortable: true,
+        },
+        {
+            name: 'IRR-DRate',
+            selector: 'fixed_costs.qirr_discount',
+            sortable: true,
+        },
+        {
+            name: 'DRate',
+            selector: 'fixed_costs.discount_rate',
+            sortable: true,
+        },
+        {
+            name: 'PI',
+            selector: 'fixed_costs.quick_pi',
+            sortable: true,
+        },
+        {
+            name: 'DPBack.',
+            selector: 'fixed_costs.qpb',
+            sortable: true,
         },
         {
             name: 'Delete',
             cell: row => <Button variant="danger" size="sm" className="rb-icon"
                                  onClick={() => delCase(row.id)}><XCircle/></Button>,
-            allowOverflow: true,
             button: true,
         }
     ];

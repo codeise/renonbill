@@ -141,7 +141,7 @@ def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematri
     if cos_val["quick_PI"] != math.inf:
         p_t["quick_pi"] = round(cos_val["quick_PI"], 3)
     else:
-        p_t["quick_pi"] = "infinity"  # cos_val["quick_PI"]
+        p_t["quick_pi"] = "inf"  # cos_val["quick_PI"]
     p_t["qpb"] = round(npv_values["qpb"], 1)
     return p_t
 
