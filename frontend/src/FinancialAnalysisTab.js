@@ -64,6 +64,14 @@ const UpperGraphs = React.memo(function (props) {
     const financialData = state["financialData"]
     const intervention_cost = state["consumptionData"]["intervention_cost"]
     const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = financialData
+    const npv_print_data = [{
+        npv: Labvan + " Є",
+        irr: LabIRR + " %",
+        pi: LabPI,
+        pbp: pb_zero,
+        dpbp: dpb_zero
+    }];
+    console.log("npv_print_data", npv_print_data)
     const npv_graph_data = npv_vector.map(e => {
         return {pv: e}
     })
@@ -128,13 +136,7 @@ const UpperGraphs = React.memo(function (props) {
                 </div>
                 <Card className="mt-4">
                     <DataTable
-                        data={{
-                            npv: Labvan + " Є",
-                            irr: LabIRR + " %",
-                            pi: LabPI,
-                            pbp: pb_zero,
-                            dpbp: dpb_zero
-                        }}
+                        data={npv_print_data}
                         columns={npvColumns}
                         customStyles={styles}
                         noHeader={true}
