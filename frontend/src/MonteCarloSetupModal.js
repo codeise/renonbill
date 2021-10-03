@@ -28,7 +28,9 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
     const {current, previous, project_params} = state
-    const handleMonteCarloClose = () => dispatch(prefixUpdateAction(prefix + "params", {showMonteCarloSetup: false}))
+    const handleMonteCarloClose = () => {
+        dispatch(prefixUpdateAction("FinancialAnalysis_params", {showMonteCarloSetup: false}))
+    }
     const handleMonteCarloCancel = () => {
         dispatch(prefixUpdateAction(prefix + "current", previous))
         handleMonteCarloClose()
