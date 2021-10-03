@@ -1,47 +1,5 @@
 import React from "react";
 
-let cases_table_columns = [
-    {
-        name: 'n',
-        selector: 'table_index',
-        sortable: true
-    },
-    {
-        name: 'n dw',
-        selector: 'common_params.dwelling_count',
-        sortable: true
-    },
-    {
-        name: 'n flo',
-        selector: 'common_params.floor_count',
-        sortable: true
-    },
-    {
-        name: 'Country',
-        selector: 'common_params.country',
-        sortable: true
-    },
-    {
-        name: 'City',
-        selector: 'common_params.city',
-        sortable: true
-    },
-    {
-        name: 'Build. Type',
-        selector: 'common_params.building_type',
-        sortable: true
-    },
-    {
-        name: 'Year',
-        selector: 'common_params.building_year',
-        sortable: true
-    },
-    {
-        name: 'Floor Area',
-        selector: 'common_params.floor_area',
-        sortable: true
-    },
-];
 let energyColumns = [
     {
         name: 'Energy khw',
@@ -172,4 +130,4 @@ let energyBalanceColumns = [
 
 ]
 
-export {cases_table_columns, energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns}
+export {energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns}
