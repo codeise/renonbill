@@ -9,6 +9,9 @@ import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {Project_EquipmentSetup_envelope_default} from "./defaultState";
+import {setEnvelopeDefaults} from "./Services/Case";
 
 const customStyles = {
     table: {
@@ -92,7 +95,18 @@ function Projects(props) {
         {
             name: 'Delete',
             cell: row => <Button variant="danger" size="sm" className="rb-icon"
-                                 onClick={() => delProject(row.id)}><XCircle/></Button>,
+                                 onClick={() => {
+                                     MySwal.fire({
+                                         title: 'Are you sure, all cases and the project will be deleted',
+                                         showDenyButton: true,
+                                         confirmButtonText: 'Yes',
+                                         denyButtonText: `No`,
+                                     }).then((result) => {
+                                         if (result.isConfirmed) {
+                                             delProject(row.id)
+                                         }
+                                     })
+                                 }}><XCircle/></Button>,
             allowOverflow: true,
             button: true,
         }];
