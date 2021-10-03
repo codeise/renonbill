@@ -34,8 +34,9 @@ class TestDatabaseCalc(SimpleTestCase):
         p, statics, vcs = get_npv_params(self.constants)
         vitamax = get_vita(vcs)
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
+        x =1
 
-    def test_consumi_van_mc(self):
+    def atest_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
