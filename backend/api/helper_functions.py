@@ -23,6 +23,16 @@ def get_endpoint_common_data(request):
     if len(cases) == 0:
         return Response({}, status=status.HTTP_200_OK)
 
+    return user_id, project_id, case_ids, constants, project, cases
+
+
+def get_calc_endpoint_common_data(request):
+    common_data = get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        user_id, project_id, case_ids, constants, project, cases = common_data
+
     report = {}
     pub_rating = {}
     ui_output = {}

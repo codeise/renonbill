@@ -18,7 +18,7 @@ from django.urls import include, path
 from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_project_id, get_projects_by_user_id, \
     upload_constants, get_constants_by_user_id, get_heating_types, download_constants, \
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
-    run_financial_analysis
+    run_financial_analysis, run_fixed_costs
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -47,5 +47,6 @@ urlpatterns = [
     path('unit_options/', get_unit_options, name='unit-options'),
     path('unit_currencies/', get_unit_currencies, name='unit-currencies'),
     path('monte_carlo/', run_monte_carlo, name='run-monte-carlo'),
-    path('financial_analysis/', run_financial_analysis, name='run-financial-analysis')
+    path('financial_analysis/', run_financial_analysis, name='run-financial-analysis'),
+    path('fixed_costs/', run_fixed_costs, name='run-fixed-costs')
 ]

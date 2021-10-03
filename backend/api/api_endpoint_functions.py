@@ -3,7 +3,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from api.helper_functions import get_endpoint_common_data
+from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -14,6 +14,9 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.consumi import consumi, consumi_mc, consumi_van
+from casecalc.financial import get_npv_params
+from casecalc.fixed_costs_main import fixed_costs_main
+from casecalc.variable_costs import get_vita
 
 
 @api_view(['POST'])
@@ -115,7 +118,7 @@ def get_plant_types(request):
 @api_view(['POST'])
 def get_consumption_data(request):
     common_data = \
-        get_endpoint_common_data(request)
+        get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
@@ -152,7 +155,7 @@ def get_unit_currencies(request):
 @api_view(['POST'])
 def run_monte_carlo(request):
     common_data = \
-        get_endpoint_common_data(request)
+        get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
@@ -173,7 +176,7 @@ def run_monte_carlo(request):
 @api_view(['POST'])
 def run_financial_analysis(request):
     common_data = \
-        get_endpoint_common_data(request)
+        get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
@@ -182,3 +185,18 @@ def run_financial_analysis(request):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
                     p, ui_output, vita, year)
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_fixed_costs(request):
+    common_data = get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        user_id, project_id, case_ids, constants, project, cases = common_data
+
+    report = {}
+    p, statics, vcs = get_npv_params(constants)
+    vitamax = get_vita(vcs)
+    sort_output = fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
+    return Response(sort_output, status=status.HTTP_200_OK)
