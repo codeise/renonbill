@@ -14,6 +14,7 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.consumi import consumi, consumi_mc, consumi_van
+from casecalc.core_functions import fixed_costs
 from casecalc.financial import get_npv_params
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.variable_costs import get_vita
@@ -32,6 +33,8 @@ def get_case_constants(request, user_id):
 @api_view(['GET'])
 def get_cases_by_project_id(request, project_id):
     cases = case_service.get_by_project_id(project_id)
+    cases_fixed_costs = fixed_costs(project_service.get_by_id(project_id), cases,
+                                    constants_service.get_by_user_id(request.data["user_id"]))
     case_serializer = CaseSerializer(cases, many=True)
     return Response(case_serializer.data, status=status.HTTP_200_OK)
 
@@ -195,8 +198,5 @@ def run_fixed_costs(request):
     else:
         user_id, project_id, case_ids, constants, project, cases = common_data
 
-    report = {}
-    p, statics, vcs = get_npv_params(constants)
-    vitamax = get_vita(vcs)
-    sort_output = fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
-    return Response(sort_output, status=status.HTTP_200_OK)
+    sorted_output = fixed_costs(project, cases, constants)
+    return Response(sorted_output, status=status.HTTP_200_OK)
