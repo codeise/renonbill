@@ -34,8 +34,11 @@ def get_case_constants(request, user_id):
 def get_cases_by_project_id(request, project_id):
     cases = case_service.get_by_project_id(project_id)
     project = project_service.get_by_id(project_id)
+    context = {}
     cases_fixed_costs = fixed_costs(project, cases, constants_service.get_by_user_id(project.user_id))
-    case_serializer = CaseSerializer(cases, many=True, context={"fixed_costs": cases_fixed_costs})
+    if cases_fixed_costs:
+        context["fixed_costs"] = cases_fixed_costs
+    case_serializer = CaseSerializer(cases, many=True, context=context)
     return Response(case_serializer.data, status=status.HTTP_200_OK)
 
 

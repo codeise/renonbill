@@ -23,7 +23,6 @@ import {
     default_case_fixed_costs,
     default_case_planned_params
 } from "./defaultState";
-import {XCircle} from "react-bootstrap-icons";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -62,10 +61,6 @@ const CasesTable = React.memo(function (props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
     const disableUI = props.disableUI
-
-    function delCase(id) {
-        deleteCase(id).then(r => fetchCases(props.project_id, dispatch))
-    }
 
     let cases_table_columns = [
         {
@@ -153,12 +148,6 @@ const CasesTable = React.memo(function (props) {
             selector: 'fixed_costs.qpb',
             sortable: true,
         },
-        {
-            name: 'Delete',
-            cell: row => <Button variant="danger" size="sm" className="rb-icon"
-                                 onClick={() => delCase(row.id)}><XCircle/></Button>,
-            button: true,
-        }
     ];
 
     useEffect(() => {
@@ -190,7 +179,26 @@ const CasesTable = React.memo(function (props) {
         }))
     }
 
-    function onClickSave(e = null) {
+    function onClickDelete() {
+        const deleteCases = () => cases.selected.reduce((a, c) =>
+            a.then(() => deleteCase(c.id)), Promise.resolve()).then(() => fetchCases(props.project_id, dispatch))
+        if (cases.selected.length > 1) {
+            MySwal.fire({
+                title: 'Are you sure you want to delete these cases?',
+                showDenyButton: true,
+                confirmButtonText: 'Yes',
+                denyButtonText: `No`,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteCases()
+                }
+            })
+        } else {
+            deleteCases()
+        }
+    }
+
+    function onClickSave() {
         const {
             heating_current, heating_planned, dhw_current, dhw_planned,
             envelope_current, envelope_planned, envelope_default_flag
@@ -245,7 +253,7 @@ const CasesTable = React.memo(function (props) {
         }
     }
 
-    function onClickCancel(e = null) {
+    function onClickCancel() {
         const other_data = [...cases.data]
         const last_case = other_data.pop()
 
@@ -265,12 +273,16 @@ const CasesTable = React.memo(function (props) {
                         className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
             {!inputsDisabled ?
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
-                        className="rb-button rb-red-button">Cancel</Button> : null}
+                        className="rb-button rb-yellow-button">Cancel</Button> : null}
             {cases.selected.length === 0 ?
                 <Button variant="primary" size="sm" className="rb-button rb-green-button"
                         onClick={addEmptyCase}
                         style={{zIndex: 1000}}>Add
                     Case</Button> : null}
+            {cases.selected.length > 0 && !disableUI &&
+            (cases.selected.length === 1 ? cases.selected[0].id : true) ?
+                <Button onClick={onClickDelete} style={{zIndex: 1000}}
+                        className="rb-button rb-red-button">Delete</Button> : null}
         </div>
     );
 

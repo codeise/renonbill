@@ -14,6 +14,8 @@ def full_consumi(project, cases, constants, vitamax, statics, case_statics, vita
 
 
 def fixed_costs(project, cases, constants):
+    if len(cases) == 0:
+        return {}
     report = {}
     p, statics, vcs = get_npv_params(constants)
     vitamax = get_vita(vcs)
