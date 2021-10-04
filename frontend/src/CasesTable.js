@@ -217,6 +217,14 @@ const CasesTable = React.memo(function (props) {
 
         const errors = validateCase({common: temporaryCase, current: current, planned: planned})
         const caseToEdit = cases.selected[0];
+        let new_cases = cases;
+        new_cases.data.forEach(c => {
+            if (c.id === caseToEdit.id) {
+                c["common_params"] = temporaryCase;
+                c["current_params"] = current;
+                c["planned_params"] = planned;
+            }
+        })
 
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
@@ -231,7 +239,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, dispatch, cases)
+                            loadDefaultInput(caseInfoConstants, dispatch, new_cases)
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
             }
