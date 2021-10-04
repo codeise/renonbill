@@ -254,7 +254,7 @@ const defaultState = {
             savings: {},
         },
     },
-    Project_EngineeringAnalysis_type: "current",
+    Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
 }
 
