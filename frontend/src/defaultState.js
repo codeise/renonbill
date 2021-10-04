@@ -223,6 +223,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
     FinancialAnalysis_showMonteCarloSetup: false,

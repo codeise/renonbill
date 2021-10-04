@@ -22,6 +22,7 @@ import {prefixUpdateAction} from "./actions";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
 import {conditionalRowStyles} from "./common_styles";
+import MonteCarloSetupModal from "./MonteCarloSetupModal";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -31,6 +32,8 @@ function Project(props) {
     const cases = state[prefix + "cases"]
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
+    const showMonteCarlo = state["Header_showMonteCarloSetup"]
+
     let rateColumn = [
         {
             name: '',
@@ -194,7 +197,10 @@ function Project(props) {
                     </Tabs>
                 </Card.Body>
             </Card>
-
+            {
+                showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
+                                                       project_id={props.project_id}/> : null
+            }
         </Container>
     )
 }
