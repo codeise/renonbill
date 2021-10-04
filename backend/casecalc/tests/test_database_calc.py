@@ -50,7 +50,9 @@ class TestDatabaseCalc(SimpleTestCase):
         mc_values = {}
         matrices = {
             "matrices_van": {},
-            "matrices_cash": {}
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
                     }
         nrun = self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):
@@ -71,7 +73,9 @@ class TestDatabaseCalc(SimpleTestCase):
         vitamax = get_vita(vcs)
         matrices = {
             "matrices_van": {},
-            "matrices_cash": {}
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
         }
         vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
@@ -95,7 +99,9 @@ class TestDatabaseCalc(SimpleTestCase):
         mc_values = {}
         matrices = {
             "matrices_van": {},
-            "matrices_cash": {}
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
         }
         nrun = self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
@@ -112,7 +118,9 @@ class TestDatabaseCalc(SimpleTestCase):
         p = {}
         matrices = {
             "matrices_van": {},
-            "matrices_cash": {}
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
         }
         vitamax = 30
         vita = min(self.project.params["time_horizon_years"], vitamax)

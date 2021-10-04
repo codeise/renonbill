@@ -2,7 +2,7 @@ import math
 import operator
 
 from casecalc.constants_helpers import get_noise_value
-from casecalc.mc_output_calcs import convert_graph_to_array
+from casecalc.mc_output_calcs import convert_graph_to_array, confidence_bound
 from casecalc.variable_costs import selected_variable_costs
 
 
@@ -22,7 +22,7 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van, tot_area, matrices):
+            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van, tot_area, matrices, project):
     spc = statics_per_case[case.id]
     nvp = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -45,18 +45,17 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
         for inner_year in range(0, vita + 1):
             matrices["matrices_van"][irun][inner_year] = nvp["n_mc"][inner_year]
             matrices["matrices_cash"][irun][inner_year] = nvp["cashflow"][inner_year]
-        dpb = {}
-        pb = {}
+
         for inner_year in range(1, vita + 1):
-            calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, False)
-            calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, False)
+            calc_mcs(matrices["dpb"], "flagdpb", inner_year, irun, nvp["n_mc"], statics, False)
+            calc_mcs(matrices["pb"], "flagpb", inner_year, irun, nvp["van_MCPB"], statics, False)
             if inner_year == vita:
                 if (nvp["n_mc"][inner_year] - nvp["n_mc"][inner_year - 1]) != 0 and (
                         nvp["van_MCPB"][inner_year] - nvp["van_MCPB"][inner_year - 1]) != 0:
                     if statics["flagdpb"] == 0:
-                        calc_mcs(dpb, "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
+                        calc_mcs(matrices["dpb"], "flagdpb", inner_year, irun, nvp["n_mc"], statics, True)
                     if statics["flagpb"] == 0:
-                        calc_mcs(pb, "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
+                        calc_mcs(matrices["pb"], "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
 
         if not mc_van:
             report["qNPV"] = {}
@@ -69,26 +68,26 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
             ui_output["Labelinvest"] = format_s(- matrices["matrices_van"][irun][0], area)
             qirr = irr(case, nvp["cashflow"], year, noisematrix)
             pub_rating["irr"] = qirr
-            pub_rating["dpb_zero"] = dpb[0]
+            pub_rating["dpb_zero"] = matrices["dpb"][0]
             if outflag:
                 ui_output["LabIRR"] = "{:.2f}".format(qirr * 100)
                 ui_output["Labvan_max"] = format_s(y_max, area)
                 ui_output["Labvan_min"] = format_s(y_min, area)
-                ui_output["pb_zero"] = "{:.1f}".format(pb[0])
-                ui_output["dpb_zero"] = "{:.1f}".format(dpb[0])
+                ui_output["pb_zero"] = "{:.1f}".format(matrices["pb"][0])
+                ui_output["dpb_zero"] = "{:.1f}".format(matrices["dpb"][0])
                 if matrices["matrices_van"][irun][0] != 0:
                     ui_output["LabPI"] = "{:.2f}".format(1 - matrices["matrices_van"][irun][year] /
                                                          matrices["matrices_van"][irun][0])
                     report["LabPI"] = 1 - matrices["matrices_van"][irun][matrices["matrices_van"]] / \
                                       matrices["matrices_van"][irun][0]
-            report["DPBP"] = dpb[0]
+            report["DPBP"] = matrices["dpb"][0]
         elif irun == project_params["number_of_monte_carlo_runs"]:
             nrun = project_params["number_of_monte_carlo_runs"]
-            calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, tot_area, matrices)
+            calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, tot_area, matrices, project)
             # todo calculation of UI output for mc_van will be done here
 
 
-def calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, total_area, matrices):
+def calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, total_area, matrices, project):
     if nrun < 2:
         return
     area = 1
@@ -102,6 +101,73 @@ def calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, total_
             exp_van[i] = matrices["matrices_van"][j][i] / nrun
     dev_2, cb_1, cb_2 = mat_confidence_bound(matrices["matrices_van"], nrun, vita,
                                              project_params["confidence_level"] / 100)
+    neg = 0
+    for i in range(1, nrun + 1):
+        if matrices["matrices_van"][i][vita] <= 0:
+            neg += 1
+
+    tmp_dict = {}
+    for i in range(1, nrun + 1):
+        tmp_dict[i] = matrices["matrices_van"][i][vita]
+    tmp_arr = sorted(tmp_dict.items(), key=operator.itemgetter(1), reverse=False)
+    van_vita_mc = {}
+    for i in range(1, nrun + 1):
+        van_vita_mc[i] = tmp_arr[i - 1][1]
+
+    sneg, nneg = 0, 0
+    for key, value in van_vita_mc.items():
+        if value < 0:
+            sneg += value
+            nneg += 1
+    c_loss = 0
+    if nneg > 0:
+        c_loss = sneg / nneg
+
+    npv_var_bp, npv_var, npv_cond_var_bp, npv_cond_var = 0, 0, 0, 0
+
+    n_95 = int(nrun * 0.95 + 0.5)
+    npv_var_bp = van_vita_mc[n_95]
+    npv_var = -(exp_van[vita] - npv_var_bp)
+
+    for i in range(n_95, nrun + 1):
+        npv_cond_var_bp += van_vita_mc[i] / (nrun - n_95 + 1)
+    npv_cond_var = -(exp_van[vita] - npv_cond_var_bp)
+
+    exp_pi = {}
+    for i in range(0, vita + 1):
+        exp_pi[i] = 0
+        for j in range(1, nrun + 1):
+            if matrices["matrices_van"][j][0] != 0:
+                exp_pi[i] += (1 - matrices["matrices_van"][j][i] / matrices["matrices_van"][j][0]) / nrun
+
+    vpi = {}
+    for i in range(1, nrun + 1):
+        vpi[i] = 0
+        if matrices["matrices_van"][i][0] != 0:
+            vpi[i] = 1 - matrices["matrices_van"][i][vita] / matrices["matrices_van"][i][0]
+    dev_pi_2 = confidence_bound(vpi, project)
+    vpb, vdpb = {}, {}
+    exp_pbp, exp_dpbp = 0, 0
+    for i in range(1, nrun + 1):
+        vpb[i] = matrices["pb"][i]
+        vdpb[i] = matrices["dpb"][i]
+        exp_pbp += matrices["pb"][i] / nrun
+        exp_dpbp += matrices["dpb"][i] / nrun
+    dev_pbp_2 = confidence_bound(vpb, project)
+    dev_dpbp_2 = confidence_bound(vdpb, project)
+
+    # todo assign exp_dpbp and dev_dpbp_2 into pub_rating
+
+    dpb_arr_ordered = sorted(matrices["pb"].items(), key=operator.itemgetter(1), reverse=True)
+    n_05 = int(nrun * 0.05 + 0.5)
+    dpb_var_bp = dpb_arr_ordered[n_05][1]
+    dpb_var = -(exp_dpbp - dpb_var_bp)
+
+    dpb_cvar_bp = 0
+    for i in range(1, n_05 + 1):
+        dpb_cvar_bp += dpb_arr_ordered[i][1] / n_05
+    dpb_cvar = -(exp_dpbp - dpb_cvar_bp)
+    x = 1
 
 
 def mat_confidence_bound(matrices_van, nrun, vita, confidence):
