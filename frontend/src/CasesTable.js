@@ -13,7 +13,7 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode} from "./commonFunctions";
+import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode, safeN} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
@@ -52,7 +52,7 @@ const CasesTable = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
     const caseInfoConstants = state["caseInfoConstants"]
-    const disabled = state[prefix + "disabled"]
+    const disabled = state["disabled"]
     const indexless_cases = state["cases"]
     const cases = {
         ...indexless_cases, data: indexless_cases.data.map((c, i) => {
@@ -132,11 +132,13 @@ const CasesTable = React.memo(function (props) {
             name: 'IRR-DRate',
             selector: 'fixed_costs.qirr_discount',
             sortable: true,
+            cell: row => safeN(parseFloat(row.fixed_costs.qirr_discount).toFixed(2))
         },
         {
             name: 'DRate',
             selector: 'fixed_costs.discount_rate',
             sortable: true,
+            cell: row => safeN(parseFloat(row.fixed_costs.discount_rate).toFixed(2))
         },
         {
             name: 'PI',

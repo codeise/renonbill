@@ -23,7 +23,7 @@ function EditCaseFinancialAnalysis(props) {
                         </Form.Label>
                         <Col sm="9">
                             <Form.Control type="number" size="sm" placeholder="Discount Rate" min={0} disabled={props.inputsDisabled}
-                                           value={discount_rate} onChange={e => setDiscountRate(e.target.value)}/>
+                                           value={discount_rate} onChange={e => setDiscountRate(parseInt(e.target.value))}/>
                         </Col>
                     </Form.Group>
                 </Form>
