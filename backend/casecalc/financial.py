@@ -1,4 +1,5 @@
 import math
+import operator
 
 from casecalc.constants_helpers import get_noise_value
 from casecalc.mc_output_calcs import convert_graph_to_array
@@ -79,14 +80,39 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
             report["DPBP"] = dpb[0]
         else:
             nrun = project_params["number_of_monte_carlo_runs"]
-            calculate_mc_van_output(ui_output, vita, nrun, cases, tot_area)
+            calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, tot_area, matrice_van)
             # todo calculation of UI output for mc_van will be done here
 
 
-def calculate_mc_van_output(ui_output, vita, nrun, cases, total_area):
+def calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, total_area, matrice_van):
     if nrun < 2:
         return
-    Area = 1
+    area = 1
+    if project_params["unit_option"] in ["optionmjm2", "optionkwhm"]:
+        area = total_area
+    if area == 0:
+        return
+    exp_van = {}
+    for i in range(0, vita + 1):
+        for j in range(1, nrun+1):
+            exp_van[i] = matrice_van[i][j] / nrun
+    dev_2, cb_1, cb_2 = mat_confidence_bound(matrice_van, nrun, vita, project_params["confidence_level"] / 100)
+
+
+def mat_confidence_bound(matrice_van, nrun, vita, confidence):
+    conf = confidence + (1 - confidence) / 2
+    tmp_van = {}
+    dev_2, cb_1, cb_2 = {}, {}, {}
+    for i in range(0, vita + 1):
+        for j in range(1, nrun + 1):
+            tmp_van[j] = matrice_van[i][j]
+        tmp_arr = sorted(tmp_van.items(), key=operator.itemgetter(1), reverse=True)
+        tmp_cb_1 = tmp_arr[(1 - conf) * nrun + 0.5][1]
+        tmp_cb_2 = tmp_arr[conf * nrun + 0.5][1]
+        dev_2[i] = abs(tmp_cb_1 - tmp_cb_2) / 2
+        cb_1[i] = tmp_cb_1
+        cb_2[i] = tmp_cb_2
+    return dev_2, cb_1, cb_2
 
 
 def format_s(val, area):
