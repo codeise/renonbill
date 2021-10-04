@@ -6,12 +6,14 @@ import {dispatchSetField, fetch, getKeyByValue, getPropsAreEqualFunction, getVal
 import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {BASE_URL} from "./environment_vars";
+import {keyValueUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
     return {
         project_params: state["Project_params"],
         project_cases: state["Project_cases"],
         unitOptions: state[prefix + "unitOptions"],
+        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"]
     }
 }
 
@@ -28,6 +30,10 @@ const Header = React.memo(function (props) {
     const unit_options = state["unitOptions"] ? state["unitOptions"].data : []
     const unit_option = project_params.unit_option
 
+    const handleMonteCarloShow = () => {
+        dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
+    }
+    console.log("header" + state["showMonteCarloSetup"])
     useEffect(() => {
         fetch(BASE_URL + "api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
@@ -70,10 +76,13 @@ const Header = React.memo(function (props) {
             <Col>
                 <Row>
                     <Col sm="3"> </Col>
-                    <Col sm="5">
+                    <Col sm="5" className="pr-0">
+                        <Button className="rb-button rb-purple-button float-right"
+                                onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
                     </Col>
-                    <Col sm="4" className="center"> <Image src="/renonbill_logo.png"
-                                                           className="rb-logo"/>
+                    <Col sm="4" className="center">
+
+                        <Image src="/renonbill_logo.png" className="rb-logo"/>
                     </Col>
                 </Row>
             </Col>

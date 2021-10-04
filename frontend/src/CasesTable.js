@@ -280,11 +280,11 @@ const CasesTable = React.memo(function (props) {
         disableUI ? null : <div style={{zIndex: 1000}}>
             {!inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
-                        className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
+                        className="rb-button rb-green-button mr-4">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
             {cases.selected.length > 0 && !disableUI &&
             (cases.selected.length === 1 ? cases.selected[0].id : true) ?
                 <Button onClick={onClickDelete} style={{zIndex: 1000}}
-                        className="rb-button rb-red-button">Delete</Button> : null}
+                        className="rb-button rb-red-button mr-1">Delete</Button> : null}
             {!inputsDisabled ?
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
                         className="rb-button rb-yellow-button">Cancel</Button> : null}
