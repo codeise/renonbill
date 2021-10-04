@@ -857,7 +857,7 @@ const Report = React.memo(function (props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
                 <Card.Body className="h-100 card-min-height" style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Header dispatch={dispatch} state={state} comboboxVisible={false}/>
+                    <Header dispatch={dispatch} state={state} comboboxVisible={false} project_id={props.project_id}/>
                     <div className="mt-4">Investment</div>
                       <Card className="mt-1">
                           <DataTable

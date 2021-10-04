@@ -18,7 +18,7 @@ function Home(props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
                 <Card.Body className="h-100 card-min-height" style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Header dispatch={dispatch} state={state} comboboxVisible={false}/>
+                    <Header dispatch={dispatch} state={state} comboboxVisible={false} />
                     <Tabs defaultActiveKey="projects" id="uncontrolled-tab-example" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="projects" title="Projects">
                             <Projects prefix={prefix} state={props.state} dispatch={props.dispatch}/>

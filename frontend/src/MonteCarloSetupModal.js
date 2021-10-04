@@ -62,7 +62,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
 
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
-                           id={alias}
+                           id={label}
                            checked={!value ? current[alias] : current[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}
         />

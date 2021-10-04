@@ -76,10 +76,11 @@ const Header = React.memo(function (props) {
             <Col>
                 <Row>
                     <Col sm="3"> </Col>
-                    <Col sm="5" className="pr-0">
-                        <Button className="rb-button rb-purple-button float-right"
-                                onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
-                    </Col>
+                    {props.project_id ?
+                        <Col sm="5" className="pr-0">
+                            <Button className="rb-button rb-purple-button float-right"
+                                    onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
+                        </Col> : null}
                     <Col sm="4" className="center">
 
                         <Image src="/renonbill_logo.png" className="rb-logo"/>

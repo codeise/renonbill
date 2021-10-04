@@ -199,7 +199,7 @@ function Project(props) {
             </Card>
             {
                 showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
-                                                       project_id={props.project_id}/> : null
+                                                       project_id={project_id}/> : null
             }
         </Container>
     )
