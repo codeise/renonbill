@@ -1,9 +1,8 @@
 import Table from "./Table";
-import {cases_table_columns} from "./tables_columns";
 import {tableStyles} from "./common_styles";
 import React, {useEffect} from "react";
 import {
-    addCase,
+    addCase, deleteCase,
     deselectAllCases,
     editCase,
     fetchCases,
@@ -14,11 +13,16 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode} from "./commonFunctions";
+import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode, safeN} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
-import {default_case_common_params, default_case_current_params, default_case_planned_params} from "./defaultState";
+import {
+    default_case_common_params,
+    default_case_current_params,
+    default_case_fixed_costs,
+    default_case_planned_params
+} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -48,7 +52,7 @@ const CasesTable = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
     const caseInfoConstants = state["caseInfoConstants"]
-    const disabled = state[prefix + "disabled"]
+    const disabled = state["disabled"]
     const indexless_cases = state["cases"]
     const cases = {
         ...indexless_cases, data: indexless_cases.data.map((c, i) => {
@@ -57,6 +61,96 @@ const CasesTable = React.memo(function (props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
     const disableUI = props.disableUI
+
+    let cases_table_columns = [
+        {
+            name: 'n',
+            selector: 'table_index',
+            sortable: true,
+        },
+        {
+            name: 'n dw',
+            selector: 'common_params.dwelling_count',
+            sortable: true,
+        },
+        {
+            name: 'n flo',
+            selector: 'common_params.floor_count',
+            sortable: true,
+        },
+        {
+            name: 'Country',
+            selector: 'common_params.country',
+            sortable: true,
+        },
+        {
+            name: 'City',
+            selector: 'common_params.city',
+            sortable: true,
+        },
+        {
+            name: 'Build. Type',
+            selector: 'common_params.building_type',
+            sortable: true,
+        },
+        {
+            name: 'Year',
+            selector: 'common_params.building_year',
+            sortable: true,
+        },
+        {
+            name: 'Floor Area',
+            selector: 'common_params.floor_area',
+            sortable: true,
+        },
+        {
+            name: 'Invest.',
+            selector: 'fixed_costs.total_case_cost',
+            sortable: true,
+        },
+        {
+            name: 'Net Inv.',
+            selector: 'fixed_costs.cost_loan_bonus',
+            sortable: true,
+        },
+        {
+            name: 'NPV',
+            selector: 'fixed_costs.qvan',
+            sortable: true,
+        },
+        {
+            name: 'NPV/m2',
+            selector: 'fixed_costs.qvan_m2',
+            sortable: true,
+        },
+        {
+            name: 'IRR',
+            selector: 'fixed_costs.qirr',
+            sortable: true,
+        },
+        {
+            name: 'IRR-DRate',
+            selector: 'fixed_costs.qirr_discount',
+            sortable: true,
+            cell: row => safeN(parseFloat(row.fixed_costs.qirr_discount).toFixed(2))
+        },
+        {
+            name: 'DRate',
+            selector: 'fixed_costs.discount_rate',
+            sortable: true,
+            cell: row => safeN(parseFloat(row.fixed_costs.discount_rate).toFixed(2))
+        },
+        {
+            name: 'PI',
+            selector: 'fixed_costs.quick_pi',
+            sortable: true,
+        },
+        {
+            name: 'DPBack.',
+            selector: 'fixed_costs.qpb',
+            sortable: true,
+        },
+    ];
 
     useEffect(() => {
         if (disableUI) return;
@@ -78,6 +172,7 @@ const CasesTable = React.memo(function (props) {
             common_params: default_case_common_params,
             current_params: default_case_current_params,
             planned_params: default_case_planned_params,
+            fixed_costs: default_case_fixed_costs,
         }
         dispatch(prefixUpdateAction("Project_cases", {
             selectedCount: cases.selectedCount + 1,
@@ -86,7 +181,26 @@ const CasesTable = React.memo(function (props) {
         }))
     }
 
-    function onClickSave(e = null) {
+    function onClickDelete() {
+        const deleteCases = () => cases.selected.reduce((a, c) =>
+            a.then(() => deleteCase(c.id)), Promise.resolve()).then(() => fetchCases(props.project_id, dispatch))
+        if (cases.selected.length > 1) {
+            MySwal.fire({
+                title: 'Are you sure you want to delete these cases?',
+                showDenyButton: true,
+                confirmButtonText: 'Yes',
+                denyButtonText: `No`,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteCases()
+                }
+            })
+        } else {
+            deleteCases()
+        }
+    }
+
+    function onClickSave() {
         const {
             heating_current, heating_planned, dhw_current, dhw_planned,
             envelope_current, envelope_planned, envelope_default_flag
@@ -103,6 +217,14 @@ const CasesTable = React.memo(function (props) {
 
         const errors = validateCase({common: temporaryCase, current: current, planned: planned})
         const caseToEdit = cases.selected[0];
+        let new_cases = cases;
+        new_cases.data.forEach(c => {
+            if (c.id === caseToEdit.id) {
+                c["common_params"] = temporaryCase;
+                c["current_params"] = current;
+                c["planned_params"] = planned;
+            }
+        })
 
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
@@ -117,7 +239,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, dispatch, cases)
+                            loadDefaultInput(caseInfoConstants, dispatch, new_cases)
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
             }
@@ -141,7 +263,7 @@ const CasesTable = React.memo(function (props) {
         }
     }
 
-    function onClickCancel(e = null) {
+    function onClickCancel() {
         const other_data = [...cases.data]
         const last_case = other_data.pop()
 
@@ -158,10 +280,14 @@ const CasesTable = React.memo(function (props) {
         disableUI ? null : <div style={{zIndex: 1000}}>
             {!inputsDisabled ?
                 <Button onClick={onClickSave} style={{zIndex: 1000}}
-                        className="rb-button rb-green-button mr-3">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
+                        className="rb-button rb-green-button mr-4">&nbsp;&nbsp;Save&nbsp;&nbsp;</Button> : null}
+            {cases.selected.length > 0 && !disableUI &&
+            (cases.selected.length === 1 ? cases.selected[0].id : true) ?
+                <Button onClick={onClickDelete} style={{zIndex: 1000}}
+                        className="rb-button rb-red-button mr-1">Delete</Button> : null}
             {!inputsDisabled ?
                 <Button onClick={onClickCancel} style={{zIndex: 1000}}
-                        className="rb-button rb-red-button">Cancel</Button> : null}
+                        className="rb-button rb-yellow-button">Cancel</Button> : null}
             {cases.selected.length === 0 ?
                 <Button variant="primary" size="sm" className="rb-button rb-green-button"
                         onClick={addEmptyCase}

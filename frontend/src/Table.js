@@ -13,8 +13,8 @@ function Table(props) {
 
         <Card style={{height: '100%'}} className={"MuiPaper-elevation1" + props.className || ""}>
             <DataTable
-                striped={props.striped !== undefined ? props.striped : true}
                 {...props}
+                striped={props.striped !== undefined ? props.striped : true}
                 highlightOnHover={props.highlightOnHover !== undefined ? props.highlightOnHover : true}
                 theme="solarized"
                 selectableRows={props.selectableRows !== undefined ? props.selectableRows : true}

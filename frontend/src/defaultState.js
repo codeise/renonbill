@@ -223,6 +223,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
     FinancialAnalysis_showMonteCarloSetup: false,
@@ -246,15 +247,15 @@ const defaultState = {
         print_values: {
             current: {},
             planned: {},
-            saving: {},
+            savings: {},
         },
         graph_values: {
             current: {},
             planned: {},
-            saving: {},
+            savings: {},
         },
     },
-    Project_EngineeringAnalysis_type: "current",
+    Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
 }
 
@@ -279,6 +280,8 @@ const default_case_planned_params = {
     ...Project_EquipmentSetup_envelope_default
 }
 
+const default_case_fixed_costs = {}
+
 export {
     Project_EquipmentSetup_heating_default,
     Project_EquipmentSetup_dhw_default,
@@ -290,5 +293,6 @@ export {
     default_case_common_params,
     default_case_current_params,
     default_case_planned_params,
+    default_case_fixed_costs,
     default_project_params
 }

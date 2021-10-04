@@ -512,6 +512,9 @@ body {
 .width-65{
     width: 65px !important;
 }
+.rdt_TableBody {
+  overflow-x: hidden;
+}
 /*.row.equal {
     display: flex;
     flex-wrap: wrap;

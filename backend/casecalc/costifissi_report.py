@@ -132,8 +132,8 @@ def costifissi_totals(ccv, ctv, i):
 def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematrix, year):
     dr = case.common_params["discount_rate"] + get_noise_value(noisematrix, case, "dr", year)
     p_t = {
-        "total_case_cost": get_total_case_cost(total_costs, case)["total_case_cost"],
-        "cost_loan_bonus": cos_val["cost_loan_bonus"], "qvan": round(npv_values["qvan"], 1),
+        "total_case_cost": round(get_total_case_cost(total_costs, case)["total_case_cost"], 1),
+        "cost_loan_bonus": round(cos_val["cost_loan_bonus"], 1), "qvan": round(npv_values["qvan"], 1),
         "qvan_m2": round(cos_val["qvan_m2"], 3), "qirr": round(npv_values["qirr"], 3) * 100,
         "qirr_discount": round((npv_values["qirr"] - dr), 3) * 100,
         "discount_rate": round(dr, 3) * 100
@@ -141,7 +141,7 @@ def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematri
     if cos_val["quick_PI"] != math.inf:
         p_t["quick_pi"] = round(cos_val["quick_PI"], 3)
     else:
-        p_t["quick_pi"] = cos_val["quick_PI"]
+        p_t["quick_pi"] = "inf"  # cos_val["quick_PI"]
     p_t["qpb"] = round(npv_values["qpb"], 1)
     return p_t
 

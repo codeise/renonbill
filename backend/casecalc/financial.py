@@ -283,9 +283,11 @@ def irr(case, cashflow, year, noisematrix):
         xv = x
         fx0 = irr_f(xv, cashflow, year)
         if fx0 == 0:
+            x = 0
             break
         dfdx0 = irr_fdx(xv, cashflow, year)
         if dfdx0 == 0:
+            x = 0
             break
         x = xv - fx0 / dfdx0
         if abs(x - xv) < 0.000001 or index > 50:
@@ -310,7 +312,7 @@ def irr_fdx(x, c, n):
     irr_sum = 0
     for i in range(1, n + 1):
         irr_sum = irr_sum - i * c[i] / (1 + xx) ** (i + 1)
-    return irr_sum + c[0]
+    return irr_sum
 
 
 def total_investment_costs(case, fixed_costs, total_costs):

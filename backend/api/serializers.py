@@ -47,6 +47,13 @@ class CaseSerializer(serializers.ModelSerializer):
     common_params = JSONField()
     current_params = JSONField()
     planned_params = JSONField()
+    fixed_costs = serializers.SerializerMethodField('get_fixed_costs')
+
+    def get_fixed_costs(self, obj):
+        if "fixed_costs" in self.context:
+            return self.context["fixed_costs"][obj.id]
+        else:
+            return {}
 
     # def validate_params(self, params):
     #     errors = {}
@@ -65,4 +72,4 @@ class CaseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Case
-        fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params']
+        fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params', 'fixed_costs']

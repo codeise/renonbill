@@ -28,7 +28,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
     const {current, previous, project_params} = state
-    const handleMonteCarloClose = () => dispatch(keyValueUpdateAction("FinancialAnalysis_showMonteCarloSetup", false))
+    const handleMonteCarloClose = () => dispatch(keyValueUpdateAction("Header_showMonteCarloSetup", false))
     const handleMonteCarloCancel = () => {
         dispatch(prefixUpdateAction(prefix + "current", previous))
         handleMonteCarloClose()
@@ -62,7 +62,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
 
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
-                           id={alias}
+                           id={label}
                            checked={!value ? current[alias] : current[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}
         />

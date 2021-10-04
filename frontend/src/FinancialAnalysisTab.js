@@ -17,7 +17,6 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
-import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
@@ -35,7 +34,6 @@ import {
 
 function getVarsFromState(state, prefix) {
     return {
-        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
         monteCarloParams: state["MonteCarlo_current"],
         project_params: state["Project_params"],
         taxCheck: state[prefix + "taxCheck"]
@@ -47,7 +45,6 @@ function getPrefix(prefix = null) {
 }
 
 const UpperGraphs = React.memo(function (props) {
-    const handleMonteCarloShow = () => props.dispatch(keyValueUpdateAction(props.prefix + "showMonteCarloSetup", true))
     const setTaxCheck = () => {
         props.dispatch(keyValueUpdateAction(props.prefix + "taxCheck", !taxCheck))
     }
@@ -104,10 +101,6 @@ const UpperGraphs = React.memo(function (props) {
                             console.log("changed")
                         }} type="number" min={0}/></div>
                     <Form.Label>time horizon, yrs.</Form.Label>
-                    <div className="ml-auto">
-                        <Button className="rb-button rb-purple-button"
-                                onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
-                    </div>
 
                 </div>
                 <Card className="mt-4">
@@ -290,18 +283,12 @@ const LowerGraphs = React.memo(function (props) {
 const FinancialAnalysisTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
-    const state = getVarsFromState(props.state, prefix)
-    const showMonteCarlo = state["showMonteCarloSetup"]
 
     return (
         <div>
             <UpperGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
             <Row>
                 <LowerGraphs/>
-                {
-                    showMonteCarlo ? <MonteCarloSetupModal dispatch={props.dispatch} state={props.state}
-                                                           project_id={props.project_id}/> : null
-                }
             </Row>
         </div>
 

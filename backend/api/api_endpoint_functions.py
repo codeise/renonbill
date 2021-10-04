@@ -3,7 +3,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from api.helper_functions import get_endpoint_common_data
+from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -14,6 +14,10 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.consumi import consumi, consumi_mc, consumi_van
+from casecalc.core_functions import fixed_costs
+from casecalc.financial import get_npv_params
+from casecalc.fixed_costs_main import fixed_costs_main
+from casecalc.variable_costs import get_vita
 
 
 @api_view(['POST'])
@@ -29,7 +33,12 @@ def get_case_constants(request, user_id):
 @api_view(['GET'])
 def get_cases_by_project_id(request, project_id):
     cases = case_service.get_by_project_id(project_id)
-    case_serializer = CaseSerializer(cases, many=True)
+    project = project_service.get_by_id(project_id)
+    context = {}
+    cases_fixed_costs = fixed_costs(project, cases, constants_service.get_by_user_id(project.user_id))
+    if cases_fixed_costs:
+        context["fixed_costs"] = cases_fixed_costs
+    case_serializer = CaseSerializer(cases, many=True, context=context)
     return Response(case_serializer.data, status=status.HTTP_200_OK)
 
 
@@ -114,8 +123,12 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
-        get_endpoint_common_data(request)
+    common_data = \
+        get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag)
     return Response(ui_output, status=status.HTTP_200_OK)
@@ -147,8 +160,12 @@ def get_unit_currencies(request):
 
 @api_view(['POST'])
 def run_monte_carlo(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
-        get_endpoint_common_data(request)
+    common_data = \
+        get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
     mc_values = {}
     nrun = request.data["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
@@ -156,13 +173,33 @@ def run_monte_carlo(request):
         consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,
                    p, ui_output, vita, 0, vitamax, mc_values)
         # year = 0 for MC, loop through year for VAN
+    ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
+    ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
+
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_financial_analysis(request):
-    vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = \
-        get_endpoint_common_data(request)
+    common_data = \
+        get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
     for year in range(0, vitamax + 1):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
                     p, ui_output, vita, year)
+    return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_fixed_costs(request):
+    common_data = get_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        user_id, project_id, case_ids, constants, project, cases = common_data
+
+    sorted_output = fixed_costs(project, cases, constants)
+    return Response(sorted_output, status=status.HTTP_200_OK)
