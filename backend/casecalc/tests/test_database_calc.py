@@ -41,6 +41,7 @@ class TestDatabaseCalc(SimpleTestCase):
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         mc_values = {}
+        matrices_van = {}
         nrun = self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):
             mc_values[irun] = {}
@@ -48,7 +49,7 @@ class TestDatabaseCalc(SimpleTestCase):
             for year in range(0, vita + 1):
                 consumi_van_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report,
                                statics,
-                               p, ui_output, vita, year, vitamax, mc_values, noise_matrix)
+                               p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices_van)
         x = 1
 
     def atest_consumi_van(self):
@@ -58,13 +59,14 @@ class TestDatabaseCalc(SimpleTestCase):
         p, statics, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = get_vita(vcs)
+        matrices_van = {}
         vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
-                       p, ui_output, vita, year)
+                       p, ui_output, vita, year, matrices_van)
 
     def atest_consumi_mc(self):
         report = {}
@@ -78,11 +80,12 @@ class TestDatabaseCalc(SimpleTestCase):
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         mc_values = {}
+        matrices_van = {}
         nrun = self.project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
             mc_values[irun] = {}
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
-                       p, ui_output, vita, 0, vitamax, mc_values)
+                       p, ui_output, vita, 0, vitamax, mc_values, matrices_van)
             # year = 0 for MC, loop through year for VAN
 
     def atest_costifissi(self):
@@ -91,6 +94,7 @@ class TestDatabaseCalc(SimpleTestCase):
         ui_output = {}
         p, statics, vcs = get_npv_params(self.constants)
         p = {}
+        matrices_van = {}
         vitamax = 30
         vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
@@ -98,7 +102,7 @@ class TestDatabaseCalc(SimpleTestCase):
         outflag = 1
 
         full_consumi(self.project, self.cases, self.constants, vitamax, statics, p, vita, report, pub_rating, ui_output,
-                     outflag)
+                     outflag, matrices_van)
         fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         self.check_output(ui_output)
 

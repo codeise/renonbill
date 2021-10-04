@@ -22,7 +22,7 @@ def get_npv_per_case_params():
 
 
 def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project_params, year, last_case,
-            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van, tot_area):
+            total_area, irun, ui_output, report, pub_rating, outflag, noisematrix, mc_van, tot_area, matrices_van):
     spc = statics_per_case[case.id]
     nvp, matrice_van, matrice_cash = init_nvp_locals(vita)
     total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
@@ -43,6 +43,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
         for inner_year in range(0, vita + 1):
             matrice_van[inner_year][irun] = nvp["n_mc"][inner_year]
             matrice_cash[inner_year][irun] = nvp["cashflow"][inner_year]
+        matrices_van[irun] = matrice_van
         dpb = {}
         pb = {}
         for inner_year in range(1, vita + 1):
@@ -78,7 +79,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                     ui_output["LabPI"] = "{:.2f}".format(1 - matrice_van[year][irun] / matrice_van[0][irun])
                     report["LabPI"] = 1 - matrice_van[year][irun] / matrice_van[0][irun]
             report["DPBP"] = dpb[0]
-        else:
+        elif irun == project_params["number_of_monte_carlo_runs"]:
             nrun = project_params["number_of_monte_carlo_runs"]
             calculate_mc_van_output(project_params, cases, ui_output, vita, nrun, tot_area, matrice_van)
             # todo calculation of UI output for mc_van will be done here

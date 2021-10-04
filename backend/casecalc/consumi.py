@@ -12,18 +12,19 @@ from casecalc.monte_carlo import set_variance, init_output, noise, set_advanced_
 
 
 def consumi(project, cases, constants, year, irun, statics, statics_per_case, vita, report, pub_rating, ui_output,
-            outflag):
+            outflag, matrices_van):
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year, None, False)
+                                                                          ui_output, vita, year, None, False,
+                                                                          matrices_van)
     consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variables, ui_output, year)
 
 
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
-                   vita, year, noisematrix, mc_van):
+                   vita, year, noisematrix, mc_van, matrices_van):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
     total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
@@ -38,7 +39,8 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
         last_case = index == (len(cases))
         new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
-                pub_rating, outflag, noisematrix, mc_van, total_sel_variables["current_params"]["s_floor_area"])
+                pub_rating, outflag, noisematrix, mc_van, total_sel_variables["current_params"]["s_floor_area"],
+                matrices_van)
     if year == 0:
         consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables)
     if year == 0 or year == 1:
@@ -193,13 +195,13 @@ def init_consumi_variables():
 
 
 def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
-               vita,
-               year, vitamax, mc_values):
+               vita, year, vitamax, mc_values, matrices_van):
     noisematrix = generate_noise(cases, constants, project, vitamax, year)
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          {}, vita, year, noisematrix, False)
+                                                                          {}, vita, year, noisematrix, False,
+                                                                          matrices_van)
     total_floor_area = total_sel_variables["current_params"]["s_floor_area"]
     unit_option = project.params["unit_option"]
     cp = {"unit_type": unit_option, "ui_output": {}, "floor_area": total_floor_area}
@@ -235,19 +237,21 @@ def generate_noise(cases, constants, project, vitamax, year):
 
 def consumi_van(cases, constants, irun, outflag, project,
                 pub_rating, report, statics, statics_per_case,
-                ui_output, vita, year):
+                ui_output, vita, year, matrices_van):
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year, None, False)
+                                                                          ui_output, vita, year, None, False,
+                                                                          matrices_van)
 
 
 def consumi_van_mc(cases, constants, irun, nrun, outflag, project,
                    pub_rating, report, statics, statics_per_case,
-                   ui_output, vita, year, vitamax, npv_mc_values, noise_matrix):
+                   ui_output, vita, year, vitamax, npv_mc_values, noise_matrix, matrices_van):
 
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
-                                                                          ui_output, vita, year, noise_matrix, True)
+                                                                          ui_output, vita, year, noise_matrix, True,
+                                                                          matrices_van)
