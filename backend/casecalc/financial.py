@@ -2,7 +2,7 @@ import math
 import operator
 
 from casecalc.constants_helpers import get_noise_value
-from casecalc.mc_output_calcs import convert_graph_to_array, confidence_bound
+from casecalc.mc_output_calcs import convert_graph_to_array, confidence_bound, vets
 from casecalc.variable_costs import selected_variable_costs
 
 
@@ -98,8 +98,9 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
         return
     exp_van = {}
     for i in range(0, vita + 1):
+        exp_van[i] = 0
         for j in range(1, nrun + 1):
-            exp_van[i] = matrices["matrices_van"][j][i] / nrun
+            exp_van[i] += matrices["matrices_van"][j][i] / nrun
     dev_2, cb_1, cb_2 = mat_confidence_bound(matrices["matrices_van"], nrun, vita,
                                              project_params["confidence_level"] / 100)
     neg = 0
@@ -107,11 +108,11 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
         if matrices["matrices_van"][i][vita] <= 0:
             neg += 1
 
-    tmp_dict = {}
-    for i in range(1, nrun + 1):
-        tmp_dict[i] = matrices["matrices_van"][i][vita]
-    tmp_arr = sorted(tmp_dict.items(), key=operator.itemgetter(1), reverse=False)
     van_vita_mc = {}
+    for i in range(1, nrun + 1):
+        van_vita_mc[i] = matrices["matrices_van"][i][vita]
+
+    tmp_arr = sorted(van_vita_mc.items(), key=operator.itemgetter(1), reverse=True)
     for i in range(1, nrun + 1):
         van_vita_mc[i] = tmp_arr[i - 1][1]
 
@@ -171,7 +172,43 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
 
     irr_xi, irr_cb_95, irr_var, irr_var_bp, irr_cvar, irr_cvar_bp = \
         irr_mc(project_params["confidence_level"] / 100, nrun, vita, matrices, case, noisematrix)
+    y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
+    ui_output = {
+        "green_graph": vets_org(exp_van, dev_2),
+        "blue_graph": exp_van,
+        "red_graph": vetd_org(exp_van, dev_2),
+        "bar_graph": vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun),
+        "print_values": {}
+    }
     x = 1
+
+
+def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
+    sum = 0
+    isto = {}
+    for i in range(0, m + 1):
+        isto[i] = 0
+    for i in range(1, nrun + 1):
+        sum += vector[i]
+    for i in range(1, nrun):
+        indice = m - int((vector[i] - y_min) * m / (y_max - y_min))
+        if 0 <= indice <= m:
+            isto[indice] += 1
+    return isto
+
+
+def vetd_org(dict1, dict2):
+    dict_sum = {}
+    for key, val in dict1.items():
+        dict_sum[key] = dict1[key] + dict2[key]
+    return dict_sum
+
+
+def vets_org(dict1, dict2):
+    dict_sum = {}
+    for key, val in dict1.items():
+        dict_sum[key] = dict1[key] - dict2[key]
+    return dict_sum
 
 
 def irr_mc(confidence, nrun, vita, matrices, case, noisematrix):
@@ -185,7 +222,7 @@ def irr_mc(confidence, nrun, vita, matrices, case, noisematrix):
         v_irr[i] = qirr
         sum += qirr / nrun
     irr_arr = sorted(v_irr.items(), key=operator.itemgetter(1), reverse=True)
-    n_cb1, n_cb2 = int((1 - conf) * nrun + 0.5), int(conf * nrun + 0.5)
+    n_cb1, n_cb2 = int((1 - conf) * nrun + 0.5), int(conf * nrun + 0.5) - 1
     dev = (irr_arr[n_cb1][1] - irr_arr[n_cb2][1]) / 2
 
     n_95 = int(nrun * 0.95 + 0.5)
