@@ -4,7 +4,8 @@ from casecalc.consumi import consumi_mc, consumi_van, consumi_van_mc, generate_n
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
-from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases
+from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases, \
+    create_project_no_variance
 from casecalc.variable_costs import get_vita
 
 
@@ -20,6 +21,7 @@ class TestDatabaseCalc(SimpleTestCase):
         cls.user = create_user()
         cls.constants = create_constants(cls.user)
         cls.project = create_project(cls.user)
+        cls.project_no_variance = create_project_no_variance(cls.user)
         cls.cases = create_cases(cls.project)
 
     def tearDown(self) -> None:
@@ -36,7 +38,7 @@ class TestDatabaseCalc(SimpleTestCase):
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         x =1
 
-    def test_consumi_van_mc(self):
+    def atest_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -85,14 +87,15 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year, matrices)
 
-    def atest_consumi_mc(self):
+    def test_consumi_mc(self):
+        project = self.project_no_variance
         report = {}
         pub_rating = {}
         ui_output = {}
         p, statics, vcs = get_npv_params(self.constants)
         p = {}
         vitamax = 30
-        vita = min(self.project.params["time_horizon_years"], vitamax)
+        vita = min(project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
@@ -103,12 +106,13 @@ class TestDatabaseCalc(SimpleTestCase):
             "dpb": {},
             "pb": {}
         }
-        nrun = self.project.params["number_of_monte_carlo_runs"]
+        nrun = project.params["number_of_monte_carlo_runs"]
         for irun in range(1, nrun + 1):  # self.project["number_of_monte_carlo_runs"]
             mc_values[irun] = {}
-            consumi_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report, statics,
-                       p, ui_output, vita, 0, vitamax, mc_values, matrices)
+            consumi_mc(self.cases, self.constants, irun, nrun, outflag, project,
+                       pub_rating, report, statics, p, ui_output, vita, 0, vitamax, mc_values, matrices)
             # year = 0 for MC, loop through year for VAN
+        x = 1
 
     def atest_costifissi(self):
         report = {}

@@ -78,7 +78,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                 if matrices["matrices_van"][irun][0] != 0:
                     ui_output["LabPI"] = "{:.2f}".format(1 - matrices["matrices_van"][irun][year] /
                                                          matrices["matrices_van"][irun][0])
-                    report["LabPI"] = 1 - matrices["matrices_van"][irun][matrices["matrices_van"]] / \
+                    report["LabPI"] = 1 - matrices["matrices_van"][irun][year] / \
                         matrices["matrices_van"][irun][0]
             report["DPBP"] = matrices["dpb"][0]
         elif irun == project_params["number_of_monte_carlo_runs"]:

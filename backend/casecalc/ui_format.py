@@ -70,10 +70,11 @@ def heating_values(cp, tsl, tvc, c_type):
 
 
 def formato(cp, c_type, name, value):
+    original_name = name
     unit_type, ui_output, floor_area, name, strformat1, strformat2 = format_common(cp, name, c_type)
     if value > 999999:
         strformat1, strformat2 = "{:.2e}", "{:.2e}"
-    if name in ["mm_vc_f", "mm_vc_e", "mm_vc_total", "mm_cost_total", "bvar_bp", "bvar", "bcvar_bp", "bcvar",
+    if original_name in ["mm_vc_f", "mm_vc_e", "mm_vc_total", "mm_cost_total", "bvar_bp", "bvar", "bcvar_bp", "bcvar",
                 "fixvar_bp", "fixvar", "fixcvar_bp", "fixcvar"]:
         if unit_type in ["optionmj", "optionkwh"]:
             ui_output[name] = strformat1.format(value)
