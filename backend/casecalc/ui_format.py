@@ -73,6 +73,13 @@ def formato(cp, c_type, name, value):
     unit_type, ui_output, floor_area, name, strformat1, strformat2 = format_common(cp, name, c_type)
     if value > 999999:
         strformat1, strformat2 = "{:.2e}", "{:.2e}"
+    if name in ["mm_vc_f", "mm_vc_e", "mm_vc_total", "mm_cost_total", "bvar_bp", "bvar", "bcvar_bp", "bcvar",
+                "fixvar_bp", "fixvar", "fixcvar_bp", "fixcvar"]:
+        if unit_type in ["optionmj", "optionkwh"]:
+            ui_output[name] = strformat1.format(value)
+        else:
+            ui_output[name] = strformat2.format(value / floor_area)
+        return
     if unit_type == "optionmj":
         ui_output[name] = strformat1.format(value)
     elif unit_type == "optionkwh":
