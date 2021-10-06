@@ -85,9 +85,9 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
             nrun = project_params["number_of_monte_carlo_runs"]
             calculate_mc_van_output(project_params, case, ui_output, vita, nrun, tot_area,
                                     matrices, project, noisematrix)
-            # todo calculation of UI output for mc_van will be done here
 
 
+# noinspection PyTypeChecker
 def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_area, matrices, project, noisematrix):
     if nrun < 2:
         return
@@ -173,6 +173,7 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     irr_xi, irr_cb_95, irr_var, irr_var_bp, irr_cvar, irr_cvar_bp = \
         irr_mc(project_params["confidence_level"] / 100, nrun, vita, matrices, case, noisematrix)
     y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
+
     ui_output = {
         "green_graph": vets_org(exp_van, dev_2),
         "blue_graph": exp_van,
@@ -180,6 +181,37 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
         "bar_graph": vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun),
         "print_values": {}
     }
+
+    # todo pubrtaing and my_report assignments
+    one_digit = "{:.1f}"
+    two_digit = "{:.2f}"
+    ui_output["print_values"]["y_max"] = y_max
+    ui_output["print_values"]["y_min"] = y_min
+    ui_output["print_values"]["nrun"] = nrun
+    ui_output["print_values"]["lab_mc_van"] = format_s(exp_van[vita], area)
+    ui_output["print_values"]["lab_van_cb95"] = format_ss(dev_2[vita], area)
+    ui_output["print_values"]["lab_mc_irr"] = two_digit.format(irr_xi * 100)
+    ui_output["print_values"]["lab_irr_cb95"] = two_digit.format(irr_cb_95 * 100)
+    ui_output["print_values"]["lab_mc_pi"] = two_digit.format(exp_pi[vita])
+    ui_output["print_values"]["lab_pi_cb95"] = two_digit.format(dev_pi_2)
+    ui_output["print_values"]["lab_mc_pbp"] = one_digit.format(exp_pbp)
+    ui_output["print_values"]["lab_pbp_cb05"] = two_digit.format(dev_pbp_2)
+    ui_output["print_values"]["lab_mc_dpbp"] = one_digit.format(exp_dpbp)
+    ui_output["print_values"]["lab_dpbp_cb05"] = two_digit.format(dev_dpbp_2)
+    ui_output["print_values"]["lab_npv_var_bp"] = format_s(npv_var_bp, area)
+    ui_output["print_values"]["lab_npv_var"] = format_s(npv_var, area)
+    ui_output["print_values"]["lab_npv_cvar_bp"] = format_s(npv_cond_var_bp, area)
+    ui_output["print_values"]["lab_npv_cvar"] = format_s(npv_cond_var, area)
+    ui_output["print_values"]["lab_irr_var_bp"] = two_digit.format(irr_var_bp * 100)
+    ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_var * 100)
+    ui_output["print_values"]["lab_irr_cvar_bp"] = two_digit.format(irr_cvar_bp * 100)
+    ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_cvar * 100)
+    ui_output["print_values"]["lab_pbp_var_bp"] = one_digit.format(dpb_var_bp)
+    ui_output["print_values"]["lab_pbp_var"] = one_digit.format(dpb_var)
+    ui_output["print_values"]["lab_pbp_cvar_bp"] = one_digit.format(dpb_cvar_bp)
+    ui_output["print_values"]["lab_pbp_cvar"] = one_digit.format(dpb_cvar)
+    ui_output["print_values"]["lab_loss"] = one_digit.format(neg / nrun * 100)
+    ui_output["print_values"]["lab_cond_loss"] = format_s(c_loss, area)
     x = 1
 
 
@@ -246,11 +278,9 @@ def mat_confidence_bound(matrices_van, nrun, vita, confidence):
         for j in range(1, nrun + 1):
             tmp_van[j] = matrices_van[j][i]
         tmp_arr = sorted(tmp_van.items(), key=operator.itemgetter(1), reverse=True)
-        tmp_cb_1 = tmp_arr[round((1 - conf) * nrun + 0.5) - 1][1]
-        tmp_cb_2 = tmp_arr[round(conf * nrun + 0.5) - 1][1]
-        dev_2[i] = abs(tmp_cb_1 - tmp_cb_2) / 2
-        cb_1[i] = tmp_cb_1
-        cb_2[i] = tmp_cb_2
+        cb_1[i] = tmp_arr[round((1 - conf) * nrun + 0.5) - 1][1]
+        cb_2[i] = tmp_arr[round(conf * nrun + 0.5) - 1][1]
+        dev_2[i] = abs(cb_1[i] - cb_2[i]) / 2
     return dev_2, cb_1, cb_2
 
 
@@ -261,6 +291,15 @@ def format_s(val, area):
         return round(val / area)
     else:
         return "{:.1f}".format(val / area)
+
+
+def format_ss(val, area):
+    if area == 0:
+        return 0
+    elif area == 1:
+        return round(val / area)
+    else:
+        return "{:.2f}".format(val / area)
 
 
 def init_nvp_locals(vita):

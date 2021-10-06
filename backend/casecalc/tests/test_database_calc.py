@@ -38,7 +38,7 @@ class TestDatabaseCalc(SimpleTestCase):
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         x =1
 
-    def atest_consumi_van_mc(self):
+    def test_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -87,7 +87,7 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year, matrices)
 
-    def test_consumi_mc(self):
+    def atest_consumi_mc(self):
         project = self.project_no_variance
         report = {}
         pub_rating = {}
