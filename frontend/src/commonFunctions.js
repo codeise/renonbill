@@ -171,7 +171,6 @@ function safeN(n) {
     return !isNaN(n) ? n : ""
 }
 
-
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,

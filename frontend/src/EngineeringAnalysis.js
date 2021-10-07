@@ -13,6 +13,7 @@ import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
+import {Project_EngineeringAnalysis_monteCarloLabel} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -127,13 +128,14 @@ const EngineeringAnalysis = React.memo(function (props) {
                                 disabled={monteCarloLabel === "Running..."}
                                 onClick={() => {
                                     setMonteCarloLabel("Running...")
-                                    fetchMonteCarloData(dispatch, project_id, numberOfRuns).then(() => setMonteCarloLabel("Run Monte Carlo Analysis"))
+                                    fetchMonteCarloData(dispatch, project_id, numberOfRuns)
+                                        .then(() => setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel))
                                 }}>{monteCarloLabel}
                         </Button>
                     </Col>
                     <Col sm="4">
                         <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
-                                      onChange={e => setNumberOfRuns(parseInt(e.target.value))}
+                                      onChange={e => setNumberOfRuns(parseInt(e.target.value) || "")}
                                       placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">

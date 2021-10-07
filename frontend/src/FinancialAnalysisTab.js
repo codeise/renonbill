@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
@@ -18,25 +18,29 @@ import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles} from "./common_styles";
-import {getPropsAreEqualFunction} from "./commonFunctions";
-import {keyValueUpdateAction} from "./actions";
+import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {
     dotsData,
     greenDotsData,
     mcNpvColumns, mcNpvRiskColumns, mcRiskValues,
     mcValues,
-    negativeData,
     npvColumns,
     styles,
-    values,
     verticalData
 } from "./mock_data";
+import {fetchFinancialAnalysisData} from "./CoreFunctions";
+import {FinancialAnalysis_financialLabel_default} from "./defaultState";
+import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
         monteCarloParams: state["MonteCarlo_current"],
+        financialData: state[prefix + "financialData"],
         project_params: state["Project_params"],
-        taxCheck: state[prefix + "taxCheck"]
+        params: state[prefix + "params"],
+        financialLabel: state[prefix + "financialLabel"],
+        consumptionData: state["Project_Details_consumptionData"]
     }
 }
 
@@ -45,18 +49,31 @@ function getPrefix(prefix = null) {
 }
 
 const UpperGraphs = React.memo(function (props) {
-    const setTaxCheck = () => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxCheck", !taxCheck))
-    }
-    const setTaxAmount = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxAmount", value))
-    }
-    const setTaxRefundTime = (value) => {
-        props.dispatch(keyValueUpdateAction(props.prefix + "taxRefundTime", value))
-    }
     const state = getVarsFromState(props.state, props.prefix)
-    const taxCheck = state["taxCheck"]
-    console.log(state)
+    const params = state["params"]
+    const {
+        timeHorizonYears, taxCheck, taxAmount, taxRefundTime,
+        loanCheck, loanAmount, loanRate, loanRefundTime
+    } = params
+
+    const setParam = (key, value) => {
+        props.dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
+    }
+    const project_params = state["project_params"]
+    const financialData = state["financialData"]
+    const intervention_cost = state["consumptionData"]["intervention_cost"]
+    const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = financialData
+    const npv_print_data = [{
+        npv: Labvan + " Є",
+        irr: LabIRR + " %",
+        pi: LabPI,
+        pbp: pb_zero,
+        dpbp: dpb_zero
+    }];
+    console.log("npv_print_data", npv_print_data)
+    const npv_graph_data = npv_vector.map(e => {
+        return {pv: e}
+    })
 
     return <div>
         <Row>
@@ -64,10 +81,10 @@ const UpperGraphs = React.memo(function (props) {
                 <Card className="npv-graph">
                     <Card.Header className="graph-header">NPV</Card.Header>
                     <div className="mt-3">
-                        <BarChart width={500} height={350} data={negativeData}>
+                        <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
-                            <XAxis dataKey="name" height={8} tick={false}/>
-                            <YAxis domain={[-4500, -500]}/>
+                            <XAxis dataKey="pv" height={8} tick={false}/>
+                            <YAxis domain={[Labvan_min, Labvan_max]}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
                             <Bar dataKey="pv" fill="#8884d8"/>
@@ -78,13 +95,13 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="d-flex">
                         <div className="">intervention cost</div>
                         &nbsp;&nbsp;
-                        <div className="important-results">0</div>
+                        <div className="important-results">{intervention_cost}</div>
                         <div className="ml-auto mr-5">yrs.</div>
                     </div>
                     <div className="d-flex">
                         <div className="">investment cost</div>
                         &nbsp;&nbsp;&nbsp;
-                        <div className="important-results">0</div>
+                        <div className="important-results">{Labelinvest}</div>
                     </div>
 
                 </div>
@@ -93,19 +110,28 @@ const UpperGraphs = React.memo(function (props) {
             <Col sm="6">
                 <div className="d-flex">
                     <Button className="fa-small-button rb-button rb-purple-button"
-                            onClick={() => {
-                                console.log("hello")
-                            }}>Run</Button>
+                            onClick={() => editProjectParams(props.project_id, {
+                                ...project_params,
+                                incentives_check: taxCheck,
+                                'incentives_amount_%': taxAmount,
+                                incentives_refund_years: taxRefundTime,
+                                loan_check: loanCheck,
+                                'loan_amount_%': loanAmount,
+                                loan_refund_years: loanRefundTime,
+                                time_horizon_years: timeHorizonYears,
+                                loan_rate: loanRate,
+                            }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
-                        <Form.Control placeholder="0" size="sm" onChange={() => {
-                            console.log("changed")
-                        }} type="number" min={0}/></div>
+                        <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
+                                      onChange={e => setParam("timeHorizonYears", parseInt(e.target.value) || "")}
+                                      type="number" min={0}/>
+                    </div>
                     <Form.Label>time horizon, yrs.</Form.Label>
 
                 </div>
                 <Card className="mt-4">
                     <DataTable
-                        data={values}
+                        data={npv_print_data}
                         columns={npvColumns}
                         customStyles={styles}
                         noHeader={true}
@@ -115,17 +141,22 @@ const UpperGraphs = React.memo(function (props) {
                 <div className="d-flex mt-4">
                     <div className="flex-even">
                         <Card className="p-3 mr-3">
-                            <Form.Check checked={taxCheck} onChange={setTaxCheck} label="Tax Incentive"
+                            <Form.Check checked={taxCheck} onChange={() => setParam("taxCheck", !taxCheck)}
+                                        label="Tax Incentive"
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxAmount(parseInt(e.target.value))}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setParam("taxAmount", safeN(e.target.value))}
+                                                  value={taxAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">amount %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0} onChange={e => setTaxRefundTime(parseInt(e.target.value))}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setParam("taxRefundTime", safeN(e.target.value))}
+                                                  value={taxRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
@@ -134,23 +165,28 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="flex-even">
                         <Card className="p-3">
                             <div className="d-flex">
-                                <Form.Check checked='' onChange={() => {
-                                    console.log("changed")
-                                }} label="Loan" className="mr-4"/>
+                                <Form.Check checked={loanCheck} onChange={() => setParam("loanCheck", !loanCheck)}
+                                            label="Loan" className="mr-4"/>
                                 <div style={{width: "50px", marginTop: "-5px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setParam("loanRate", safeN(e.target.value))}
+                                                  value={loanRate}/>
                                 </div>
                                 <Form.Label className="ml-2">loan rate, %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setParam("loanAmount", safeN(e.target.value))}
+                                                  value={loanAmount}/>
                                 </div>
                                 <Form.Label className="ml-2">loan amount, %</Form.Label>
                             </div>
                             <div className="form-group d-flex mt-2">
                                 <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}/>
+                                    <Form.Control type="number" size="sm" min={0}
+                                                  onChange={e => setParam("loanRefundTime", safeN(e.target.value))}
+                                                  value={loanRefundTime}/>
                                 </div>
                                 <Form.Label className="ml-2">refund time, yrs.</Form.Label>
                             </div>
@@ -171,6 +207,15 @@ const UpperGraphs = React.memo(function (props) {
 
 
 const LowerGraphs = React.memo(function (props) {
+    const setFinancialLabel = l => props.dispatch(keyValueUpdateAction(props.prefix + "financialLabel", l))
+    const financialLabel = props.state["financialLabel"]
+
+    function fetchFinancialData() {
+        setFinancialLabel("Running...")
+        return fetchFinancialAnalysisData(props.dispatch, props.project_id)
+            .then(() => setFinancialLabel(FinancialAnalysis_financialLabel_default))
+    }
+
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
 
@@ -247,10 +292,9 @@ const LowerGraphs = React.memo(function (props) {
                                 }}/>
                             </div>
                             <Button className="ml-2 fa-small-button rb-button rb-purple-button"
-                                    onClick={() => {
-                                        console.log("hello")
-                                    }}>
-                                Run
+                                    disabled={financialLabel === "Running..."}
+                                    onClick={() => fetchFinancialData()}>
+                                {financialLabel}
                             </Button>
                         </div>
 
@@ -286,9 +330,9 @@ const FinancialAnalysisTab = React.memo(function (props) {
 
     return (
         <div>
-            <UpperGraphs dispatch={dispatch} state={props.state} prefix={prefix}/>
+            <UpperGraphs dispatch={dispatch} project_id={props.project_id} state={props.state} prefix={prefix}/>
             <Row>
-                <LowerGraphs/>
+                <LowerGraphs dispatch={dispatch} project_id={props.project_id} state={props.state} prefix={prefix}/>
             </Row>
         </div>
 

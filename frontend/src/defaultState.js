@@ -193,6 +193,9 @@ const default_project_params = {
     ...MonteCarlo_default,
 };
 
+const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
+const FinancialAnalysis_financialLabel_default = "Run Financial Analysis"
+
 const defaultState = {
     refreshTokensFailed: false,
     Home_Projects_projects: {
@@ -226,13 +229,29 @@ const defaultState = {
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
-    FinancialAnalysis_showMonteCarloSetup: false,
-    FinancialAnalysis_taxCheck: true,
-    FinancialAnalysis_taxAmount: 0,
-    FinancialAnalysis_taxRefundTime: 0,
-    FinancialAnalysis_loanCheck: false,
-    FinancialAnalysis_loanAmount: 0,
-    FinancialAnalysis_loanRefundTime: 0,
+    FinancialAnalysis_financialData: {
+        npv_vector: [],
+        Labvan: 0,
+        Labelinvest: 0,
+        LabIRR: 0.00,
+        LabPI: 0.00,
+        Labvan_max: 0,
+        Labvan_min: 0,
+        pb_zero: 0.0,
+        dpb_zero: 0.0
+    },
+    FinancialAnalysis_financialLabel: FinancialAnalysis_financialLabel_default,
+    FinancialAnalysis_params: {
+        showMonteCarloSetup: false,
+        timeHorizonYears: 20,
+        taxCheck: false,
+        taxAmount: 65,
+        taxRefundTime: 10,
+        loanCheck: false,
+        loanRate: 3,
+        loanAmount: 80,
+        loanRefundTime: 10,
+    },
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
@@ -256,7 +275,7 @@ const defaultState = {
         },
     },
     Project_EngineeringAnalysis_type: "savings",
-    Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
+    Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel
 }
 
 const default_case_common_params = {
@@ -289,6 +308,8 @@ export {
     Project_EquipmentSetup_envelope_default,
     Project_EditCase_temporaryCase_default,
     MonteCarlo_default,
+    Project_EngineeringAnalysis_monteCarloLabel,
+    FinancialAnalysis_financialLabel_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,
