@@ -8,3 +8,4 @@ When we enter a case that we dont use a certain type of resource(fuel or electri
 single bar at the middle. Is it an expected output
 When we click after loading a case, It gives wrong results because vita is still default one (20). When we click again it gets fixed
 Why npv_mv works always with last case? we use discount rate in irrmc function which is always the last one
+In eocnomic_module line 65, n95 = Int(nrun * 0.95 + 0.5) is assigning wrong value into n95 It should be Round instead of Int
