@@ -79,6 +79,24 @@ const UpperGraphs = React.memo(function (props) {
         return {pv: e}
     })
 
+    function runNpv() {
+        setNpvLabel("Running...")
+        return editProjectParams(props.project_id, {
+            ...project_params,
+            incentives_check: taxCheck,
+            'incentives_amount_%': taxAmount,
+            incentives_refund_years: taxRefundTime,
+            loan_check: loanCheck,
+            'loan_amount_%': loanAmount,
+            loan_refund_years: loanRefundTime,
+            time_horizon_years: timeHorizonYears,
+            loan_rate: loanRate,
+        }).then(() => {
+            fetchNpvData(dispatch, props.project_id)
+                .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
+        })
+    }
+
     return <div>
         <Row>
             <Col sm="6">
@@ -114,21 +132,7 @@ const UpperGraphs = React.memo(function (props) {
             <Col sm="6">
                 <div className="d-flex">
                     <Button className="fa-small-button rb-button rb-purple-button"
-                            onClick={() => editProjectParams(props.project_id, {
-                                ...project_params,
-                                incentives_check: taxCheck,
-                                'incentives_amount_%': taxAmount,
-                                incentives_refund_years: taxRefundTime,
-                                loan_check: loanCheck,
-                                'loan_amount_%': loanAmount,
-                                loan_refund_years: loanRefundTime,
-                                time_horizon_years: timeHorizonYears,
-                                loan_rate: loanRate,
-                            }).then(() => {
-                                setNpvLabel("Running...")
-                                fetchNpvData(dispatch, props.project_id)
-                                    .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
-                            })}>{npvLabel}</Button>
+                            onClick={runNpv}>{npvLabel}</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
                         <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
                                       onChange={e => setParam("timeHorizonYears", parseInt(e.target.value) || "")}

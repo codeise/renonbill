@@ -162,7 +162,7 @@ def run_monte_carlo(request):
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
     mc_values = {}
-    nrun = request.data["number_of_monte_carlo_runs"]
+    nrun = project.params["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
         mc_values[irun] = {}
         consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,
@@ -202,8 +202,7 @@ def run_mc_npv(request):
         noise_matrix = generate_noise(cases, constants, project, vitamax, 0)
         for year in range(0, vita + 1):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
-                           statics,
-                           p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+                           statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 

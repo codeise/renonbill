@@ -14,6 +14,7 @@ import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {Project_EngineeringAnalysis_monteCarloLabel} from "./defaultState";
+import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -32,7 +33,8 @@ const EngineeringAnalysis = React.memo(function (props) {
     const prefix = getPrefix(props.prefix)
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
-    const numberOfRuns = state["project_params"]["number_of_monte_carlo_runs"]
+    const project_params = state["project_params"]
+    const numberOfRuns = project_params["number_of_monte_carlo_runs"]
     const setNumberOfRuns = value => dispatchSetField(dispatch, "Project_params", "number_of_monte_carlo_runs", value)
     const type = state["type"]
     const setType = t => dispatch(keyValueUpdateAction(prefix + "type", t))
@@ -51,7 +53,6 @@ const EngineeringAnalysis = React.memo(function (props) {
             return {y: e}
         })
     }
-    console.log("graph_values", graph_values)
 
     const energyData = [
         {energy: "lost", exp: mm_d, confidence: cbd2},
@@ -101,6 +102,13 @@ const EngineeringAnalysis = React.memo(function (props) {
         </Card>
     }
 
+    function runMonteCarlo() {
+        setMonteCarloLabel("Running...")
+        return editProjectParams(props.project_id, {...project_params, number_of_monte_carlo_runs: numberOfRuns})
+            .then(() => fetchMonteCarloData(dispatch, project_id, numberOfRuns).then(() =>
+                setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel)))
+    }
+
     return (
         <Row>
             <Col sm="7">
@@ -126,11 +134,7 @@ const EngineeringAnalysis = React.memo(function (props) {
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
                                 disabled={monteCarloLabel === "Running..."}
-                                onClick={() => {
-                                    setMonteCarloLabel("Running...")
-                                    fetchMonteCarloData(dispatch, project_id, numberOfRuns)
-                                        .then(() => setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel))
-                                }}>{monteCarloLabel}
+                                onClick={runMonteCarlo}>{monteCarloLabel}
                         </Button>
                     </Col>
                     <Col sm="4">
