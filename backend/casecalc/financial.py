@@ -216,8 +216,13 @@ def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
     isto = {}
     for i in range(0, m + 1):
         isto[i] = 0
+    if y_min == y_max:
+        return isto
+    
     for i in range(1, nrun + 1):
         sum += vector[i]
+    if sum == 0:
+        return isto
     for i in range(1, nrun + 1):
         indice = m - int((vector[i] - y_min) * m / (y_max - y_min))
         if 0 <= indice <= m:
