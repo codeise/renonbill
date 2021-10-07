@@ -38,9 +38,15 @@ def get_calc_endpoint_common_data(request):
     ui_output = {}
     p, statics, vcs = get_npv_params(constants)
     p = {}
+    matrices = {
+        "matrices_van": {},
+        "matrices_cash": {},
+        "dpb": {},
+        "pb": {}
+    }
     vitamax = 30
     vita = min(project.params["time_horizon_years"], vitamax)
     for case in cases:
         p[case.id] = get_npv_per_case_params()
     outflag = 1
-    return vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita
+    return vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita
