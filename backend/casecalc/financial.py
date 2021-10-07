@@ -202,7 +202,7 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     ui_output["print_values"]["lab_irr_var_bp"] = two_digit.format(irr_var_bp * 100)
     ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_var * 100)
     ui_output["print_values"]["lab_irr_cvar_bp"] = two_digit.format(irr_cvar_bp * 100)
-    ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_cvar * 100)
+    ui_output["print_values"]["lab_irr_cvar"] = two_digit.format(irr_cvar * 100)
     ui_output["print_values"]["lab_pbp_var_bp"] = one_digit.format(dpb_var_bp)
     ui_output["print_values"]["lab_pbp_var"] = one_digit.format(dpb_var)
     ui_output["print_values"]["lab_pbp_cvar_bp"] = one_digit.format(dpb_cvar_bp)
