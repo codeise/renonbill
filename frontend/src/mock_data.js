@@ -311,13 +311,20 @@ const dotsData = [
     {x: 100, y: -329, z: 200},
 ];
 const greenDotsData = [
-
     {x: 55, y: -417, z: 500},
     {x: 60, y: -409, z: 500},
     {x: 65, y: -401, z: 500},
     {x: 70, y: -393, z: 500},
     {x: 75, y: -385, z: 500},
     {x: 82, y: -415, z: 500},
+];
+const redDotsData = [
+    {x: 35, y: -217, z: 300},
+    {x: 40, y: -209, z: 500},
+    {x: 85, y: -411, z: 500},
+    {x: 90, y: -33, z: 500},
+    {x: 92, y: -377, z: 500},
+    {x: 12, y: -415, z: 500},
 
 ];
 const mcValues = [
@@ -333,76 +340,6 @@ const mcRiskValues = [
     {type: "IRR", var: ". [.1]", cvar: "-1.94 [-1.84]", symbol: "%"},
     {type: "DPBP", var: "4.7 [7.4]", cvar: "6.0 [8.8]", symbol: "yrs."},
 ]
-let npvColumns = [
-    {
-        name: 'NPV',
-        selector: 'npv',
-    },
-    {
-        name: 'IRR',
-        selector: 'irr',
-    },
-    {
-        name: 'PI',
-        selector: 'pi',
-    },
-    {
-        name: 'PBP',
-        selector: 'pbp',
-    },
-    {
-        name: 'DPBP',
-        selector: 'dpbp',
-    },
-];
-let mcNpvColumns = [
-    {
-        name: '',
-        selector: 'type',
-        maxWidth: "73px",
-        minWidth: "73px"
-    },
-    {
-        name: 'exp.values',
-        selector: 'expValues',
-        minWidth: "135px"
-    },
-    {
-        name: '99% confidence',
-        selector: 'confidence',
-        minWidth: "135px"
-    },
-    {
-        name: '',
-        selector: 'symbol',
-        maxWidth: "57px",
-        minWidth: "57px"
-    },
-
-];
-let mcNpvRiskColumns = [
-    {
-        name: '',
-        selector: 'type',
-        maxWidth: "73px",
-        minWidth: "73px"
-    },
-    {
-        name: 'VaR',
-        selector: 'var',
-    },
-    {
-        name: 'CVaR',
-        selector: 'cvar',
-    },
-    {
-        name: '',
-        selector: 'symbol',
-        maxWidth: "57px",
-        minWidth: "57px"
-    },
-
-];
 const styles = {
     table: {
         style: {
@@ -439,5 +376,5 @@ const styles = {
 
 export {
     uvData, negativeData, verticalData, dotsData, greenDotsData, mcValues,
-    mcRiskValues, npvColumns, mcNpvColumns, mcNpvRiskColumns, styles
+    mcRiskValues, npvColumns, mcNpvColumns, mcNpvRiskColumns, styles, redDotsData
 }

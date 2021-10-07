@@ -21,15 +21,12 @@ import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {
-    dotsData,
-    greenDotsData,
     mcNpvColumns, mcNpvRiskColumns, mcRiskValues,
     mcValues,
     npvColumns,
     styles,
-    verticalData
 } from "./mock_data";
-import {fetchNpvData} from "./CoreFunctions";
+import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {editProjectParams} from "./Services/Project";
 
@@ -37,6 +34,7 @@ function getVarsFromState(state, prefix) {
     return {
         monteCarloParams: state["MonteCarlo_current"],
         npvData: state[prefix + "npvData"],
+        mcnpvData: state[prefix + "mcnpvData"],
         project_params: state["Project_params"],
         params: state[prefix + "params"],
         npvLabel: state[prefix + "npvLabel"],
@@ -203,47 +201,32 @@ const LowerGraphs = React.memo(function (props) {
     const dispatch = props.dispatch
     const setMCNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "mcnpvLabel", l))
     const mcnpvLabel = state["mcnpvLabel"]
+    const mcnpvData = state["mcnpvData"]
+    const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
+    const {y_min, y_max, number_of_monte_carlo_runs} = print_values
 
-    function fetchMCNpvData() {
-
+    function runMCNpv() {
+        setMCNpvLabel("Running...")
+        fetchMCNpvData(dispatch, props.project_id).then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
     }
 
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
-
             <Card>
                 <Card.Header className="graph-header">MC NPV</Card.Header>
                 <div className="d-flex">
-                    <ScatterChart
-                        width={450}
-                        height={390}
-                        margin={{
-                            top: 20,
-                            right: 20,
-                            bottom: 20,
-                            left: 20,
-                        }}
-                    >
+                    <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 20}}>
                         <CartesianGrid/>
-                        <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[0, 120]}
-                               tick={false}/>
+                        <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[y_min, y_max]} tick={false}/>
                         <YAxis type="number" width={45} dataKey="y"/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                        <Scatter data={dotsData} fill="#8884d8"/>
-                        <Scatter data={greenDotsData} fill="#47B371"/>
+                        <Scatter data={blue_graph} fill="#8884d8"/>
+                        <Scatter data={green_graph} fill="#47B371"/>
+                        <Scatter data={red_graph} fill="#d1113e"/>
                     </ScatterChart>
 
-                    <ComposedChart
-                        layout="vertical"
-                        width={160}
-                        height={390}
-                        data={verticalData}
-                        margin={{
-                            top: 20,
-                            bottom: -10
-                        }}
-
-                    >
+                    <ComposedChart layout="vertical" width={160} height={390} data={bar_graph}
+                                   margin={{top: 20, bottom: -10}}>
                         <CartesianGrid/>
                         <XAxis type="number" tick={false}/>
                         <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
@@ -252,7 +235,6 @@ const LowerGraphs = React.memo(function (props) {
                     </ComposedChart>
                 </div>
             </Card>
-
             <div className="d-flex">
                 <div className="yrs-label graph-small-title">yrs.</div>
                 <div className="graph-small-title fa-text">
@@ -270,7 +252,6 @@ const LowerGraphs = React.memo(function (props) {
                     </div>
                 </div>
             </div>
-
         </Col>
         <Col sm="4" style={{minWidth: "40%"}}>
             <div className="mb-4">
@@ -279,11 +260,11 @@ const LowerGraphs = React.memo(function (props) {
                         <div className="d-flex">
                             <div className="fa-title">Monte Carlo Analysis</div>
                             <div style={{width: "70px"}} className="ml-3 mr-2">
-                                <Form.Control value="1500" size="sm" disabled type="number"/>
+                                <Form.Control value={number_of_monte_carlo_runs} size="sm" disabled type="number"/>
                             </div>
                             <Button className="ml-2 fa-small-button rb-button rb-purple-button"
                                     disabled={mcnpvLabel === "Running..."}
-                                    onClick={() => fetchMCNpvData()}>
+                                    onClick={runMCNpv}>
                                 {mcnpvLabel}
                             </Button>
                         </div>

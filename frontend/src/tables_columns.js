@@ -127,7 +127,77 @@ let energyBalanceColumns = [
     {name: "planned", selector: "planned", center: true},
     {name: "difference", selector: "difference", center: true},
     {unit: "", selector: "unit", center: true},
-
 ]
+
+let npvColumns = [
+    {
+        name: 'NPV',
+        selector: 'npv',
+    },
+    {
+        name: 'IRR',
+        selector: 'irr',
+    },
+    {
+        name: 'PI',
+        selector: 'pi',
+    },
+    {
+        name: 'PBP',
+        selector: 'pbp',
+    },
+    {
+        name: 'DPBP',
+        selector: 'dpbp',
+    },
+];
+let mcNpvColumns = [
+    {
+        name: '',
+        selector: 'type',
+        maxWidth: "73px",
+        minWidth: "73px"
+    },
+    {
+        name: 'exp.values',
+        selector: 'expValues',
+        minWidth: "135px"
+    },
+    {
+        name: '99% confidence',
+        selector: 'confidence',
+        minWidth: "135px"
+    },
+    {
+        name: '',
+        selector: 'symbol',
+        maxWidth: "57px",
+        minWidth: "57px"
+    },
+
+];
+let mcNpvRiskColumns = [
+    {
+        name: '',
+        selector: 'type',
+        maxWidth: "73px",
+        minWidth: "73px"
+    },
+    {
+        name: 'VaR',
+        selector: 'var',
+    },
+    {
+        name: 'CVaR',
+        selector: 'cvar',
+    },
+    {
+        name: '',
+        selector: 'symbol',
+        maxWidth: "57px",
+        minWidth: "57px"
+    },
+
+];
 
 export {energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns}

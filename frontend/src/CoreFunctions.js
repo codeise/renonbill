@@ -31,4 +31,4 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData}
+export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData}
