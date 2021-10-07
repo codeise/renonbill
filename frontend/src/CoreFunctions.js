@@ -1,30 +1,26 @@
-import {fetch} from "./commonFunctions";
+import {calcFetch, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
-    return fetch(BASE_URL + "api/consumption_data/", "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: case_ids
-    }).then(r => dispatch(prefixUpdateAction("Project_Details_consumptionData", r.data)))
+    return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
+        "Project_Details_consumptionData")
 }
 
 function fetchMonteCarloData(dispatch, project_id, case_ids = null) {
-    return fetch(BASE_URL + "api/monte_carlo/", "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction("Project_EngineeringAnalysis_monteCarloData", r.data)))
+    return calcFetch(dispatch, "monte_carlo/", project_id, case_ids,
+        "Project_EngineeringAnalysis_monteCarloData")
 }
 
 function fetchNpvData(dispatch, project_id, case_ids = null) {
-    return fetch(BASE_URL + "api/npv/", "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction("FinancialAnalysis_npvData", r.data)))
+    return calcFetch(dispatch, "npv/", project_id, case_ids,
+        "FinancialAnalysis_npvData")
+}
+
+function fetchMCNpvData(dispatch, project_id, case_ids = null) {
+    return calcFetch(dispatch, "mcnpv/", project_id, case_ids,
+        "FinancialAnalysis_mcnpvData")
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {

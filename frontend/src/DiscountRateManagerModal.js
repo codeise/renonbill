@@ -45,7 +45,7 @@ function DiscountRateManagerModal(props) {
             name: 'Floor Area',
             selector: 'floorArea',
         },
-         {
+        {
             name: 'Discount Rate',
             selector: 'discountRate',
             minWidth: "130px",
@@ -61,7 +61,7 @@ function DiscountRateManagerModal(props) {
             city: 'Roma',
             buildType: 'apartment',
             year: '1976-1990',
-            floorArea:'100.',
+            floorArea: '100.',
             discountRate: '0.09'
 
         },
@@ -74,7 +74,7 @@ function DiscountRateManagerModal(props) {
             buildType: 'multistorey',
             year: '1991-2005',
             floorArea: '100.',
-            discountRate:'0.07'
+            discountRate: '0.07'
 
         },
     ]
@@ -95,21 +95,22 @@ function DiscountRateManagerModal(props) {
                         selectableRowsNoSelectAll
                         selectableRowsHighlight
                         selectableRowsSingle
-                        onSelectedRowsChange={()=>{console.log("hellodajdhs")}}
+                        onSelectedRowsChange={() => {
+                            console.log("hellodajdhs")
+                        }}
                     />
                 </Card>
-                 <Row className="mt-3">
-                 <Col sm="12">
-
-                                    <div className="form-group d-flex mt-2">
-                                     <Form.Label className="mr-2">Discount Rate</Form.Label>
-                                <div className="medium-input">
-                                    <Form.Control type="number" size="sm" min={0} value="0.08"/>
-                                </div>
-
+                <Row className="mt-3">
+                    <Col sm="12">
+                        <div className="form-group d-flex mt-2">
+                            <Form.Label className="mr-2">Discount Rate</Form.Label>
+                            <div className="medium-input">
+                                <Form.Control type="number" size="sm" min={0} value="0.08"/>
                             </div>
-                 </Col>
-                  </Row>
+
+                        </div>
+                    </Col>
+                </Row>
             </Modal.Body>
             <Modal.Footer>
                 <div className="float-right mt-2">

@@ -97,6 +97,17 @@ const UpperGraphs = React.memo(function (props) {
         })
     }
 
+    function getParamTextbox(key, value, label) {
+        return <React.Fragment>
+            <div style={{width: "50px"}}>
+                <Form.Control type="number" size="sm" min={0}
+                              onChange={e => setParam(key, safeN(e.target.value))}
+                              value={value}/>
+            </div>
+            <Form.Label className="ml-2">{label}</Form.Label>
+        </React.Fragment>
+    }
+
     return <div>
         <Row>
             <Col sm="6">
@@ -133,13 +144,7 @@ const UpperGraphs = React.memo(function (props) {
                 <div className="d-flex">
                     <Button className="fa-small-button rb-button rb-purple-button"
                             onClick={runNpv}>{npvLabel}</Button>
-                    <div style={{width: "50px"}} className="ml-2 mr-2">
-                        <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
-                                      onChange={e => setParam("timeHorizonYears", parseInt(e.target.value) || "")}
-                                      type="number" min={0}/>
-                    </div>
-                    <Form.Label>time horizon, yrs.</Form.Label>
-
+                    {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.")}
                 </div>
                 <Card className="mt-4">
                     <DataTable
@@ -157,20 +162,10 @@ const UpperGraphs = React.memo(function (props) {
                                         label="Tax Incentive"
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setParam("taxAmount", safeN(e.target.value))}
-                                                  value={taxAmount}/>
-                                </div>
-                                <Form.Label className="ml-2">amount %</Form.Label>
+                                {getParamTextbox("taxAmount", taxAmount, "amount %")}
                             </div>
                             <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setParam("taxRefundTime", safeN(e.target.value))}
-                                                  value={taxRefundTime}/>
-                                </div>
-                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
+                                {getParamTextbox("taxRefundTime", taxRefundTime, "refund time, yrs.")}
                             </div>
                         </Card>
                     </div>
@@ -179,28 +174,13 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="d-flex">
                                 <Form.Check checked={loanCheck} onChange={() => setParam("loanCheck", !loanCheck)}
                                             label="Loan" className="mr-4"/>
-                                <div style={{width: "50px", marginTop: "-5px"}}>
-                                    <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setParam("loanRate", safeN(e.target.value))}
-                                                  value={loanRate}/>
-                                </div>
-                                <Form.Label className="ml-2">loan rate, %</Form.Label>
+                                {getParamTextbox("loanRate", loanRate, "loan rate, %")}
                             </div>
                             <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setParam("loanAmount", safeN(e.target.value))}
-                                                  value={loanAmount}/>
-                                </div>
-                                <Form.Label className="ml-2">loan amount, %</Form.Label>
+                                {getParamTextbox("loanAmount", loanAmount, "loan amount, %")}
                             </div>
                             <div className="form-group d-flex mt-2">
-                                <div style={{width: "50px"}}>
-                                    <Form.Control type="number" size="sm" min={0}
-                                                  onChange={e => setParam("loanRefundTime", safeN(e.target.value))}
-                                                  value={loanRefundTime}/>
-                                </div>
-                                <Form.Label className="ml-2">refund time, yrs.</Form.Label>
+                                {getParamTextbox("loanRefundTime", loanRefundTime, "refund time, yrs.")}
                             </div>
                         </Card>
                     </div>
@@ -299,9 +279,7 @@ const LowerGraphs = React.memo(function (props) {
                         <div className="d-flex">
                             <div className="fa-title">Monte Carlo Analysis</div>
                             <div style={{width: "70px"}} className="ml-3 mr-2">
-                                <Form.Control value="1500" size="sm" type="number" min={0} onChange={() => {
-                                    console.log("changed")
-                                }}/>
+                                <Form.Control value="1500" size="sm" disabled type="number"/>
                             </div>
                             <Button className="ml-2 fa-small-button rb-button rb-purple-button"
                                     disabled={mcnpvLabel === "Running..."}
@@ -309,26 +287,17 @@ const LowerGraphs = React.memo(function (props) {
                                 {mcnpvLabel}
                             </Button>
                         </div>
-
                     </Card.Body>
                 </Card>
             </div>
             <Card style={{height: "max-content"}}>
-                <DataTable
-                    data={mcValues}
-                    columns={mcNpvColumns}
-                    customStyles={styles}
-                    noHeader={true}
-                    conditionalRowStyles={conditionalRowStyles}
+                <DataTable data={mcValues} columns={mcNpvColumns} customStyles={styles} noHeader={true}
+                           conditionalRowStyles={conditionalRowStyles}
                 />
             </Card>
             <Card className="mt-4" style={{height: "max-content"}}>
-                <DataTable
-                    data={mcRiskValues}
-                    columns={mcNpvRiskColumns}
-                    customStyles={styles}
-                    noHeader={true}
-                    conditionalRowStyles={conditionalRowStyles}
+                <DataTable data={mcRiskValues} columns={mcNpvRiskColumns} customStyles={styles} noHeader={true}
+                           conditionalRowStyles={conditionalRowStyles}
                 />
             </Card>
         </Col>
