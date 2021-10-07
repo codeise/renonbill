@@ -174,14 +174,11 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
         irr_mc(project_params["confidence_level"] / 100, nrun, vita, matrices, case, noisematrix)
     y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
 
-    ui_output = {
-        "green_graph": vets_org(exp_van, dev_2),
-        "blue_graph": exp_van,
-        "red_graph": vetd_org(exp_van, dev_2),
-        "bar_graph": vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun),
-        "print_values": {}
-    }
-
+    ui_output["green_graph"] = convert_graph_to_array(vets_org(exp_van, dev_2))
+    ui_output["blue_graph"] = convert_graph_to_array(exp_van)
+    ui_output["red_graph"] = convert_graph_to_array(vetd_org(exp_van, dev_2))
+    ui_output["bar_graph"] = convert_graph_to_array(vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun))
+    ui_output["print_values"] = {}
     # todo pubrtaing and my_report assignments
     one_digit = "{:.1f}"
     two_digit = "{:.2f}"
@@ -212,7 +209,6 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     ui_output["print_values"]["lab_pbp_cvar"] = one_digit.format(dpb_cvar)
     ui_output["print_values"]["lab_loss"] = one_digit.format(neg / nrun * 100)
     ui_output["print_values"]["lab_cond_loss"] = format_s(c_loss, area)
-    x = 1
 
 
 def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
