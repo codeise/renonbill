@@ -21,7 +21,7 @@ function fetchMonteCarloData(dispatch, project_id, number_of_monte_carlo_runs, c
 }
 
 function fetchFinancialAnalysisData(dispatch, project_id, case_ids = null) {
-    return fetch(BASE_URL + "api/financial_analysis/", "POST", {
+    return fetch(BASE_URL + "api/npv/", "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
