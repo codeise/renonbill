@@ -160,9 +160,9 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
 
     # todo assign exp_dpbp and dev_dpbp_2 into pub_rating
 
-    dpb_arr_ordered = sorted(matrices["pb"].items(), key=operator.itemgetter(1), reverse=True)
+    dpb_arr_ordered = sorted(matrices["dpb"].items(), key=operator.itemgetter(1), reverse=True)
     n_05 = int(nrun * 0.05 + 0.5)
-    dpb_var_bp = dpb_arr_ordered[n_05][1]
+    dpb_var_bp = dpb_arr_ordered[n_05 - 1][1]
     dpb_var = -(exp_dpbp - dpb_var_bp)
 
     dpb_cvar_bp = 0
@@ -202,7 +202,7 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     ui_output["print_values"]["lab_irr_var_bp"] = two_digit.format(irr_var_bp * 100)
     ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_var * 100)
     ui_output["print_values"]["lab_irr_cvar_bp"] = two_digit.format(irr_cvar_bp * 100)
-    ui_output["print_values"]["lab_irr_var"] = two_digit.format(irr_cvar * 100)
+    ui_output["print_values"]["lab_irr_cvar"] = two_digit.format(irr_cvar * 100)
     ui_output["print_values"]["lab_pbp_var_bp"] = one_digit.format(dpb_var_bp)
     ui_output["print_values"]["lab_pbp_var"] = one_digit.format(dpb_var)
     ui_output["print_values"]["lab_pbp_cvar_bp"] = one_digit.format(dpb_cvar_bp)
@@ -216,9 +216,14 @@ def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
     isto = {}
     for i in range(0, m + 1):
         isto[i] = 0
+    if y_min == y_max:
+        return isto
+    
     for i in range(1, nrun + 1):
         sum += vector[i]
-    for i in range(1, nrun):
+    if sum == 0:
+        return isto
+    for i in range(1, nrun + 1):
         indice = m - int((vector[i] - y_min) * m / (y_max - y_min))
         if 0 <= indice <= m:
             isto[indice] += 1
@@ -253,14 +258,14 @@ def irr_mc(confidence, nrun, vita, matrices, case, noisematrix):
     n_cb1, n_cb2 = int((1 - conf) * nrun + 0.5), int(conf * nrun + 0.5) - 1
     dev = (irr_arr[n_cb1][1] - irr_arr[n_cb2][1]) / 2
 
-    n_95 = int(nrun * 0.95 + 0.5)
+    n_95 = int(nrun * 0.95 + 0.5) - 1
     var_bp = v_irr[n_95]
     var = -(sum - var_bp)
 
     if nrun - n_95 + 1 == 0:
         return sum, dev, var, var_bp, 0, 0
     c_var_bp = 0
-    for i in range(n_95, nrun):
+    for i in range(n_95, nrun + 1):
         c_var_bp += v_irr[i] / (nrun - n_95 + 1)
     c_var = -(sum - c_var_bp)
     return sum, dev, var, var_bp, c_var, c_var_bp
