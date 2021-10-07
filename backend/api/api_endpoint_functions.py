@@ -204,6 +204,7 @@ def run_mc_npv(request):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
                            statics,
                            p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+    return Response(ui_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])

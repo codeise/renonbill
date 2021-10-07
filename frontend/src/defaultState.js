@@ -194,7 +194,8 @@ const default_project_params = {
 };
 
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
-const FinancialAnalysis_financialLabel_default = "Run Financial Analysis"
+const FinancialAnalysis_npvLabel_default = "Run"
+const FinancialAnalysis_mcnpvLabel_default = "Run"
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -229,7 +230,7 @@ const defaultState = {
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
-    FinancialAnalysis_financialData: {
+    FinancialAnalysis_npvData: {
         npv_vector: [],
         Labvan: 0,
         Labelinvest: 0,
@@ -240,7 +241,7 @@ const defaultState = {
         pb_zero: 0.0,
         dpb_zero: 0.0
     },
-    FinancialAnalysis_financialLabel: FinancialAnalysis_financialLabel_default,
+    FinancialAnalysis_mcnpvData: {},
     FinancialAnalysis_params: {
         showMonteCarloSetup: false,
         timeHorizonYears: 20,
@@ -252,6 +253,8 @@ const defaultState = {
         loanAmount: 80,
         loanRefundTime: 10,
     },
+    FinancialAnalysis_npvLabel: FinancialAnalysis_npvLabel_default,
+    FinancialAnalysis_mcnpvLabel: FinancialAnalysis_mcnpvLabel_default,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
@@ -309,7 +312,8 @@ export {
     Project_EditCase_temporaryCase_default,
     MonteCarlo_default,
     Project_EngineeringAnalysis_monteCarloLabel,
-    FinancialAnalysis_financialLabel_default,
+    FinancialAnalysis_npvLabel_default,
+    FinancialAnalysis_mcnpvLabel_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,

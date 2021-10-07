@@ -29,17 +29,18 @@ import {
     styles,
     verticalData
 } from "./mock_data";
-import {fetchFinancialAnalysisData} from "./CoreFunctions";
-import {FinancialAnalysis_financialLabel_default} from "./defaultState";
+import {fetchNpvData} from "./CoreFunctions";
+import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
         monteCarloParams: state["MonteCarlo_current"],
-        financialData: state[prefix + "financialData"],
+        npvData: state[prefix + "npvData"],
         project_params: state["Project_params"],
         params: state[prefix + "params"],
-        financialLabel: state[prefix + "financialLabel"],
+        npvLabel: state[prefix + "npvLabel"],
+        mcnpvLabel: state[prefix + "mcnpvLabel"],
         consumptionData: state["Project_Details_consumptionData"]
     }
 }
@@ -50,6 +51,7 @@ function getPrefix(prefix = null) {
 
 const UpperGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, props.prefix)
+    const dispatch = props.dispatch
     const params = state["params"]
     const {
         timeHorizonYears, taxCheck, taxAmount, taxRefundTime,
@@ -57,12 +59,14 @@ const UpperGraphs = React.memo(function (props) {
     } = params
 
     const setParam = (key, value) => {
-        props.dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
+        dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
     }
     const project_params = state["project_params"]
-    const financialData = state["financialData"]
+    const npvData = state["npvData"]
     const intervention_cost = state["consumptionData"]["intervention_cost"]
-    const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = financialData
+    const setNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "npvLabel", l))
+    const npvLabel = state["npvLabel"]
+    const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = npvData
     const npv_print_data = [{
         npv: Labvan + " Є",
         irr: LabIRR + " %",
@@ -70,7 +74,7 @@ const UpperGraphs = React.memo(function (props) {
         pbp: pb_zero,
         dpbp: dpb_zero
     }];
-    console.log("npv_print_data", npv_print_data)
+
     const npv_graph_data = npv_vector.map(e => {
         return {pv: e}
     })
@@ -120,7 +124,11 @@ const UpperGraphs = React.memo(function (props) {
                                 loan_refund_years: loanRefundTime,
                                 time_horizon_years: timeHorizonYears,
                                 loan_rate: loanRate,
-                            }).then(() => fetchFinancialAnalysisData(props.dispatch, props.project_id))}>Run</Button>
+                            }).then(() => {
+                                setNpvLabel("Running...")
+                                fetchNpvData(dispatch, props.project_id)
+                                    .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
+                            })}>{npvLabel}</Button>
                     <div style={{width: "50px"}} className="ml-2 mr-2">
                         <Form.Control placeholder="0" size="sm" value={timeHorizonYears}
                                       onChange={e => setParam("timeHorizonYears", parseInt(e.target.value) || "")}
@@ -207,13 +215,13 @@ const UpperGraphs = React.memo(function (props) {
 
 
 const LowerGraphs = React.memo(function (props) {
-    const setFinancialLabel = l => props.dispatch(keyValueUpdateAction(props.prefix + "financialLabel", l))
-    const financialLabel = props.state["financialLabel"]
+    const state = getVarsFromState(props.state, props.prefix)
+    const dispatch = props.dispatch
+    const setMCNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "mcnpvLabel", l))
+    const mcnpvLabel = state["mcnpvLabel"]
 
-    function fetchFinancialData() {
-        setFinancialLabel("Running...")
-        return fetchFinancialAnalysisData(props.dispatch, props.project_id)
-            .then(() => setFinancialLabel(FinancialAnalysis_financialLabel_default))
+    function fetchMCNpvData() {
+
     }
 
     return <React.Fragment>
@@ -292,9 +300,9 @@ const LowerGraphs = React.memo(function (props) {
                                 }}/>
                             </div>
                             <Button className="ml-2 fa-small-button rb-button rb-purple-button"
-                                    disabled={financialLabel === "Running..."}
-                                    onClick={() => fetchFinancialData()}>
-                                {financialLabel}
+                                    disabled={mcnpvLabel === "Running..."}
+                                    onClick={() => fetchMCNpvData()}>
+                                {mcnpvLabel}
                             </Button>
                         </div>
 

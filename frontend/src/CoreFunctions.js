@@ -20,12 +20,12 @@ function fetchMonteCarloData(dispatch, project_id, number_of_monte_carlo_runs, c
     }).then(r => dispatch(prefixUpdateAction("Project_EngineeringAnalysis_monteCarloData", r.data)))
 }
 
-function fetchFinancialAnalysisData(dispatch, project_id, case_ids = null) {
+function fetchNpvData(dispatch, project_id, case_ids = null) {
     return fetch(BASE_URL + "api/npv/", "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction("FinancialAnalysis_financialData", r.data)))
+    }).then(r => dispatch(prefixUpdateAction("FinancialAnalysis_npvData", r.data)))
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
@@ -36,4 +36,4 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchFinancialAnalysisData}
+export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData}
