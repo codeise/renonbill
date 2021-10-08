@@ -106,13 +106,13 @@ def get_hdd_rad(common_params, constants, noisematrix, case, year):
     country = common_params["country"]
     city = common_params["city"]
     rads = calculate_rad(constants.city_climate)
-    p["hdd"] = get_by_city_country(constants.city_climate, country, city, "hdd") + \
+    p["hdd"] = get_by_city_country(constants.city_climate, "city_climate", country, city, "hdd") + \
         get_noise_value(noisematrix, case, "hdd", year)
-    p["tday"] = sum(get_by_city_country(rads, country, city, "rad_days")) + \
+    p["tday"] = sum(get_by_city_country(rads, "rads", country, city, "rad_days")) + \
         get_noise_value(noisematrix, case, "tday", year)
-    p["rad"] = get_by_city_country(rads, country, city, "rad") + \
+    p["rad"] = get_by_city_country(rads, "rads", country, city, "rad") + \
         get_noise_value(noisematrix, case, "rad", year)
-    p["rad_total"] = get_by_city_country(rads, country, city, "rad_total")
+    p["rad_total"] = get_by_city_country(rads, "rads", country, city, "rad_total")
     return p
 
 
