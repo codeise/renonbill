@@ -110,7 +110,7 @@ const UpperGraphs = React.memo(function (props) {
                         <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
                             <XAxis dataKey="pv" height={8} tick={false}/>
-                            <YAxis domain={[Labvan_min, Labvan_max]}/>
+                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
                             <Bar dataKey="pv" fill="#8884d8"/>
@@ -205,10 +205,6 @@ const LowerGraphs = React.memo(function (props) {
         lab_pi_cb95, lab_van_cb95, nrun, y_max, y_min
     } = print_values
 
-    useEffect(() => {
-        console.log("mcnpvData", mcnpvData)
-    }, [mcnpvData])
-
     const mcValues = [
         {type: "NPV", exp_val: lab_mc_van, confidence: lab_van_cb95, symbol: "€"},
         {type: "IRR", exp_val: lab_mc_irr, confidence: lab_irr_cb95, symbol: "%"},
@@ -219,18 +215,26 @@ const LowerGraphs = React.memo(function (props) {
 
     const mcRiskValues = [
         {
-            type: "NPV", exp_val: `${lab_npv_var_bp}[${lab_npv_var}]`,
-            confidence: `${lab_npv_cvar_bp}[${lab_npv_cvar}]`, symbol: "€"
+            type: "NPV", var: `${lab_npv_var_bp}[${lab_npv_var}]`,
+            cvar: `${lab_npv_cvar_bp}[${lab_npv_cvar}]`, symbol: "€"
         },
         {
-            type: "IRR", exp_val: `${lab_irr_var_bp}[${lab_irr_var}]`,
-            confidence: `${lab_irr_cvar_bp}[${lab_irr_cvar}]`, symbol: "%"
+            type: "IRR", var: `${lab_irr_var_bp}[${lab_irr_var}]`,
+            cvar: `${lab_irr_cvar_bp}[${lab_irr_cvar}]`, symbol: "%"
         },
         {
-            type: "DPBP", exp_val: `${lab_pbp_var_bp}[${lab_pbp_var}]`,
-            confidence: `${lab_pbp_cvar_bp}[${lab_pbp_cvar}]`, symbol: "yrs."
+            type: "DPBP", var: `${lab_pbp_var_bp}[${lab_pbp_var}]`,
+            cvar: `${lab_pbp_cvar_bp}[${lab_pbp_cvar}]`, symbol: "yrs."
         },
     ]
+
+    const bar_graph_values = bar_graph.map(v => {
+        return {name: '', pv: v}
+    })
+
+    console.log("bar_graph_values", bar_graph_values)
+    console.log("mcValues", mcValues)
+    console.log("mcRiskValues", mcRiskValues)
 
     function runMCNpv() {
         setMCNpvLabel("Running...")
@@ -244,15 +248,15 @@ const LowerGraphs = React.memo(function (props) {
                 <div className="d-flex">
                     <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 20}}>
                         <CartesianGrid/>
-                        <XAxis type="number" dataKey="x" height={1} unit="yrs" domain={[y_min, y_max]} tick={false}/>
-                        <YAxis type="number" width={45} dataKey="y"/>
+                        <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
+                        <YAxis type="number" dataKey="y" width={45} domain={[y_min, y_max]}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
                         <Scatter data={green_graph} fill="#47B371"/>
                         <Scatter data={red_graph} fill="#d1113e"/>
                     </ScatterChart>
 
-                    <ComposedChart layout="vertical" width={160} height={390} data={bar_graph}
+                    <ComposedChart layout="vertical" width={160} height={390} data={bar_graph_values}
                                    margin={{top: 20, bottom: -10}}>
                         <CartesianGrid/>
                         <XAxis type="number" tick={false}/>
