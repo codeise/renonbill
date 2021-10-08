@@ -29,7 +29,7 @@ def create_project(user):
         name='TestProject',
         params={"uncertainty_advanced_flag": -1, "confidence_level": 99,
                 "noise_flag": 2, "geometry_noise_check": 1,
-                "geometry_confidence": 10, "number_of_monte_carlo_runs": 5,
+                "geometry_confidence": 10, "number_of_monte_carlo_runs": 150,
                 "thermal_prop_noise_check": 1, "thermal_prop_confidence": 10,
                 "efficiencies_noise_check": 1,
                 "efficiencies_confidence": 5,

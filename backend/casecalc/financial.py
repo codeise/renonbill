@@ -238,14 +238,14 @@ def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
 def vetd_org(dict1, dict2):
     dict_sum = {}
     for key, val in dict1.items():
-        dict_sum[key] = dict1[key] + dict2[key]
+        dict_sum[key] = dict1[key] - dict2[key]
     return dict_sum
 
 
 def vets_org(dict1, dict2):
     dict_sum = {}
     for key, val in dict1.items():
-        dict_sum[key] = dict1[key] - dict2[key]
+        dict_sum[key] = dict1[key] + dict2[key]
     return dict_sum
 
 
