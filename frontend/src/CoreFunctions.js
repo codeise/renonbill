@@ -1,23 +1,26 @@
-import {fetch} from "./commonFunctions";
+import {calcFetch, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
-    return fetch(BASE_URL + "api/consumption_data/", "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: case_ids
-    }).then(r => dispatch(prefixUpdateAction("Project_Details_consumptionData", r.data)))
+    return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
+        "Project_Details_consumptionData")
 }
 
-function fetchMonteCarloData(dispatch, project_id, number_of_monte_carlo_runs, case_ids = null) {
-    return fetch(BASE_URL + "api/monte_carlo/", "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: case_ids,
-        number_of_monte_carlo_runs: number_of_monte_carlo_runs
-    }).then(r => dispatch(prefixUpdateAction("Project_EngineeringAnalysis_monteCarloData", r.data)))
+function fetchMonteCarloData(dispatch, project_id, case_ids = null) {
+    return calcFetch(dispatch, "monte_carlo/", project_id, case_ids,
+        "Project_EngineeringAnalysis_monteCarloData")
+}
+
+function fetchNpvData(dispatch, project_id, case_ids = null) {
+    return calcFetch(dispatch, "npv/", project_id, case_ids,
+        "FinancialAnalysis_npvData")
+}
+
+function fetchMCNpvData(dispatch, project_id, case_ids = null) {
+    return calcFetch(dispatch, "mc_npv/", project_id, case_ids,
+        "FinancialAnalysis_mcnpvData")
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
@@ -28,4 +31,4 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume}
+export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData}

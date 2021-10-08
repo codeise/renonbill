@@ -33,7 +33,6 @@ const Header = React.memo(function (props) {
     const handleMonteCarloShow = () => {
         dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
     }
-    console.log("header" + state["showMonteCarloSetup"])
     useEffect(() => {
         fetch(BASE_URL + "api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
     }, [dispatch, prefix])
@@ -76,11 +75,11 @@ const Header = React.memo(function (props) {
             <Col>
                 <Row>
                     <Col sm="3"> </Col>
-                    {props.project_id ?
-                        <Col sm="5" className="pr-0">
-                            <Button className="rb-button rb-purple-button float-right"
-                                    onClick={handleMonteCarloShow}>Monte Carlo Setup</Button>
-                        </Col> : null}
+                    <Col sm="5" className="pr-0">
+                        {props.project_id && props.monteCarloVisible ? <Button className="rb-button rb-purple-button float-right"
+                                                           onClick={handleMonteCarloShow}>Monte Carlo
+                            Setup</Button> : null}
+                    </Col>
                     <Col sm="4" className="center">
 
                         <Image src="/renonbill_logo.png" className="rb-logo"/>

@@ -171,9 +171,16 @@ function safeN(n) {
     return !isNaN(n) ? n : ""
 }
 
+function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name){
+    return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
+        user_id: localStorage.getItem("user_id"),
+        project_id: project_id,
+        case_ids: case_ids,
+    }).then(r => dispatch(prefixUpdateAction(state_name, r.data)))
+}
 
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, safeN
+    isSuccessStatusCode, isErrorStatusCode, safeN, calcFetch
 }

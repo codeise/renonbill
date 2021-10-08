@@ -13,11 +13,8 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.consumi import consumi, consumi_mc, consumi_van
+from casecalc.consumi import consumi, consumi_mc, consumi_van, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs
-from casecalc.financial import get_npv_params
-from casecalc.fixed_costs_main import fixed_costs_main
-from casecalc.variable_costs import get_vita
 
 
 @api_view(['POST'])
@@ -123,14 +120,13 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    common_data = \
-        get_calc_endpoint_common_data(request)
+    common_data = get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
-        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
-    consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag)
+    consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -160,18 +156,17 @@ def get_unit_currencies(request):
 
 @api_view(['POST'])
 def run_monte_carlo(request):
-    common_data = \
-        get_calc_endpoint_common_data(request)
+    common_data = get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
-        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
     mc_values = {}
-    nrun = request.data["number_of_monte_carlo_runs"]
+    nrun = project.params["number_of_monte_carlo_runs"]
     for irun in range(1, nrun + 1):
         mc_values[irun] = {}
         consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report, statics,
-                   p, ui_output, vita, 0, vitamax, mc_values)
+                   p, ui_output, vita, 0, vitamax, mc_values, matrices)
         # year = 0 for MC, loop through year for VAN
     ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
     ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
@@ -180,16 +175,34 @@ def run_monte_carlo(request):
 
 
 @api_view(['POST'])
-def run_financial_analysis(request):
-    common_data = \
-        get_calc_endpoint_common_data(request)
+def run_npv(request):
+    common_data = get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
-        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, ui_output, vita = common_data
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
     for year in range(0, vitamax + 1):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
-                    p, ui_output, vita, year)
+                    p, ui_output, vita, year, matrices)
+    return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_mc_npv(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+
+    mc_values = {}
+    nrun = project.params["number_of_monte_carlo_runs"]
+    for irun in range(1, nrun + 1):
+        mc_values[irun] = {}
+        noise_matrix = generate_noise(cases, constants, project, vitamax, 0)
+        for year in range(0, vita + 1):
+            consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
+                           statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 

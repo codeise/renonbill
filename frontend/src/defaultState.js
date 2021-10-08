@@ -193,6 +193,10 @@ const default_project_params = {
     ...MonteCarlo_default,
 };
 
+const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
+const FinancialAnalysis_npvLabel_default = "Run"
+const FinancialAnalysis_mcnpvLabel_default = "Run"
+
 const defaultState = {
     refreshTokensFailed: false,
     Home_Projects_projects: {
@@ -226,13 +230,65 @@ const defaultState = {
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
-    FinancialAnalysis_showMonteCarloSetup: false,
-    FinancialAnalysis_taxCheck: true,
-    FinancialAnalysis_taxAmount: 0,
-    FinancialAnalysis_taxRefundTime: 0,
-    FinancialAnalysis_loanCheck: false,
-    FinancialAnalysis_loanAmount: 0,
-    FinancialAnalysis_loanRefundTime: 0,
+    FinancialAnalysis_npvData: {
+        npv_vector: [],
+        Labvan: 0,
+        Labelinvest: 0,
+        LabIRR: 0.00,
+        LabPI: 0.00,
+        Labvan_max: 0,
+        Labvan_min: 0,
+        pb_zero: 0.0,
+        dpb_zero: 0.0
+    },
+    FinancialAnalysis_mcnpvData: {
+        green_graph: [],
+        blue_graph: [],
+        red_graph: [],
+        bar_graph: [],
+        print_values: {
+            y_max: "",
+            y_min: "",
+            nrun: "",
+            lab_mc_van: "",
+            lab_van_cb95: "",
+            lab_mc_irr: "",
+            lab_irr_cb95: "",
+            lab_mc_pi: "",
+            lab_pi_cb95: "",
+            lab_mc_pbp: "",
+            lab_pbp_cb05: "",
+            lab_mc_dpbp: "",
+            lab_dpbp_cb05: "",
+            lab_npv_var_bp: "",
+            lab_npv_var: "",
+            lab_npv_cvar_bp: "",
+            lab_npv_cvar: "",
+            lab_irr_var_bp: "",
+            lab_irr_var: "",
+            lab_irr_cvar_bp: "",
+            lab_irr_cvar: "",
+            lab_pbp_var_bp: "",
+            lab_pbp_var: "",
+            lab_pbp_cvar_bp: "",
+            lab_pbp_cvar: "",
+            lab_loss: "",
+            lab_cond_loss: ""
+        },
+    },
+    FinancialAnalysis_params: {
+        showMonteCarloSetup: false,
+        timeHorizonYears: 20,
+        taxCheck: false,
+        taxAmount: 65,
+        taxRefundTime: 10,
+        loanCheck: false,
+        loanRate: 3,
+        loanAmount: 80,
+        loanRefundTime: 10,
+    },
+    FinancialAnalysis_npvLabel: FinancialAnalysis_npvLabel_default,
+    FinancialAnalysis_mcnpvLabel: FinancialAnalysis_mcnpvLabel_default,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
     Project_EditCase_validationErrors: {},
     Project_EquipmentSetup_heating_current: Project_EquipmentSetup_heating_default,
@@ -256,7 +312,7 @@ const defaultState = {
         },
     },
     Project_EngineeringAnalysis_type: "savings",
-    Project_EngineeringAnalysis_monteCarloLabel: "Run Monte Carlo Analysis"
+    Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel
 }
 
 const default_case_common_params = {
@@ -289,6 +345,9 @@ export {
     Project_EquipmentSetup_envelope_default,
     Project_EditCase_temporaryCase_default,
     MonteCarlo_default,
+    Project_EngineeringAnalysis_monteCarloLabel,
+    FinancialAnalysis_npvLabel_default,
+    FinancialAnalysis_mcnpvLabel_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,
