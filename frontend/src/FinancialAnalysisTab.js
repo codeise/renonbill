@@ -109,7 +109,7 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="mt-3">
                         <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
-                            <XAxis dataKey="pv" height={8} tick={false}/>
+                            <XAxis dataKey="name" height={8} tick={false}/>
                             <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
@@ -228,13 +228,9 @@ const LowerGraphs = React.memo(function (props) {
         },
     ]
 
-    const bar_graph_values = bar_graph.map(v => {
-        return {name: '', pv: v}
+    const mc_npv_graph = bar_graph.map((v, i) => {
+        return {pv: v}
     })
-
-    console.log("bar_graph_values", bar_graph_values)
-    console.log("mcValues", mcValues)
-    console.log("mcRiskValues", mcRiskValues)
 
     function runMCNpv() {
         setMCNpvLabel("Running...")
@@ -256,11 +252,11 @@ const LowerGraphs = React.memo(function (props) {
                         <Scatter data={red_graph} fill="#d1113e"/>
                     </ScatterChart>
 
-                    <ComposedChart layout="vertical" width={160} height={390} data={bar_graph_values}
+                    <ComposedChart layout="vertical" width={160} height={390} data={mc_npv_graph}
                                    margin={{top: 20, bottom: -10}}>
                         <CartesianGrid/>
                         <XAxis type="number" tick={false}/>
-                        <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                        <YAxis width={0} type="category" scale="band" tick={false}/>
                         <Tooltip/>
                         <Bar dataKey="pv" fill="#8884d8"/>
                     </ComposedChart>
