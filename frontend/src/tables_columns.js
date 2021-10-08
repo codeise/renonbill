@@ -160,7 +160,7 @@ let mcNpvColumns = [
     },
     {
         name: 'exp.values',
-        selector: 'expValues',
+        selector: 'exp_val',
         minWidth: "135px"
     },
     {
@@ -200,4 +200,7 @@ let mcNpvRiskColumns = [
 
 ];
 
-export {energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns}
+export {
+    energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns, npvColumns, mcNpvColumns,
+    mcNpvRiskColumns
+}

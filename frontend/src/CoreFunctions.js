@@ -19,7 +19,7 @@ function fetchNpvData(dispatch, project_id, case_ids = null) {
 }
 
 function fetchMCNpvData(dispatch, project_id, case_ids = null) {
-    return calcFetch(dispatch, "mcnpv/", project_id, case_ids,
+    return calcFetch(dispatch, "mc_npv/", project_id, case_ids,
         "FinancialAnalysis_mcnpvData")
 }
 

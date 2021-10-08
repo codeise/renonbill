@@ -17,18 +17,13 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {
-    mcNpvColumns, mcNpvRiskColumns, mcRiskValues,
-    mcValues,
-    npvColumns,
-    styles,
-} from "./mock_data";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {editProjectParams} from "./Services/Project";
+import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -148,7 +143,7 @@ const UpperGraphs = React.memo(function (props) {
                     <DataTable
                         data={npv_print_data}
                         columns={npvColumns}
-                        customStyles={styles}
+                        customStyles={tableStyles}
                         noHeader={true}
                         conditionalRowStyles={conditionalRowStyles}
                     />
@@ -203,7 +198,39 @@ const LowerGraphs = React.memo(function (props) {
     const mcnpvLabel = state["mcnpvLabel"]
     const mcnpvData = state["mcnpvData"]
     const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
-    const {y_min, y_max, number_of_monte_carlo_runs} = print_values
+    const {
+        lab_cond_loss, lab_dpbp_cb05, lab_irr_cb95, lab_irr_cvar, lab_irr_cvar_bp, lab_irr_var, lab_irr_var_bp,
+        lab_loss, lab_mc_dpbp, lab_mc_irr, lab_mc_pbp, lab_mc_pi, lab_mc_van, lab_npv_cvar, lab_npv_cvar_bp,
+        lab_npv_var, lab_npv_var_bp, lab_pbp_cb05, lab_pbp_cvar, lab_pbp_cvar_bp, lab_pbp_var, lab_pbp_var_bp,
+        lab_pi_cb95, lab_van_cb95, nrun, y_max, y_min
+    } = print_values
+
+    useEffect(() => {
+        console.log("mcnpvData", mcnpvData)
+    }, [mcnpvData])
+
+    const mcValues = [
+        {type: "NPV", exp_val: lab_mc_van, confidence: lab_van_cb95, symbol: "€"},
+        {type: "IRR", exp_val: lab_mc_irr, confidence: lab_irr_cb95, symbol: "%"},
+        {type: "PI", exp_val: lab_mc_pi, confidence: lab_pi_cb95, symbol: ""},
+        {type: "PBP", exp_val: lab_mc_pbp, confidence: lab_pbp_cb05, symbol: "yrs."},
+        {type: "DPBP", exp_val: lab_mc_dpbp, confidence: lab_dpbp_cb05, symbol: "yrs."},
+    ]
+
+    const mcRiskValues = [
+        {
+            type: "NPV", exp_val: `${lab_npv_var_bp}[${lab_npv_var}]`,
+            confidence: `${lab_npv_cvar_bp}[${lab_npv_cvar}]`, symbol: "€"
+        },
+        {
+            type: "IRR", exp_val: `${lab_irr_var_bp}[${lab_irr_var}]`,
+            confidence: `${lab_irr_cvar_bp}[${lab_irr_cvar}]`, symbol: "%"
+        },
+        {
+            type: "DPBP", exp_val: `${lab_pbp_var_bp}[${lab_pbp_var}]`,
+            confidence: `${lab_pbp_cvar_bp}[${lab_pbp_cvar}]`, symbol: "yrs."
+        },
+    ]
 
     function runMCNpv() {
         setMCNpvLabel("Running...")
@@ -241,13 +268,13 @@ const LowerGraphs = React.memo(function (props) {
                     <div className="d-flex" style={{marginLeft: "-30px"}}>
                         <div className="">Loss risk</div>
                         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <div className="important-results">100.0</div>
+                        <div className="important-results">{lab_loss}</div>
                         &nbsp; %
                     </div>
                     <div className="d-flex" style={{marginLeft: "-30px"}}>
                         <div className="">Cond. loss</div>
                         &nbsp;&nbsp;
-                        <div className="important-results">-1195</div>
+                        <div className="important-results">-{lab_cond_loss}</div>
                         &nbsp; €
                     </div>
                 </div>
@@ -260,7 +287,7 @@ const LowerGraphs = React.memo(function (props) {
                         <div className="d-flex">
                             <div className="fa-title">Monte Carlo Analysis</div>
                             <div style={{width: "70px"}} className="ml-3 mr-2">
-                                <Form.Control value={number_of_monte_carlo_runs} size="sm" disabled type="number"/>
+                                <Form.Control value={nrun} size="sm" disabled type="number"/>
                             </div>
                             <Button className="ml-2 fa-small-button rb-button rb-purple-button"
                                     disabled={mcnpvLabel === "Running..."}
@@ -272,19 +299,18 @@ const LowerGraphs = React.memo(function (props) {
                 </Card>
             </div>
             <Card style={{height: "max-content"}}>
-                <DataTable data={mcValues} columns={mcNpvColumns} customStyles={styles} noHeader={true}
+                <DataTable data={mcValues} columns={mcNpvColumns} customStyles={tableStyles} noHeader={true}
                            conditionalRowStyles={conditionalRowStyles}
                 />
             </Card>
             <Card className="mt-4" style={{height: "max-content"}}>
-                <DataTable data={mcRiskValues} columns={mcNpvRiskColumns} customStyles={styles} noHeader={true}
+                <DataTable data={mcRiskValues} columns={mcNpvRiskColumns} customStyles={tableStyles} noHeader={true}
                            conditionalRowStyles={conditionalRowStyles}
                 />
             </Card>
         </Col>
     </React.Fragment>
-}, getPropsAreEqualFunction(() => {
-}, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 const FinancialAnalysisTab = React.memo(function (props) {
     const prefix = getPrefix()
