@@ -38,7 +38,7 @@ class TestDatabaseCalc(SimpleTestCase):
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         x =1
 
-    def test_consumi_van_mc(self):
+    def atest_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -114,7 +114,7 @@ class TestDatabaseCalc(SimpleTestCase):
             # year = 0 for MC, loop through year for VAN
         x = 1
 
-    def atest_costifissi(self):
+    def test_costifissi(self):
         report = {}
         pub_rating = {}
         ui_output = {}

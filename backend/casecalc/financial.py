@@ -351,7 +351,7 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, 
     vita = min(project_params["time_horizon_years"], vitamax)
     vc_separated = {}
     for year in range(0, vita + 1):
-        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, vcs, year)
+        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, vcs, year, noisematrix)
         total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
         if year == 0:
             npv_year_eq_zero(statics, p, project_params, total_cost)

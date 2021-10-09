@@ -207,6 +207,12 @@ def get_noise_value(noisematrix, case, param_type, key):
     return noisematrix[case.id][param_type][key]
 
 
+def get_vc_noise_value(noisematrix, year, key):
+    if noisematrix is None:
+        return 0
+    return noisematrix["costs"][key][year]
+
+
 def get_noise_value_constants(noisematrix, key):
     if noisematrix is None:
         return 0

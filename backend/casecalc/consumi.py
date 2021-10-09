@@ -162,7 +162,8 @@ def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, tot
         for tmp in tmp_dh_variables[params_type]:
             tmp_total_sel[tmp] = tmp_total_sel[tmp] + tmp_dh_variables[params_type][tmp]
 
-        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case, constants.variable_costs, year)
+        vc_e, vc_f, vc_separated = selected_variable_costs(calc_dispersed_eff, case,
+                                                           constants.variable_costs, year, noisematrix)
         tmp_vc_variables[params_type] = vc_separated[params_type]
 
         tmp_total_vc = total_vc_variables[params_type]

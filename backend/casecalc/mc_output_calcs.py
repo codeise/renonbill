@@ -33,16 +33,16 @@ def init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e, mc_total_vc_
             "mc_total_cost": mc_total_cost
         },
         "saving": {
-            "mc_q_d": mc_total_selq_d["planned_value"] - mc_total_selq_d["current_value"],
-            "mc_q_f": mc_total_selq_f["planned_value"] - mc_total_selq_f["current_value"],
-            "mc_q_e": mc_total_selq_e["planned_value"] - mc_total_selq_e["current_value"],
-            "mc_q_total": mc_total_selq_f["planned_value"] - mc_total_selq_f["current_value"] +
-            mc_total_selq_e["planned_value"] - mc_total_selq_e["current_value"],
-            "mc_vc_f": mc_total_vc_f["planned_value"] - mc_total_vc_f["current_value"],
-            "mc_vc_e": mc_total_vc_e["planned_value"] - mc_total_vc_e["current_value"],
-            "mc_vc_total": mc_total_vc_f["planned_value"] - mc_total_vc_f["current_value"] +
-            mc_total_vc_e["planned_value"] - mc_total_vc_e["current_value"],
-            "mc_total_cost": - mc_total_cost
+            "mc_q_d": -mc_total_selq_d["planned_value"] + mc_total_selq_d["current_value"],
+            "mc_q_f": -mc_total_selq_f["planned_value"] + mc_total_selq_f["current_value"],
+            "mc_q_e": -mc_total_selq_e["planned_value"] + mc_total_selq_e["current_value"],
+            "mc_q_total": -mc_total_selq_f["planned_value"] + mc_total_selq_f["current_value"] -
+            mc_total_selq_e["planned_value"] + mc_total_selq_e["current_value"],
+            "mc_vc_f": -mc_total_vc_f["planned_value"] + mc_total_vc_f["current_value"],
+            "mc_vc_e": -mc_total_vc_e["planned_value"] + mc_total_vc_e["current_value"],
+            "mc_vc_total": -mc_total_vc_f["planned_value"] + mc_total_vc_f["current_value"] -
+            mc_total_vc_e["planned_value"] + mc_total_vc_e["current_value"],
+            "mc_total_cost": -mc_total_cost
         }
     }
 
