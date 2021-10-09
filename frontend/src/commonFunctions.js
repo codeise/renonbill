@@ -95,6 +95,12 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
 
 function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     return (prevProps, nextProps) => {
+        if (getPrefix(nextProps.prefix ?? null) === "ProjectRating_") {
+            console.log("prevProps", prevProps)
+            console.log("nextProps", nextProps)
+            console.log("result", _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
+                {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))}))
+        }
         return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
             {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
     }
@@ -171,7 +177,7 @@ function safeN(n) {
     return !isNaN(n) ? n : ""
 }
 
-function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name){
+function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,

@@ -1,4 +1,4 @@
-import React, {useState} from "react"
+import React, {useEffect, useState} from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -13,20 +13,24 @@ import {prefixUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
     return {
-        projectRatingData: state[prefix + "table"],
+        table: state[prefix + "table"],
     }
 }
 
-function getPrefix() {
+function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
 
 const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
-    const state = props.state
-    const table = state[prefix + "table"]
-    console.log("Ovo je data" + table.data)
+    const state = getVarsFromState(props.state, prefix)
+    const table = state["table"]
+    console.log("TABLE:", table)
+    useEffect(() => {
+        console.log("OKO")
+    })
+
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -36,17 +40,15 @@ const ProjectRatingTab = React.memo(function (props) {
         setShowCommercialRating(true)
     };
     const setParam = (key, value, id) => {
-        console.log("input value" + value)
-        let newTable = table;
+        let newTable = {data: [...table.data]};
         let keyIndex = key;
         newTable.data.forEach(r => {
             if (r.id == id) {
                 r[keyIndex] = value;
             }
         })
-        console.log("newTable weight" + newTable.data[0].weight)
         dispatch(prefixUpdateAction(prefix + "table", newTable))
-        
+        console.log(key, value, table)
     }
 
     const projectRatingValues = [
@@ -126,15 +128,17 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={(e) => {
-                                  setParam("weight", e.target.value, e.target.id)
-                              }}
-                              value={row.weight}
-                              id={row.id}
-                              placeholder=""/>
-            </div>
+            cell: row => {
+                return <div className="mt-1 mb-1">
+                    <Form.Control className="input-style" size="sm" type="text"
+                                  onChange={(e) => {
+                                      setParam("weight", e.target.value, e.target.id)
+                                  }}
+                                  value={row.weight}
+                                  id={row.id}
+                                  placeholder=""/>
+                </div>
+            }
         },
         {
             name: 'Dimension',
@@ -402,6 +406,6 @@ const ProjectRatingTab = React.memo(function (props) {
 
         </div>
     )
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default ProjectRatingTab

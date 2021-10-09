@@ -120,6 +120,10 @@ function Project(props) {
             })
     }, [project_id, dispatch, prefix])
 
+    useEffect(() => {
+        console.log("PROJECT RENDERED")
+    })
+
     return (
         <Container className="pt-3">
             <Card>
