@@ -7,7 +7,7 @@ import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles} from "./common_styles";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 import {prefixUpdateAction} from "./actions";
 
@@ -26,11 +26,6 @@ const ProjectRatingTab = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
-    console.log("TABLE:", table)
-    useEffect(() => {
-        console.log("OKO")
-    })
-
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -40,15 +35,15 @@ const ProjectRatingTab = React.memo(function (props) {
         setShowCommercialRating(true)
     };
     const setParam = (key, value, id) => {
-        let newTable = {data: [...table.data]};
-        let keyIndex = key;
+        value = safeN(value)
+        id = safeN(id)
+        let newTable = JSON.parse(JSON.stringify(table))
         newTable.data.forEach(r => {
             if (r.id == id) {
-                r[keyIndex] = value;
+                r[key] = value;
             }
         })
         dispatch(prefixUpdateAction(prefix + "table", newTable))
-        console.log(key, value, table)
     }
 
     const projectRatingValues = [
