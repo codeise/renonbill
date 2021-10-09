@@ -1,3 +1,110 @@
+etac_ = 0.6
+chi_ = MIN(0.75 * HPCOP_ / 3.5, 1 / etac_)
+DHWchi_ = MIN(0.75 * HPDHWCOP_ / 3.5, 1 / etac_)
+
+
+DTeva_ = 10
+DTcond_ = 15
+
+DHWDTeva_ = 12
+DHWDTcond_ = 6
+
+
+HPCOPR_ = chi_ * etac_ * (Text_ + 273 + DTeva_) / (Tbase - Text_ + DTeva_ + DTcond_)
+HPDHWCOPR_ = DHWchi_ * etac_ * (Text_ + 273 + DHWDTeva_) / (50 - Text_ + DHWDTeva_ + DHWDTcond_)
+
+
+' hp case management
+If curflag = 0 Then
+ heatingflag = Record(irec, 30)
+Else
+ heatingflag = Record(irec, 40)
+End If
+
+
+
+Select Case heatingflag
+Case 1 'burner
+    eta_genp = eta_gen
+    eta_genf = eta_gen
+    eta_gene = 1000000000000#
+Case 2 ' pellet
+    eta_genp = eta_pellet '
+    eta_genf = eta_pellet
+    eta_gene = 1000000000000#
+Case 3 'heat pump
+    eta_genp = HPCOPR_ * conversion_
+    eta_genf = 1000000000000#
+    eta_gene = HPCOPR_
+End Select
+
+eta_p = eta_regul * eta_distr * eta_genp * eta_emit / (1 - solarfraction)
+'eta_h = eta_regul * eta_distr * eta_genh * eta_emit / (1 - solarfraction)
+eta_f = eta_regul * eta_distr * eta_genf * eta_emit / (1 - solarfraction)
+eta_e = eta_regul * eta_distr * eta_gene * eta_emit / (1 - solarfraction)
+eta_s = eta_distr * eta_emit / solarfraction
+
+
+
+
+' hot water
+
+solarDHWfraction = parMat(39, curflag) + parMat(39, curflag + 2)
+etaDHW_gen = parMat(40, curflag) + parMat(40, curflag + 2)
+electricBoilerEff_ = parMat(41, curflag) + parMat(41, curflag + 2)
+'HPDHWCOPR_ = parMat(42, curflag) + parMat(42, curflag + 2)
+
+
+If curflag = 0 Then
+ heatingDHWflag = Record(irec, 50)
+Else
+ heatingDHWflag = Record(irec, 55)
+End If
+
+
+Select Case heatingDHWflag
+Case 0 'no specific device, uses heating gen
+    etaDHW_genp = eta_genp
+    etaDHW_genf = eta_genf
+    etaDHW_gene = eta_gene
+    solarDHWfraction = solarfraction
+Case 1 'elect boiler
+    etaDHW_genp = electricBoilerEff_ * conversion_
+    etaDHW_genf = 1000000000000#
+    etaDHW_gene = electricBoilerEff_
+Case 2
+    etaDHW_genp = etaDHW_gen
+    etaDHW_genf = etaDHW_gen
+    etaDHW_gene = 1000000000000#
+Case 3 'heat pump
+    etaDHW_genp = HPDHWCOPR_ * conversion_
+    etaDHW_genf = 1000000000000#
+    etaDHW_gene = HPDHWCOPR_
+End Select
+
+
+
+
+
+etaDHW_p = eta_distr * etaDHW_genp / (1 - solarDHWfraction)
+'etaDHW_h = etaDHW_genh / (1 - solarDHWfraction)
+etaDHW_f = eta_distr * etaDHW_genf / (1 - solarDHWfraction)
+etaDHW_e = eta_distr * etaDHW_gene / (1 - solarDHWfraction)
+etaDHW_s = eta_distr / solarDHWfraction
+
+
+'If heatingDHWflag = 0 Then
+   ' etaDHW_s = eta_distr / solarfraction
+'End If
+
+
+'################# also equipment cost
+' if heating and DHW of the same type use a single device
+' different calculation for autonomous and centralized
+' only planned device cost are considered and only if device is changed with respect to current solution
+
+
+
 Sroof = sfloor ' one floor
 Vol = sfloor * h * nfloor 'total
 Vol_risc = Vol

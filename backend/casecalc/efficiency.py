@@ -51,11 +51,11 @@ def read_param_eff(params, common_params, constants, params_type, noisematrix, c
     eta_e = regulation_eff * distribution_eff * eta_gene * emitter_eff / (1 - solar_fraction)
     eta_s = distribution_eff * emitter_eff / solar_fraction
 
-    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"] + \
-        get_noise_value(noisematrix, case, noise_type, "electric_boiler_dhw_eff")
+    solar_dhw_fraction = params["DHW_solar_frac"] + get_noise_value(noisematrix, case, noise_type, "DHW_solar_frac")
     emitter_dhw_eff = constants.heating_dhw["table2"][params["DHW_burner_type"]+1-1]["efficiency"] + \
         get_noise_value(noisematrix, case, noise_type, "emitter_dhw_eff")
-    solar_dhw_fraction = params["DHW_solar_frac"] + get_noise_value(noisematrix, case, noise_type, "DHW_solar_frac")
+    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"] + \
+        get_noise_value(noisematrix, case, noise_type, "electric_boiler_dhw_eff")
 
     if params['DHW_type'] == 0:  # no specific device, uses heating gen
         eta_dhw_genp = eta_genp
