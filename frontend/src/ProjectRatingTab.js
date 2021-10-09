@@ -9,12 +9,25 @@ import Button from "react-bootstrap/Button";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
+import {prefixUpdateAction} from "./actions";
 
 function getVarsFromState(state, prefix) {
-    return state
+    return {
+        projectRatingData: state[prefix + "table"],
+    }
+}
+
+function getPrefix() {
+    return "ProjectRating_"
 }
 
 const ProjectRatingTab = React.memo(function (props) {
+    const prefix = getPrefix()
+    const dispatch = props.dispatch
+    const state = props.state
+    const table = state[prefix + "table"]
+    console.log("Ovo je data" + table.data)
+
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
         setShowCommercialRating(false)
@@ -22,6 +35,19 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingShow = () => {
         setShowCommercialRating(true)
     };
+    const setParam = (key, value, id) => {
+        console.log("input value" + value)
+        let newTable = table;
+        let keyIndex = key;
+        newTable.data.forEach(r => {
+            if (r.id == id) {
+                r[keyIndex] = value;
+            }
+        })
+        console.log("newTable weight" + newTable.data[0].weight)
+        dispatch(prefixUpdateAction(prefix + "table", newTable))
+        
+    }
 
     const projectRatingValues = [
         {
@@ -102,11 +128,11 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'weight',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
+                              onChange={(e) => {
+                                  setParam("weight", e.target.value, e.target.id)
                               }}
                               value={row.weight}
-                              disabled=""
+                              id={row.id}
                               placeholder=""/>
             </div>
         },
@@ -127,6 +153,7 @@ const ProjectRatingTab = React.memo(function (props) {
                                   console.log("changed")
                               }}
                               value={row.min}
+                              id={row.id}
                               disabled=""
                               placeholder=""/>
             </div>
@@ -141,6 +168,7 @@ const ProjectRatingTab = React.memo(function (props) {
                                   console.log("changed")
                               }}
                               value={row.max}
+                              id={row.id}
                               disabled=""
                               placeholder=""/>
             </div>
@@ -149,13 +177,14 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'exp. val',
             selector: 'expVal',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
                               }}
                               value={row.expVal}
+                              id={row.id}
                               disabled=""
-                              placeholder=""/>
+                              placeholder="" readOnly={true}/>
             </div>
 
         },
@@ -163,26 +192,28 @@ const ProjectRatingTab = React.memo(function (props) {
             name: '95% c.b.',
             selector: 'cb95',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
                               }}
                               value={row.cb95}
+                              id={row.id}
                               disabled=""
-                              placeholder=""/>
+                              placeholder="" readOnly={true}/>
             </div>
         },
         {
             name: 'Rating (0...100)',
             selector: 'rating',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
                               }}
                               value={row.rating}
+                              id={row.id}
                               disabled=""
-                              placeholder=""/>
+                              placeholder="" readOnly={true}/>
             </div>
         },
     ];
@@ -254,12 +285,20 @@ const ProjectRatingTab = React.memo(function (props) {
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
-                            data={projectRatingValues}
+                            data={table.data}
                             columns={projectRating}
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                         />
+                        <Form.Control className="input-style" size="sm" type="number"
+                                      onChange={(e) => {
+                                          console.log(e.target.value)
+                                      }}
+                                      placeholder=""/>
+                        {/* <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
+                                      onChange={e => setNumberOfRuns(parseInt(e.target.value) || "")}
+                                      placeholder="number of runs"/>*/}
                     </Card>
                 </Col>
             </Row>
