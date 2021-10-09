@@ -1,3 +1,78 @@
+Sroof = sfloor ' one floor
+Vol = sfloor * h * nfloor 'total
+Vol_risc = Vol
+
+'If buildtype = "multistorey" Then
+' Vol_risc = 0.9 * Vol ' volume riscaldato (eg. non si conta il vano scale)trovami
+'End If
+
+Snetta = sfloor * 0.85 'di un piano
+Vnetto = Snetta * (h - 0.3) 'one floor
+Stot = S_V * Vol_risc 'sup disperdente
+'needed lateral surface ' assuming S/V true global if multistorey or detached house 'and s/V for mid floor if apartment
+Call lateral(buildtype, position, sfloor, Stot, Slat)
+
+
+
+
+Swin = MIN(Swinratio * sfloor, Slat)
+Sw = Slat - Swin * nfloor
+
+'AirChangeRate = 0.011 * (0.04 * Sfloor) 'un piano 'm^3/s formula da testare e magari rendere coeff modificabili
+Area = sfloor * ndw * nfloor 'commercial area
+ Gv = 0.011 * (0.04 * sfloor) * 3600 '[m3/h]
+ Gv2 = Airchangecoeff * Vnetto 'UNI  ts 11300-1 (da 0.3 a 0.5)
+
+'clear all
+qwin = 0: qsg = 0: qfloor = 0: qroof = 0: qv = 0: qw = 0: qis = 0: qDHW = 0
+'----
+
+        qv2 = nfloor * ndw * Gv * rhoAir * cpAir * HDD_ * 24 * 0.000001  ' un po' improprio
+        qv = nfloor * ndw * Gv2 * rhoAir * cpAir * HDD_ * 24 * 0.000001 ' nuovo modo
+        ' qis= internal sources
+        qis = nfloor * ndw * MIN(5.294 * (Snetta) - 0.01557 * (Snetta) ^ 2, 450) * TDAY_ * 3600 * 24 * 0.000001  'internal source J
+
+
+       'qwin= heat transfer through the windows
+        qwin = nfloor * Uwin * Swin * ndw * HDD_ * 3600 * 24 * 0.000001
+        ' contributo radiazione diretta attraverso finestre
+        qsg = nfloor * shadow * SunFactor * Swin * RAD_ * ndw * 1000000# * 0.000001 'throug wins
+
+        qs = shadow * alfa * Sw * RAD_ * ndw * 1000000# * 0.000001
+        'qw= heat transfer through the external walls
+        qw = Uw * Sw * ndw * HDD_ * 3600 * 24 * 0.000001 - Uw / he * qs
+
+
+
+        If buildtype = "multistorey" Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof    '  - perchè entra
+        ElseIf buildtype = "detached house" Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof
+        'ElseIf buildtype = "apartment (top floor)" Or (Left(buildtype, 9) = "apartment" And position = "top") Then
+        ElseIf (Left(buildtype, 9) = "apartment" And position = "top") Then
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof    '  - perchè entra
+
+        'ElseIf buildtype = "apartment (ground floor)" Or (Left(buildtype, 9) = "apartment" And position = "ground") Then
+        ElseIf (Left(buildtype, 9) = "apartment" And position = "ground") Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+        End If
+        'H [W/K]
+
+        Hw = qw * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hwin = qwin * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hv = qv * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hv2 = qv2 * 1000000# / (HDD_ * ndw * 3600 * 24)
+        '#################
+        ' hot water :4 persons per 100 mq, 30kg/person /day
+        qDHW = nfloor * ndw * (0.04 * sfloor) * DHWload * cpWater * (45 - 15) * 365 * 0.000001 ' massflow [kg/day]*dh*days/1e6  [MJ]
+
+
+
 Sub costifissi() 'all the project all the items
 
 ' la costifissi è chiamata per ogni run monteCarlo e scorre i record

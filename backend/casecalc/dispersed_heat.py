@@ -60,33 +60,41 @@ def calculate(params, case, constants, noisematrix, param_type, year):
     alfa = fixed_constants["alfa"]
     he = fixed_constants["he"]
 
-    q_v_2 = nfloor * ndw * g_v * rho_air * cp_air * hdd * 24 * 0.000001
-    q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * 24 * 0.000001
-    qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * 3600 * 24 * 0.000001
-    q_win = nfloor * u_win * s_win * ndw * hdd * 3600 * 24 * 0.000001
-    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * 1000000 * 0.000001
-    q_s = shadow * alfa * s_wall * rad * ndw * 1000000 * 0.000001
-    q_w = u_w * s_wall * ndw * hdd * 3600 * 24 * 0.000001 - u_w / he * q_s
+    million = 1000000
+    sec_in_hour = 3600
+    one_over_million = 0.000001
+    tf_ratio = 24 * one_over_million
+    one = million * one_over_million
+    sec_in_day = sec_in_hour * 24
+    tf_ratio_hour = sec_in_hour * tf_ratio
+
+    q_v_2 = nfloor * ndw * g_v * rho_air * cp_air * hdd * tf_ratio
+    q_v = nfloor * ndw * g_v_2 * rho_air * cp_air * hdd * tf_ratio
+    qis = nfloor * ndw * min(5.294 * s_netta - 0.01557 * s_netta ** 2, 450) * tday * tf_ratio_hour
+    q_win = nfloor * u_win * s_win * ndw * hdd * tf_ratio_hour
+    qsg = nfloor * shadow * sun_factor * s_win * rad * ndw * one
+    q_s = shadow * alfa * s_wall * rad * ndw * one
+    q_w = u_w * s_wall * ndw * hdd * tf_ratio_hour - u_w / he * q_s
     u_floor = transmittance_params["ufloor"]
     u_roof = transmittance_params["uroof"]
 
     if common_params["building_type"] == "multistorey" or common_params["building_type"] == "detached house":
-        qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
-        qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
+        qfloor = u_floor * s_floor * ndw * hdd * tf_ratio_hour
+        qsroof = shadow * rad * alfa * s_roof * ndw * one
+        qroof = u_roof * s_roof * ndw * hdd * tf_ratio_hour - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "top":
-        qsroof = shadow * rad * alfa * s_roof * ndw * 1000000 * 0.000001
-        qroof = u_roof * s_roof * ndw * hdd * 3600 * 24 * 0.000001 - u_roof / he * qsroof
+        qsroof = shadow * rad * alfa * s_roof * ndw * one
+        qroof = u_roof * s_roof * ndw * hdd * tf_ratio_hour - u_roof / he * qsroof
     elif common_params["building_type"] == "apartment" and common_params["storey_position"] == "ground":
-        qfloor = u_floor * s_floor * ndw * hdd * 3600 * 24 * 0.000001
+        qfloor = u_floor * s_floor * ndw * hdd * tf_ratio_hour
 
     dhw_load = fixed_constants["dhw_load"]
     cp_water = fixed_constants["cp_water"]
-    h_w = q_w * 1000000 / (hdd * ndw * 3600 * 24)
-    h_win = q_win * 1000000 / (hdd * ndw * 3600 * 24)
-    h_v = q_v * 1000000 / (hdd * ndw * 3600 * 24)
-    h_v_2 = q_v_2 * 1000000 / (hdd * ndw * 3600 * 24)
-    q_dhw = nfloor * ndw * (0.04 * s_floor) * dhw_load * cp_water * (45 - 15) * 365 * 0.000001
+    h_w = q_w * million / (hdd * ndw * sec_in_day)
+    h_win = q_win * million / (hdd * ndw * sec_in_day)
+    h_v = q_v * million / (hdd * ndw * sec_in_day)
+    h_v_2 = q_v_2 * million / (hdd * ndw * sec_in_day)
+    q_dhw = nfloor * ndw * (0.04 * s_floor) * dhw_load * cp_water * (45 - 15) * 365 * one_over_million
 
     return {
         "q_win": q_win,

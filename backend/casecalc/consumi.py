@@ -151,11 +151,11 @@ def consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variab
 
 def consumi_heat_params(case, constants, tmp_dh_variables, tmp_vc_variables, total_sel_variables, total_vc_variables,
                         year, noisematrix):
+    calc_dispersed_eff = heating_efficiency(case, constants, noisematrix, year)
     for params_type in ["current_params", "planned_params"]:
         params = getattr(case, params_type)
 
         tmp_dh_variables[params_type] = calculate(params, case, constants, noisematrix, params_type, year)
-        calc_dispersed_eff = heating_efficiency(case, constants, noisematrix, year)
         tmp_dh_variables[params_type].update(calc_dispersed_eff[params_type])
 
         tmp_total_sel = total_sel_variables[params_type]
