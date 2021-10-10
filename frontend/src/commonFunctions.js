@@ -2,6 +2,7 @@ import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
+import {editProjectParams} from "./Services/Project";
 
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
@@ -95,6 +96,15 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
 
 function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     return (prevProps, nextProps) => {
+        if (getPrefix(nextProps.prefix ?? null) === "ProjectRating_") {
+            console.log("prevProps", prevProps)
+            console.log("nextProps", nextProps)
+            console.log("result", _.isEqual({
+                    ...prevProps,
+                    state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))
+                },
+                {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))}))
+        }
         return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
             {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
     }
@@ -171,7 +181,7 @@ function safeN(n) {
     return !isNaN(n) ? n : ""
 }
 
-function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name){
+function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
@@ -179,8 +189,23 @@ function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name){
     }).then(r => dispatch(prefixUpdateAction(state_name, r.data)))
 }
 
+function financialSaveParamsToDB(project_id, project_params, params) {
+    return editProjectParams(project_id, {
+        ...project_params,
+        incentives_check: params['taxCheck'],
+        'incentives_amount_%': params['taxAmount'],
+        incentives_refund_years: params['taxRefundTime'],
+        loan_check: params['loanCheck'],
+        'loan_amount_%': params['loanAmount'],
+        loan_refund_years: params['loanRefundTime'],
+        time_horizon_years: params['timeHorizonYears'],
+        loan_rate: params['loanRate'],
+    })
+}
+
+
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, safeN, calcFetch
+    isSuccessStatusCode, isErrorStatusCode, safeN, calcFetch, financialSaveParamsToDB
 }
