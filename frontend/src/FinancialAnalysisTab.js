@@ -18,7 +18,13 @@ import Form from "react-bootstrap/Form";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, tableStyles} from "./common_styles";
-import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
+import {
+    _parseInputFloat,
+    dispatchSetField,
+    financialSaveParamsToDB,
+    getPropsAreEqualFunction,
+    safeN
+} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
@@ -45,7 +51,7 @@ function getPrefix(prefix = null) {
 const UpperGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, props.prefix)
     const dispatch = props.dispatch
-    const params = state["params"]
+    const {project_params, params, npvData, npvLabel} = state
     const {
         timeHorizonYears, taxCheck, taxAmount, taxRefundTime,
         loanCheck, loanAmount, loanRate, loanRefundTime
@@ -54,11 +60,9 @@ const UpperGraphs = React.memo(function (props) {
     const setParam = (key, value) => {
         dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
     }
-    const project_params = state["project_params"]
-    const npvData = state["npvData"]
+
     const intervention_cost = state["consumptionData"]["intervention_cost"]
     const setNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "npvLabel", l))
-    const npvLabel = state["npvLabel"]
     const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = npvData
     const npv_print_data = [{
         npv: Labvan + " Є",
@@ -72,30 +76,26 @@ const UpperGraphs = React.memo(function (props) {
         return {pv: e}
     })
 
+
     function runNpv() {
         setNpvLabel("Running...")
-        return editProjectParams(props.project_id, {
-            ...project_params,
-            incentives_check: taxCheck,
-            'incentives_amount_%': taxAmount,
-            incentives_refund_years: taxRefundTime,
-            loan_check: loanCheck,
-            'loan_amount_%': loanAmount,
-            loan_refund_years: loanRefundTime,
-            time_horizon_years: timeHorizonYears,
-            loan_rate: loanRate,
-        }).then(() => {
+        financialSaveParamsToDB(props.project_id, project_params, params).then(() => {
             fetchNpvData(dispatch, props.project_id)
                 .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
         })
     }
 
-    function getParamTextbox(key, value, label) {
+    function getParamTextbox(key, value, label, float = false) {
         return <React.Fragment>
             <div style={{width: "50px"}}>
-                <Form.Control type="number" size="sm" min={0}
-                              onChange={e => setParam(key, safeN(e.target.value))}
-                              value={value}/>
+                {!float ?
+                    <Form.Control type="number" size="sm" min={0} value={value}
+                                  onChange={e => setParam(key, safeN(e.target.value))}/>
+                    :
+                    <Form.Control size="sm" type="number" min={0} step={0.01} value={value}
+                                  onChange={e => setParam(key, _parseInputFloat(e.target.value))}
+                    />
+                }
             </div>
             <Form.Label className="ml-2">{label}</Form.Label>
         </React.Fragment>
@@ -155,7 +155,7 @@ const UpperGraphs = React.memo(function (props) {
                                         label="Tax Incentive"
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
-                                {getParamTextbox("taxAmount", taxAmount, "amount %")}
+                                {getParamTextbox("taxAmount", taxAmount, "amount %", true)}
                             </div>
                             <div className="form-group d-flex mt-2">
                                 {getParamTextbox("taxRefundTime", taxRefundTime, "refund time, yrs.")}
@@ -167,10 +167,10 @@ const UpperGraphs = React.memo(function (props) {
                             <div className="d-flex">
                                 <Form.Check checked={loanCheck} onChange={() => setParam("loanCheck", !loanCheck)}
                                             label="Loan" className="mr-4"/>
-                                {getParamTextbox("loanRate", loanRate, "loan rate, %")}
+                                {getParamTextbox("loanRate", loanRate, "loan rate, %", true)}
                             </div>
                             <div className="form-group d-flex mt-2">
-                                {getParamTextbox("loanAmount", loanAmount, "loan amount, %")}
+                                {getParamTextbox("loanAmount", loanAmount, "loan amount, %", true)}
                             </div>
                             <div className="form-group d-flex mt-2">
                                 {getParamTextbox("loanRefundTime", loanRefundTime, "refund time, yrs.")}
@@ -195,8 +195,7 @@ const LowerGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, props.prefix)
     const dispatch = props.dispatch
     const setMCNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "mcnpvLabel", l))
-    const mcnpvLabel = state["mcnpvLabel"]
-    const mcnpvData = state["mcnpvData"]
+    const {project_params, params, mcnpvLabel, mcnpvData} = state
     const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
     const {
         lab_cond_loss, lab_dpbp_cb05, lab_irr_cb95, lab_irr_cvar, lab_irr_cvar_bp, lab_irr_var, lab_irr_var_bp,
@@ -234,7 +233,9 @@ const LowerGraphs = React.memo(function (props) {
 
     function runMCNpv() {
         setMCNpvLabel("Running...")
-        fetchMCNpvData(dispatch, props.project_id).then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
+        financialSaveParamsToDB(props.project_id, project_params, params)
+            .then(() => fetchMCNpvData(dispatch, props.project_id)
+                .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default)))
     }
 
     return <React.Fragment>
