@@ -19,16 +19,13 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {
-    _parseInputFloat,
-    dispatchSetField,
+    _parseInputFloat, _parseInputInt,
     financialSaveParamsToDB,
     getPropsAreEqualFunction,
-    safeN
 } from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
-import {editProjectParams} from "./Services/Project";
 import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 
 function getVarsFromState(state, prefix) {
@@ -49,20 +46,34 @@ function getPrefix(prefix = null) {
 }
 
 const UpperGraphs = React.memo(function (props) {
-    const state = getVarsFromState(props.state, props.prefix)
+    const prefix = props.prefix
+    const state = getVarsFromState(props.state, prefix)
     const dispatch = props.dispatch
     const {project_params, params, npvData, npvLabel} = state
-    const {
-        timeHorizonYears, taxCheck, taxAmount, taxRefundTime,
-        loanCheck, loanAmount, loanRate, loanRefundTime
-    } = params
+    const {taxCheck, taxAmount, taxRefundTime, loanCheck, loanAmount, loanRate, loanRefundTime, timeHorizonYears}
+        = params
+
+    useEffect(() => {
+        if (project_params) {
+            dispatch(prefixUpdateAction(prefix + "params", {
+                taxCheck: project_params['incentives_check'],
+                taxAmount: project_params['incentives_amount_%'],
+                taxRefundTime: project_params['incentives_refund_years'],
+                loanCheck: project_params['loan_check'],
+                loanAmount: project_params['loan_amount_%'],
+                loanRefundTime: project_params['loan_refund_years'],
+                timeHorizonYears: project_params['time_horizon_years'],
+                loanRate: project_params['loan_rate'],
+            }))
+        }
+    }, [dispatch, prefix, project_params])
 
     const setParam = (key, value) => {
-        dispatch(prefixUpdateAction(props.prefix + "params", {[key]: value}))
+        dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
     }
 
     const intervention_cost = state["consumptionData"]["intervention_cost"]
-    const setNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "npvLabel", l))
+    const setNpvLabel = l => dispatch(keyValueUpdateAction(prefix + "npvLabel", l))
     const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = npvData
     const npv_print_data = [{
         npv: Labvan + " Є",
@@ -90,7 +101,7 @@ const UpperGraphs = React.memo(function (props) {
             <div style={{width: "50px"}}>
                 {!float ?
                     <Form.Control type="number" size="sm" min={0} value={value}
-                                  onChange={e => setParam(key, safeN(e.target.value))}/>
+                                  onChange={e => setParam(key, _parseInputInt(e.target.value))}/>
                     :
                     <Form.Control size="sm" type="number" min={0} step={0.01} value={value}
                                   onChange={e => setParam(key, _parseInputFloat(e.target.value))}
@@ -151,7 +162,8 @@ const UpperGraphs = React.memo(function (props) {
                 <div className="d-flex mt-4">
                     <div className="flex-even">
                         <Card className="p-3 mr-3">
-                            <Form.Check checked={taxCheck} onChange={() => setParam("taxCheck", !taxCheck)}
+                            <Form.Check id="tax_incentive" checked={taxCheck}
+                                        onChange={() => setParam("taxCheck", !taxCheck)}
                                         label="Tax Incentive"
                                         className="mb-1"/>
                             <div className="form-group d-flex mt-2">
@@ -165,7 +177,8 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="flex-even">
                         <Card className="p-3">
                             <div className="d-flex">
-                                <Form.Check checked={loanCheck} onChange={() => setParam("loanCheck", !loanCheck)}
+                                <Form.Check id="loan_check" checked={loanCheck}
+                                            onChange={() => setParam("loanCheck", !loanCheck)}
                                             label="Loan" className="mr-4"/>
                                 {getParamTextbox("loanRate", loanRate, "loan rate, %", true)}
                             </div>
@@ -238,15 +251,20 @@ const LowerGraphs = React.memo(function (props) {
                 .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default)))
     }
 
+    useEffect(() => {
+        console.log("y_min", y_min, "y_max", y_max)
+    }, [y_min, y_max])
+
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
             <Card>
                 <Card.Header className="graph-header">MC NPV</Card.Header>
                 <div className="d-flex">
-                    <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 20}}>
+                    <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 30}}>
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
-                        <YAxis type="number" dataKey="y" width={45} domain={[y_min, y_max]}/>
+                        <YAxis type="number" dataKey="y" width={45} domain={['dataMin', 'dataMax']}
+                               tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
                         <Scatter data={green_graph} fill="#47B371"/>
