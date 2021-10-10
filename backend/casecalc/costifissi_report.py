@@ -130,7 +130,7 @@ def costifissi_totals(ccv, ctv, i):
 
 
 def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematrix, year):
-    dr = case.common_params["discount_rate"] + get_noise_value(noisematrix, case, "dr", year)
+    dr = case.common_params["discount_rate"]/100 + get_noise_value(noisematrix, case, "dr", year)
     p_t = {
         "total_case_cost": round(get_total_case_cost(total_costs, case)["total_case_cost"], 1),
         "cost_loan_bonus": round(cos_val["cost_loan_bonus"], 1), "qvan": round(npv_values["qvan"], 1),

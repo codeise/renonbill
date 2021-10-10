@@ -389,7 +389,7 @@ def year_gt_zero_common(case, p, s, vc_e, vc_f, year, noisematrix):
     p["cashflow"][year] = \
         vc_f["current_params"] - vc_f["planned_params"] + vc_e["current_params"] \
         - vc_e["planned_params"] + rata - rata_loan
-    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"] +
+    p["tasso_integrale"] = p["tasso_integrale"] * (1 + case.common_params["discount_rate"]/100 +
                                                    get_noise_value(noisematrix, case, "dr", year))
     return rata
 
@@ -455,7 +455,7 @@ def irr(case, cashflow, year, noisematrix):
     # if year > project_params["time_horizon_years"]: return
     index, xv, fx0, dfdx0 = 0, 0, 0, 0
     irrflag = True
-    x0 = case.common_params["discount_rate"] + get_noise_value(noisematrix, case, "dr", year)
+    x0 = case.common_params["discount_rate"]/100 + get_noise_value(noisematrix, case, "dr", year)
     x = x0
     while True:
         index += 1
