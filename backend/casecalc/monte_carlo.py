@@ -327,7 +327,7 @@ def noise_server_common(output, values_dict, value_name, target, dwelling_count,
 
 
 def rumore(conf_95, noise_type):
-    return rumore_fix(conf_95, noise_type)
+    # return rumore_fix(conf_95, noise_type)
     if noise_type == 1:
         s = conf_95 / 1.96
         val = (random.random() + random.random() + random.random() + random.random() + random.random()
