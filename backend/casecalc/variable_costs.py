@@ -5,9 +5,8 @@ def get_fuel_cost(sheet, country, year, noisematrix=None):
     noise = get_vc_noise_value(noisematrix, year, "fuel_costs")
     if year == 0:
         year = 1
-    return get_value_from_sheet_multi(
-        sheet, [("country", country), ("source", "methane_gas")], "p" + str(year)
-    ) / 0.656 / 55500 * 1000 + noise
+    return sheet, "variable_costs", (("country", country), ("source", "methane_gas")), "p"+str(year))
+    / 0.656 / 55500 * 1000 + noise
 
 
 def get_electric_cost(sheet, country, year, noisematrix=None):
@@ -17,6 +16,8 @@ def get_electric_cost(sheet, country, year, noisematrix=None):
     return get_value_from_sheet_multi(
         sheet, [("country", country), ("source", "electric_energy")], "p" + str(year)
     ) / 3.6 + noise
+        sheet, "variable_costs", (("country", country), ("source", "electric_energy")), "p"+str(year)
+    ) / 3.6
 
 
 def get_pellet_cost(sheet, country, year, noisematrix=None):
@@ -26,6 +27,8 @@ def get_pellet_cost(sheet, country, year, noisematrix=None):
     return get_value_from_sheet_multi(
         sheet, [("country", country), ("source", "pellet")], "p" + str(year)
     ) / 19000 * 1000 + noise
+        sheet, "variable_costs", (("country", country), ("source", "pellet")), "p"+str(year)
+    ) / 19000 * 1000
 
 
 def get_vita(sheet):
@@ -35,7 +38,7 @@ def get_vita(sheet):
 
 def get_discount_rate(sheet, country):
     return get_value_from_sheet_multi(
-        sheet, [("country", country), ("source", "discount rate")], "variation_rate_per_year"
+        sheet, "variable_costs", (("country", country), ("source", "discount rate")), "variation_rate_per_year"
     )
 
 

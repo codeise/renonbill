@@ -49,7 +49,8 @@ def prepare_pp(constants, pp, report):
     # end this code is to be moved to UI/React, here is only for reference (except report assignments)
     hdd = get_value_from_sheet_multi(
         constants.city_climate,
-        [("country", "Italy"), ("city", "Roma")],
+        "city_climate",
+        (("country", "Italy"), ("city", "Roma")),
         "hdd"
     )
     pp["loan_amount"] = loan_amount
