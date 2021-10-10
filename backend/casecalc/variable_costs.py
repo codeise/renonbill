@@ -2,27 +2,27 @@ from casecalc.constants_helpers import get_value_from_sheet_multi, get_noise_typ
 
 
 def get_fuel_cost(sheet, country, year, noisematrix=None):
+    noise = get_vc_noise_value(noisematrix, year, "fuel_costs")
     if year == 0:
         year = 1
-    noise = get_vc_noise_value(noisematrix, year, "fuel_costs")
     return get_value_from_sheet_multi(
         sheet, [("country", country), ("source", "methane_gas")], "p" + str(year)
     ) / 0.656 / 55500 * 1000 + noise
 
 
 def get_electric_cost(sheet, country, year, noisematrix=None):
+    noise = get_vc_noise_value(noisematrix, year, "electric_costs")
     if year == 0:
         year = 1
-    noise = get_vc_noise_value(noisematrix, year, "electric_costs")
     return get_value_from_sheet_multi(
         sheet, [("country", country), ("source", "electric_energy")], "p" + str(year)
     ) / 3.6 + noise
 
 
 def get_pellet_cost(sheet, country, year, noisematrix=None):
+    noise = get_vc_noise_value(noisematrix, year, "pellet_costs")
     if year == 0:
         year = 1
-    noise = get_vc_noise_value(noisematrix, year, "pellet_costs")
     return get_value_from_sheet_multi(
         sheet, [("country", country), ("source", "pellet")], "p" + str(year)
     ) / 19000 * 1000 + noise
@@ -41,11 +41,6 @@ def get_discount_rate(sheet, country):
 
 def selected_variable_costs(calc_dispersed_eff, case, vcs, year, noisematrix):
     calc_vc = {}
-    if year == 0:
-        cost_year = 1
-    else:
-        cost_year = year
-
     for params_type in ["current_params", "planned_params"]:
         params = getattr(case, params_type)
         calc_vc[params_type] = {}
@@ -57,16 +52,16 @@ def selected_variable_costs(calc_dispersed_eff, case, vcs, year, noisematrix):
             pellet = 1
         country = case.common_params["country"]
         c_disp_eff_curr = calc_dispersed_eff[params_type]
-        calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_fuel_cost(vcs, country, cost_year, noisematrix)
+        calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_fuel_cost(vcs, country, year, noisematrix)
         if pellet == 1:
-            calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_pellet_cost(vcs, country, cost_year, noisematrix)
-        calc_vc_cur["selVC_e"] = c_disp_eff_curr["selq_e"] * get_electric_cost(vcs, country, cost_year, noisematrix)
-        calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * get_fuel_cost(vcs, country, cost_year, noisematrix)
+            calc_vc_cur["selVC_f"] = c_disp_eff_curr["selq_f"] * get_pellet_cost(vcs, country, year, noisematrix)
+        calc_vc_cur["selVC_e"] = c_disp_eff_curr["selq_e"] * get_electric_cost(vcs, country, year, noisematrix)
+        calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * get_fuel_cost(vcs, country, year, noisematrix)
         if pellet == 1 and heating_dhw_flag == 0:
             calc_vc_cur["selVCDHW_f"] = c_disp_eff_curr["selqDHW_f"] * \
-                                        get_pellet_cost(vcs, country, cost_year, noisematrix)
+                                        get_pellet_cost(vcs, country, year, noisematrix)
         calc_vc_cur["selVCDHW_e"] = c_disp_eff_curr["selqDHW_e"] * \
-                                    get_electric_cost(vcs, country, cost_year, noisematrix)
+                                    get_electric_cost(vcs, country, year, noisematrix)
         calc_vc[params_type] = calc_vc_cur
     vc_f = {}
     vc_e = {}

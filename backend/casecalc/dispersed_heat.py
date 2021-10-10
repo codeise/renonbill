@@ -47,7 +47,8 @@ def calculate(params, case, constants, noisematrix, param_type, year):
     g_v = 0.011 * (0.04 * s_floor) * 3600
     fixed_constants = get_coefficients(constants, tmp, noisematrix, case)
     airchangecoeff = fixed_constants["airchangecoeff"]
-    sun_factor = params["sun_factor"]  # intentionally from params and not from fixed_constants
+    # intentionally from params and not from fixed_constants
+    sun_factor = params["sun_factor"] + get_noise_value(noisematrix, case, tmp, "sun_factor")
     g_v_2 = airchangecoeff * v_netto
     hdd = hdd_rad_params["hdd"]
     tday = hdd_rad_params["tday"]

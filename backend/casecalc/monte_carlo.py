@@ -97,13 +97,15 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     noise_server_non_case(output, case, non_case_val, "airchangecoeff", change_list["win_trans_changed"], noise_type)
 
     # from efficiency.py line 14
-    noise_server_types(output, case, constants, "emitter_eff", change_list["emitter_changed"], noise_type)
+    noise_server_types(output, case, constants, "emitter_eff", change_list["emitter_changed"],
+                       noise_type, "table3", "emitter_type")
 
     # This value is set inside parameters.py after line 23
     noise_server(output, case, "solar_frac", change_list["solar_changed"], noise_type)
 
     # from efficiency.py line 16
-    noise_server_types(output, case, constants, "generator_eff", change_list["heating_changed"], noise_type)
+    noise_server_types(output, case, constants, "generator_eff", change_list["heating_changed"],
+                       noise_type, "table1", "burner_type")
     noise_server_non_case(output, case, non_case_val, "pellet_eff", change_list["heating_changed"], noise_type)
     noise_server_non_case(output, case, non_case_val, "hp_eff", change_list["heating_changed"], noise_type)
 
@@ -111,7 +113,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     noise_server(output, case, "DHW_solar_frac", change_list["dhw_solar_changed"], noise_type)
 
     # efficiency.py line 52
-    noise_server_types(output, case, constants, "emitter_dhw_eff", change_list["dhw_heating_changed"], noise_type)
+    noise_server_types(output, case, constants, "emitter_dhw_eff", change_list["dhw_heating_changed"],
+                       noise_type, "table2", "DHW_burner_type")
 
     noise_server_non_case(output, case, non_case_val, "electric_boiler_dhw_eff",
                           change_list["dhw_heating_changed"], noise_type)
@@ -293,16 +296,17 @@ def noise_server_non_case(output, case, value_list, value_name, changed, noise_t
         output[case.id]["planned"][value_name] = output[case.id]["current"][value_name]
 
 
-def noise_server_types(output, case, constants, value_name, changed, noise_type):
+def noise_server_types(output, case, constants, value_name, changed, noise_type, table, type_name):
+    index_shift = 0 if table == "table2" else 1
     val = 0
     if output["changed"][value_name]:
         val = 1
     ndwx = case.common_params["dwelling_count"]
-    current_tmp = constants.heating_dhw["table3"][case.current_params["emitter_type"] - 1]["efficiency"]
+    current_tmp = constants.heating_dhw[table][case.current_params[type_name] - index_shift]["efficiency"]
     output[case.id]["current"][value_name] = \
         rumore(current_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
     if changed:
-        planned_tmp = constants.heating_dhw["table3"][case.planned_params["emitter_type"] - 1]["efficiency"]
+        planned_tmp = constants.heating_dhw[table][case.planned_params[type_name] - index_shift]["efficiency"]
         output[case.id]["planned"][value_name] = \
             rumore(planned_tmp * output["confidence"][value_name] / math.sqrt(ndwx), noise_type) * val
     else:
@@ -323,6 +327,7 @@ def noise_server_common(output, values_dict, value_name, target, dwelling_count,
 
 
 def rumore(conf_95, noise_type):
+    return rumore_fix(conf_95, noise_type)
     if noise_type == 1:
         s = conf_95 / 1.96
         val = (random.random() + random.random() + random.random() + random.random() + random.random()
@@ -334,6 +339,19 @@ def rumore(conf_95, noise_type):
     else:  # noise_type == 3:
         s = conf_95 / 1.645
         val = (2 * random.random() - 1) * s * math.sqrt(3)
+    return val
+
+
+def rumore_fix(conf_95, noise_type):
+    if noise_type == 1:
+        s = conf_95 / 1.96
+        val = (7 - 6) * s
+    elif noise_type == 2:
+        s = conf_95 / 1.9
+        val = (1.5 - 1) * s * math.sqrt(6)
+    else:  # noise_type == 3:
+        s = conf_95 / 1.645
+        val = (2 * 0.7 - 1) * s * math.sqrt(3)
     return val
 
 
@@ -560,8 +578,8 @@ def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
 
 
 def assign_hdd_rad_values(cb_95, changed, i, output, name):
-    output["confidence"][name][i] = cb_95
-    output["changed"][name][i] = changed
+    output["confidence"][name][i] = 0 if i == 0 else cb_95
+    output["changed"][name][i] = False if i == 0 else changed
 
 
 def init_hdd_rad_values(output):
