@@ -19,11 +19,9 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {
-    _parseInputFloat,
-    dispatchSetField,
+    _parseInputFloat, _parseInputInt,
     financialSaveParamsToDB,
     getPropsAreEqualFunction,
-    safeN
 } from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
@@ -90,7 +88,7 @@ const UpperGraphs = React.memo(function (props) {
             <div style={{width: "50px"}}>
                 {!float ?
                     <Form.Control type="number" size="sm" min={0} value={value}
-                                  onChange={e => setParam(key, safeN(e.target.value))}/>
+                                  onChange={e => setParam(key, _parseInputInt(e.target.value))}/>
                     :
                     <Form.Control size="sm" type="number" min={0} step={0.01} value={value}
                                   onChange={e => setParam(key, _parseInputFloat(e.target.value))}

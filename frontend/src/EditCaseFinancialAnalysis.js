@@ -4,6 +4,7 @@ import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import {dispatchSetField} from "./commonFunctions";
+import TextInputControl from "./TextInputControl";
 
 function EditCaseFinancialAnalysis(props) {
     const temporaryCase = props.state["Project_EditCase_temporaryCase"]
@@ -22,8 +23,9 @@ function EditCaseFinancialAnalysis(props) {
                             Discount Rate
                         </Form.Label>
                         <Col sm="9">
-                            <Form.Control type="number" size="sm" placeholder="Discount Rate" min={0} disabled={props.inputsDisabled}
-                                           value={discount_rate} onChange={e => setDiscountRate(parseInt(e.target.value))}/>
+                            <TextInputControl placeholder="Discount Rate" disabled={props.inputsDisabled}
+                                              value={discount_rate} min={0} max={100} is_integer_input={false}
+                                              onValChange={v => setDiscountRate(v)}/>
                         </Col>
                     </Form.Group>
                 </Form>
