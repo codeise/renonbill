@@ -148,8 +148,8 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'min',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
+                              onChange={(e) => {
+                                  setParam("min",e.target.value,e.target.id)
                               }}
                               value={row.min}
                               id={row.id}
@@ -163,8 +163,8 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'max',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
+                              onChange={(e) => {
+                                  setParam("max",e.target.value,e.target.id)
                               }}
                               value={row.max}
                               id={row.id}
@@ -177,9 +177,6 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'expVal',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
                               value={row.expVal}
                               id={row.id}
                               disabled=""
@@ -192,9 +189,6 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'cb95',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
                               value={row.cb95}
                               id={row.id}
                               disabled=""
@@ -206,9 +200,6 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'rating',
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
                               value={row.rating}
                               id={row.id}
                               disabled=""
