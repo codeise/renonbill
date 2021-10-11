@@ -13,7 +13,13 @@ import {
 import _ from "lodash";
 import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {getErrorsHTML, getPropsAreEqualFunction, isSuccessStatusCode, safeN} from "./commonFunctions";
+import {
+    _parseInputFloat,
+    _parseInputInt,
+    getErrorsHTML,
+    getPropsAreEqualFunction,
+    isSuccessStatusCode
+} from "./commonFunctions";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {fetchConsumptionData} from "./CoreFunctions";
@@ -134,13 +140,13 @@ const CasesTable = React.memo(function (props) {
             name: 'IRR-DRate',
             selector: 'fixed_costs.qirr_discount',
             sortable: true,
-            cell: row => safeN(parseFloat(row.fixed_costs.qirr_discount).toFixed(2))
+            cell: row => _parseInputFloat(parseFloat(row.fixed_costs.qirr_discount).toFixed(2))
         },
         {
             name: 'DRate',
             selector: 'fixed_costs.discount_rate',
             sortable: true,
-            cell: row => safeN(parseFloat(row.fixed_costs.discount_rate).toFixed(2))
+            cell: row => _parseInputFloat(parseFloat(row.fixed_costs.discount_rate).toFixed(2))
         },
         {
             name: 'PI',
