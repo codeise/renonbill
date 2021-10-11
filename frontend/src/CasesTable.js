@@ -28,6 +28,7 @@ function getVarsFromState(state, prefix) {
     return {
         temporaryCase: state["Project_EditCase_temporaryCase"],
         caseInfoConstants: state["Project_EditCase_caseInfoConstants"],
+        discountRateConstants: state["Project_EditCase_discountRateConstants"],
         disabled: state[prefix + "disabled"],
         cases: state["Project_cases"],
         heating_current: state["Project_EquipmentSetup_heating_current"],
@@ -52,6 +53,7 @@ const CasesTable = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
     const caseInfoConstants = state["caseInfoConstants"]
+    const discountRateConstants = state["discountRateConstants"]
     const disabled = state["disabled"]
     const indexless_cases = state["cases"]
     const cases = {
@@ -160,7 +162,7 @@ const CasesTable = React.memo(function (props) {
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
-            loadDefaultInput(caseInfoConstants, dispatch, cases)
+            loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
@@ -239,7 +241,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, dispatch, new_cases)
+                            loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, new_cases)
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
             }
@@ -272,7 +274,7 @@ const CasesTable = React.memo(function (props) {
             selectedCount: 0,
             data: last_case.id ? cases.data : other_data
         }))
-        loadDefaultInput(caseInfoConstants, dispatch, cases)
+        loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases)
         dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
     }
 

@@ -8,7 +8,8 @@ import {dispatchSetField} from "./commonFunctions";
 function EditCaseFinancialAnalysis(props) {
     const temporaryCase = props.state["Project_EditCase_temporaryCase"]
     const discount_rate = temporaryCase.discount_rate
-    const setDiscountRate = dr => dispatchSetField(props.dispatch, "Project_EditCase_temporaryCase", "discount_rate", dr)
+    const setDiscountRate = dr => dispatchSetField(props.dispatch, "Project_EditCase_temporaryCase",
+        "discount_rate", dr)
 
     return (
         <Card style={{width: '100%', backgroundColor: '#fffffff2'}} className="small-border-radius h-100">

@@ -26,6 +26,8 @@ function EditCase(props) {
 
     const caseInfoConstants = state[prefix + "caseInfoConstants"];
     const temporaryCase = state[prefix + "temporaryCase"];
+    const discountRateConstants = state[prefix + "discountRateConstants"]
+
     const {
         country,
         city,
@@ -60,14 +62,19 @@ function EditCase(props) {
     }, [dispatch, prefix])
 
     useEffect(() => {
+        fetch(BASE_URL + 'api/default_discount_rates/' + localStorage.getItem("user_id"), 'GET',
+            null, dispatch, prefix + "discountRateConstants")
+    }, [dispatch])
+
+    useEffect(() => {
         if (caseToEdit) {
             dispatch(prefixUpdateAction(prefix + "temporaryCase", caseToEdit.common_params))
         }
     }, [dispatch, prefix, caseToEdit])
 
     useEffect(() => {
-        loadDefaultInput(caseInfoConstants, dispatch, all_cases)
-    }, [caseInfoConstants, dispatch])
+        loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, all_cases)
+    }, [caseInfoConstants, discountRateConstants, dispatch])
 
     return (
         caseInfoConstants.data && caseInfoConstants.data.countries ?
@@ -83,7 +90,7 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="8">
                                 <ComboBox disabled={props.inputsDisabled}
-                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants,
+                                          onChange={e => onChangeCountry(e.target.value, caseInfoConstants, discountRateConstants,
                                               dispatch, !thermal_transmittance_check)}
                                           value={country}
                                           options={countryOptions}/>

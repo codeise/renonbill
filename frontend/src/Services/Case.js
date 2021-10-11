@@ -121,15 +121,18 @@ function setEnvelopeDefaults(country, building_type, building_year, caseInfoCons
     dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_td_default))
 }
 
-function onChangeCountry(country, caseInfoConstants, dispatch, tt_update = true) {
-    if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
+function onChangeCountry(country, caseInfoConstants, discountRateConstants, dispatch, tt_update = true) {
+    if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults
+        && discountRateConstants.data && discountRateConstants.data[country]) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
         const building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
+        const discount_rate = discountRateConstants.data[country]["discount_rate"]["variation_rate_per_year"]
         dispatch(keyValueUpdateAction("Project_country", country))
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: city,
+            discount_rate: discount_rate,
         }))
         onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update)
 
@@ -164,7 +167,7 @@ function onBuildingTypeChange(country, building_type, caseInfoConstants, dispatc
     setEnvelopeDefaults(country, building_type, _building_year, caseInfoConstants, dispatch)
 }
 
-function loadDefaultInput(caseInfoConstants, dispatch, cases) {
+function loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases) {
     let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
         const default_country = Object.keys(caseInfoConstants.data.countries)[0]
@@ -176,7 +179,7 @@ function loadDefaultInput(caseInfoConstants, dispatch, cases) {
             country = default_country
         }
 
-        onChangeCountry(country, caseInfoConstants, dispatch)
+        onChangeCountry(country, caseInfoConstants, discountRateConstants, dispatch)
     }
 
     for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {

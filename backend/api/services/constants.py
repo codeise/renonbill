@@ -375,9 +375,31 @@ def get_plant_types_helper2(heating_and_dhw):
 
 def get_plant_types_helper1(heating_and_dhw):
     table2 = heating_and_dhw['table2']
-    table2 = table2[slice(1, len(table2)-2)]
+    table2 = table2[slice(1, len(table2) - 2)]
     plant_typs = map(lambda h: h['plant_type'], table2)
     result = {}
     for i, v in enumerate(plant_typs):
         result[i + 1] = v
     return result
+
+
+def get_v_costs(user_id):
+    try:
+        constants = get_by_user_id(user_id)
+    except Constants.DoesNotExist:
+        return None
+    variable_costs = constants.variable_costs
+    countries = {}
+    for vc in variable_costs:
+        country = vc["country"].capitalize()
+        source = vc["source"].replace(" ", "_")
+        if country not in countries:
+            countries[country] = {}
+        if source not in countries[country]:
+            countries[country][source] = {}
+
+        countries[country][source] = {
+            "variation_rate_per_year": vc['variation_rate_per_year']
+        }
+
+    return countries
