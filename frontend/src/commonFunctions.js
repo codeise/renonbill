@@ -133,6 +133,22 @@ function minMaxValidation(fn, val, min, max) {
     fn()
 }
 
+function minValidation(fn, val, min) {
+    if (isString(val)) {
+        val = _parseInputFloat()
+    }
+    if (val < min) return false
+    fn()
+}
+
+function maxValidation(fn, val, max) {
+    if (isString(val)) {
+        val = _parseInputFloat()
+    }
+    if (val > max) return false
+    fn()
+}
+
 function getKeyValues(obj) {
     const keys = []
     const values = []
@@ -176,11 +192,6 @@ function isErrorStatusCode(status_code) {
     return Math.floor(status_code / 100) === 4
 }
 
-function safeN(n) {
-    n = parseInt(n)
-    return !isNaN(n) ? n : ""
-}
-
 function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
         user_id: localStorage.getItem("user_id"),
@@ -207,5 +218,5 @@ function financialSaveParamsToDB(project_id, project_params, params) {
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, safeN, calcFetch, financialSaveParamsToDB
+    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation
 }

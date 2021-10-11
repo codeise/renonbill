@@ -27,6 +27,7 @@ import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
+import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
     return {
