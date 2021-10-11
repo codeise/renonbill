@@ -39,7 +39,7 @@ const ProjectRatingTab = React.memo(function (props) {
         id = safeN(id)
         let newTable = JSON.parse(JSON.stringify(table))
         newTable.data.forEach(r => {
-            if (r.id == id) {
+            if (r.id === id) {
                 r[key] = value;
             }
         })
