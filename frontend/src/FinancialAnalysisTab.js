@@ -38,7 +38,8 @@ function getVarsFromState(state, prefix) {
         params: state[prefix + "params"],
         npvLabel: state[prefix + "npvLabel"],
         mcnpvLabel: state[prefix + "mcnpvLabel"],
-        consumptionData: state["Project_Details_consumptionData"]
+        consumptionData: state["Project_Details_consumptionData"],
+        cases: state["Project_cases"]
     }
 }
 
@@ -53,6 +54,7 @@ const UpperGraphs = React.memo(function (props) {
     const {project_params, params, npvData, npvLabel} = state
     const {taxCheck, taxAmount, taxRefundTime, loanCheck, loanAmount, loanRate, loanRefundTime, timeHorizonYears}
         = params
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     useEffect(() => {
         if (project_params) {
@@ -92,7 +94,7 @@ const UpperGraphs = React.memo(function (props) {
     function runNpv() {
         setNpvLabel("Running...")
         financialSaveParamsToDB(props.project_id, project_params, params).then(() => {
-            fetchNpvData(dispatch, props.project_id)
+            fetchNpvData(dispatch, props.project_id, selected_cases_ids)
                 .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
         })
     }
@@ -217,6 +219,7 @@ const LowerGraphs = React.memo(function (props) {
         lab_npv_var, lab_npv_var_bp, lab_pbp_cb05, lab_pbp_cvar, lab_pbp_cvar_bp, lab_pbp_var, lab_pbp_var_bp,
         lab_pi_cb95, lab_van_cb95, nrun, y_max, y_min
     } = print_values
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     const mcValues = [
         {type: "NPV", exp_val: lab_mc_van, confidence: lab_van_cb95, symbol: "€"},
@@ -248,7 +251,7 @@ const LowerGraphs = React.memo(function (props) {
     function runMCNpv() {
         setMCNpvLabel("Running...")
         financialSaveParamsToDB(props.project_id, project_params, params)
-            .then(() => fetchMCNpvData(dispatch, props.project_id)
+            .then(() => fetchMCNpvData(dispatch, props.project_id, selected_cases_ids)
                 .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default)))
     }
 
