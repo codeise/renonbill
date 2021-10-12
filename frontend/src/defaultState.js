@@ -305,6 +305,10 @@ const defaultState = {
                 expVal: 4.8,
                 cb95: 9.8,
                 rating: 3.9
+            },
+            {
+                id:8,
+                test:6
             }
         ],
 

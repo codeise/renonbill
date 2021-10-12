@@ -26,6 +26,8 @@ const ProjectRatingTab = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
+    const test = state["table"].data[7].test
+    console.log("test"+test)
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -34,103 +36,33 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingShow = () => {
         setShowCommercialRating(true)
     };
-    const setParam = (key, value, id) => {
+    const setParam = (key, value, name) => {
+        console.log(key)
+        console.log(value)
+        console.log(name)
         value = safeN(value)
-        id = safeN(id)
+        name = safeN(name)
         let newTable = JSON.parse(JSON.stringify(table))
         newTable.data.forEach(r => {
-            if (r.id === id) {
+            if (r.id === name) {
                 r[key] = value;
             }
         })
         dispatch(prefixUpdateAction(prefix + "table", newTable))
     }
 
-    const projectRatingValues = [
-        {
-            weight: 2,
-            dimension: "Engineering",
-            parameter: "Energy Savings %",
-            min: 5,
-            max: 60,
-            expVal: 63.9,
-            cb95: "n/a",
-            rating: 100.0
-        },
-        {
-            weight: 5,
-            dimension: "Financial",
-            parameter: "NPV €",
-            min: 0,
-            max: 10000,
-            expVal: -82391.0,
-            cb95: "n/a",
-            rating: 0
-        },
-        {
-            weight: 1,
-            dimension: "Financial",
-            parameter: "IRR %",
-            min: 7,
-            max: 15,
-            expVal: -1.3,
-            cb95: "n/a",
-            rating: 0
-        },
-        {
-            weight: 1,
-            dimension: "Financial",
-            parameter: "Disc. Payback yrs.",
-            min: 20,
-            max: 7,
-            expVal: 36.8,
-            cb95: "n/a",
-            rating: 0
-        },
-        {
-            weight: 1,
-            dimension: "Financial",
-            parameter: "loss risk %",
-            min: 10,
-            max: 0,
-            expVal: 0,
-            cb95: "",
-            rating: 100
-        },
-        {
-            weight: 1,
-            dimension: "Commercial",
-            parameter: "Churn Rate %",
-            min: 15,
-            max: 0,
-            expVal: 6.6,
-            cb95: 8.5,
-            rating: 56
-        },
-        {
-            weight: 1,
-            dimension: "Commercial",
-            parameter: "Default Rate %",
-            min: 5,
-            max: 0,
-            expVal: 4.8,
-            cb95: 9.8,
-            rating: 3.9
-        },
-
-    ]
     let projectRating = [
         {
             name: 'Weight',
             selector: 'weight',
             cell: row => {
-                return <div className="mt-1 mb-1">
-                    <Form.Control className="input-style" size="sm" type="text"
+                return <div key={"weightDiv"+row.id} className="mt-1 mb-1">
+                    <Form.Control key={"weightControl"+row.id}  className="input-style" size="sm" type="text"
                                   onChange={(e) => {
-                                      setParam("weight", e.target.value, e.target.id)
+                                      setParam("weight", e.target.value, e.target.name)
                                   }}
                                   value={row.weight}
-                                  id={row.id}
+                                  name={row.id}
                                   placeholder=""/>
                 </div>
             }
@@ -146,13 +78,13 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
+            cell: row => <div key="min" className="mt-1 mb-1">
+                <Form.Control  className="input-style" size="sm" type="text"
                               onChange={(e) => {
-                                  setParam("min",e.target.value,e.target.id)
+                                  setParam("min",e.target.value,e.target.name)
                               }}
                               value={row.min}
-                              id={row.id}
+                              name={row.id}
                               disabled=""
                               placeholder=""/>
             </div>
@@ -161,13 +93,13 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => <div key="max" className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={(e) => {
-                                  setParam("max",e.target.value,e.target.id)
+                                  setParam("max",e.target.value,e.target.name)
                               }}
                               value={row.max}
-                              id={row.id}
+                              name={row.id}
                               disabled=""
                               placeholder=""/>
             </div>
@@ -178,7 +110,6 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.expVal}
-                              id={row.id}
                               disabled=""
                               placeholder="" readOnly={true}/>
             </div>
@@ -190,7 +121,6 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.cb95}
-                              id={row.id}
                               disabled=""
                               placeholder="" readOnly={true}/>
             </div>
@@ -201,7 +131,6 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.rating}
-                              id={row.id}
                               disabled=""
                               placeholder="" readOnly={true}/>
             </div>
@@ -281,15 +210,14 @@ const ProjectRatingTab = React.memo(function (props) {
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                         />
-                        <Form.Control className="input-style" size="sm" type="number"
-                                      onChange={(e) => {
-                                          console.log(e.target.value)
-                                      }}
-                                      placeholder=""/>
-                        {/* <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
-                                      onChange={e => setNumberOfRuns(parseInt(e.target.value) || "")}
-                                      placeholder="number of runs"/>*/}
                     </Card>
+                    <Form.Control className="input-style mt-3" size="sm" type="number"
+                                  onChange={(e) => {
+                                      setParam("test",e.target.value,e.target.name)
+                                  }}
+                                  value={test}
+                                  name="8"
+                                  placeholder=""/>
                 </Col>
             </Row>
             <Row>
