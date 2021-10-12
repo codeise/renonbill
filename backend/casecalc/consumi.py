@@ -26,7 +26,7 @@ def consumi(project, cases, constants, year, irun, statics, statics_per_case, vi
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
                    vita, year, noisematrix, mc_van, matrices):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
-    total_vc_variables, vc_variables = init_consumi_variables()
+        total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
         calc_dispersed_eff, index, vc_e, vc_f = \
@@ -207,12 +207,12 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
     unit_option = project.params["unit_option"]
     cp = {"unit_type": unit_option, "ui_output": {}, "floor_area": total_floor_area}
     output = somme(mc_values, irun, nrun, project, cp,
-                      vets(total_sel_variables, "selq_d", "selqDHW_d"),
-                      vets(total_sel_variables, "selq_f", "selqDHW_f"),
-                      vets(total_sel_variables, "selq_e", "selqDHW_e"),
-                      vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
-                      vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
-                      total_costs["total_heating_cost"] + total_costs["total_dhw_cost"], pub_rating)
+                   vets(total_sel_variables, "selq_d", "selqDHW_d"),
+                   vets(total_sel_variables, "selq_f", "selqDHW_f"),
+                   vets(total_sel_variables, "selq_e", "selqDHW_e"),
+                   vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
+                   vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
+                   total_costs["total_heating_cost"] + total_costs["total_dhw_cost"], pub_rating)
     if output is not None:
         ui_output['print_values'] = output['print_values']
         ui_output['graph_values'] = output['graph_values']
@@ -246,12 +246,12 @@ def consumi_van(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, None, False,
                                                                           matrices_van)
+    return total_sel_variables["current_params"]["s_floor_area"]
 
 
 def consumi_van_mc(cases, constants, irun, nrun, outflag, project,
                    pub_rating, report, statics, statics_per_case,
                    ui_output, vita, year, vitamax, npv_mc_values, noise_matrix, matrices_van):
-
     total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noise_matrix, True,
