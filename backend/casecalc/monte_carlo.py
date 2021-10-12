@@ -120,7 +120,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
                           change_list["dhw_heating_changed"], noise_type)
     noise_server_non_case(output, case, non_case_val, "hp_dhw_eff", change_list["dhw_heating_changed"], noise_type)
 
-    dr = get_discount_rate(constants.variable_costs, case.common_params["country"])
+    # dr = get_discount_rate(constants.variable_costs, case.common_params["country"])
+    dr = case.common_params["discount_rate"]/100
     for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"], case.id, noise_type)
         noise_server_rad(output, i, hdd_rad["rad"], case.id, noise_type)
