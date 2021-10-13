@@ -34,12 +34,15 @@ const Field = ({type, row, onChange}) => {
     )
 };
 
+function getColumns(){
+
+}
+
 const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
-
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {

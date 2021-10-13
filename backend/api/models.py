@@ -1,13 +1,13 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-from backend.settings import MEDIA_ROOT
-
 
 class Project(models.Model):
     name = models.CharField(max_length=50)
     user = models.ForeignKey(User, related_name="projects", on_delete=models.PROTECT)
     params = models.JSONField()
+    rating_data = models.JSONField(default=dict)
+    report_data = models.JSONField(default=dict)
 
     class Meta:
         db_table = "projects"

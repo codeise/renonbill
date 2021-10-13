@@ -4,6 +4,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
+from api.services.project import save_rating_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -127,6 +128,7 @@ def get_consumption_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -171,6 +173,7 @@ def run_monte_carlo(request):
     ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
     ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
 
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -184,6 +187,8 @@ def run_npv(request):
     for year in range(0, vitamax + 1):
         consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
                     p, ui_output, vita, year, matrices)
+
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -203,6 +208,8 @@ def run_mc_npv(request):
         for year in range(0, vita + 1):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
                            statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -216,3 +223,24 @@ def run_fixed_costs(request):
 
     sorted_output = fixed_costs(project, cases, constants)
     return Response(sorted_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def get_rating_data(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+
+    mc_values = {}
+    nrun = project.params["number_of_monte_carlo_runs"]
+    for irun in range(1, nrun + 1):
+        mc_values[irun] = {}
+        noise_matrix = generate_noise(cases, constants, project, vitamax, 0)
+        for year in range(0, vita + 1):
+            consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
+                           statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+
+    save_rating_data(project.id, pub_rating)
+    return Response(ui_output, status=status.HTTP_200_OK)
