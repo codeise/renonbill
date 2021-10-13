@@ -9,11 +9,17 @@ import Button from "react-bootstrap/Button";
 import {conditionalRowStyles} from "./common_styles";
 import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
-import {prefixUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {fetchMonteCarloData, fetchRatingData} from "./CoreFunctions";
+import {editProjectParams} from "./Services/Project";
+import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
         table: state[prefix + "table"],
+        data: state[prefix + "data"],
+        updateLabel: state[prefix + "updateLabel"],
+        cases: state["Project_cases"]
     }
 }
 
@@ -34,7 +40,7 @@ const Field = ({type, row, onChange}) => {
     )
 };
 
-function getColumns(){
+function getColumns() {
 
 }
 
@@ -42,15 +48,14 @@ const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const table = state["table"]
+    const {data, table, updateLabel} = state
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
-    const handleCommercialRatingClose = () => {
-        setShowCommercialRating(false)
-    }
-    const handleCommercialRatingShow = () => {
-        setShowCommercialRating(true)
-    };
+    const handleCommercialRatingClose = () => setShowCommercialRating(false)
+    const handleCommercialRatingShow = () => setShowCommercialRating(true)
+    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+
     const setParam = (key, value, name, id) => {
         value = safeN(value)
         name = safeN(name)
@@ -63,9 +68,9 @@ const ProjectRatingTab = React.memo(function (props) {
         dispatch(prefixUpdateAction(prefix + "table", newTable))
         setFocus(id)
     }
-    const setFocus = (id) => {
-        setTimeout(() => document.getElementById(id).focus());
-    }
+
+    const setFocus = id => setTimeout(() => document.getElementById(id).focus());
+
     let projectRating = [
         {
             name: 'Weight',
@@ -197,6 +202,15 @@ const ProjectRatingTab = React.memo(function (props) {
         }
     };
 
+    function update() {
+        setUpdateLabel("Updating...")
+        return fetchRatingData(dispatch, props.project_id, selected_cases_ids)
+            .then(r => {
+                console.log(r)
+                setUpdateLabel(ProjectRating_updateLabel_default)
+            })
+    }
+
     return (
         <div>
             <Row>
@@ -250,7 +264,7 @@ const ProjectRatingTab = React.memo(function (props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>Update</Button>
                 </Col>
                 <Col sm="6">
                     <Row className="mt-3">

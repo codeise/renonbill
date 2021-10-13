@@ -196,6 +196,7 @@ const default_project_params = {
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
 const FinancialAnalysis_npvLabel_default = "Run"
 const FinancialAnalysis_mcnpvLabel_default = "Run"
+const ProjectRating_updateLabel_default = "Update"
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -227,10 +228,12 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    ProjectRating_updateLabel: ProjectRating_updateLabel_default,
+    ProjectRating_data: {},
     ProjectRating_table: {
-        data:[
+        data: [
             {
-                id:1,
+                id: 1,
                 weight: 1000,
                 dimension: "Engineering",
                 parameter: "Energy Savings %",
@@ -241,7 +244,7 @@ const defaultState = {
                 rating: 100
             },
             {
-                id:2,
+                id: 2,
                 weight: 5,
                 dimension: "Financial",
                 parameter: "NPV €",
@@ -252,7 +255,7 @@ const defaultState = {
                 rating: 0
             },
             {
-                id:3,
+                id: 3,
                 weight: 1,
                 dimension: "Financial",
                 parameter: "IRR %",
@@ -263,7 +266,7 @@ const defaultState = {
                 rating: 0
             },
             {
-                id:4,
+                id: 4,
                 weight: 1,
                 dimension: "Financial",
                 parameter: "Disc. Payback yrs.",
@@ -274,7 +277,7 @@ const defaultState = {
                 rating: 0
             },
             {
-                id:5,
+                id: 5,
                 weight: 1,
                 dimension: "Financial",
                 parameter: "loss risk %",
@@ -285,7 +288,7 @@ const defaultState = {
                 rating: 100
             },
             {
-                id:6,
+                id: 6,
                 weight: 1,
                 dimension: "Commercial",
                 parameter: "Churn Rate %",
@@ -296,7 +299,7 @@ const defaultState = {
                 rating: 56
             },
             {
-                id:7,
+                id: 7,
                 weight: 1,
                 dimension: "Commercial",
                 parameter: "Default Rate %",
@@ -307,7 +310,6 @@ const defaultState = {
                 rating: 3.9
             },
         ],
-
     },
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
@@ -430,6 +432,7 @@ export {
     Project_EngineeringAnalysis_monteCarloLabel,
     FinancialAnalysis_npvLabel_default,
     FinancialAnalysis_mcnpvLabel_default,
+    ProjectRating_updateLabel_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,
