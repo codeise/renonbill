@@ -6,6 +6,7 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 
 from casecalc.financial import get_npv_params, get_npv_per_case_params
+from casecalc.variable_costs import get_vita
 
 
 def get_endpoint_common_data(request):
@@ -34,7 +35,7 @@ def get_calc_endpoint_common_data(request):
         user_id, project_id, case_ids, constants, project, cases = common_data
 
     report = {}
-    pub_rating = {}
+    pub_rating = project.rating_data
     ui_output = {}
     p, statics, vcs = get_npv_params(constants)
     p = {}
@@ -44,7 +45,7 @@ def get_calc_endpoint_common_data(request):
         "dpb": {},
         "pb": {}
     }
-    vitamax = 30
+    vitamax = get_vita(vcs)
     vita = min(project.params["time_horizon_years"], vitamax)
     for case in cases:
         p[case.id] = get_npv_per_case_params()

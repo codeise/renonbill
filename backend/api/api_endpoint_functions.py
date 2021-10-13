@@ -14,8 +14,9 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.consumi import consumi, consumi_mc, consumi_van, generate_noise, consumi_van_mc
-from casecalc.core_functions import fixed_costs
+from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
+from casecalc.core_functions import fixed_costs, npv
+from casecalc.public_rating import project_rating_update
 
 
 @api_view(['POST'])
@@ -184,10 +185,8 @@ def run_npv(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    for year in range(0, vitamax + 1):
-        consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
-                    p, ui_output, vita, year, matrices)
-
+    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
+                                 ui_output, vita)
     save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -241,15 +240,8 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-
-    mc_values = {}
-    nrun = project.params["number_of_monte_carlo_runs"]
-    for irun in range(1, nrun + 1):
-        mc_values[irun] = {}
-        noise_matrix = generate_noise(cases, constants, project, vitamax, 0)
-        for year in range(0, vita + 1):
-            consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
-                           statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
-
+    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output,
+                     vita)
     save_rating_data(project.id, pub_rating)
+    project_rating_update(project, project.rating_data, ui_output, floor_area)
     return Response(ui_output, status=status.HTTP_200_OK)

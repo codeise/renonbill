@@ -1,4 +1,4 @@
-from casecalc.consumi import consumi
+from casecalc.consumi import consumi, consumi_van
 
 # Not called anymore
 from casecalc.financial import get_npv_params
@@ -21,3 +21,11 @@ def fixed_costs(project, cases, constants):
     p, statics, vcs = get_npv_params(constants)
     vitamax = get_vita(vcs)
     return fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
+
+
+def npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita):
+    floor_area = 0
+    for year in range(0, vitamax + 1):
+        floor_area = consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics, p, ui_output,
+                                 vita, year, matrices)
+    return pub_rating, floor_area

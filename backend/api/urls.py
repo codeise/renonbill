@@ -52,5 +52,5 @@ urlpatterns = [
     path('mc_npv/', run_mc_npv, name='run-mc-npv'),
     path('fixed_costs/', run_fixed_costs, name='run-fixed-costs'),
     path('default_discount_rates/<int:user_id>', get_default_discount_rates, name='get-default-discount-rates'),
-    path('get_rating_data/', get_rating_data, name='run-fixed-costs')
+    path('rating_data/', get_rating_data, name='get-rating-data')
 ]
