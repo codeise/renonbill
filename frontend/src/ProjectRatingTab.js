@@ -39,7 +39,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
-    const test = state["table"].data[7].test
+
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -207,13 +207,6 @@ const ProjectRatingTab = React.memo(function (props) {
                             conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
-                    <Form.Control className="input-style mt-3" size="sm" type="number"
-                                  onChange={(e) => {
-                                      setParam("test", e.target.value, e.target.name)
-                                  }}
-                                  value={test}
-                                  name="8"
-                                  placeholder=""/>
                 </Col>
             </Row>
             <Row>

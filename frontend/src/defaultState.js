@@ -306,10 +306,6 @@ const defaultState = {
                 cb95: 9.8,
                 rating: 3.9
             },
-            {
-                id:8,
-                test:6
-            }
         ],
 
     },
