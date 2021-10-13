@@ -33,31 +33,31 @@ def init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e, mc_total_vc_
             "mc_total_cost": mc_total_cost
         },
         "saving": {
-            "mc_q_d": mc_total_selq_d["planned_value"] - mc_total_selq_d["current_value"],
-            "mc_q_f": mc_total_selq_f["planned_value"] - mc_total_selq_f["current_value"],
-            "mc_q_e": mc_total_selq_e["planned_value"] - mc_total_selq_e["current_value"],
-            "mc_q_total": mc_total_selq_f["planned_value"] - mc_total_selq_f["current_value"] +
-            mc_total_selq_e["planned_value"] - mc_total_selq_e["current_value"],
-            "mc_vc_f": mc_total_vc_f["planned_value"] - mc_total_vc_f["current_value"],
-            "mc_vc_e": mc_total_vc_e["planned_value"] - mc_total_vc_e["current_value"],
-            "mc_vc_total": mc_total_vc_f["planned_value"] - mc_total_vc_f["current_value"] +
-            mc_total_vc_e["planned_value"] - mc_total_vc_e["current_value"],
-            "mc_total_cost": - mc_total_cost
+            "mc_q_d": -mc_total_selq_d["planned_value"] + mc_total_selq_d["current_value"],
+            "mc_q_f": -mc_total_selq_f["planned_value"] + mc_total_selq_f["current_value"],
+            "mc_q_e": -mc_total_selq_e["planned_value"] + mc_total_selq_e["current_value"],
+            "mc_q_total": -mc_total_selq_f["planned_value"] + mc_total_selq_f["current_value"] -
+            mc_total_selq_e["planned_value"] + mc_total_selq_e["current_value"],
+            "mc_vc_f": -mc_total_vc_f["planned_value"] + mc_total_vc_f["current_value"],
+            "mc_vc_e": -mc_total_vc_e["planned_value"] + mc_total_vc_e["current_value"],
+            "mc_vc_total": -mc_total_vc_f["planned_value"] + mc_total_vc_f["current_value"] -
+            mc_total_vc_e["planned_value"] + mc_total_vc_e["current_value"],
+            "mc_total_cost": -mc_total_cost
         }
     }
 
 
 def somme(mc_values, irun, nrun, project, cp, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
-          mc_total_vc_f, mc_total_vc_e, mc_total_cost):
+          mc_total_vc_f, mc_total_vc_e, mc_total_cost, pub_rating):
     mc_values[irun].update(init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
 
     if irun == nrun:
-        return {"print_values": mc_output_values(mc_values, nrun, project, cp),
+        return {"print_values": mc_output_values(mc_values, nrun, project, cp, pub_rating),
                 "graph_values": mc_out_isto(nrun, mc_values)}
 
 
-def mc_output_values(mc_values, nrun, project, cp):
+def mc_output_values(mc_values, nrun, project, cp, pub_rating):
     mm_values = init_mm_values()
     erate = 0
     verate = {}
@@ -76,9 +76,9 @@ def mc_output_values(mc_values, nrun, project, cp):
             erate += mc_values[i]["saving"]["mc_q_total"] / mc_values[i]["current"]["mc_q_total"] / nrun
             verate[i] = mc_values[i]["saving"]["mc_q_total"] / mc_values[i]["current"]["mc_q_total"]
 
-    # todo add erate into pubrating here
+    pub_rating["erate"] = erate
     erate_cb952 = confidence_bound(verate, project)
-    # todo put erate_cb952 into pubrating
+    pub_rating["erate_cb952"] = erate_cb952
     top_bottom_values = {
         "top_five": calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_q_total", "mm_total", "e"),
         "bottom_five": calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_q_total", "mm_total", "e")

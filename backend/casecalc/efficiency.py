@@ -51,11 +51,11 @@ def read_param_eff(params, common_params, constants, params_type, noisematrix, c
     eta_e = regulation_eff * distribution_eff * eta_gene * emitter_eff / (1 - solar_fraction)
     eta_s = distribution_eff * emitter_eff / solar_fraction
 
-    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"] + \
-        get_noise_value(noisematrix, case, noise_type, "electric_boiler_dhw_eff")
+    solar_dhw_fraction = params["DHW_solar_frac"] + get_noise_value(noisematrix, case, noise_type, "DHW_solar_frac")
     emitter_dhw_eff = constants.heating_dhw["table2"][params["DHW_burner_type"]+1-1]["efficiency"] + \
         get_noise_value(noisematrix, case, noise_type, "emitter_dhw_eff")
-    solar_dhw_fraction = params["DHW_solar_frac"] + get_noise_value(noisematrix, case, noise_type, "DHW_solar_frac")
+    electric_boiler_dhw_eff = constants.heating_dhw["table2"][1-1]["efficiency"] + \
+        get_noise_value(noisematrix, case, noise_type, "electric_boiler_dhw_eff")
 
     if params['DHW_type'] == 0:  # no specific device, uses heating gen
         eta_dhw_genp = eta_genp
@@ -133,11 +133,12 @@ def heating_efficiency(case, constants, noisematrix, year):
         rper = read_param_eff(params, case.common_params, constants, params_type, noisematrix, case, year)
         cdec["selq_d"] = \
             dhr["q_v"] + dhr["q_w"] + dhr["q_floor"] + dhr["q_roof"] + dhr["q_win"] - dhr["qsg"] - dhr["q_is"]
-        cdec["selq_p"] = cdec["selq_d"] / rper["eta_p"]
-        cdec["selq_f"] = cdec["selq_d"] / rper["eta_f"]
-        cdec["selq_e"] = cdec["selq_d"] / rper["eta_e"]
-        cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
-        cdec["selq_s"] = cdec["selq_d"] / rper["eta_s"]
+        qd_pass = max(cdec["selq_d"], 0)
+        cdec["selq_p"] = qd_pass / rper["eta_p"]
+        cdec["selq_f"] = qd_pass / rper["eta_f"]
+        cdec["selq_e"] = qd_pass / rper["eta_e"]
+        cdec["selq_s"] = qd_pass / rper["eta_s"]
+        cdec["selq_s"] = qd_pass / rper["eta_s"]
         cdec["selqDHW_d"] = dhr["q_dhw"]
         cdec["selqDHW_p"] = dhr["q_dhw"] / rper["eta_dhw_p"]
         cdec["selqDHW_f"] = dhr["q_dhw"] / rper["eta_dhw_f"]

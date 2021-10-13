@@ -225,6 +225,15 @@ def run_fixed_costs(request):
     return Response(sorted_output, status=status.HTTP_200_OK)
 
 
+@api_view(['GET'])
+def get_default_discount_rates(request, user_id):
+    result = constants_service.get_v_costs(user_id)
+    if not result:
+        return Response({}, status=status.HTTP_204_NO_CONTENT)
+
+    return Response(result, status=status.HTTP_200_OK)
+
+
 @api_view(['POST'])
 def get_rating_data(request):
     common_data = get_calc_endpoint_common_data(request)

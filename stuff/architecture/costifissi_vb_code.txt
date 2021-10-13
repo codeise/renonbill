@@ -1,3 +1,198 @@
+  Select Case noiseflag
+  Case 1   'gaussian, unbiased,1, 1.96,2.58 (68%,95%,99%)
+    s = conf95 / 1.96
+    rumore = (Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd + Rnd - 6) * s
+  Case 2 'triangular
+    s = conf95 / 1.9
+    rumore = (Rnd + Rnd - 1) * s * Sqr(6)
+  Case 3 'rectangular
+    s = conf95 / 1.645
+    rumore = (2 * Rnd - 1) * s * Sqr(3)
+  End Select
+
+
+etac_ = 0.6
+chi_ = MIN(0.75 * HPCOP_ / 3.5, 1 / etac_)
+DHWchi_ = MIN(0.75 * HPDHWCOP_ / 3.5, 1 / etac_)
+
+
+DTeva_ = 10
+DTcond_ = 15
+
+DHWDTeva_ = 12
+DHWDTcond_ = 6
+
+
+HPCOPR_ = chi_ * etac_ * (Text_ + 273 + DTeva_) / (Tbase - Text_ + DTeva_ + DTcond_)
+HPDHWCOPR_ = DHWchi_ * etac_ * (Text_ + 273 + DHWDTeva_) / (50 - Text_ + DHWDTeva_ + DHWDTcond_)
+
+
+' hp case management
+If curflag = 0 Then
+ heatingflag = Record(irec, 30)
+Else
+ heatingflag = Record(irec, 40)
+End If
+
+
+
+Select Case heatingflag
+Case 1 'burner
+    eta_genp = eta_gen
+    eta_genf = eta_gen
+    eta_gene = 1000000000000#
+Case 2 ' pellet
+    eta_genp = eta_pellet '
+    eta_genf = eta_pellet
+    eta_gene = 1000000000000#
+Case 3 'heat pump
+    eta_genp = HPCOPR_ * conversion_
+    eta_genf = 1000000000000#
+    eta_gene = HPCOPR_
+End Select
+
+eta_p = eta_regul * eta_distr * eta_genp * eta_emit / (1 - solarfraction)
+'eta_h = eta_regul * eta_distr * eta_genh * eta_emit / (1 - solarfraction)
+eta_f = eta_regul * eta_distr * eta_genf * eta_emit / (1 - solarfraction)
+eta_e = eta_regul * eta_distr * eta_gene * eta_emit / (1 - solarfraction)
+eta_s = eta_distr * eta_emit / solarfraction
+
+
+
+
+' hot water
+
+solarDHWfraction = parMat(39, curflag) + parMat(39, curflag + 2)
+etaDHW_gen = parMat(40, curflag) + parMat(40, curflag + 2)
+electricBoilerEff_ = parMat(41, curflag) + parMat(41, curflag + 2)
+'HPDHWCOPR_ = parMat(42, curflag) + parMat(42, curflag + 2)
+
+
+If curflag = 0 Then
+ heatingDHWflag = Record(irec, 50)
+Else
+ heatingDHWflag = Record(irec, 55)
+End If
+
+
+Select Case heatingDHWflag
+Case 0 'no specific device, uses heating gen
+    etaDHW_genp = eta_genp
+    etaDHW_genf = eta_genf
+    etaDHW_gene = eta_gene
+    solarDHWfraction = solarfraction
+Case 1 'elect boiler
+    etaDHW_genp = electricBoilerEff_ * conversion_
+    etaDHW_genf = 1000000000000#
+    etaDHW_gene = electricBoilerEff_
+Case 2
+    etaDHW_genp = etaDHW_gen
+    etaDHW_genf = etaDHW_gen
+    etaDHW_gene = 1000000000000#
+Case 3 'heat pump
+    etaDHW_genp = HPDHWCOPR_ * conversion_
+    etaDHW_genf = 1000000000000#
+    etaDHW_gene = HPDHWCOPR_
+End Select
+
+
+
+
+
+etaDHW_p = eta_distr * etaDHW_genp / (1 - solarDHWfraction)
+'etaDHW_h = etaDHW_genh / (1 - solarDHWfraction)
+etaDHW_f = eta_distr * etaDHW_genf / (1 - solarDHWfraction)
+etaDHW_e = eta_distr * etaDHW_gene / (1 - solarDHWfraction)
+etaDHW_s = eta_distr / solarDHWfraction
+
+
+'If heatingDHWflag = 0 Then
+   ' etaDHW_s = eta_distr / solarfraction
+'End If
+
+
+'################# also equipment cost
+' if heating and DHW of the same type use a single device
+' different calculation for autonomous and centralized
+' only planned device cost are considered and only if device is changed with respect to current solution
+
+
+
+Sroof = sfloor ' one floor
+Vol = sfloor * h * nfloor 'total
+Vol_risc = Vol
+
+'If buildtype = "multistorey" Then
+' Vol_risc = 0.9 * Vol ' volume riscaldato (eg. non si conta il vano scale)trovami
+'End If
+
+Snetta = sfloor * 0.85 'di un piano
+Vnetto = Snetta * (h - 0.3) 'one floor
+Stot = S_V * Vol_risc 'sup disperdente
+'needed lateral surface ' assuming S/V true global if multistorey or detached house 'and s/V for mid floor if apartment
+Call lateral(buildtype, position, sfloor, Stot, Slat)
+
+
+
+
+Swin = MIN(Swinratio * sfloor, Slat)
+Sw = Slat - Swin * nfloor
+
+'AirChangeRate = 0.011 * (0.04 * Sfloor) 'un piano 'm^3/s formula da testare e magari rendere coeff modificabili
+Area = sfloor * ndw * nfloor 'commercial area
+ Gv = 0.011 * (0.04 * sfloor) * 3600 '[m3/h]
+ Gv2 = Airchangecoeff * Vnetto 'UNI  ts 11300-1 (da 0.3 a 0.5)
+
+'clear all
+qwin = 0: qsg = 0: qfloor = 0: qroof = 0: qv = 0: qw = 0: qis = 0: qDHW = 0
+'----
+
+        qv2 = nfloor * ndw * Gv * rhoAir * cpAir * HDD_ * 24 * 0.000001  ' un po' improprio
+        qv = nfloor * ndw * Gv2 * rhoAir * cpAir * HDD_ * 24 * 0.000001 ' nuovo modo
+        ' qis= internal sources
+        qis = nfloor * ndw * MIN(5.294 * (Snetta) - 0.01557 * (Snetta) ^ 2, 450) * TDAY_ * 3600 * 24 * 0.000001  'internal source J
+
+
+       'qwin= heat transfer through the windows
+        qwin = nfloor * Uwin * Swin * ndw * HDD_ * 3600 * 24 * 0.000001
+        ' contributo radiazione diretta attraverso finestre
+        qsg = nfloor * shadow * SunFactor * Swin * RAD_ * ndw * 1000000# * 0.000001 'throug wins
+
+        qs = shadow * alfa * Sw * RAD_ * ndw * 1000000# * 0.000001
+        'qw= heat transfer through the external walls
+        qw = Uw * Sw * ndw * HDD_ * 3600 * 24 * 0.000001 - Uw / he * qs
+
+
+
+        If buildtype = "multistorey" Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof    '  - perchè entra
+        ElseIf buildtype = "detached house" Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof
+        'ElseIf buildtype = "apartment (top floor)" Or (Left(buildtype, 9) = "apartment" And position = "top") Then
+        ElseIf (Left(buildtype, 9) = "apartment" And position = "top") Then
+            qsroof = shadow * RAD_ * alfa * Sroof * ndw * 1000000# * 0.000001 ' on the roof
+            qroof = Uroof * Sroof * ndw * HDD_ * 3600 * 24 * 0.000001 - Uroof / he * qsroof    '  - perchè entra
+
+        'ElseIf buildtype = "apartment (ground floor)" Or (Left(buildtype, 9) = "apartment" And position = "ground") Then
+        ElseIf (Left(buildtype, 9) = "apartment" And position = "ground") Then
+            qfloor = Ufloor * sfloor * ndw * HDD_ * 3600 * 24 * 0.000001
+        End If
+        'H [W/K]
+
+        Hw = qw * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hwin = qwin * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hv = qv * 1000000# / (HDD_ * ndw * 3600 * 24)
+        Hv2 = qv2 * 1000000# / (HDD_ * ndw * 3600 * 24)
+        '#################
+        ' hot water :4 persons per 100 mq, 30kg/person /day
+        qDHW = nfloor * ndw * (0.04 * sfloor) * DHWload * cpWater * (45 - 15) * 365 * 0.000001 ' massflow [kg/day]*dh*days/1e6  [MJ]
+
+
+
 Sub costifissi() 'all the project all the items
 
 ' la costifissi è chiamata per ogni run monteCarlo e scorre i record

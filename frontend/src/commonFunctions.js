@@ -2,6 +2,7 @@ import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
+import {editProjectParams} from "./Services/Project";
 
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
@@ -123,6 +124,22 @@ function minMaxValidation(fn, val, min, max) {
     fn()
 }
 
+function minValidation(fn, val, min) {
+    if (isString(val)) {
+        val = _parseInputFloat()
+    }
+    if (val < min) return false
+    fn()
+}
+
+function maxValidation(fn, val, max) {
+    if (isString(val)) {
+        val = _parseInputFloat()
+    }
+    if (val > max) return false
+    fn()
+}
+
 function getKeyValues(obj) {
     const keys = []
     const values = []
@@ -179,8 +196,23 @@ function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     }).then(r => dispatch(prefixUpdateAction(state_name, r.data)))
 }
 
+function financialSaveParamsToDB(project_id, project_params, params) {
+    return editProjectParams(project_id, {
+        ...project_params,
+        incentives_check: params['taxCheck'],
+        'incentives_amount_%': params['taxAmount'],
+        incentives_refund_years: params['taxRefundTime'],
+        loan_check: params['loanCheck'],
+        'loan_amount_%': params['loanAmount'],
+        loan_refund_years: params['loanRefundTime'],
+        time_horizon_years: params['timeHorizonYears'],
+        loan_rate: params['loanRate'],
+    })
+}
+
+
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, safeN, calcFetch
+    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation
 }

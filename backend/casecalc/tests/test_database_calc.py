@@ -4,9 +4,32 @@ from casecalc.consumi import consumi_mc, consumi_van, consumi_van_mc, generate_n
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
+from casecalc.public_rating import project_rating_update
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases, \
     create_project_no_variance
 from casecalc.variable_costs import get_vita
+
+
+def init_pub_rating():
+    return {
+        "esaved": 0,
+        "erate": 0,
+        "erate_cb952": 0,
+        "van_mc_zero": 0,
+        "exp_van": 0,
+        "dex_2": 0,
+        "irr": 0,
+        "irr_xi": 0,
+        "irr_cb_95": 0,
+        "dpb_zero": 0,
+        "exp_dpbp": 0,
+        "dev_dpbp_2": 0,
+        "neg_per_run": 0,
+        "schrun_billnew": 0,
+        "schrun95_billnew": 0,
+        "sdeafu_billnew": 0,
+        "sdeafu95_billnew": 0
+    }
 
 
 class TestDatabaseCalc(SimpleTestCase):
@@ -31,14 +54,37 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
+    def test_public_rating(self):
+        report = {}
+        pub_rating = init_pub_rating()
+        ui_output = {}
+        p, statics, vcs = get_npv_params(self.constants)
+        p = {}
+        vitamax = get_vita(vcs)
+        matrices = {
+            "matrices_van": {},
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
+        }
+        floor_area = 0
+        vita = min(self.project.params["time_horizon_years"], vitamax)
+        for case in self.cases:
+            p[case.id] = get_npv_per_case_params()
+        outflag = 1
+        for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
+            floor_area = consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
+                                     p, ui_output, vita, year, matrices)
+        project_rating_update(self.project, pub_rating, ui_output, floor_area)
+        x = 1
+
     def atest_costifissie(self):
         report = {}
         p, statics, vcs = get_npv_params(self.constants)
         vitamax = get_vita(vcs)
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
-        x =1
 
-    def test_consumi_van_mc(self):
+    def atest_consumi_van_mc(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -64,7 +110,6 @@ class TestDatabaseCalc(SimpleTestCase):
                 consumi_van_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report,
                                statics,
                                p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
-        x = 1
 
     def atest_consumi_van(self):
         report = {}
@@ -86,6 +131,7 @@ class TestDatabaseCalc(SimpleTestCase):
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year, matrices)
+        project_rating_update(self.project, pub_rating, ui_output)
 
     def atest_consumi_mc(self):
         project = self.project_no_variance
@@ -112,7 +158,6 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, project,
                        pub_rating, report, statics, p, ui_output, vita, 0, vitamax, mc_values, matrices)
             # year = 0 for MC, loop through year for VAN
-        x = 1
 
     def atest_costifissi(self):
         report = {}

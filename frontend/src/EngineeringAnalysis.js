@@ -21,7 +21,8 @@ function getVarsFromState(state, prefix) {
         monteCarloData: state[prefix + "monteCarloData"],
         type: state[prefix + "type"],
         project_params: state["Project_params"],
-        monte_carlo_label: state[prefix + "monteCarloLabel"]
+        monte_carlo_label: state[prefix + "monteCarloLabel"],
+        cases: state["Project_cases"]
     }
 }
 
@@ -53,6 +54,8 @@ const EngineeringAnalysis = React.memo(function (props) {
             return {y: e}
         })
     }
+
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     const energyData = [
         {energy: "lost", exp: mm_d, confidence: cbd2},
@@ -105,7 +108,7 @@ const EngineeringAnalysis = React.memo(function (props) {
     function runMonteCarlo() {
         setMonteCarloLabel("Running...")
         return editProjectParams(props.project_id, {...project_params, number_of_monte_carlo_runs: numberOfRuns})
-            .then(() => fetchMonteCarloData(dispatch, project_id).then(() =>
+            .then(() => fetchMonteCarloData(dispatch, project_id, selected_cases_ids).then(() =>
                 setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel)))
     }
 
