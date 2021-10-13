@@ -5,7 +5,7 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     else:
         area = 1
     nd = 7
-
+    na_value = -1000000
     cb = [0] * nd
     r = [0] * nd
     if pub_rating["erate"] != 0:
@@ -15,7 +15,7 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     if pub_rating["erate_cb952"]:
         cb[0] = pub_rating["erate_cb952"] * 100
     else:
-        cb[0] = -100000
+        cb[0] = na_value
 
     if pub_rating["exp_van"] != 0:
         r[1] = pub_rating["exp_van"] * area
@@ -24,7 +24,7 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     if pub_rating["dex_2"] != 0:
         cb[1] = pub_rating["dex_2"] * area
     else:
-        cb[1] = -100000
+        cb[1] = na_value
 
     if pub_rating["irr_xi"] != 0:
         r[2] = pub_rating["irr_xi"] * 100
@@ -33,7 +33,7 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     if pub_rating["irr_cb_95"]:
         cb[2] = pub_rating["irr_cb_95"] * 100
     else:
-        cb[2] = -100000
+        cb[2] = na_value
 
     if pub_rating["exp_dpbp"] != 0:
         r[3] = pub_rating["exp_dpbp"]
@@ -42,7 +42,7 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     if pub_rating["dev_dpbp_2"] != 0:
         cb[3] = pub_rating["dev_dpbp_2"]
     else:
-        cb[3] = -100000
+        cb[3] = na_value
 
     r[4] = pub_rating["neg_per_run"] * 100
     cb[4] = pub_rating["dex_2"] = 0
@@ -102,6 +102,8 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
         "rating_churn_rate": one_digit.format(rr[5] * 100),
         "rating_default_rate": one_digit.format(rr[6] * 100)
     }
+    for i in range(0, nd):
+        rr[i] = "{:.2f}".format(rr[i] * 100)
     ui_output["pub_rating_bar_graph"] = rr
-    ui_output["pub_rating_score_1"] = rating_1
-    ui_output["pub_rating_score_2"] = rating_2
+    ui_output["pub_rating_score_1"] = "{:.2f}".format(rating_1)
+    ui_output["pub_rating_score_2"] = "{:.2f}".format(rating_2)
