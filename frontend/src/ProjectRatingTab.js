@@ -21,13 +21,26 @@ function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
 
+const Field = ({type, row, onChange}) => {
+    console.log("key" + type)
+    return (
+        <div className="mt-1 mb-1">
+            <Form.Control className="input-style" size="sm" type="text"
+                          onChange={onChange}
+                          value={row[type]}
+                          name={row.id}
+                          placeholder=""/>
+        </div>
+    )
+};
+
 const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
-    const test = state["table"].data[7].test
-    console.log("test"+test)
+   /* const test = state["table"].data[7].test
+    console.log("test" + test)*/
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -37,9 +50,6 @@ const ProjectRatingTab = React.memo(function (props) {
         setShowCommercialRating(true)
     };
     const setParam = (key, value, name) => {
-        console.log(key)
-        console.log(value)
-        console.log(name)
         value = safeN(value)
         name = safeN(name)
         let newTable = JSON.parse(JSON.stringify(table))
@@ -56,15 +66,9 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Weight',
             selector: 'weight',
             cell: row => {
-                return <div key={"weightDiv"+row.id} className="mt-1 mb-1">
-                    <Form.Control key={"weightControl"+row.id}  className="input-style" size="sm" type="text"
-                                  onChange={(e) => {
-                                      setParam("weight", e.target.value, e.target.name)
-                                  }}
-                                  value={row.weight}
-                                  name={row.id}
-                                  placeholder=""/>
-                </div>
+                return <Field type="weight" row={row} onChange={(e) => {
+                    setParam("weight", e.target.value, e.target.name)
+                }}/>
             }
         },
         {
@@ -78,31 +82,21 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => <div key="min" className="mt-1 mb-1">
-                <Form.Control  className="input-style" size="sm" type="text"
-                              onChange={(e) => {
-                                  setParam("min",e.target.value,e.target.name)
-                              }}
-                              value={row.min}
-                              name={row.id}
-                              disabled=""
-                              placeholder=""/>
-            </div>
+            cell: row => {
+                return <Field type="min" row={row} onChange={(e) => {
+                    setParam("min", e.target.value, e.target.name)
+                }}/>
+            }
 
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => <div key="max" className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={(e) => {
-                                  setParam("max",e.target.value,e.target.name)
-                              }}
-                              value={row.max}
-                              name={row.id}
-                              disabled=""
-                              placeholder=""/>
-            </div>
+            cell: row => {
+                return <Field type="max" row={row} onChange={(e) => {
+                    setParam("max", e.target.value, e.target.name)
+                }}/>
+            }
         },
         {
             name: 'exp. val',
@@ -213,7 +207,7 @@ const ProjectRatingTab = React.memo(function (props) {
                     </Card>
                     <Form.Control className="input-style mt-3" size="sm" type="number"
                                   onChange={(e) => {
-                                      setParam("test",e.target.value,e.target.name)
+                                      setParam("test", e.target.value, e.target.name)
                                   }}
                                   value={test}
                                   name="8"
