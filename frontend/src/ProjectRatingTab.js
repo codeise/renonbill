@@ -22,13 +22,13 @@ function getPrefix(prefix = null) {
 }
 
 const Field = ({type, row, onChange}) => {
-    console.log("key" + type)
     return (
         <div className="mt-1 mb-1">
-            <Form.Control className="input-style" size="sm" type="text"
+            <Form.Control autofocus className="input-style" size="sm" type="text"
                           onChange={onChange}
                           value={row[type]}
                           name={row.id}
+                          id={type + row.id}
                           placeholder=""/>
         </div>
     )
@@ -39,8 +39,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const table = state["table"]
-   /* const test = state["table"].data[7].test
-    console.log("test" + test)*/
+    const test = state["table"].data[7].test
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => {
@@ -49,7 +48,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingShow = () => {
         setShowCommercialRating(true)
     };
-    const setParam = (key, value, name) => {
+    const setParam = (key, value, name, id) => {
         value = safeN(value)
         name = safeN(name)
         let newTable = JSON.parse(JSON.stringify(table))
@@ -59,15 +58,18 @@ const ProjectRatingTab = React.memo(function (props) {
             }
         })
         dispatch(prefixUpdateAction(prefix + "table", newTable))
+        setFocus(id)
     }
-
+    const setFocus = (id) => {
+        setTimeout(() => document.getElementById(id).focus());
+    }
     let projectRating = [
         {
             name: 'Weight',
             selector: 'weight',
             cell: row => {
                 return <Field type="weight" row={row} onChange={(e) => {
-                    setParam("weight", e.target.value, e.target.name)
+                    setParam("weight", e.target.value, e.target.name, e.target.id)
                 }}/>
             }
         },
@@ -84,7 +86,7 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'min',
             cell: row => {
                 return <Field type="min" row={row} onChange={(e) => {
-                    setParam("min", e.target.value, e.target.name)
+                    setParam("min", e.target.value, e.target.name, e.target.id)
                 }}/>
             }
 
@@ -94,7 +96,7 @@ const ProjectRatingTab = React.memo(function (props) {
             selector: 'max',
             cell: row => {
                 return <Field type="max" row={row} onChange={(e) => {
-                    setParam("max", e.target.value, e.target.name)
+                    setParam("max", e.target.value, e.target.name, e.target.id)
                 }}/>
             }
         },
