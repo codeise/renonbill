@@ -1,6 +1,4 @@
-import {calcFetch, fetch} from "./commonFunctions";
-import {prefixUpdateAction} from "./actions";
-import {BASE_URL} from "./environment_vars";
+import {calcFetch} from "./commonFunctions";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {

@@ -48,7 +48,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const {data, table, updateLabel} = state
+    const {data, params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
@@ -59,7 +59,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const setParam = (key, value, name, id) => {
         value = safeN(value)
         name = safeN(name)
-        let newTable = JSON.parse(JSON.stringify(table))
+        let newTable = JSON.parse(JSON.stringify(params))
         newTable.data.forEach(r => {
             if (r.id === name) {
                 r[key] = value;
@@ -70,6 +70,86 @@ const ProjectRatingTab = React.memo(function (props) {
     }
 
     const setFocus = id => setTimeout(() => document.getElementById(id).focus());
+
+    const ratingTableData = [
+            {
+                id: 1,
+                weight: 1000,
+                dimension: "Engineering",
+                parameter: "Energy Savings %",
+                min: 5,
+                max: 60,
+                expVal: 63.9,
+                cb95: "n/a",
+                rating: 100
+            },
+            {
+                id: 2,
+                weight: 5,
+                dimension: "Financial",
+                parameter: "NPV €",
+                min: 0,
+                max: 10000,
+                expVal: -82391,
+                cb95: "n/a",
+                rating: 0
+            },
+            {
+                id: 3,
+                weight: 1,
+                dimension: "Financial",
+                parameter: "IRR %",
+                min: 7,
+                max: 15,
+                expVal: -1.3,
+                cb95: "n/a",
+                rating: 0
+            },
+            {
+                id: 4,
+                weight: 1,
+                dimension: "Financial",
+                parameter: "Disc. Payback yrs.",
+                min: 20,
+                max: 7,
+                expVal: 36.8,
+                cb95: "n/a",
+                rating: 0
+            },
+            {
+                id: 5,
+                weight: 1,
+                dimension: "Financial",
+                parameter: "loss risk %",
+                min: 10,
+                max: 0,
+                expVal: 0,
+                cb95: "",
+                rating: 100
+            },
+            {
+                id: 6,
+                weight: 1,
+                dimension: "Commercial",
+                parameter: "Churn Rate %",
+                min: 15,
+                max: 0,
+                expVal: 6.6,
+                cb95: 8.5,
+                rating: 56
+            },
+            {
+                id: 7,
+                weight: 1,
+                dimension: "Commercial",
+                parameter: "Default Rate %",
+                min: 5,
+                max: 0,
+                expVal: 4.8,
+                cb95: 9.8,
+                rating: 3.9
+            },
+        ]
 
     let projectRating = [
         {
@@ -205,10 +285,7 @@ const ProjectRatingTab = React.memo(function (props) {
     function update() {
         setUpdateLabel("Updating...")
         return fetchRatingData(dispatch, props.project_id, selected_cases_ids)
-            .then(r => {
-                console.log(r)
-                setUpdateLabel(ProjectRating_updateLabel_default)
-            })
+            .then(r => setUpdateLabel(ProjectRating_updateLabel_default))
     }
 
     return (
@@ -217,7 +294,7 @@ const ProjectRatingTab = React.memo(function (props) {
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
-                            data={table.data}
+                            data={ratingTableData}
                             columns={projectRating}
                             customStyles={styles}
                             noHeader={true}
