@@ -27,14 +27,19 @@ function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
 
-const Field = ({type, row, onChange}) => {
+const Field = ({type, row, prefix, dispatch}) => {
     return (
         <div className="mt-1 mb-1">
-            <Form.Control autofocus className="input-style" size="sm" type="text"
-                          onChange={onChange}
+            <Form.Control autoFocus className="input-style" size="sm" type="text"
+                          onChange={e => {
+                              dispatch(prefixUpdateAction(prefix + "params",
+                                  {[e.target.id]: safeN(e.target.value)}))
+                              setTimeout(() => document.getElementById(e.target.id).focus())
+                          }}
                           value={row[type]}
                           name={row.id}
-                          id={type + row.id}
+                          id={type + '_' + row.id}
+                          key={type + '_' + row.id}
                           placeholder=""/>
         </div>
     )
@@ -46,105 +51,97 @@ const ProjectRatingTab = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const {data, params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const pub_rating_print_values = data["pub_rating_print_values"] ?? []
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
     const handleCommercialRatingShow = () => setShowCommercialRating(true)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
-    const setParam = (key, value, id) => {
-        dispatch(prefixUpdateAction(prefix + "params", {[id + '_' + key]: safeN(value)}))
-        setFocus(id)
-    }
-
-    const setFocus = id => setTimeout(() => document.getElementById(id).focus());
-
     const ratingData = [
-            {
-                id: "es",
-                weight: params["es_weight"],
-                dimension: "Engineering",
-                parameter: "Energy Savings %",
-                min: params["es_min"],
-                max: params["es_max"],
-                expVal: data["exp_esav"],
-                cb95: data["cb_esav"],
-                rating: data["rating_esav"]
-            },
-            {
-                id: "npv",
-                weight: params["npv_weight"],
-                dimension: "Financial",
-                parameter: "NPV €",
-                min: params["npv_min"],
-                max: params["npv_max"],
-                expVal: data["exp_npv"],
-                cb95: data["cb_npv"],
-                rating: data["rating_npv"]
-            },
-            {
-                id: "irr",
-                weight: params["irr_weight"],
-                dimension: "Financial",
-                parameter: "IRR %",
-                min: params["irr_min"],
-                max: params["irr_max"],
-                expVal: data["exp_irr"],
-                cb95: data["cb_irr"],
-                rating: data["rating_irr"]
-            },
-            {
-                id: "d_payback",
-                weight: params["d_payback_weight"],
-                dimension: "Financial",
-                parameter: "Disc. Payback yrs.",
-                min: params["d_payback_min"],
-                max: params["d_payback_max"],
-                expVal: data["exp_d_payback"],
-                cb95: data["cb_d_payback"],
-                rating: data["rating_d_payback"]
-            },
-            {
-                id: "loss_risk",
-                weight: params["loss_risk_weight"],
-                dimension: "Financial",
-                parameter: "loss risk %",
-                min: params["loss_risk_min"],
-                max: params["loss_risk_max"],
-                expVal: data["exp_loss_risk"],
-                cb95: data["cb_loss_risk"],
-                rating: data["rating_loss_risk"]
-            },
-            {
-                id: "churn_rate",
-                weight: params["churn_rate_weight"],
-                dimension: "Commercial",
-                parameter: "Churn Rate %",
-                min: params["churn_rate_min"],
-                max: params["churn_rate_max"],
-                expVal: data["exp_churn_rate"],
-                cb95: data["cb_churn_rate"],
-                rating: data["rating_churn_rate"]
-            },
-            {
-                id: "default_rate",
-                weight: params["default_rate_weight"],
-                dimension: "Commercial",
-                parameter: "Default Rate %",
-                min: params["default_rate_min"],
-                max: params["default_rate_max"],
-                expVal: data["exp_default_rate"],
-                cb95: data["cb_default_rate"],
-                rating: data["rating_default_rate"]
-            },
-        ]
-
+        {
+            id: "Esav",
+            weight: params["weight_Esav"],
+            dimension: "Engineering",
+            parameter: "Energy Savings %",
+            min: params["min_Esav"],
+            max: params["max_Esav"],
+            expVal: pub_rating_print_values["exp_esav"],
+            cb95: pub_rating_print_values["cb_esav"],
+            rating: pub_rating_print_values["rating_esav"]
+        },
+        {
+            id: "NPV",
+            weight: params["weight_NPV"],
+            dimension: "Financial",
+            parameter: "NPV €",
+            min: params["min_NPV"],
+            max: params["max_NPV"],
+            expVal: pub_rating_print_values["exp_npv"],
+            cb95: pub_rating_print_values["cb_npv"],
+            rating: pub_rating_print_values["rating_npv"]
+        },
+        {
+            id: "IRR",
+            weight: params["weight_IRR"],
+            dimension: "Financial",
+            parameter: "IRR %",
+            min: params["min_IRR"],
+            max: params["max_IRR"],
+            expVal: pub_rating_print_values["exp_irr"],
+            cb95: pub_rating_print_values["cb_irr"],
+            rating: pub_rating_print_values["rating_irr"]
+        },
+        {
+            id: "Dpayback",
+            weight: params["weight_Dpayback"],
+            dimension: "Financial",
+            parameter: "Disc. Payback yrs.",
+            min: params["min_Dpayback"],
+            max: params["max_Dpayback"],
+            expVal: pub_rating_print_values["exp_d_payback"],
+            cb95: pub_rating_print_values["cb_d_payback"],
+            rating: pub_rating_print_values["rating_d_payback"]
+        },
+        {
+            id: "loss_risk",
+            weight: params["weight_loss_risk"],
+            dimension: "Financial",
+            parameter: "loss risk %",
+            min: params["min_loss_risk"],
+            max: params["max_loss_risk"],
+            expVal: pub_rating_print_values["exp_loss_risk"],
+            cb95: pub_rating_print_values["cb_loss_risk"],
+            rating: pub_rating_print_values["rating_loss_risk"]
+        },
+        {
+            id: "churn_rate",
+            weight: params["weight_churn_rate"],
+            dimension: "Commercial",
+            parameter: "Churn Rate %",
+            min: params["min_churn_rate"],
+            max: params["max_churn_rate"],
+            expVal: pub_rating_print_values["exp_churn_rate"],
+            cb95: pub_rating_print_values["cb_churn_rate"],
+            rating: pub_rating_print_values["rating_churn_rate"]
+        },
+        {
+            id: "default_rate",
+            weight: params["weight_default_rate"],
+            dimension: "Commercial",
+            parameter: "Default Rate %",
+            min: params["min_default_rate"],
+            max: params["max_default_rate"],
+            expVal: pub_rating_print_values["exp_default_rate"],
+            cb95: pub_rating_print_values["cb_default_rate"],
+            rating: pub_rating_print_values["rating_default_rate"]
+        },
+    ]
     let ratingColumns = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <Field type="weight" row={row}
-                                onChange={e => setParam("weight", e.target.value, e.target.id)}/>
+            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'Dimension',
@@ -157,14 +154,12 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => <Field type="min" row={row}
-                                onChange={e => setParam("min", e.target.value, e.target.id)}/>
+            cell: row => <Field type="min" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => <Field type="max" row={row}
-                                onChange={e => setParam("max", e.target.value, e.target.name, e.target.id)}/>
+            cell: row => <Field type="max" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'exp. val',
@@ -263,10 +258,7 @@ const ProjectRatingTab = React.memo(function (props) {
     function update() {
         setUpdateLabel("Updating...")
         return fetchRatingData(dispatch, props.project_id, selected_cases_ids)
-            .then(r => {
-                console.log(r)
-                setUpdateLabel(ProjectRating_updateLabel_default)
-            })
+            .then(r => setUpdateLabel(ProjectRating_updateLabel_default))
     }
 
     return (
@@ -381,7 +373,6 @@ const ProjectRatingTab = React.memo(function (props) {
                     </Row>
                 </Col>
             </Row>
-
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
