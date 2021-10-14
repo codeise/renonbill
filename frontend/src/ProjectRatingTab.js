@@ -52,6 +52,9 @@ const ProjectRatingTab = React.memo(function (props) {
     const {data, params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
+    const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
+        return {name: `Rating ${i}`, pv: v}
+    }) : []
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
@@ -193,36 +196,6 @@ const ProjectRatingTab = React.memo(function (props) {
             </div>
         },
     ];
-    const projectVerticalData = [
-        {
-            name: 'Rating 1',
-            pv: 100,
-        },
-        {
-            name: 'Rating 2',
-            pv: 1,
-        },
-        {
-            name: 'Rating 3',
-            pv: 1,
-        },
-        {
-            name: 'Rating 4',
-            pv: 1,
-        },
-        {
-            name: 'Rating 5',
-            pv: 100,
-        },
-        {
-            name: 'Rating 6',
-            pv: 56,
-        },
-        {
-            name: 'Rating 7',
-            pv: 3.9,
-        },
-    ];
     const styles = {
         table: {
             style: {
@@ -300,7 +273,7 @@ const ProjectRatingTab = React.memo(function (props) {
                                 layout="vertical"
                                 width={400}
                                 height={320}
-                                data={projectVerticalData}
+                                data={pub_rating_bar_graph}
                                 margin={{
                                     bottom: -30
                                 }}
