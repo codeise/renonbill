@@ -16,7 +16,7 @@ import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_d
 
 function getVarsFromState(state, prefix) {
     return {
-        table: state[prefix + "table"],
+        params: state[prefix + "params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
         cases: state["Project_cases"]
@@ -40,15 +40,11 @@ const Field = ({type, row, onChange}) => {
     )
 };
 
-function getColumns() {
-
-}
-
 const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const {data, table, updateLabel} = state
+    const {data, params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
@@ -56,30 +52,99 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingShow = () => setShowCommercialRating(true)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
-    const setParam = (key, value, name, id) => {
-        value = safeN(value)
-        name = safeN(name)
-        let newTable = JSON.parse(JSON.stringify(table))
-        newTable.data.forEach(r => {
-            if (r.id === name) {
-                r[key] = value;
-            }
-        })
-        dispatch(prefixUpdateAction(prefix + "table", newTable))
+    const setParam = (key, value, id) => {
+        dispatch(prefixUpdateAction(prefix + "params", {[id + '_' + key]: safeN(value)}))
         setFocus(id)
     }
 
     const setFocus = id => setTimeout(() => document.getElementById(id).focus());
 
-    let projectRating = [
+    const ratingData = [
+            {
+                id: "es",
+                weight: params["es_weight"],
+                dimension: "Engineering",
+                parameter: "Energy Savings %",
+                min: params["es_min"],
+                max: params["es_max"],
+                expVal: data["exp_esav"],
+                cb95: data["cb_esav"],
+                rating: data["rating_esav"]
+            },
+            {
+                id: "npv",
+                weight: params["npv_weight"],
+                dimension: "Financial",
+                parameter: "NPV €",
+                min: params["npv_min"],
+                max: params["npv_max"],
+                expVal: data["exp_npv"],
+                cb95: data["cb_npv"],
+                rating: data["rating_npv"]
+            },
+            {
+                id: "irr",
+                weight: params["irr_weight"],
+                dimension: "Financial",
+                parameter: "IRR %",
+                min: params["irr_min"],
+                max: params["irr_max"],
+                expVal: data["exp_irr"],
+                cb95: data["cb_irr"],
+                rating: data["rating_irr"]
+            },
+            {
+                id: "d_payback",
+                weight: params["d_payback_weight"],
+                dimension: "Financial",
+                parameter: "Disc. Payback yrs.",
+                min: params["d_payback_min"],
+                max: params["d_payback_max"],
+                expVal: data["exp_d_payback"],
+                cb95: data["cb_d_payback"],
+                rating: data["rating_d_payback"]
+            },
+            {
+                id: "loss_risk",
+                weight: params["loss_risk_weight"],
+                dimension: "Financial",
+                parameter: "loss risk %",
+                min: params["loss_risk_min"],
+                max: params["loss_risk_max"],
+                expVal: data["exp_loss_risk"],
+                cb95: data["cb_loss_risk"],
+                rating: data["rating_loss_risk"]
+            },
+            {
+                id: "churn_rate",
+                weight: params["churn_rate_weight"],
+                dimension: "Commercial",
+                parameter: "Churn Rate %",
+                min: params["churn_rate_min"],
+                max: params["churn_rate_max"],
+                expVal: data["exp_churn_rate"],
+                cb95: data["cb_churn_rate"],
+                rating: data["rating_churn_rate"]
+            },
+            {
+                id: "default_rate",
+                weight: params["default_rate_weight"],
+                dimension: "Commercial",
+                parameter: "Default Rate %",
+                min: params["default_rate_min"],
+                max: params["default_rate_max"],
+                expVal: data["exp_default_rate"],
+                cb95: data["cb_default_rate"],
+                rating: data["rating_default_rate"]
+            },
+        ]
+
+    let ratingColumns = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => {
-                return <Field type="weight" row={row} onChange={(e) => {
-                    setParam("weight", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
+            cell: row => <Field type="weight" row={row}
+                                onChange={e => setParam("weight", e.target.value, e.target.id)}/>
         },
         {
             name: 'Dimension',
@@ -92,21 +157,14 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => {
-                return <Field type="min" row={row} onChange={(e) => {
-                    setParam("min", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
-
+            cell: row => <Field type="min" row={row}
+                                onChange={e => setParam("min", e.target.value, e.target.id)}/>
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => {
-                return <Field type="max" row={row} onChange={(e) => {
-                    setParam("max", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
+            cell: row => <Field type="max" row={row}
+                                onChange={e => setParam("max", e.target.value, e.target.name, e.target.id)}/>
         },
         {
             name: 'exp. val',
@@ -217,8 +275,8 @@ const ProjectRatingTab = React.memo(function (props) {
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
-                            data={table.data}
-                            columns={projectRating}
+                            data={ratingData}
+                            columns={ratingColumns}
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
@@ -264,7 +322,7 @@ const ProjectRatingTab = React.memo(function (props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
                 </Col>
                 <Col sm="6">
                     <Row className="mt-3">

@@ -240,8 +240,8 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output,
-                     vita)
+    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
+                                 matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area)
     return Response(ui_output, status=status.HTTP_200_OK)
