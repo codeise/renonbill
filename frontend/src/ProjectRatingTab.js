@@ -35,7 +35,12 @@ const Field = ({type, row, prefix, dispatch}) => {
                               dispatch(prefixUpdateAction(prefix + "params",
                                   {[e.target.id]: safeN(e.target.value)}))
                               setTimeout(() => document.getElementById(e.target.id).focus())
+
                           }}
+                          onFocus={(e) => {
+                             /* console.log(e);*/
+                          }}
+                          onKeyDown={(e)=>{console.log(e.target.selectionStart)}}
                           value={row[type]}
                           name={row.id}
                           id={type + '_' + row.id}
@@ -44,6 +49,7 @@ const Field = ({type, row, prefix, dispatch}) => {
         </div>
     )
 };
+
 
 const ProjectRatingTab = React.memo(function (props) {
     const now = 60
@@ -61,6 +67,8 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
     const handleCommercialRatingShow = () => setShowCommercialRating(true)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+
+
 
     const ratingData = [
         {
