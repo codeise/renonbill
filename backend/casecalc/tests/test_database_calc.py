@@ -4,6 +4,7 @@ from casecalc.consumi import consumi_mc, consumi_van, consumi_van_mc, generate_n
 from casecalc.core_functions import full_consumi
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
+from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.tests.data_provider import create_user, create_constants, create_project, create_cases, \
     create_project_no_variance
 from casecalc.variable_costs import get_vita
@@ -31,12 +32,41 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
+    def test_non_energy_benefits(self):
+        report = {}
+        pub_rating = {}
+        ui_output = {}
+        benefits_output = {}
+        p, statics, vcs = get_npv_params(self.constants)
+        p = {}
+        matrices = {
+            "matrices_van": {},
+            "matrices_cash": {},
+            "dpb": {},
+            "pb": {}
+        }
+        vitamax = 30
+        vita = min(self.project.params["time_horizon_years"], vitamax)
+        for case in self.cases:
+            p[case.id] = get_npv_per_case_params()
+        outflag = 1
+        total_cost = full_consumi(self.project, self.cases, self.constants, vitamax, statics, p, vita, report,
+                                  pub_rating, ui_output, outflag, matrices)
+        totals = {
+            "project_benefit": 0,
+            "project_rating": 0
+        }
+
+        for case in self.cases:
+            benefits_output[case.id] = {}
+            calculate_benefits(self.project, case, benefits_output, total_cost, totals)
+        x = 1
+
     def atest_costifissie(self):
         report = {}
         p, statics, vcs = get_npv_params(self.constants)
         vitamax = get_vita(vcs)
         sort_output = fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
-        x =1
 
     def atest_consumi_van_mc(self):
         report = {}
@@ -64,7 +94,6 @@ class TestDatabaseCalc(SimpleTestCase):
                 consumi_van_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report,
                                statics,
                                p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
-        x = 1
 
     def atest_consumi_van(self):
         report = {}
@@ -112,9 +141,8 @@ class TestDatabaseCalc(SimpleTestCase):
             consumi_mc(self.cases, self.constants, irun, nrun, outflag, project,
                        pub_rating, report, statics, p, ui_output, vita, 0, vitamax, mc_values, matrices)
             # year = 0 for MC, loop through year for VAN
-        x = 1
 
-    def test_costifissi(self):
+    def atest_costifissi(self):
         report = {}
         pub_rating = {}
         ui_output = {}

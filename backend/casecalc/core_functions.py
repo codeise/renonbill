@@ -10,8 +10,11 @@ def full_consumi(project, cases, constants, vitamax, statics, case_statics, vita
                  outflag, matrices):
     for year in range(0, vitamax + 1):
         # 0: irun
-        consumi(project, cases, constants, year, 0, statics, case_statics, vita, report, pub_rating,
-                ui_output, outflag, matrices)
+        total_cost = consumi(project, cases, constants, year, 0, statics, case_statics, vita, report, pub_rating,
+                             ui_output, outflag, matrices)
+        if year == 0:
+            costs = total_cost
+    return costs
 
 
 def fixed_costs(project, cases, constants):
