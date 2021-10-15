@@ -46,6 +46,7 @@ const Field = ({type, row, prefix, dispatch}) => {
 };
 
 const ProjectRatingTab = React.memo(function (props) {
+    const now = 60
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
@@ -290,60 +291,47 @@ const ProjectRatingTab = React.memo(function (props) {
                     <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
                 </Col>
                 <Col sm="6">
-                    <Row className="mt-3">
-                        <Col sm="6">
-                            <div className="progressbar-title-1"> Project Score #1</div>
-                        </Col>
-                        <Col sm="6">
-                            <div className="progressbar-title-2"> Project Score #2</div>
-                        </Col>
-                    </Row>
-                    <div>
+                    <Card className="mt-3">
+                        <Card.Header className="graph-header">Project Score #1</Card.Header>
+                        <Card.Body>
+                            <ProgressBar now={now} label={`${now}%`}/>
+                            <Row className="mt-1">
+                                <Col sm="6">
+                                    <div className="d-flex progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">min:</div>
+                                        <div className="progress-bar-numbers-color">0</div>
+                                    </div>
+                                </Col>
+                                <Col sm="6">
+                                    <div className="d-flex float-right progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">max:</div>
+                                        <div className="progress-bar-numbers-color">100</div>
+                                    </div>
+                                </Col>
+                            </Row>
 
-                        <Card className="w-68 rotate-reverse-vertically"
-                              style={{marginTop: "166px", marginLeft: "-48px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically "
-                              style={{marginTop: "-58px", marginLeft: "128px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <Row style={{marginTop: "170px"}}>
-                        <Col sm="6">
-                            <div style={{marginLeft: "97px"}}>
-                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                              onChange={() => {
-                                                  console.log("changed")
-                                              }}
-                                              value="24.85"
-                                              disabled=""
-                                              placeholder=""/>
-                                <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                                </div>
-                            </div>
-
-
-                        </Col>
-                        <Col sm="6">
-                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                          onChange={() => {
-                                              console.log("changed")
-                                          }}
-                                          value="0.00"
-                                          disabled=""
-                                          placeholder=""/>
-                            <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                            </div>
-                        </Col>
-                    </Row>
+                        </Card.Body>
+                    </Card>
+                    <Card className="mt-3">
+                        <Card.Header className="graph-header">Project Score #2</Card.Header>
+                        <Card.Body>
+                            <ProgressBar now={now} label={`${now}%`}/>
+                            <Row className="mt-1">
+                                <Col sm="6">
+                                    <div className="d-flex progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">min:</div>
+                                        <div className="progress-bar-numbers-color">0</div>
+                                    </div>
+                                </Col>
+                                <Col sm="6">
+                                    <div className="d-flex float-right progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">max:</div>
+                                        <div className="progress-bar-numbers-color">100</div>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Card.Body>
+                    </Card>
                 </Col>
             </Row>
         </div>
