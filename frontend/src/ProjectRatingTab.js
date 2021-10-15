@@ -38,9 +38,16 @@ const Field = ({type, row, prefix, dispatch}) => {
 
                           }}
                           onFocus={(e) => {
-                             /* console.log(e);*/
+                              /* console.log(e);*/
                           }}
-                          onKeyDown={(e)=>{console.log(e.target.selectionStart)}}
+                          onKeyDown={(e) => {
+                              if (e.which === 8) {
+                                  console.log("delete")
+                                 /* e.target.selectionStart = e.target.selectionStart - 1;
+                                  console.log("after delete" + e.target.selectionStart)*/
+                              }
+                              console.log(e.target.selectionStart)
+                          }}
                           value={row[type]}
                           name={row.id}
                           id={type + '_' + row.id}
@@ -67,7 +74,6 @@ const ProjectRatingTab = React.memo(function (props) {
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
     const handleCommercialRatingShow = () => setShowCommercialRating(true)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
-
 
 
     const ratingData = [
