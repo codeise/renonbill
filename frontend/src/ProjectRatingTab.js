@@ -30,7 +30,7 @@ function getPrefix(prefix = null) {
 const Field = ({type, row, prefix, dispatch}) => {
     return (
         <div className="mt-1 mb-1">
-            <Form.Control autoFocus className="input-style" size="sm" type="text"
+            <Form.Control className="input-style" size="sm" type="text"
                           onChange={e => {
                               dispatch(prefixUpdateAction(prefix + "params",
                                   {[e.target.id]: safeN(e.target.value)}))
