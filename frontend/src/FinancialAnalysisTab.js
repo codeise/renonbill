@@ -29,6 +29,7 @@ import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default
 import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 import _ from "lodash"
 import TextInputControl from "./TextInputControl";
+import CasesTable from "./CasesTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -122,6 +123,8 @@ const UpperGraphs = React.memo(function (props) {
         }
 
         return <div>
+            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={props.project_id}/>
+
             <Row>
                 <Col sm="6">
                     <Card className="npv-graph">
