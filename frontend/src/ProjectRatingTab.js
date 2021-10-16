@@ -7,13 +7,15 @@ import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
-import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
+import {getPropsAreEqualFunction} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {fetchMonteCarloData, fetchRatingData} from "./CoreFunctions";
-import {editProjectParams} from "./Services/Project";
-import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_default} from "./defaultState";
+import {fetchRatingData} from "./CoreFunctions";
+import {editProjectParams, validateRatingParams} from "./Services/Project";
+import {ProjectRating_updateLabel_default} from "./defaultState";
 import TextInputControl from "./TextInputControl";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -66,6 +68,7 @@ const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
 
 
 const ProjectRatingTab = React.memo(function (props) {
+    const MySwal = withReactContent(Swal)
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
@@ -250,10 +253,25 @@ const ProjectRatingTab = React.memo(function (props) {
     ];
 
     function update() {
-        setUpdateLabel("Updating...")
-        return editProjectParams(props.project_id, {...project_params, ...params})
-            .then(() => fetchRatingData(dispatch, props.project_id, selected_cases_ids)
-                .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
+        const errors = validateRatingParams(params)
+        if (Object.keys(errors).length === 0) {
+            dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
+            setUpdateLabel("Updating...")
+            return editProjectParams(props.project_id, {...project_params, ...params})
+                .then(() => fetchRatingData(dispatch, props.project_id, selected_cases_ids)
+                    .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
+        } else {
+            MySwal.fire({
+                title: "Validation errors!",
+                html: <div>
+                    {
+                        Object.keys(errors).map((key, index) => <p
+                            key={index}>{key}: {errors[key]}</p>)
+                    }
+                </div>
+            })
+            dispatch(keyValueUpdateAction(prefix + "validationErrors", errors))
+        }
     }
 
     return (

@@ -9,6 +9,27 @@ function deleteProject(id) {
     return fetch(BASE_URL + 'api/projects/' + id, "DELETE")
 }
 
+function validateRatingParams(params) {
+    let errors = {};
+
+    const validate_min = (key_min, key_max, fn, text) => {
+        if (!fn(params[key_min], params[key_max]) && errors[key_min] === undefined
+            && errors[key_max] === undefined) {
+            errors[key_min] = text
+        }
+    }
+
+    validate_min("min_Esav", "max_Esav", (min, max) => min < max, "must be less than max")
+    validate_min("min_NPV", "max_NPV", (min, max) => min < max, "must be less than max")
+    validate_min("min_IRR", "max_IRR", (min, max) => min < max, "must be less than max")
+    validate_min("min_Dpayback", "max_Dpayback", (min, max) => min > max, "must be greater than max")
+    validate_min("min_loss_risk", "max_loss_risk", (min, max) => min > max, "must be greater than max")
+    validate_min("min_churn_rate", "max_churn_rate", (min, max) => min > max, "must be greater than max")
+    validate_min("min_default_rate", "max_default_rate", (min, max) => min > max, "must be greater than max")
+
+    return errors
+}
+
 export {
-    editProjectParams, deleteProject
+    editProjectParams, deleteProject, validateRatingParams
 }
