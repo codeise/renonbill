@@ -162,4 +162,36 @@ const conditionalDetailsCellStyles = [
     }
 ]
 
-export {tableStyles, energyStyles, detailsStyles, conditionalRowStyles, conditionalDetailsCellStyles}
+const project_styles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '26px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '13px',
+            fontWeight: 500,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '32px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+        },
+    }
+};
+
+export {tableStyles, energyStyles, detailsStyles, conditionalRowStyles, conditionalDetailsCellStyles, project_styles}

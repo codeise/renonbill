@@ -1,11 +1,12 @@
-import {calcFetch, fetch} from "./commonFunctions";
+import {calcFetch, dispatchSetField, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
     return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
-        "Project_Details_consumptionData")
+        "Project_Details_consumptionData").then(r => dispatchSetField(dispatch, "ProjectRating_params",
+        "max_NPV", (Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100).toFixed(2)))
 }
 
 function fetchMonteCarloData(dispatch, project_id, case_ids = null) {
@@ -36,5 +37,7 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-export {fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-        fetchRatingData}
+export {
+    fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
+    fetchRatingData
+}

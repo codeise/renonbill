@@ -6,7 +6,7 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction, safeN} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
@@ -59,7 +59,6 @@ const Field = ({type, row, prefix, dispatch}) => {
 
 
 const ProjectRatingTab = React.memo(function (props) {
-    const now = 60
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
@@ -69,6 +68,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
         return {name: `Rating ${i}`, pv: v}
     }) : []
+    const {pub_rating_score_1, pub_rating_score_2} = data
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
@@ -211,37 +211,11 @@ const ProjectRatingTab = React.memo(function (props) {
             </div>
         },
     ];
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
-        }
-    };
+
+
+    useEffect(() => {
+        console.log("data", data)
+    }, [data])
 
     function update() {
         setUpdateLabel("Updating...")
@@ -257,7 +231,7 @@ const ProjectRatingTab = React.memo(function (props) {
                         <DataTable
                             data={ratingData}
                             columns={ratingColumns}
-                            customStyles={styles}
+                            customStyles={project_styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                         />
@@ -275,7 +249,7 @@ const ProjectRatingTab = React.memo(function (props) {
                 </Col>
                 {
                     showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose}
-                                                                         styles={styles}/> : null
+                                                                         styles={project_styles}/> : null
                 }
             </Row>
             <Row>
@@ -308,7 +282,7 @@ const ProjectRatingTab = React.memo(function (props) {
                     <Card className="mt-3">
                         <Card.Header className="graph-header">Project Score #1</Card.Header>
                         <Card.Body>
-                            <ProgressBar now={now} label={`${now}%`}/>
+                            <ProgressBar now={pub_rating_score_1 ?? 0} label={`${pub_rating_score_1 ?? 0}%`}/>
                             <Row className="mt-1">
                                 <Col sm="6">
                                     <div className="d-flex progress-bar-text-size">
@@ -329,7 +303,7 @@ const ProjectRatingTab = React.memo(function (props) {
                     <Card className="mt-3">
                         <Card.Header className="graph-header">Project Score #2</Card.Header>
                         <Card.Body>
-                            <ProgressBar now={now} label={`${now}%`}/>
+                            <ProgressBar now={pub_rating_score_2 ?? 0} label={`${pub_rating_score_2 ?? 0}%`}/>
                             <Row className="mt-1">
                                 <Col sm="6">
                                     <div className="d-flex progress-bar-text-size">

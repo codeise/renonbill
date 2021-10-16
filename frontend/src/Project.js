@@ -21,7 +21,7 @@ import {BASE_URL} from "./environment_vars";
 import {prefixUpdateAction} from "./actions";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 
 function Project(props) {
@@ -78,37 +78,6 @@ function Project(props) {
             defaultRate: '0',
         },
     ]
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
-        }
-    };
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
@@ -159,7 +128,7 @@ function Project(props) {
                                                 <DataTable
                                                     data={rateData}
                                                     columns={rateColumn}
-                                                    customStyles={styles}
+                                                    customStyles={project_styles}
                                                     noHeader={true}
                                                     conditionalRowStyles={conditionalRowStyles}
 

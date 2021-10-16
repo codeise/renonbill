@@ -193,7 +193,10 @@ function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction(state_name, r.data)))
+    }).then(r => {
+        dispatch(prefixUpdateAction(state_name, r.data))
+        return r
+    })
 }
 
 function financialSaveParamsToDB(project_id, project_params, params) {
