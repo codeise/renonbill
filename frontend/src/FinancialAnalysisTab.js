@@ -157,7 +157,7 @@ const UpperGraphs = React.memo(function (props) {
                     <div className="d-flex">
                         <Button className="fa-small-button rb-button rb-purple-button"
                                 onClick={runNpv}>{npvLabel}</Button>
-                        {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.", 0)}
+                        {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.", 1)}
                     </div>
                     <Card className="mt-4">
                         <DataTable

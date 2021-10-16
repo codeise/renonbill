@@ -10,6 +10,7 @@ import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
 import {MonteCarlo_default} from "./defaultState";
+import TextInputControl from "./TextInputControl";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -53,9 +54,8 @@ const MonteCarloSetupModal = React.memo(function (props) {
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
-            <Form.Control className="input-style" size="sm" type="number" min={0}
-                          value={current[alias]}
-                          onChange={e => dispatchSetField(dispatch, prefix + "current", alias, _parseInputFloat(e.target.value))}/>
+            <TextInputControl className="input-style" min={0} value={current[alias]} is_integer_input={false}
+                              onValChange={v => dispatchSetField(dispatch, prefix + "current", alias, v)}/>
             {label ? <div className="bt-title mt-1" style={label_width_60 ? {width: "60px"} : {}}>{label}</div> : null}
         </div>
     }
