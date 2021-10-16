@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useCallback, useEffect, useState} from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -66,25 +66,98 @@ const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
     )
 };
 
-
-const ProjectRatingTab = React.memo(function (props) {
-    const MySwal = withReactContent(Swal)
+const Graphs = React.memo(function (props) {
     const prefix = getPrefix()
-    const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const {data, params, project_params, updateLabel} = state
-    const selected_cases_ids = state["cases"].selected.map(c => c.id)
-    const pub_rating_print_values = data["pub_rating_print_values"] ?? []
+    const {data} = state
     const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
         return {name: `Rating ${i}`, pv: v}
     }) : []
     const {pub_rating_score_1, pub_rating_score_2} = data
 
-    const [showCommercialRating, setShowCommercialRating] = useState(false);
-    const handleCommercialRatingClose = () => setShowCommercialRating(false)
-    const handleCommercialRatingShow = () => setShowCommercialRating(true)
-    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+    return <Row>
+        <Col sm="6">
+            <Card className="w-85 mt-3">
+                <Card.Header className="graph-header">Ratings</Card.Header>
+                <Card.Body>
+                    <ComposedChart
+                        layout="vertical"
+                        width={400}
+                        height={320}
+                        data={pub_rating_bar_graph}
+                        margin={{
+                            bottom: -30
+                        }}
 
+                    >
+                        <CartesianGrid/>
+                        <XAxis type="number" tick={false}/>
+                        <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                        <Tooltip/>
+                        <Bar dataKey="pv" fill="#8884d8"/>
+                    </ComposedChart>
+                </Card.Body>
+            </Card>
+        </Col>
+        <Col sm="6">
+            <Card className="mt-3">
+                <Card.Header className="graph-header">Project Score #1</Card.Header>
+                <Card.Body>
+                    <ProgressBar now={pub_rating_score_1 ?? 0} label={`${pub_rating_score_1 ?? 0}%`}/>
+                    <Row className="mt-1">
+                        <Col sm="6">
+                            <div className="d-flex progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">min:</div>
+                                <div className="progress-bar-numbers-color">0</div>
+                            </div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="d-flex float-right progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">max:</div>
+                                <div className="progress-bar-numbers-color">100</div>
+                            </div>
+                        </Col>
+                    </Row>
+
+                </Card.Body>
+            </Card>
+            <Card className="mt-3">
+                <Card.Header className="graph-header">Project Score #2</Card.Header>
+                <Card.Body>
+                    <ProgressBar now={pub_rating_score_2 ?? 0} label={`${pub_rating_score_2 ?? 0}%`}/>
+                    <Row className="mt-1">
+                        <Col sm="6">
+                            <div className="d-flex progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">min:</div>
+                                <div className="progress-bar-numbers-color">0</div>
+                            </div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="d-flex float-right progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">max:</div>
+                                <div className="progress-bar-numbers-color">100</div>
+                            </div>
+                        </Col>
+                    </Row>
+                </Card.Body>
+            </Card>
+        </Col>
+    </Row>
+}, getPropsAreEqualFunction((state, prefix) => {
+    return {data: state[prefix + "data"]}
+}, getPrefix))
+
+const ProjectRatingTab = React.memo(function (props) {
+    const MySwal = withReactContent(Swal)
+    const prefix = getPrefix()
+    const dispatch = props.dispatch
+    const project_id = props.project_id
+    const state = getVarsFromState(props.state, prefix)
+    const {data, params, project_params, updateLabel} = state
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const pub_rating_print_values = data["pub_rating_print_values"] ?? []
+
+    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
     const ratingData = [
         {
@@ -257,8 +330,8 @@ const ProjectRatingTab = React.memo(function (props) {
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
             setUpdateLabel("Updating...")
-            return editProjectParams(props.project_id, {...project_params, ...params})
-                .then(() => fetchRatingData(dispatch, props.project_id, selected_cases_ids)
+            return editProjectParams(project_id, {...project_params, ...params})
+                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids)
                     .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
         } else {
             MySwal.fire({
@@ -276,6 +349,7 @@ const ProjectRatingTab = React.memo(function (props) {
 
     return (
         <div>
+            <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">
@@ -298,81 +372,8 @@ const ProjectRatingTab = React.memo(function (props) {
                         </Card.Body>
                     </Card>
                 </Col>
-                {
-                    showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose}
-                                                                         styles={project_styles}/> : null
-                }
             </Row>
-            <Row>
-
-                <Col sm="6">
-                    <Card className="w-85 mt-3">
-                        <Card.Header className="graph-header">Ratings</Card.Header>
-                        <Card.Body>
-                            <ComposedChart
-                                layout="vertical"
-                                width={400}
-                                height={320}
-                                data={pub_rating_bar_graph}
-                                margin={{
-                                    bottom: -30
-                                }}
-
-                            >
-                                <CartesianGrid/>
-                                <XAxis type="number" tick={false}/>
-                                <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
-                                <Tooltip/>
-                                <Bar dataKey="pv" fill="#8884d8"/>
-                            </ComposedChart>
-                        </Card.Body>
-                    </Card>
-                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
-                </Col>
-                <Col sm="6">
-                    <Card className="mt-3">
-                        <Card.Header className="graph-header">Project Score #1</Card.Header>
-                        <Card.Body>
-                            <ProgressBar now={pub_rating_score_1 ?? 0} label={`${pub_rating_score_1 ?? 0}%`}/>
-                            <Row className="mt-1">
-                                <Col sm="6">
-                                    <div className="d-flex progress-bar-text-size">
-                                        <div className="mr-1 font-weight-500">min:</div>
-                                        <div className="progress-bar-numbers-color">0</div>
-                                    </div>
-                                </Col>
-                                <Col sm="6">
-                                    <div className="d-flex float-right progress-bar-text-size">
-                                        <div className="mr-1 font-weight-500">max:</div>
-                                        <div className="progress-bar-numbers-color">100</div>
-                                    </div>
-                                </Col>
-                            </Row>
-
-                        </Card.Body>
-                    </Card>
-                    <Card className="mt-3">
-                        <Card.Header className="graph-header">Project Score #2</Card.Header>
-                        <Card.Body>
-                            <ProgressBar now={pub_rating_score_2 ?? 0} label={`${pub_rating_score_2 ?? 0}%`}/>
-                            <Row className="mt-1">
-                                <Col sm="6">
-                                    <div className="d-flex progress-bar-text-size">
-                                        <div className="mr-1 font-weight-500">min:</div>
-                                        <div className="progress-bar-numbers-color">0</div>
-                                    </div>
-                                </Col>
-                                <Col sm="6">
-                                    <div className="d-flex float-right progress-bar-text-size">
-                                        <div className="mr-1 font-weight-500">max:</div>
-                                        <div className="progress-bar-numbers-color">100</div>
-                                    </div>
-                                </Col>
-                            </Row>
-                        </Card.Body>
-                    </Card>
-                </Col>
-            </Row>
+            <Graphs state={props.state}/>
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
