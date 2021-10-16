@@ -229,6 +229,7 @@ const defaultState = {
         isError: false
     },
     ProjectRating_updateLabel: ProjectRating_updateLabel_default,
+    ProjectRating_params: {},
     ProjectRating_data: {},
     ProjectRating_params: {
         min_Esav: 5,
