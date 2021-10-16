@@ -16,7 +16,7 @@ import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_d
 
 function getVarsFromState(state, prefix) {
     return {
-        table: state[prefix + "table"],
+        params: state[prefix + "params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
         cases: state["Project_cases"]
@@ -27,139 +27,139 @@ function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
 
-const Field = ({type, row, onChange}) => {
+const Field = ({type, row, prefix, dispatch}) => {
     return (
         <div className="mt-1 mb-1">
-            <Form.Control autofocus className="input-style" size="sm" type="text"
-                          onChange={onChange}
+            <Form.Control className="input-style" size="sm" type="text"
+                          onChange={e => {
+                              dispatch(prefixUpdateAction(prefix + "params",
+                                  {[e.target.id]: safeN(e.target.value)}))
+                              setTimeout(() => document.getElementById(e.target.id).focus())
+
+                          }}
+                          onFocus={(e) => {
+                              /* console.log(e);*/
+                          }}
+                          onKeyDown={(e) => {
+                              if (e.which === 8) {
+                                  console.log("delete")
+                                 /* e.target.selectionStart = e.target.selectionStart - 1;
+                                  console.log("after delete" + e.target.selectionStart)*/
+                              }
+                              console.log(e.target.selectionStart)
+                          }}
                           value={row[type]}
                           name={row.id}
-                          id={type + row.id}
+                          id={type + '_' + row.id}
+                          key={type + '_' + row.id}
                           placeholder=""/>
         </div>
     )
 };
 
-function getColumns() {
-
-}
 
 const ProjectRatingTab = React.memo(function (props) {
+    const now = 60
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const {data, params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const pub_rating_print_values = data["pub_rating_print_values"] ?? []
+    const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
+        return {name: `Rating ${i}`, pv: v}
+    }) : []
 
     const [showCommercialRating, setShowCommercialRating] = useState(false);
     const handleCommercialRatingClose = () => setShowCommercialRating(false)
     const handleCommercialRatingShow = () => setShowCommercialRating(true)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
-    const setParam = (key, value, name, id) => {
-        value = safeN(value)
-        name = safeN(name)
-        let newTable = JSON.parse(JSON.stringify(params))
-        newTable.data.forEach(r => {
-            if (r.id === name) {
-                r[key] = value;
-            }
-        })
-        dispatch(prefixUpdateAction(prefix + "table", newTable))
-        setFocus(id)
-    }
 
-    const setFocus = id => setTimeout(() => document.getElementById(id).focus());
-
-    const ratingTableData = [
-            {
-                id: 1,
-                weight: 1000,
-                dimension: "Engineering",
-                parameter: "Energy Savings %",
-                min: 5,
-                max: 60,
-                expVal: 63.9,
-                cb95: "n/a",
-                rating: 100
-            },
-            {
-                id: 2,
-                weight: 5,
-                dimension: "Financial",
-                parameter: "NPV €",
-                min: 0,
-                max: 10000,
-                expVal: -82391,
-                cb95: "n/a",
-                rating: 0
-            },
-            {
-                id: 3,
-                weight: 1,
-                dimension: "Financial",
-                parameter: "IRR %",
-                min: 7,
-                max: 15,
-                expVal: -1.3,
-                cb95: "n/a",
-                rating: 0
-            },
-            {
-                id: 4,
-                weight: 1,
-                dimension: "Financial",
-                parameter: "Disc. Payback yrs.",
-                min: 20,
-                max: 7,
-                expVal: 36.8,
-                cb95: "n/a",
-                rating: 0
-            },
-            {
-                id: 5,
-                weight: 1,
-                dimension: "Financial",
-                parameter: "loss risk %",
-                min: 10,
-                max: 0,
-                expVal: 0,
-                cb95: "",
-                rating: 100
-            },
-            {
-                id: 6,
-                weight: 1,
-                dimension: "Commercial",
-                parameter: "Churn Rate %",
-                min: 15,
-                max: 0,
-                expVal: 6.6,
-                cb95: 8.5,
-                rating: 56
-            },
-            {
-                id: 7,
-                weight: 1,
-                dimension: "Commercial",
-                parameter: "Default Rate %",
-                min: 5,
-                max: 0,
-                expVal: 4.8,
-                cb95: 9.8,
-                rating: 3.9
-            },
-        ]
-
-    let projectRating = [
+    const ratingData = [
+        {
+            id: "Esav",
+            weight: params["weight_Esav"],
+            dimension: "Engineering",
+            parameter: "Energy Savings %",
+            min: params["min_Esav"],
+            max: params["max_Esav"],
+            expVal: pub_rating_print_values["exp_esav"],
+            cb95: pub_rating_print_values["cb_esav"],
+            rating: pub_rating_print_values["rating_esav"]
+        },
+        {
+            id: "NPV",
+            weight: params["weight_NPV"],
+            dimension: "Financial",
+            parameter: "NPV €",
+            min: params["min_NPV"],
+            max: params["max_NPV"],
+            expVal: pub_rating_print_values["exp_npv"],
+            cb95: pub_rating_print_values["cb_npv"],
+            rating: pub_rating_print_values["rating_npv"]
+        },
+        {
+            id: "IRR",
+            weight: params["weight_IRR"],
+            dimension: "Financial",
+            parameter: "IRR %",
+            min: params["min_IRR"],
+            max: params["max_IRR"],
+            expVal: pub_rating_print_values["exp_irr"],
+            cb95: pub_rating_print_values["cb_irr"],
+            rating: pub_rating_print_values["rating_irr"]
+        },
+        {
+            id: "Dpayback",
+            weight: params["weight_Dpayback"],
+            dimension: "Financial",
+            parameter: "Disc. Payback yrs.",
+            min: params["min_Dpayback"],
+            max: params["max_Dpayback"],
+            expVal: pub_rating_print_values["exp_d_payback"],
+            cb95: pub_rating_print_values["cb_d_payback"],
+            rating: pub_rating_print_values["rating_d_payback"]
+        },
+        {
+            id: "loss_risk",
+            weight: params["weight_loss_risk"],
+            dimension: "Financial",
+            parameter: "loss risk %",
+            min: params["min_loss_risk"],
+            max: params["max_loss_risk"],
+            expVal: pub_rating_print_values["exp_loss_risk"],
+            cb95: pub_rating_print_values["cb_loss_risk"],
+            rating: pub_rating_print_values["rating_loss_risk"]
+        },
+        {
+            id: "churn_rate",
+            weight: params["weight_churn_rate"],
+            dimension: "Commercial",
+            parameter: "Churn Rate %",
+            min: params["min_churn_rate"],
+            max: params["max_churn_rate"],
+            expVal: pub_rating_print_values["exp_churn_rate"],
+            cb95: pub_rating_print_values["cb_churn_rate"],
+            rating: pub_rating_print_values["rating_churn_rate"]
+        },
+        {
+            id: "default_rate",
+            weight: params["weight_default_rate"],
+            dimension: "Commercial",
+            parameter: "Default Rate %",
+            min: params["min_default_rate"],
+            max: params["max_default_rate"],
+            expVal: pub_rating_print_values["exp_default_rate"],
+            cb95: pub_rating_print_values["cb_default_rate"],
+            rating: pub_rating_print_values["rating_default_rate"]
+        },
+    ]
+    let ratingColumns = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => {
-                return <Field type="weight" row={row} onChange={(e) => {
-                    setParam("weight", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
+            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'Dimension',
@@ -172,21 +172,12 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => {
-                return <Field type="min" row={row} onChange={(e) => {
-                    setParam("min", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
-
+            cell: row => <Field type="min" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => {
-                return <Field type="max" row={row} onChange={(e) => {
-                    setParam("max", e.target.value, e.target.name, e.target.id)
-                }}/>
-            }
+            cell: row => <Field type="max" row={row} prefix={prefix} dispatch={dispatch}/>
         },
         {
             name: 'exp. val',
@@ -218,36 +209,6 @@ const ProjectRatingTab = React.memo(function (props) {
                               disabled=""
                               placeholder="" readOnly={true}/>
             </div>
-        },
-    ];
-    const projectVerticalData = [
-        {
-            name: 'Rating 1',
-            pv: 100,
-        },
-        {
-            name: 'Rating 2',
-            pv: 1,
-        },
-        {
-            name: 'Rating 3',
-            pv: 1,
-        },
-        {
-            name: 'Rating 4',
-            pv: 1,
-        },
-        {
-            name: 'Rating 5',
-            pv: 100,
-        },
-        {
-            name: 'Rating 6',
-            pv: 56,
-        },
-        {
-            name: 'Rating 7',
-            pv: 3.9,
         },
     ];
     const styles = {
@@ -294,8 +255,8 @@ const ProjectRatingTab = React.memo(function (props) {
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
-                            data={ratingTableData}
-                            columns={projectRating}
+                            data={ratingData}
+                            columns={ratingColumns}
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
@@ -327,7 +288,7 @@ const ProjectRatingTab = React.memo(function (props) {
                                 layout="vertical"
                                 width={400}
                                 height={320}
-                                data={projectVerticalData}
+                                data={pub_rating_bar_graph}
                                 margin={{
                                     bottom: -30
                                 }}
@@ -341,66 +302,52 @@ const ProjectRatingTab = React.memo(function (props) {
                             </ComposedChart>
                         </Card.Body>
                     </Card>
-                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>Update</Button>
+                    <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
                 </Col>
                 <Col sm="6">
-                    <Row className="mt-3">
-                        <Col sm="6">
-                            <div className="progressbar-title-1"> Project Score #1</div>
-                        </Col>
-                        <Col sm="6">
-                            <div className="progressbar-title-2"> Project Score #2</div>
-                        </Col>
-                    </Row>
-                    <div>
+                    <Card className="mt-3">
+                        <Card.Header className="graph-header">Project Score #1</Card.Header>
+                        <Card.Body>
+                            <ProgressBar now={now} label={`${now}%`}/>
+                            <Row className="mt-1">
+                                <Col sm="6">
+                                    <div className="d-flex progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">min:</div>
+                                        <div className="progress-bar-numbers-color">0</div>
+                                    </div>
+                                </Col>
+                                <Col sm="6">
+                                    <div className="d-flex float-right progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">max:</div>
+                                        <div className="progress-bar-numbers-color">100</div>
+                                    </div>
+                                </Col>
+                            </Row>
 
-                        <Card className="w-68 rotate-reverse-vertically"
-                              style={{marginTop: "166px", marginLeft: "-48px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically "
-                              style={{marginTop: "-58px", marginLeft: "128px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <Row style={{marginTop: "170px"}}>
-                        <Col sm="6">
-                            <div style={{marginLeft: "97px"}}>
-                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                              onChange={() => {
-                                                  console.log("changed")
-                                              }}
-                                              value="24.85"
-                                              disabled=""
-                                              placeholder=""/>
-                                <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                                </div>
-                            </div>
-
-
-                        </Col>
-                        <Col sm="6">
-                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                          onChange={() => {
-                                              console.log("changed")
-                                          }}
-                                          value="0.00"
-                                          disabled=""
-                                          placeholder=""/>
-                            <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                            </div>
-                        </Col>
-                    </Row>
+                        </Card.Body>
+                    </Card>
+                    <Card className="mt-3">
+                        <Card.Header className="graph-header">Project Score #2</Card.Header>
+                        <Card.Body>
+                            <ProgressBar now={now} label={`${now}%`}/>
+                            <Row className="mt-1">
+                                <Col sm="6">
+                                    <div className="d-flex progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">min:</div>
+                                        <div className="progress-bar-numbers-color">0</div>
+                                    </div>
+                                </Col>
+                                <Col sm="6">
+                                    <div className="d-flex float-right progress-bar-text-size">
+                                        <div className="mr-1 font-weight-500">max:</div>
+                                        <div className="progress-bar-numbers-color">100</div>
+                                    </div>
+                                </Col>
+                            </Row>
+                        </Card.Body>
+                    </Card>
                 </Col>
             </Row>
-
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))

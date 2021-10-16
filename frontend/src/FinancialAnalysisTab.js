@@ -255,10 +255,6 @@ const LowerGraphs = React.memo(function (props) {
                 .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default)))
     }
 
-    useEffect(() => {
-        console.log("y_min", y_min, "y_max", y_max)
-    }, [y_min, y_max])
-
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
             <Card>
