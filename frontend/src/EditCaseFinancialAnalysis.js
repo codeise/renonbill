@@ -25,8 +25,8 @@ function EditCaseFinancialAnalysis(props) {
                         </Form.Label>
                         <Col sm="9">
                             <TextInputControl placeholder="Discount Rate" disabled={props.inputsDisabled}
-                                              value={discount_rate} min={0} max={100} is_integer_input={false}
-                                              onValChange={v => setDiscountRate(v)}/>
+                                              value={discount_rate} min={0} max={99} is_integer_input={false}
+                                              onValChange={(v, id) => setDiscountRate(v)}/>
                         </Col>
                     </Form.Group>
                 </Form>

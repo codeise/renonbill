@@ -6,7 +6,7 @@ import {BASE_URL} from "./environment_vars";
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
     return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
         "Project_Details_consumptionData").then(r => dispatchSetField(dispatch, "ProjectRating_params",
-        "max_NPV", (Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100).toFixed(2)))
+        "max_NPV", Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100))
 }
 
 function fetchMonteCarloData(dispatch, project_id, case_ids = null) {

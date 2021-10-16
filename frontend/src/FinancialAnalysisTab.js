@@ -28,6 +28,7 @@ import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 import _ from "lodash"
+import TextInputControl from "./TextInputControl";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -48,163 +49,175 @@ function getPrefix(prefix = null) {
 }
 
 const UpperGraphs = React.memo(function (props) {
-    const prefix = props.prefix
-    const state = getVarsFromState(props.state, prefix)
-    const dispatch = props.dispatch
-    const {project_params, params, npvData, npvLabel} = state
-    const {taxCheck, taxAmount, taxRefundTime, loanCheck, loanAmount, loanRate, loanRefundTime, timeHorizonYears}
-        = params
-    const selected_cases_ids = state["cases"].selected.map(c => c.id)
+        const prefix = props.prefix
+        const state = getVarsFromState(props.state, prefix)
+        const dispatch = props.dispatch
+        const {project_params, params, npvData, npvLabel} = state
+        const {taxCheck, taxAmount, taxRefundTime, loanCheck, loanAmount, loanRate, loanRefundTime, timeHorizonYears}
+            = params
+        const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
-    useEffect(() => {
-        if (project_params) {
-            dispatch(prefixUpdateAction(prefix + "params", {
-                taxCheck: project_params['incentives_check'],
-                taxAmount: project_params['incentives_amount_%'],
-                taxRefundTime: project_params['incentives_refund_years'],
-                loanCheck: project_params['loan_check'],
-                loanAmount: project_params['loan_amount_%'],
-                loanRefundTime: project_params['loan_refund_years'],
-                timeHorizonYears: project_params['time_horizon_years'],
-                loanRate: project_params['loan_rate'],
-            }))
+        useEffect(() => {
+            if (project_params) {
+                dispatch(prefixUpdateAction(prefix + "params", {
+                    taxCheck: project_params['incentives_check'],
+                    taxAmount: project_params['incentives_amount_%'],
+                    taxRefundTime: project_params['incentives_refund_years'],
+                    loanCheck: project_params['loan_check'],
+                    loanAmount: project_params['loan_amount_%'],
+                    loanRefundTime: project_params['loan_refund_years'],
+                    timeHorizonYears: project_params['time_horizon_years'],
+                    loanRate: project_params['loan_rate'],
+                }))
+            }
+        }, [dispatch, prefix, project_params])
+
+        const setParam = (key, value) => {
+            dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
         }
-    }, [dispatch, prefix, project_params])
 
-    const setParam = (key, value) => {
-        dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
-    }
+        const intervention_cost = state["consumptionData"]["intervention_cost"]
+        const setNpvLabel = l => dispatch(keyValueUpdateAction(prefix + "npvLabel", l))
+        const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = npvData
+        const npv_print_data = [{
+            npv: Labvan + " Є",
+            irr: LabIRR + " %",
+            pi: LabPI,
+            pbp: pb_zero,
+            dpbp: dpb_zero
+        }];
 
-    const intervention_cost = state["consumptionData"]["intervention_cost"]
-    const setNpvLabel = l => dispatch(keyValueUpdateAction(prefix + "npvLabel", l))
-    const {npv_vector, Labvan, Labelinvest, LabPI, LabIRR, Labvan_max, Labvan_min, pb_zero, dpb_zero} = npvData
-    const npv_print_data = [{
-        npv: Labvan + " Є",
-        irr: LabIRR + " %",
-        pi: LabPI,
-        pbp: pb_zero,
-        dpbp: dpb_zero
-    }];
-
-    const npv_graph_data = npv_vector.map(e => {
-        return {pv: e}
-    })
-
-
-    function runNpv() {
-        setNpvLabel("Running...")
-        financialSaveParamsToDB(props.project_id, project_params, params).then(() => {
-            fetchNpvData(dispatch, props.project_id, selected_cases_ids)
-                .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
+        const npv_graph_data = npv_vector.map(e => {
+            return {pv: e}
         })
-    }
 
-    function getParamTextbox(key, value, label, float = false) {
-        return <React.Fragment>
-            <div style={{width: "50px"}}>
-                {!float ?
-                    <Form.Control type="number" size="sm" min={0} value={value}
-                                  onChange={e => setParam(key, _parseInputInt(e.target.value))}/>
-                    :
-                    <Form.Control size="sm" type="number" min={0} step={0.01} value={value}
-                                  onChange={e => setParam(key, _parseInputFloat(e.target.value))}
-                    />
-                }
-            </div>
-            <Form.Label className="ml-2">{label}</Form.Label>
-        </React.Fragment>
-    }
 
-    return <div>
-        <Row>
-            <Col sm="6">
-                <Card className="npv-graph">
-                    <Card.Header className="graph-header">NPV</Card.Header>
-                    <div className="mt-3">
-                        <BarChart width={500} height={350} data={npv_graph_data}>
-                            <CartesianGrid strokeDasharray="3 3"/>
-                            <XAxis dataKey="name" height={8} tick={false}/>
-                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
-                            <Tooltip/>
-                            <ReferenceLine y={0} stroke="#000"/>
-                            <Bar dataKey="pv" fill="#8884d8"/>
-                        </BarChart>
+        function runNpv() {
+            setNpvLabel("Running...")
+            financialSaveParamsToDB(props.project_id, project_params, params).then(() => {
+                fetchNpvData(dispatch, props.project_id, selected_cases_ids)
+                    .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
+            })
+        }
+
+        function getParamTextbox(key, value, label, min = null, max = null, float = false) {
+            let form_control_props = {
+                value: value,
+                onValChange: (v, id) => setParam(key, v)
+            }
+
+            if (float) {
+                form_control_props["step"] = 0.01
+                form_control_props["is_integer_input"] = false
+            }
+            if (min !== null) form_control_props["min"] = min
+            if (max !== null) form_control_props["max"] = max
+
+            return <React.Fragment>
+                <div style={{width: "50px"}}>
+                    <TextInputControl {...form_control_props} />
+                </div>
+                <Form.Label className="ml-2">{label}</Form.Label>
+            </React.Fragment>
+        }
+
+        return <div>
+            <Row>
+                <Col sm="6">
+                    <Card className="npv-graph">
+                        <Card.Header className="graph-header">NPV</Card.Header>
+                        <div className="mt-3">
+                            <BarChart width={500} height={350} data={npv_graph_data}>
+                                <CartesianGrid strokeDasharray="3 3"/>
+                                <XAxis dataKey="name" height={8} tick={false}/>
+                                <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
+                                <Tooltip/>
+                                <ReferenceLine y={0} stroke="#000"/>
+                                <Bar dataKey="pv" fill="#8884d8"/>
+                            </BarChart>
+                        </div>
+                    </Card>
+                    <div className="graph-small-title fa-text">
+                        <div className="d-flex">
+                            <div className="">intervention cost</div>
+                            &nbsp;&nbsp;
+                            <div className="important-results">{intervention_cost}</div>
+                            <div className="ml-auto mr-5">yrs.</div>
+                        </div>
+                        <div className="d-flex">
+                            <div className="">investment cost</div>
+                            &nbsp;&nbsp;&nbsp;
+                            <div className="important-results">{Labelinvest}</div>
+                        </div>
+
                     </div>
-                </Card>
-                <div className="graph-small-title fa-text">
+
+                </Col>
+                <Col sm="6">
                     <div className="d-flex">
-                        <div className="">intervention cost</div>
-                        &nbsp;&nbsp;
-                        <div className="important-results">{intervention_cost}</div>
-                        <div className="ml-auto mr-5">yrs.</div>
+                        <Button className="fa-small-button rb-button rb-purple-button"
+                                onClick={runNpv}>{npvLabel}</Button>
+                        {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.", 0)}
                     </div>
-                    <div className="d-flex">
-                        <div className="">investment cost</div>
-                        &nbsp;&nbsp;&nbsp;
-                        <div className="important-results">{Labelinvest}</div>
+                    <Card className="mt-4">
+                        <DataTable
+                            data={npv_print_data}
+                            columns={npvColumns}
+                            customStyles={tableStyles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="d-flex mt-4">
+                        <div className="flex-even">
+                            <Card className="p-3 mr-3">
+                                <Form.Check id="tax_incentive" checked={taxCheck}
+                                            onChange={() => setParam("taxCheck", !taxCheck)}
+                                            label="Tax Incentive"
+                                            className="mb-1"/>
+                                <div className="form-group d-flex mt-2">
+                                    {getParamTextbox("taxAmount", taxAmount, "amount %", 0,
+                                        100, true)}
+                                </div>
+                                <div className="form-group d-flex mt-2">
+                                    {getParamTextbox("taxRefundTime", taxRefundTime, "refund time, yrs.",
+                                        0, timeHorizonYears)}
+                                </div>
+                            </Card>
+                        </div>
+                        <div className="flex-even">
+                            <Card className="p-3">
+                                <div className="d-flex">
+                                    <Form.Check id="loan_check" checked={loanCheck}
+                                                onChange={() => setParam("loanCheck", !loanCheck)}
+                                                label="Loan" className="mr-4"/>
+                                    {getParamTextbox("loanRate", loanRate, "loan rate, %", 0,
+                                        20, true)}
+                                </div>
+                                <div className="form-group d-flex mt-2">
+                                    {getParamTextbox("loanAmount", loanAmount, "loan amount, %", 0,
+                                        100, true)}
+                                </div>
+                                <div className="form-group d-flex mt-2">
+                                    {getParamTextbox("loanRefundTime", loanRefundTime, "refund time, yrs.",
+                                        1, timeHorizonYears)}
+                                </div>
+                            </Card>
+                        </div>
                     </div>
 
-                </div>
-
-            </Col>
-            <Col sm="6">
-                <div className="d-flex">
-                    <Button className="fa-small-button rb-button rb-purple-button"
-                            onClick={runNpv}>{npvLabel}</Button>
-                    {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.")}
-                </div>
-                <Card className="mt-4">
-                    <DataTable
-                        data={npv_print_data}
-                        columns={npvColumns}
-                        customStyles={tableStyles}
-                        noHeader={true}
-                        conditionalRowStyles={conditionalRowStyles}
-                    />
-                </Card>
-                <div className="d-flex mt-4">
-                    <div className="flex-even">
-                        <Card className="p-3 mr-3">
-                            <Form.Check id="tax_incentive" checked={taxCheck}
-                                        onChange={() => setParam("taxCheck", !taxCheck)}
-                                        label="Tax Incentive"
-                                        className="mb-1"/>
-                            <div className="form-group d-flex mt-2">
-                                {getParamTextbox("taxAmount", taxAmount, "amount %", true)}
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                {getParamTextbox("taxRefundTime", taxRefundTime, "refund time, yrs.")}
-                            </div>
-                        </Card>
-                    </div>
-                    <div className="flex-even">
-                        <Card className="p-3">
-                            <div className="d-flex">
-                                <Form.Check id="loan_check" checked={loanCheck}
-                                            onChange={() => setParam("loanCheck", !loanCheck)}
-                                            label="Loan" className="mr-4"/>
-                                {getParamTextbox("loanRate", loanRate, "loan rate, %", true)}
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                {getParamTextbox("loanAmount", loanAmount, "loan amount, %", true)}
-                            </div>
-                            <div className="form-group d-flex mt-2">
-                                {getParamTextbox("loanRefundTime", loanRefundTime, "refund time, yrs.")}
-                            </div>
-                        </Card>
-                    </div>
-                </div>
-
-            </Col>
-        </Row>
-        <Row className="mt-3">
-            <Col sm="8" style={{maxWidth: "60%"}}>
-            </Col>
-            <Col sm="4" style={{minWidth: "40%"}}>
-            </Col>
-        </Row>
-    </div>
-}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
+                </Col>
+            </Row>
+            <Row className="mt-3">
+                <Col sm="8" style={{maxWidth: "60%"}}>
+                </Col>
+                <Col sm="4" style={{minWidth: "40%"}}>
+                </Col>
+            </Row>
+        </div>
+    },
+    getPropsAreEqualFunction(getVarsFromState, getPrefix)
+)
 
 
 const LowerGraphs = React.memo(function (props) {

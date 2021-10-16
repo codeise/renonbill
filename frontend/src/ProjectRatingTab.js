@@ -13,6 +13,7 @@ import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMonteCarloData, fetchRatingData} from "./CoreFunctions";
 import {editProjectParams} from "./Services/Project";
 import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_default} from "./defaultState";
+import TextInputControl from "./TextInputControl";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -28,32 +29,37 @@ function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
 
-const Field = ({type, row, prefix, dispatch}) => {
+const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
+    let form_control_props = {
+        className: "input-style",
+        is_integer_input: false,
+        step: 0.01,
+        onValChange: (v, id) => {
+            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
+            setTimeout(() => document.getElementById(id).focus())
+        },
+        onFocus: (e) => {
+            /* console.log(e);*/
+        },
+        onKeyDown: (e) => {
+            if (e.which === 8) {
+                // console.log("delete")
+                /* e.target.selectionStart = e.target.selectionStart - 1;
+                 console.log("after delete" + e.target.selectionStart)*/
+            }
+            // console.log(e.target.selectionStart)
+        },
+        value: row[type],
+        name: row.id,
+        id: type + '_' + row.id,
+        key: type + '_' + row.id,
+        placeholder: ""
+    }
+    if (min !== null) form_control_props["min"] = min
+    if (max !== null) form_control_props["max"] = max
     return (
         <div className="mt-1 mb-1">
-            <Form.Control className="input-style" size="sm" type="text"
-                          onChange={e => {
-                              dispatch(prefixUpdateAction(prefix + "params",
-                                  {[e.target.id]: safeN(e.target.value)}))
-                              setTimeout(() => document.getElementById(e.target.id).focus())
-
-                          }}
-                          onFocus={(e) => {
-                              /* console.log(e);*/
-                          }}
-                          onKeyDown={(e) => {
-                              if (e.which === 8) {
-                                  console.log("delete")
-                                  /* e.target.selectionStart = e.target.selectionStart - 1;
-                                   console.log("after delete" + e.target.selectionStart)*/
-                              }
-                              console.log(e.target.selectionStart)
-                          }}
-                          value={row[type]}
-                          name={row.id}
-                          id={type + '_' + row.id}
-                          key={type + '_' + row.id}
-                          placeholder=""/>
+            <TextInputControl {...form_control_props}/>
         </div>
     )
 };
@@ -160,7 +166,7 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch}/>
+            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={1} max={null}/>
         },
         {
             name: 'Dimension',
@@ -173,12 +179,42 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => <Field type="min" row={row} prefix={prefix} dispatch={dispatch}/>
+            cell: row => {
+                let field_props = {type: "min", row: row, prefix: prefix, dispatch: dispatch}
+                if (row.id === "Esav") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else if (row.id === "NPV") {
+                    field_props["min"] = 0;
+                } else if (row.id === "IRR") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                }
+                return <Field {...field_props}/>
+            }
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => <Field type="max" row={row} prefix={prefix} dispatch={dispatch}/>
+            cell: row => {
+                let field_props = {type: "max", row: row, prefix: prefix, dispatch: dispatch}
+                if (row.id === "Esav") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else if (row.id === "NPV") {
+                    field_props["min"] = 0;
+                } else if (row.id === "IRR") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 200;
+                } else {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                }
+                return <Field {...field_props}/>
+            }
         },
         {
             name: 'exp. val',
@@ -186,7 +222,7 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.expVal}
-                              disabled=""
+                              disabled
                               placeholder="" readOnly={true}/>
             </div>
 
@@ -197,7 +233,7 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.cb95}
-                              disabled=""
+                              disabled
                               placeholder="" readOnly={true}/>
             </div>
         },
@@ -207,17 +243,12 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => <div className="mt-1 mb-1">
                 <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.rating}
-                              disabled=""
+                              disabled
                               placeholder="" readOnly={true}/>
             </div>
         },
     ];
 
-
-    useEffect(() => {
-        console.log("data", data)
-    }, [data])
-    
     function update() {
         setUpdateLabel("Updating...")
         return editProjectParams(props.project_id, {...project_params, ...params})

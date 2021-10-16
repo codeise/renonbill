@@ -28,7 +28,7 @@ const TextInputControl = React.memo(function (props) {
                 let new_value
                 if (is_integer_input) new_value = _parseInputInt(e.target.value)
                 else new_value = _parseInputFloat(e.target.value)
-                const fn = () => onValChange(new_value)
+                const fn = () => onValChange(new_value, e.target.id)
 
                 if (new_value === "") {
                     fn()
