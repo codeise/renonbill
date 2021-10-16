@@ -17,6 +17,7 @@ import {Project_EngineeringAnalysis_monteCarloLabel, ProjectRating_updateLabel_d
 function getVarsFromState(state, prefix) {
     return {
         params: state[prefix + "params"],
+        project_params: state["Project_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
         cases: state["Project_cases"]
@@ -43,8 +44,8 @@ const Field = ({type, row, prefix, dispatch}) => {
                           onKeyDown={(e) => {
                               if (e.which === 8) {
                                   console.log("delete")
-                                 /* e.target.selectionStart = e.target.selectionStart - 1;
-                                  console.log("after delete" + e.target.selectionStart)*/
+                                  /* e.target.selectionStart = e.target.selectionStart - 1;
+                                   console.log("after delete" + e.target.selectionStart)*/
                               }
                               console.log(e.target.selectionStart)
                           }}
@@ -62,7 +63,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const {data, params, updateLabel} = state
+    const {data, params, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
     const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
@@ -216,11 +217,12 @@ const ProjectRatingTab = React.memo(function (props) {
     useEffect(() => {
         console.log("data", data)
     }, [data])
-
+    
     function update() {
         setUpdateLabel("Updating...")
-        return fetchRatingData(dispatch, props.project_id, selected_cases_ids)
-            .then(r => setUpdateLabel(ProjectRating_updateLabel_default))
+        return editProjectParams(props.project_id, {...project_params, ...params})
+            .then(() => fetchRatingData(dispatch, props.project_id, selected_cases_ids)
+                .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
     }
 
     return (
