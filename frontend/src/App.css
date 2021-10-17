@@ -67,6 +67,7 @@ body {
 .rotate-vertically {
     transform: rotate(90deg);
 }
+
 .rotate-reverse-vertically {
     transform: rotate(-90deg);
 }
@@ -153,6 +154,7 @@ body {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 85vw;
 }
+
 .modal-80w {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 80vw;
@@ -335,7 +337,8 @@ body {
 .small-combobox {
     width: 90px;
 }
-.extra-small-combobox{
+
+.extra-small-combobox {
     width: 70px;
 }
 
@@ -374,90 +377,115 @@ body {
 .rb-modal-header-title {
     font-size: 18px !important;
 }
-.graphs-title{
+
+.graphs-title {
     font-size: 18px;
 }
-.graph-small-title{
+
+.graph-small-title {
     font-size: 0.9rem !important;
     color: rgba(0, 0, 0, 0.54);
 }
-.important-results{
-    color:#1e11b9
+
+.important-results {
+    color: #1e11b9
 }
+
 .flex-even {
     flex: 1;
 
 }
+
 .flex-08 {
     flex: 0.8;
 }
+
 .flex-03 {
     flex: 0.3;
 }
+
 .flex-06 {
     flex: 0.6;
 }
-.flex-b{
-    flex-basis:135px;
+
+.flex-b {
+    flex-basis: 135px;
 }
-.fa-text{
+
+.fa-text {
     margin-left: 75px !important;
 }
-.fa-small-button{
+
+.fa-small-button {
     width: 90px;
 }
-.fa-title{
+
+.fa-title {
     font-size: 1.2em;
 }
-.yrs-label{
+
+.yrs-label {
     margin-top: -45px;
     margin-left: 385px;
 }
-.small-graph-label{
+
+.small-graph-label {
     margin-top: -35px;
     margin-left: -30px;
 }
-.sm-input{
+
+.sm-input {
     width: 40px;
 }
-.medium-input{
+
+.medium-input {
     width: 150px !important;
 }
-.extra-sm-input{
+
+.extra-sm-input {
     width: 40px !important;
 }
-.progress-bar-input{
+
+.progress-bar-input {
     width: 60px !important;
 }
-.extra-sm-input .bt-title{
+
+.extra-sm-input .bt-title {
     font-size: 12px;
 }
+
 .group-border {
     border: 1px solid #dedbdb;
     padding-top: 10px;
     padding-left: 10px;
     padding-bottom: 5px;
 }
-.small-text-13{
+
+.small-text-13 {
     font-size: 13px;
 }
-.important-text{
-    color:#1e11b9
+
+.important-text {
+    color: #1e11b9
 }
+
 .npv-graph {
     padding-bottom: 6px;
 }
-.graph-header{
+
+.graph-header {
     background-color: #e6ebff !important;
     font-size: 13px !important;
     font-weight: 500 !important;
     padding-bottom: 7px !important;
     padding-top: 7px !important;
 }
-.s-small-text{
+
+.s-small-text {
     margin-top: 9px;
     margin-left: 6px;
 }
+
 .vertical {
     display: inline-block;
     width: 50%;
@@ -465,56 +493,70 @@ body {
     -webkit-transform: rotate(-90deg); /* Chrome, Safari, Opera */
     transform: rotate(-90deg);
 }
+
 .vertical {
     box-shadow: inset 0px 4px 6px #ccc;
 }
+
 .progress-bar {
-    box-shadow: inset 0px 4px 6px rgba(100,100,100,0.6);
+    box-shadow: inset 0px 4px 6px rgba(100, 100, 100, 0.6);
 }
+
 .pContainer {
     margin-top: 40px;
     padding-top: 20px;
     /*background-color: #beb*/
 }
-.progressbar-title-1{
+
+.progressbar-title-1 {
     font-weight: 500;
     margin-left: 73px;
 }
-.progressbar-title-2{
+
+.progressbar-title-2 {
     font-weight: 500;
     margin-left: -26px;
 }
-.w-68{
+
+.w-68 {
     width: 68% !important;
 }
-.w-85{
+
+.w-85 {
     width: 85% !important;
 }
-.p-10{
+
+.p-10 {
     padding: 10px !important;
 }
-.p-tb-5{
-    padding-top: 5px!important;
-    padding-bottom: 5px!important;
+
+.p-tb-5 {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
 }
+
 .PrivateValueLabel-circle-19 {
     margin-top: 10px !important;
     margin-left: 5px !important;
     width: 22px !important;
     height: 22px !important;
 }
-.PrivateValueLabel-circle-4{
+
+.PrivateValueLabel-circle-4 {
     margin-top: 10px !important;
     margin-left: 5px !important;
     width: 22px !important;
     height: 22px !important;
 }
-.width-65{
+
+.width-65 {
     width: 65px !important;
 }
+
 .rdt_TableBody {
-  overflow-x: hidden;
+    overflow-x: hidden;
 }
+
 /*.row.equal {
     display: flex;
     flex-wrap: wrap;
@@ -525,6 +567,22 @@ body {
     flex-wrap: wrap;
 }*/
 
-.readOnly{
+.readOnly {
     background-color: rgba(233, 236, 239, 0.58) !important;
+}
+
+.MuiSlider-markLabel MuiSlider-markLabelActive {
+}
+
+[data-index="0"].MuiSlider-markLabel{
+    right: 95% !important;
+}
+[data-index="1"].MuiSlider-markLabel{
+    right: 60% !important;
+}
+[data-index="2"].MuiSlider-markLabel{
+    right: 28% !important;
+}
+[data-index="3"].MuiSlider-markLabel{
+    right: 11% !important;
 }

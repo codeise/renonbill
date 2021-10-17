@@ -118,20 +118,19 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             selector: 'slide',
             cell: row => (row.slide !== '' ?
                 (
-                    <ThemeProvider theme={theme}>
-                        <Slider
-                            defaultValue={parseInt(row.slide)}
-                            aria-labelledby="discrete-slider-restrict"
-                            step={10}
-                            min={0}
-                            max={100}
-                            valueLabelDisplay="auto"
-                            marks={marks}
-                            order="flipped"
-                            /*   track="inverted"*/
-                            className="ml-3 mr-4"
-                        />
-                    </ThemeProvider>
+                        <ThemeProvider theme={theme}>
+                            <Slider
+                                defaultValue={parseInt(row.slide)}
+                                aria-labelledby="discrete-slider-restrict"
+                                step={1}
+                                min={0}
+                                max={100}
+                                valueLabelDisplay="auto"
+                                marks={marks}
+                                /*   track="inverted"*/
+                                className="ml-3 mr-4"
+                            />
+                        </ThemeProvider>
                 ) : "")
             ,
             style: {marginBottom: '7px', marginTop: '12px'}
