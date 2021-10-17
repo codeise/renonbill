@@ -129,6 +129,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                                 marks={marks}
                                 /*   track="inverted"*/
                                 className="ml-3 mr-4"
+                                valueLabelDisplay="on"
                             />
                         </ThemeProvider>
                 ) : "")
