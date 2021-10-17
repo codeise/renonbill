@@ -15,6 +15,7 @@ import {fetchMonteCarloData} from "./CoreFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {Project_EngineeringAnalysis_monteCarloLabel} from "./defaultState";
 import {editProjectParams} from "./Services/Project";
+import TextInputControl from "./TextInputControl";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -141,8 +142,8 @@ const EngineeringAnalysis = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="4">
-                        <Form.Control size="sm" type="number" min={0} value={numberOfRuns}
-                                      onChange={e => setNumberOfRuns(parseInt(e.target.value) || "")}
+                        <TextInputControl min={1} value={numberOfRuns} is_integer_input={true}
+                                      onValChange={(v, id) => setNumberOfRuns(v)}
                                       placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">

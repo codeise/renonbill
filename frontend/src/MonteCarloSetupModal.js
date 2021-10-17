@@ -55,7 +55,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
             <TextInputControl className="input-style" min={0} value={current[alias]} is_integer_input={false}
-                              onValChange={v => dispatchSetField(dispatch, prefix + "current", alias, v)}/>
+                              onValChange={(v, id) => dispatchSetField(dispatch, prefix + "current", alias, v)}/>
             {label ? <div className="bt-title mt-1" style={label_width_60 ? {width: "60px"} : {}}>{label}</div> : null}
         </div>
     }
