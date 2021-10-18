@@ -157,18 +157,23 @@ const ProjectRatingTab = React.memo(function (props) {
     const {data, params, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
-
+    const [initialRun, setInitialRun] = useState(false)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
     useEffect(() => {
         if (project_params) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
                 Object.keys(default_project_rating_params))))
+
         }
     }, [dispatch, prefix, project_params])
 
     useEffect(() => {
-        console.log("ProjectRating_params", params)
+        const errors = validateRatingParams(params)
+        if (Object.keys(errors).length === 0 && !initialRun) {
+            update()
+            setInitialRun(true)
+        }
     }, [params])
 
     const ratingData = [
