@@ -399,7 +399,7 @@ def get_v_costs(user_id):
             countries[country][source] = {}
 
         countries[country][source] = {
-            "variation_rate_per_year": vc['variation_rate_per_year']
+            "variation_rate_per_year": vc['variation_rate_per_year'] * 100
         }
 
     return countries
