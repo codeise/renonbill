@@ -11,7 +11,7 @@ def calculate_benefits(project, case, benefits_output, total_cost, totals):
     for i in range(0, nw):
         total_rating += rating[i] * weight[i]
         total_weight += weight[i]
-    total_rating = total_rating / total_rating
+    total_rating = total_rating / total_weight
     benefit = total_cost["cases"][case.id - 1]["total_case_cost"] * total_rating
     totals["project_benefit"] += benefit
 
