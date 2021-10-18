@@ -12,10 +12,11 @@ import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchRatingData} from "./CoreFunctions";
 import {editProjectParams, validateRatingParams} from "./Services/Project";
-import {ProjectRating_updateLabel_default} from "./defaultState";
+import {default_project_rating_params, ProjectRating_updateLabel_default} from "./defaultState";
 import TextInputControl from "./TextInputControl";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
     return {
@@ -158,6 +159,17 @@ const ProjectRatingTab = React.memo(function (props) {
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
 
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+
+    useEffect(() => {
+        if (project_params) {
+            dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
+                Object.keys(default_project_rating_params))))
+        }
+    }, [dispatch, prefix, project_params])
+
+    useEffect(() => {
+        console.log("ProjectRating_params", params)
+    }, [params])
 
     const ratingData = [
         {
