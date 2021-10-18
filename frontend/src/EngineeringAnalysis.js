@@ -16,6 +16,7 @@ import {keyValueUpdateAction} from "./actions";
 import {Project_EngineeringAnalysis_monteCarloLabel} from "./defaultState";
 import {editProjectParams} from "./Services/Project";
 import TextInputControl from "./TextInputControl";
+import CasesTable from "./CasesTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -115,6 +116,8 @@ const EngineeringAnalysis = React.memo(function (props) {
 
     return (
         <Row>
+            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}/>
+
             <Col sm="7">
                 <div className="graphs-title">Energy (Planned)</div>
                 <Row>
