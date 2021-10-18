@@ -21,6 +21,7 @@ def consumi(project, cases, constants, year, irun, statics, statics_per_case, vi
                                                                           ui_output, vita, year, None, False,
                                                                           matrices)
     consumi_ui_output(project, total_costs, total_sel_variables, total_vc_variables, ui_output, year)
+    return total_costs
 
 
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
