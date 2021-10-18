@@ -343,10 +343,14 @@ def calc_y_values(vita, van_mc):
 
 
 def calc_mcs(dpb, flag, inner_year, irun, mc_var, statics, apply_if):
+    if not dpb:
+        dpb[irun] = 0
     if apply_if or (mc_var[inner_year] > 0 >= mc_var[inner_year - 1]):
         dpb[irun] = ((inner_year - 1) * mc_var[inner_year] - inner_year * mc_var[inner_year - 1]) / (
                 mc_var[inner_year] - mc_var[inner_year - 1])
         statics[flag] = 1
+    elif dpb[irun] != 0:
+        return
     else:
         dpb[irun] = 0
         statics[flag] = 0
