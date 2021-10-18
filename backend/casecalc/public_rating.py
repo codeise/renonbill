@@ -51,13 +51,13 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
     if pub_rating["schrun95_billnew"]:
         cb[5] = pub_rating["schrun95_billnew"] * 100
     else:
-        cb[5] = -100000
+        cb[5] = na_value
 
     r[6] = pub_rating["sdeafu_billnew"] * 100
     if pub_rating["sdeafu95_billnew"] != 0:
         cb[6] = pub_rating["sdeafu95_billnew"] * 100
     else:
-        cb[6] = -100000
+        cb[6] = na_value
 
     min_val = ["min_Esav", "min_NPV", "min_IRR", "min_Dpayback", "min_loss_risk", "min_churn_rate", "min_default_rate"]
     max_val = ["max_Esav", "max_NPV", "max_IRR", "max_Dpayback", "max_loss_risk", "max_churn_rate", "max_default_rate"]
