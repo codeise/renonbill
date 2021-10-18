@@ -196,6 +196,7 @@ const default_project_params = {
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
 const FinancialAnalysis_npvLabel_default = "Run"
 const FinancialAnalysis_mcnpvLabel_default = "Run"
+const ProjectRating_updateLabel_default = "Update"
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -226,6 +227,31 @@ const defaultState = {
         data: [],
         isLoading: false,
         isError: false
+    },
+    ProjectRating_updateLabel: ProjectRating_updateLabel_default,
+    ProjectRating_data: {},
+    ProjectRating_params: {
+        min_Esav: 5,
+        min_NPV: 0,
+        max_NPV: 0,
+        min_IRR: 7,
+        min_Dpayback: 20,
+        min_loss_risk: 10,
+        min_churn_rate: 10,
+        min_default_rate: 5,
+        max_Esav: 60,
+        max_IRR: 15,
+        max_Dpayback: 5,
+        max_loss_risk: 0,
+        max_churn_rate: 1,
+        max_default_rate: 0,
+        weight_Esav: 1,
+        weight_NPV: 1,
+        weight_IRR: 1,
+        weight_Dpayback: 1,
+        weight_loss_risk: 1,
+        weight_churn_rate: 1,
+        weight_default_rate: 1
     },
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
@@ -312,7 +338,7 @@ const defaultState = {
         },
     },
     Project_EngineeringAnalysis_type: "savings",
-    Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel
+    Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
 }
 
 const default_case_common_params = {
@@ -348,6 +374,7 @@ export {
     Project_EngineeringAnalysis_monteCarloLabel,
     FinancialAnalysis_npvLabel_default,
     FinancialAnalysis_mcnpvLabel_default,
+    ProjectRating_updateLabel_default,
     defaultState,
     default_case_common_params,
     default_case_current_params,

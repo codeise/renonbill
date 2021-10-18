@@ -18,7 +18,7 @@ from django.urls import include, path
 from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_project_id, get_projects_by_user_id, \
     upload_constants, get_constants_by_user_id, get_heating_types, download_constants, \
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
-    run_npv, run_mc_npv, run_fixed_costs, get_default_discount_rates
+    run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -42,13 +42,15 @@ urlpatterns = [
     path('download_constants/<int:user_id>', download_constants, name='download-constants'),
     path('heating_types/', get_heating_types, name='heating-types'),
     path('plant_types/', get_plant_types, name='plant-types'),
-    path('consumption_data/', get_consumption_data, name='consumption-data'),
     path('project_params/<int:project_id>', edit_project_params, name='project-params'),
     path('unit_options/', get_unit_options, name='unit-options'),
     path('unit_currencies/', get_unit_currencies, name='unit-currencies'),
+
+    path('consumption_data/', get_consumption_data, name='consumption-data'),
     path('monte_carlo/', run_monte_carlo, name='run-monte-carlo'),
     path('npv/', run_npv, name='run-npv'),
     path('mc_npv/', run_mc_npv, name='run-mc-npv'),
     path('fixed_costs/', run_fixed_costs, name='run-fixed-costs'),
-    path('default_discount_rates/<int:user_id>', get_default_discount_rates, name='get-default-discount-rates')
+    path('default_discount_rates/<int:user_id>', get_default_discount_rates, name='get-default-discount-rates'),
+    path('rating_data/', get_rating_data, name='get-rating-data')
 ]

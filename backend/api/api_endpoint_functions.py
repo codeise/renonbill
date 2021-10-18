@@ -4,6 +4,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
+from api.services.project import save_rating_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -13,8 +14,9 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.consumi import consumi, consumi_mc, consumi_van, generate_noise, consumi_van_mc
-from casecalc.core_functions import fixed_costs
+from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
+from casecalc.core_functions import fixed_costs, npv
+from casecalc.public_rating import project_rating_update
 
 
 @api_view(['POST'])
@@ -127,6 +129,7 @@ def get_consumption_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -171,6 +174,7 @@ def run_monte_carlo(request):
     ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
     ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
 
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -181,9 +185,9 @@ def run_npv(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    for year in range(0, vitamax + 1):
-        consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics,
-                    p, ui_output, vita, year, matrices)
+    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
+                                 ui_output, vita)
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -203,6 +207,8 @@ def run_mc_npv(request):
         for year in range(0, vita + 1):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
                            statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+
+    save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -225,3 +231,17 @@ def get_default_discount_rates(request, user_id):
         return Response({}, status=status.HTTP_204_NO_CONTENT)
 
     return Response(result, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def get_rating_data(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
+                                 matrices, ui_output, vita)
+    save_rating_data(project.id, pub_rating)
+    project_rating_update(project, project.rating_data, ui_output, floor_area)
+    return Response(ui_output, status=status.HTTP_200_OK)

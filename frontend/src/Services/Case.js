@@ -121,18 +121,22 @@ function setEnvelopeDefaults(country, building_type, building_year, caseInfoCons
     dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", envelope_td_default))
 }
 
+function updateDiscountRate(dispatch, country, discountRateConstants) {
+    if (discountRateConstants && discountRateConstants.data && discountRateConstants.data[country]) {
+        const discount_rate = discountRateConstants.data[country]["discount_rate"]["variation_rate_per_year"]
+        dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {discount_rate: discount_rate}))
+    }
+}
+
 function onChangeCountry(country, caseInfoConstants, discountRateConstants, dispatch, tt_update = true) {
-    if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults
-        && discountRateConstants.data && discountRateConstants.data[country]) {
+    if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
         const building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
-        const discount_rate = discountRateConstants.data[country]["discount_rate"]["variation_rate_per_year"]
         dispatch(keyValueUpdateAction("Project_country", country))
         dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
             country: country,
             city: city,
-            discount_rate: discount_rate,
         }))
         onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update)
 
@@ -142,6 +146,8 @@ function onChangeCountry(country, caseInfoConstants, discountRateConstants, disp
 
         setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
     }
+
+    updateDiscountRate(dispatch, country, discountRateConstants)
 }
 
 function onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update) {
@@ -194,6 +200,8 @@ function loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, ca
         ...Project_EquipmentSetup_envelope_default,
         ...Project_EquipmentSetup_envelope_default_default
     }
+
+    updateDiscountRate(dispatch, country, discountRateConstants)
     setHeating(dispatch, defaultHeatingState, defaultHeatingState);
 }
 

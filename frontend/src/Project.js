@@ -21,7 +21,7 @@ import {BASE_URL} from "./environment_vars";
 import {prefixUpdateAction} from "./actions";
 import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 
 function Project(props) {
@@ -33,6 +33,7 @@ function Project(props) {
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
+    const tabs_disabled = !cases.isError && !cases.isLoading && !cases.data.length
 
     let rateColumn = [
         {
@@ -78,37 +79,6 @@ function Project(props) {
             defaultRate: '0',
         },
     ]
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
-        }
-    };
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
@@ -159,7 +129,7 @@ function Project(props) {
                                                 <DataTable
                                                     data={rateData}
                                                     columns={rateColumn}
-                                                    customStyles={styles}
+                                                    customStyles={project_styles}
                                                     noHeader={true}
                                                     conditionalRowStyles={conditionalRowStyles}
 
@@ -175,20 +145,20 @@ function Project(props) {
                                 </Col>
                             </Row>
                         </Tab>
-                        <Tab eventKey="details" title="Details">
+                        <Tab eventKey="details" title="Details" disabled={tabs_disabled}>
                             <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
                         </Tab>
-                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis">
+                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis" disabled={tabs_disabled}>
                             <EngineeringAnalysis prefix={prefix} state={state} dispatch={dispatch}
                                                  project_id={project_id}/>
                         </Tab>
-                        <Tab eventKey="financialAnalysis" title="Financial Analysis">
+                        <Tab eventKey="financialAnalysis" title="Financial Analysis" disabled={tabs_disabled}>
                             <FinancialAnalysisTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
-                        <Tab eventKey="projectRating" title="Project Rating">
-                            <ProjectRatingTab/>
+                        <Tab eventKey="projectRating" title="Project Rating" disabled={tabs_disabled}>
+                            <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id} key="projectRatingTab1"/>
                         </Tab>
-                        <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits">
+                        <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={tabs_disabled}>
                             <NonEnergyBenefitsTab/>
                         </Tab>
                         <Tab eventKey="report" title="Report">

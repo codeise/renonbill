@@ -4,18 +4,18 @@ import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import Header from "./Header";
 import DataTable from "react-data-table-component";
 import {
-  ScatterChart,
-  Scatter,
-  XAxis,
-  YAxis,
-  ZAxis,
-  CartesianGrid,
-  Tooltip,
-  Label,
+    ScatterChart,
+    Scatter,
+    XAxis,
+    YAxis,
+    ZAxis,
+    CartesianGrid,
+    Tooltip,
+    Label,
 } from 'recharts';
 
 function getVarsFromState(state, prefix) {
@@ -23,39 +23,8 @@ function getVarsFromState(state, prefix) {
 }
 
 const Report = React.memo(function (props) {
-   const dispatch = props.dispatch
-   const state = props.state
-   const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
-        }
-    };
+    const dispatch = props.dispatch
+    const state = props.state
 
     const investmentValues = [
         {
@@ -112,7 +81,7 @@ const Report = React.memo(function (props) {
 
     ];
 
-    let financialAnalysis=[
+    let financialAnalysis = [
         {
             name: 'Time horizon',
             selector: 'timeHorizon',
@@ -150,7 +119,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-    let projectRating=[
+    let projectRating = [
         {
             name: '',
             selector: 'columnName',
@@ -236,7 +205,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-    let energyAnalysis=[
+    let energyAnalysis = [
         {
             name: '',
             selector: 'columnName',
@@ -261,7 +230,7 @@ const Report = React.memo(function (props) {
             name: 'Energy Consumption, k Wh',
             selector: 'consumption',
         },
-         {
+        {
             name: 'Energy Bill, €',
             selector: 'bill',
         },
@@ -271,13 +240,13 @@ const Report = React.memo(function (props) {
         {
             columnName: "current",
             fuelCons: 288281.7,
-            electricCons:73073.7,
+            electricCons: 73073.7,
             fuelBill: 29354.2,
             electricBill: 17982.8,
             consumption: 361355.4,
             bill: 47337,
         },
-         {
+        {
             columnName: "planned",
             fuelCons: 103504.5,
             electricCons: 26883.5,
@@ -286,7 +255,7 @@ const Report = React.memo(function (props) {
             consumption: 130388.1,
             bill: 17205,
         },
-         {
+        {
             columnName: "savings",
             fuelCons: 184777.2,
             electricCons: 46190.2,
@@ -298,7 +267,7 @@ const Report = React.memo(function (props) {
 
     ]
 
-    let energyAnalysisLosses=[
+    let energyAnalysisLosses = [
         {
             name: '',
             selector: 'columnName',
@@ -338,7 +307,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-     let monteCarlo=[
+    let monteCarlo = [
         {
             name: '',
             selector: 'columnName',
@@ -356,7 +325,7 @@ const Report = React.memo(function (props) {
         {
             name: 'Intervention Costs',
             selector: 'interventionCosts',
-             minWidth: '170px',
+            minWidth: '170px',
             maxWidth: '170px'
         },
         {
@@ -412,7 +381,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-    let nonEnergyBenefits=[
+    let nonEnergyBenefits = [
         {
             name: 'score',
             selector: 'score',
@@ -430,7 +399,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-    let dwelling=[
+    let dwelling = [
         {
             name: 'dwelling indices',
             selector: 'indices',
@@ -454,8 +423,8 @@ const Report = React.memo(function (props) {
         {
             name: 'Building',
             selector: 'building',
-            minWidth:'130px',
-            maxWidth:'130px'
+            minWidth: '130px',
+            maxWidth: '130px'
         },
         {
             name: 'Age',
@@ -563,7 +532,7 @@ const Report = React.memo(function (props) {
         },
     ]
 
-    let graphTable=[
+    let graphTable = [
         {
             name: 'year',
             selector: 'year',
@@ -576,7 +545,7 @@ const Report = React.memo(function (props) {
             name: 'CB+',
             selector: 'cbPlus',
         },
-         {
+        {
             name: 'CB-',
             selector: 'cbMinus',
         },
@@ -742,116 +711,116 @@ const Report = React.memo(function (props) {
     ]
 
     const data = [
-      {
-        x: 0,
-        y: -100500,
-      },
-      {
-        x: 1,
-        y: -100550,
-      },
-      {
-        x: 2,
-        y: -100580,
-      },
-      {
-        x: 3,
-        y: -100550,
-      },
-      {
-        x: 4,
-        y: -100500,
-      },
-      {
-        x: 5,
-        y: -100300,
-      },
-      {
-        x: 6,
-        y: -98500,
-      },
-      {
-        x: 7,
-        y: -96000,
-      },
-      {
-        x: 8,
-        y: -95000,
-      },
-      {
-        x: 9,
-        y: -93000,
-      },
-      {
-        x: 10,
-        y: -92000,
-      },
-      {
-        x: 11,
-        y: -90000,
-      },
-      {
-        x: 12,
-        y: -88000,
-      },
-      {
-        x: 13,
-        y: -87000,
-      },
-      {
-        x: 14,
-        y: -85000,
-      },
-      {
-        x: 15,
-        y: -83000,
-      },
-      {
-        x: 16,
-        y: -92000,
-      },
-      {
-        x: 17,
-        y: -103000,
-      },
-      {
-        x: 18,
-        y: -112000,
-      },
-      {
-        x: 19,
-        y: -116000,
-      },
-      {
-        x: 20,
-        y: -120000,
-      },
-      {
-        x: 21,
-        y: -113000,
-      },
-      {
-        x: 22,
-        y: -107000,
-      },
-      {
-        x: 23,
-        y: -95000,
-      },
-      {
-        x: 24,
-        y: -90000,
-      },
-      {
-        x: 25,
-        y: -80000,
-      },
+        {
+            x: 0,
+            y: -100500,
+        },
+        {
+            x: 1,
+            y: -100550,
+        },
+        {
+            x: 2,
+            y: -100580,
+        },
+        {
+            x: 3,
+            y: -100550,
+        },
+        {
+            x: 4,
+            y: -100500,
+        },
+        {
+            x: 5,
+            y: -100300,
+        },
+        {
+            x: 6,
+            y: -98500,
+        },
+        {
+            x: 7,
+            y: -96000,
+        },
+        {
+            x: 8,
+            y: -95000,
+        },
+        {
+            x: 9,
+            y: -93000,
+        },
+        {
+            x: 10,
+            y: -92000,
+        },
+        {
+            x: 11,
+            y: -90000,
+        },
+        {
+            x: 12,
+            y: -88000,
+        },
+        {
+            x: 13,
+            y: -87000,
+        },
+        {
+            x: 14,
+            y: -85000,
+        },
+        {
+            x: 15,
+            y: -83000,
+        },
+        {
+            x: 16,
+            y: -92000,
+        },
+        {
+            x: 17,
+            y: -103000,
+        },
+        {
+            x: 18,
+            y: -112000,
+        },
+        {
+            x: 19,
+            y: -116000,
+        },
+        {
+            x: 20,
+            y: -120000,
+        },
+        {
+            x: 21,
+            y: -113000,
+        },
+        {
+            x: 22,
+            y: -107000,
+        },
+        {
+            x: 23,
+            y: -95000,
+        },
+        {
+            x: 24,
+            y: -90000,
+        },
+        {
+            x: 25,
+            y: -80000,
+        },
 
-];
+    ];
 
 
     return (
-       <Container className="pt-3">
+        <Container className="pt-3">
             <Card>
                 <Card.Body className="h-100 bgi"
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
@@ -859,127 +828,128 @@ const Report = React.memo(function (props) {
                 <Card.Body className="h-100 card-min-height" style={{backgroundColor: 'transparent', zIndex: 999}}>
                     <Header dispatch={dispatch} state={state} comboboxVisible={false} project_id={props.project_id}/>
                     <div className="mt-4">Investment</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={investmentValues}
-                                columns={investment}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                       <div className="mt-4">Financial Analysis</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={financialAnalysisValues}
-                                columns={financialAnalysis}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={investmentValues}
+                            columns={investment}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="mt-4">Financial Analysis</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={financialAnalysisValues}
+                            columns={financialAnalysis}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
 
-                      <div className="mt-4">Project Rating</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={projectRatingValues}
-                                columns={projectRating}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                       <div className="mt-4">Energy Analysis</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={energyAnalysisValues}
-                                columns={energyAnalysis}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                      <Card className="mt-3">
-                          <DataTable
-                                data={energyAnalysisLossesValues}
-                                columns={energyAnalysisLosses}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                      <div className="mt-4">Monte Carlo & At Risk Analysis</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={monteCarloValues}
-                                columns={monteCarlo}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                       <div className="mt-4">Non Energy Benefits</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={nonEnergyBenefitsValues}
-                                columns={nonEnergyBenefits}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                      <div className="mt-4">Dwelling indices</div>
-                      <Card className="mt-1">
-                          <DataTable
-                                data={dwellingValues}
-                                columns={dwelling}
-                                customStyles={styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                            />
-                      </Card>
-                      <Row>
+                    <div className="mt-4">Project Rating</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={projectRatingValues}
+                            columns={projectRating}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="mt-4">Energy Analysis</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={energyAnalysisValues}
+                            columns={energyAnalysis}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <Card className="mt-3">
+                        <DataTable
+                            data={energyAnalysisLossesValues}
+                            columns={energyAnalysisLosses}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="mt-4">Monte Carlo & At Risk Analysis</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={monteCarloValues}
+                            columns={monteCarlo}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="mt-4">Non Energy Benefits</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={nonEnergyBenefitsValues}
+                            columns={nonEnergyBenefits}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <div className="mt-4">Dwelling indices</div>
+                    <Card className="mt-1">
+                        <DataTable
+                            data={dwellingValues}
+                            columns={dwelling}
+                            customStyles={project_styles}
+                            noHeader={true}
+                            conditionalRowStyles={conditionalRowStyles}
+                        />
+                    </Card>
+                    <Row>
                         <Col sm="6">
-                           <Card className="mt-4">
-                              <DataTable
+                            <Card className="mt-4">
+                                <DataTable
                                     data={graphTableValues}
                                     columns={graphTable}
-                                    customStyles={styles}
+                                    customStyles={project_styles}
                                     noHeader={true}
                                     conditionalRowStyles={conditionalRowStyles}
                                 />
-                           </Card>
+                            </Card>
                         </Col>
                         <Col sm="6">
-                        <Card className="mt-4">
-                           <Card.Body>
-                               <ScatterChart
-                                  width={500}
-                                  height={350}
-                                  margin={{
-                                    top: 35,
-                                    right: 30,
-                                    left: 20,
-                                    bottom: 15,
-                                  }}
-                                >
-                                  <CartesianGrid strokeDasharray="3 3" />
-                                  <XAxis type="number" dataKey="x" name="yrs" tickCount={5} domain={[0, 30]}    >
-                                   <Label value="yrs"  position="insideBottomRight" offset={-10}/>
-                                  </XAxis>
-                                  <YAxis type="number" dataKey="y" name="NPV" domain={[-140000, -20000]}>
-                                         <Label value="Net Present Value, €"  position="insideTopLeft" /*angle={-90}*/ offset={-25} dx={20} dy={-10} />
-                                  </YAxis>
-                                   <ZAxis type="number" range={[100]} />
-                                  <Tooltip  />
-                                  <Scatter name="yrs" data={data} fill="#8884d8" line shape="dots" />
-                                </ScatterChart>
+                            <Card className="mt-4">
+                                <Card.Body>
+                                    <ScatterChart
+                                        width={500}
+                                        height={350}
+                                        margin={{
+                                            top: 35,
+                                            right: 30,
+                                            left: 20,
+                                            bottom: 15,
+                                        }}
+                                    >
+                                        <CartesianGrid strokeDasharray="3 3"/>
+                                        <XAxis type="number" dataKey="x" name="yrs" tickCount={5} domain={[0, 30]}>
+                                            <Label value="yrs" position="insideBottomRight" offset={-10}/>
+                                        </XAxis>
+                                        <YAxis type="number" dataKey="y" name="NPV" domain={[-140000, -20000]}>
+                                            <Label value="Net Present Value, €" position="insideTopLeft" /*angle={-90}*/
+                                                   offset={-25} dx={20} dy={-10}/>
+                                        </YAxis>
+                                        <ZAxis type="number" range={[100]}/>
+                                        <Tooltip/>
+                                        <Scatter name="yrs" data={data} fill="#8884d8" line shape="dots"/>
+                                    </ScatterChart>
 
-                            </Card.Body>
-                        </Card>
+                                </Card.Body>
+                            </Card>
 
                         </Col>
-                      </Row>
+                    </Row>
 
                 </Card.Body>
             </Card>

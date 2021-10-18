@@ -64,7 +64,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
             y_min, y_max = calc_y_values(vita, nvp["n_mc"])
             ui_output["npv_vector"] = convert_graph_to_array(nvp["n_mc"])
             ui_output["Labvan"] = format_s(matrices["matrices_van"][irun][year], area)
-            pub_rating["van_mc_zero"] = matrices["matrices_van"][irun][year]
+            pub_rating["van_mc_zero"] = format_s(matrices["matrices_van"][irun][year], area)
             ui_output["Labelinvest"] = format_s(- matrices["matrices_van"][irun][0], area)
             qirr = irr(case, nvp["cashflow"], year, noisematrix)
             pub_rating["irr"] = qirr
@@ -84,11 +84,12 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
         elif irun == project_params["number_of_monte_carlo_runs"]:
             nrun = project_params["number_of_monte_carlo_runs"]
             calculate_mc_van_output(project_params, case, ui_output, vita, nrun, tot_area,
-                                    matrices, project, noisematrix)
+                                    matrices, project, noisematrix, pub_rating)
 
 
 # noinspection PyTypeChecker
-def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_area, matrices, project, noisematrix):
+def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_area, matrices,
+                            project, noisematrix, pub_rating):
     if nrun < 2:
         return
     area = 1
@@ -103,6 +104,8 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
             exp_van[i] += matrices["matrices_van"][j][i] / nrun
     dev_2, cb_1, cb_2 = mat_confidence_bound(matrices["matrices_van"], nrun, vita,
                                              project_params["confidence_level"] / 100)
+    pub_rating["exp_van"] = exp_van[vita] / area
+    pub_rating["dex_2"] = dev_2[vita] / area
     neg = 0
     for i in range(1, nrun + 1):
         if matrices["matrices_van"][i][vita] <= 0:
@@ -158,7 +161,8 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     dev_pbp_2 = confidence_bound(vpb, project)
     dev_dpbp_2 = confidence_bound(vdpb, project)
 
-    # todo assign exp_dpbp and dev_dpbp_2 into pub_rating
+    pub_rating["exp_dpbp"] = exp_dpbp
+    pub_rating["dev_dpbp_2"] = dev_dpbp_2
 
     dpb_arr_ordered = sorted(matrices["dpb"].items(), key=operator.itemgetter(1), reverse=True)
     n_05 = int(nrun * 0.05 + 0.5)
@@ -170,8 +174,12 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
         dpb_cvar_bp += dpb_arr_ordered[i][1] / n_05
     dpb_cvar = -(exp_dpbp - dpb_cvar_bp)
 
+    pub_rating["neg_per_run"] = neg / nrun
+
     irr_xi, irr_cb_95, irr_var, irr_var_bp, irr_cvar, irr_cvar_bp = \
         irr_mc(project_params["confidence_level"] / 100, nrun, vita, matrices, case, noisematrix)
+    pub_rating["irr_xi"] = irr_xi
+    pub_rating["irr_cb_95"] = irr_cb_95
     y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
 
     ui_output["green_graph"] = point_graph_conversion(vets_org(exp_van, dev_2))

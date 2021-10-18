@@ -14,3 +14,11 @@ def edit_params(id, params):
     project.params = params
     project.save()
     return True
+
+
+def save_rating_data(id, data):
+    project = project_repository.get_by_id(id)
+    current_data = project.rating_data
+    for k, v in data.items():
+        current_data[k] = v
+    project.save()

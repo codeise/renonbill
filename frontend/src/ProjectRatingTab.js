@@ -1,4 +1,4 @@
-import React, {useState} from "react"
+import React, {useCallback, useEffect, useState} from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -6,109 +6,243 @@ import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
 import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {fetchRatingData} from "./CoreFunctions";
+import {editProjectParams, validateRatingParams} from "./Services/Project";
+import {ProjectRating_updateLabel_default} from "./defaultState";
+import TextInputControl from "./TextInputControl";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 function getVarsFromState(state, prefix) {
-    return state
+    return {
+        params: state[prefix + "params"],
+        project_params: state["Project_params"],
+        data: state[prefix + "data"],
+        updateLabel: state[prefix + "updateLabel"],
+        cases: state["Project_cases"]
+    }
 }
 
-const ProjectRatingTab = React.memo(function (props) {
-    const [showCommercialRating, setShowCommercialRating] = useState(false);
-    const handleCommercialRatingClose = () => {
-        setShowCommercialRating(false)
-    }
-    const handleCommercialRatingShow = () => {
-        setShowCommercialRating(true)
-    };
+function getPrefix(prefix = null) {
+    return "ProjectRating_"
+}
 
-    const projectRatingValues = [
+const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
+    let form_control_props = {
+        className: "input-style",
+        is_integer_input: false,
+        step: 0.01,
+        onValChange: (v, id) => {
+            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
+            setTimeout(() => document.getElementById(id).focus())
+        },
+        onFocus: (e) => {
+            /* console.log(e);*/
+        },
+        onKeyDown: (e) => {
+            if (e.which === 8) {
+                // console.log("delete")
+                /* e.target.selectionStart = e.target.selectionStart - 1;
+                 console.log("after delete" + e.target.selectionStart)*/
+            }
+            // console.log(e.target.selectionStart)
+        },
+        value: row[type],
+        name: row.id,
+        id: type + '_' + row.id,
+        key: type + '_' + row.id,
+        placeholder: ""
+    }
+    if (min !== null) form_control_props["min"] = min
+    if (max !== null) form_control_props["max"] = max
+    return (
+        <div className="mt-1 mb-1">
+            <TextInputControl {...form_control_props}/>
+        </div>
+    )
+};
+
+const Graphs = React.memo(function (props) {
+    const prefix = getPrefix()
+    const state = getVarsFromState(props.state, prefix)
+    const {data} = state
+    const pub_rating_bar_graph = data["pub_rating_bar_graph"] ? data["pub_rating_bar_graph"].map((v, i) => {
+        return {name: `Rating ${i}`, pv: v}
+    }) : []
+    const {pub_rating_score_1, pub_rating_score_2} = data
+
+    return <Row>
+        <Col sm="6">
+            <Card className="w-85 mt-3">
+                <Card.Header className="graph-header">Ratings</Card.Header>
+                <Card.Body>
+                    <ComposedChart
+                        layout="vertical"
+                        width={400}
+                        height={320}
+                        data={pub_rating_bar_graph}
+                        margin={{
+                            bottom: -30
+                        }}
+
+                    >
+                        <CartesianGrid/>
+                        <XAxis type="number" tick={false}/>
+                        <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
+                        <Tooltip/>
+                        <Bar dataKey="pv" fill="#8884d8"/>
+                    </ComposedChart>
+                </Card.Body>
+            </Card>
+        </Col>
+        <Col sm="6">
+            <Card className="mt-3">
+                <Card.Header className="graph-header">Project Score #1</Card.Header>
+                <Card.Body>
+                    <ProgressBar now={pub_rating_score_1 ?? 0} label={`${pub_rating_score_1 ?? 0}%`}/>
+                    <Row className="mt-1">
+                        <Col sm="6">
+                            <div className="d-flex progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">min:</div>
+                                <div className="progress-bar-numbers-color">0</div>
+                            </div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="d-flex float-right progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">max:</div>
+                                <div className="progress-bar-numbers-color">100</div>
+                            </div>
+                        </Col>
+                    </Row>
+
+                </Card.Body>
+            </Card>
+            <Card className="mt-3">
+                <Card.Header className="graph-header">Project Score #2</Card.Header>
+                <Card.Body>
+                    <ProgressBar now={pub_rating_score_2 ?? 0} label={`${pub_rating_score_2 ?? 0}%`}/>
+                    <Row className="mt-1">
+                        <Col sm="6">
+                            <div className="d-flex progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">min:</div>
+                                <div className="progress-bar-numbers-color">0</div>
+                            </div>
+                        </Col>
+                        <Col sm="6">
+                            <div className="d-flex float-right progress-bar-text-size">
+                                <div className="mr-1 font-weight-500">max:</div>
+                                <div className="progress-bar-numbers-color">100</div>
+                            </div>
+                        </Col>
+                    </Row>
+                </Card.Body>
+            </Card>
+        </Col>
+    </Row>
+}, getPropsAreEqualFunction((state, prefix) => {
+    return {data: state[prefix + "data"]}
+}, getPrefix))
+
+const ProjectRatingTab = React.memo(function (props) {
+    const MySwal = withReactContent(Swal)
+    const prefix = getPrefix()
+    const dispatch = props.dispatch
+    const project_id = props.project_id
+    const state = getVarsFromState(props.state, prefix)
+    const {data, params, project_params, updateLabel} = state
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const pub_rating_print_values = data["pub_rating_print_values"] ?? []
+
+    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+
+    const ratingData = [
         {
-            weight: 2,
+            id: "Esav",
+            weight: params["weight_Esav"],
             dimension: "Engineering",
             parameter: "Energy Savings %",
-            min: 5,
-            max: 60,
-            expVal: 63.9,
-            cb95: "n/a",
-            rating: 100.0
+            min: params["min_Esav"],
+            max: params["max_Esav"],
+            expVal: pub_rating_print_values["exp_esav"],
+            cb95: pub_rating_print_values["cb_esav"],
+            rating: pub_rating_print_values["rating_esav"]
         },
         {
-            weight: 5,
+            id: "NPV",
+            weight: params["weight_NPV"],
             dimension: "Financial",
             parameter: "NPV €",
-            min: 0,
-            max: 10000,
-            expVal: -82391.0,
-            cb95: "n/a",
-            rating: 0
+            min: params["min_NPV"],
+            max: params["max_NPV"],
+            expVal: pub_rating_print_values["exp_npv"],
+            cb95: pub_rating_print_values["cb_npv"],
+            rating: pub_rating_print_values["rating_npv"]
         },
         {
-            weight: 1,
+            id: "IRR",
+            weight: params["weight_IRR"],
             dimension: "Financial",
             parameter: "IRR %",
-            min: 7,
-            max: 15,
-            expVal: -1.3,
-            cb95: "n/a",
-            rating: 0
+            min: params["min_IRR"],
+            max: params["max_IRR"],
+            expVal: pub_rating_print_values["exp_irr"],
+            cb95: pub_rating_print_values["cb_irr"],
+            rating: pub_rating_print_values["rating_irr"]
         },
         {
-            weight: 1,
+            id: "Dpayback",
+            weight: params["weight_Dpayback"],
             dimension: "Financial",
             parameter: "Disc. Payback yrs.",
-            min: 20,
-            max: 7,
-            expVal: 36.8,
-            cb95: "n/a",
-            rating: 0
+            min: params["min_Dpayback"],
+            max: params["max_Dpayback"],
+            expVal: pub_rating_print_values["exp_d_payback"],
+            cb95: pub_rating_print_values["cb_d_payback"],
+            rating: pub_rating_print_values["rating_d_payback"]
         },
         {
-            weight: 1,
+            id: "loss_risk",
+            weight: params["weight_loss_risk"],
             dimension: "Financial",
             parameter: "loss risk %",
-            min: 10,
-            max: 0,
-            expVal: 0,
-            cb95: "",
-            rating: 100
+            min: params["min_loss_risk"],
+            max: params["max_loss_risk"],
+            expVal: pub_rating_print_values["exp_loss_risk"],
+            cb95: pub_rating_print_values["cb_loss_risk"],
+            rating: pub_rating_print_values["rating_loss_risk"]
         },
         {
-            weight: 1,
+            id: "churn_rate",
+            weight: params["weight_churn_rate"],
             dimension: "Commercial",
             parameter: "Churn Rate %",
-            min: 15,
-            max: 0,
-            expVal: 6.6,
-            cb95: 8.5,
-            rating: 56
+            min: params["min_churn_rate"],
+            max: params["max_churn_rate"],
+            expVal: pub_rating_print_values["exp_churn_rate"],
+            cb95: pub_rating_print_values["cb_churn_rate"],
+            rating: pub_rating_print_values["rating_churn_rate"]
         },
         {
-            weight: 1,
+            id: "default_rate",
+            weight: params["weight_default_rate"],
             dimension: "Commercial",
             parameter: "Default Rate %",
-            min: 5,
-            max: 0,
-            expVal: 4.8,
-            cb95: 9.8,
-            rating: 3.9
+            min: params["min_default_rate"],
+            max: params["max_default_rate"],
+            expVal: pub_rating_print_values["exp_default_rate"],
+            cb95: pub_rating_print_values["cb_default_rate"],
+            rating: pub_rating_print_values["rating_default_rate"]
         },
-
     ]
-    let projectRating = [
+    let ratingColumns = [
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.weight}
-                              disabled=""
-                              placeholder=""/>
-            </div>
+            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={1} max={null}/>
         },
         {
             name: 'Dimension',
@@ -121,41 +255,51 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Min (0)',
             selector: 'min',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.min}
-                              disabled=""
-                              placeholder=""/>
-            </div>
-
+            cell: row => {
+                let field_props = {type: "min", row: row, prefix: prefix, dispatch: dispatch}
+                if (row.id === "Esav") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else if (row.id === "NPV") {
+                    field_props["min"] = 0;
+                } else if (row.id === "IRR") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                }
+                return <Field {...field_props}/>
+            }
         },
         {
             name: 'Max (100)',
             selector: 'max',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.max}
-                              disabled=""
-                              placeholder=""/>
-            </div>
+            cell: row => {
+                let field_props = {type: "max", row: row, prefix: prefix, dispatch: dispatch}
+                if (row.id === "Esav") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                } else if (row.id === "NPV") {
+                    field_props["min"] = 0;
+                } else if (row.id === "IRR") {
+                    field_props["min"] = 0;
+                    field_props["max"] = 200;
+                } else {
+                    field_props["min"] = 0;
+                    field_props["max"] = 100;
+                }
+                return <Field {...field_props}/>
+            }
         },
         {
             name: 'exp. val',
             selector: 'expVal',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.expVal}
-                              disabled=""
-                              placeholder=""/>
+                              disabled
+                              placeholder="" readOnly={true}/>
             </div>
 
         },
@@ -163,100 +307,56 @@ const ProjectRatingTab = React.memo(function (props) {
             name: '95% c.b.',
             selector: 'cb95',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.cb95}
-                              disabled=""
-                              placeholder=""/>
+                              disabled
+                              placeholder="" readOnly={true}/>
             </div>
         },
         {
             name: 'Rating (0...100)',
             selector: 'rating',
             cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
+                <Form.Control className="input-style readOnly" size="sm" type="text"
                               value={row.rating}
-                              disabled=""
-                              placeholder=""/>
+                              disabled
+                              placeholder="" readOnly={true}/>
             </div>
         },
     ];
-    const projectVerticalData = [
-        {
-            name: 'Rating 1',
-            pv: 100,
-        },
-        {
-            name: 'Rating 2',
-            pv: 1,
-        },
-        {
-            name: 'Rating 3',
-            pv: 1,
-        },
-        {
-            name: 'Rating 4',
-            pv: 1,
-        },
-        {
-            name: 'Rating 5',
-            pv: 100,
-        },
-        {
-            name: 'Rating 6',
-            pv: 56,
-        },
-        {
-            name: 'Rating 7',
-            pv: 3.9,
-        },
-    ];
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-            },
+
+    function update() {
+        const errors = validateRatingParams(params)
+        if (Object.keys(errors).length === 0) {
+            dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
+            setUpdateLabel("Updating...")
+            return editProjectParams(project_id, {...project_params, ...params})
+                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids)
+                    .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
+        } else {
+            MySwal.fire({
+                title: "Validation errors!",
+                html: <div>
+                    {
+                        Object.keys(errors).map((key, index) => <p
+                            key={index}>{key}: {errors[key]}</p>)
+                    }
+                </div>
+            })
+            dispatch(keyValueUpdateAction(prefix + "validationErrors", errors))
         }
-    };
+    }
 
     return (
         <div>
+            <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
-                            data={projectRatingValues}
-                            columns={projectRating}
-                            customStyles={styles}
+                            data={ratingData}
+                            columns={ratingColumns}
+                            customStyles={project_styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                         />
@@ -272,97 +372,10 @@ const ProjectRatingTab = React.memo(function (props) {
                         </Card.Body>
                     </Card>
                 </Col>
-                {
-                    showCommercialRating ? <CommercialRatingManagerModal handleClose={handleCommercialRatingClose}
-                                                                         styles={styles}/> : null
-                }
             </Row>
-            <Row>
-
-                <Col sm="6">
-                    <Card className="w-85 mt-3">
-                        <Card.Header className="graph-header">Ratings</Card.Header>
-                        <Card.Body>
-                            <ComposedChart
-                                layout="vertical"
-                                width={400}
-                                height={320}
-                                data={projectVerticalData}
-                                margin={{
-                                    bottom: -30
-                                }}
-
-                            >
-                                <CartesianGrid/>
-                                <XAxis type="number" tick={false}/>
-                                <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
-                                <Tooltip/>
-                                <Bar dataKey="pv" fill="#8884d8"/>
-                            </ComposedChart>
-                        </Card.Body>
-                    </Card>
-                    <Button className="mt-3 rb-button rb-purple-button">Update</Button>
-                </Col>
-                <Col sm="6">
-                    <Row className="mt-3">
-                        <Col sm="6">
-                            <div className="progressbar-title-1"> Project Score #1</div>
-                        </Col>
-                        <Col sm="6">
-                            <div className="progressbar-title-2"> Project Score #2</div>
-                        </Col>
-                    </Row>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically"
-                              style={{marginTop: "166px", marginLeft: "-48px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <div>
-
-                        <Card className="w-68 rotate-reverse-vertically "
-                              style={{marginTop: "-58px", marginLeft: "128px"}}>
-                            <Card.Body>
-                                <ProgressBar now={40}/>
-                            </Card.Body>
-                        </Card>
-                    </div>
-                    <Row style={{marginTop: "170px"}}>
-                        <Col sm="6">
-                            <div style={{marginLeft: "97px"}}>
-                                <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                              onChange={() => {
-                                                  console.log("changed")
-                                              }}
-                                              value="24.85"
-                                              disabled=""
-                                              placeholder=""/>
-                                <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                                </div>
-                            </div>
-
-
-                        </Col>
-                        <Col sm="6">
-                            <Form.Control className="progress-bar-input input-style" size="sm" type="text"
-                                          onChange={() => {
-                                              console.log("changed")
-                                          }}
-                                          value="0.00"
-                                          disabled=""
-                                          placeholder=""/>
-                            <div className="mt-1 small-text-13 important-text" style={{marginLeft: "7px"}}>(0...100)
-                            </div>
-                        </Col>
-                    </Row>
-                </Col>
-            </Row>
-
+            <Graphs state={props.state}/>
         </div>
     )
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default ProjectRatingTab

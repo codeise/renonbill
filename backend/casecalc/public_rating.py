@@ -1,0 +1,109 @@
+
+def project_rating_update(project, pub_rating, ui_output, floor_area):
+    if project.params["unit_option"] in ["mjm2", "kwhm"]:
+        area = floor_area
+    else:
+        area = 1
+    nd = 7
+    na_value = -1000000
+    cb = [0] * nd
+    r = [0] * nd
+    if pub_rating["erate"] != 0:
+        r[0] = pub_rating["erate"] * 100
+    else:
+        r[0] = pub_rating["esaved"] * 100
+    if pub_rating["erate_cb952"]:
+        cb[0] = pub_rating["erate_cb952"] * 100
+    else:
+        cb[0] = na_value
+
+    if pub_rating["exp_van"] != 0:
+        r[1] = pub_rating["exp_van"] * area
+    else:
+        r[1] = pub_rating["van_mc_zero"] * area
+    if pub_rating["dex_2"] != 0:
+        cb[1] = pub_rating["dex_2"] * area
+    else:
+        cb[1] = na_value
+
+    if pub_rating["irr_xi"] != 0:
+        r[2] = pub_rating["irr_xi"] * 100
+    else:
+        r[2] = pub_rating["irr"] * 100
+    if pub_rating["irr_cb_95"]:
+        cb[2] = pub_rating["irr_cb_95"] * 100
+    else:
+        cb[2] = na_value
+
+    if pub_rating["exp_dpbp"] != 0:
+        r[3] = pub_rating["exp_dpbp"]
+    else:
+        r[3] = pub_rating["dpb_zero"]
+    if pub_rating["dev_dpbp_2"] != 0:
+        cb[3] = pub_rating["dev_dpbp_2"]
+    else:
+        cb[3] = na_value
+
+    r[4] = pub_rating["neg_per_run"] * 100
+    cb[4] = pub_rating["dex_2"] = 0
+
+    r[5] = pub_rating["schrun_billnew"] * 100
+    if pub_rating["schrun95_billnew"]:
+        cb[5] = pub_rating["schrun95_billnew"] * 100
+    else:
+        cb[5] = -100000
+
+    r[6] = pub_rating["sdeafu_billnew"] * 100
+    if pub_rating["sdeafu95_billnew"] != 0:
+        cb[6] = pub_rating["sdeafu95_billnew"] * 100
+    else:
+        cb[6] = -100000
+
+    min_val = ["min_Esav", "min_NPV", "min_IRR", "min_Dpayback", "min_loss_risk", "min_churn_rate", "min_default_rate"]
+    max_val = ["max_Esav", "max_NPV", "max_IRR", "max_Dpayback", "max_loss_risk", "max_churn_rate", "max_default_rate"]
+    weight_val = ["weight_Esav", "weight_NPV", "weight_IRR", "weight_Dpayback", "weight_loss_risk",
+                  "weight_churn_rate", "weight_default_rate"]
+
+    rr = [0] * nd
+    rating_1 = 0
+    rating_2 = 0
+    sum = 0
+    for i in range(0, nd):
+        rr[i] = min(max((r[i] - project.params[min_val[i]]) / (project.params[max_val[i]] - project.params[min_val[i]]),
+                        0.000001), 1)
+        sum += project.params[weight_val[i]]
+        rating_1 += project.params[weight_val[i]] * rr[i]
+        rating_2 += project.params[weight_val[i]] / rr[i]
+
+    rating_1 = rating_1 / sum * 100
+    rating_2 = sum / rating_2 * 100
+
+    one_digit = "{:.1f}"
+    ui_output["pub_rating_print_values"] = {
+        "exp_esav": one_digit.format(r[0]),
+        "exp_npv": one_digit.format(r[1]),
+        "exp_irr": one_digit.format(r[2]),
+        "exp_d_payback": one_digit.format(r[3]),
+        "exp_loss_risk": one_digit.format(r[4]),
+        "exp_churn_rate": one_digit.format(r[5]),
+        "exp_default_rate": one_digit.format(r[6]),
+        "cb_esav": one_digit.format(cb[0]),
+        "cb_npv": one_digit.format(cb[1]),
+        "cb_irr": one_digit.format(cb[2]),
+        "cb_d_payback": one_digit.format(cb[3]),
+        "cb_loss_risk": one_digit.format(cb[4]),
+        "cb_churn_rate": one_digit.format(cb[5]),
+        "cb_default_rate": one_digit.format(cb[6]),
+        "rating_esav": one_digit.format(rr[0] * 100),
+        "rating_npv": one_digit.format(rr[1] * 100),
+        "rating_irr": one_digit.format(rr[2] * 100),
+        "rating_d_payback": one_digit.format(rr[3] * 100),
+        "rating_loss_risk": one_digit.format(rr[4] * 100),
+        "rating_churn_rate": one_digit.format(rr[5] * 100),
+        "rating_default_rate": one_digit.format(rr[6] * 100)
+    }
+    for i in range(0, nd):
+        rr[i] = "{:.2f}".format(rr[i] * 100)
+    ui_output["pub_rating_bar_graph"] = rr
+    ui_output["pub_rating_score_1"] = "{:.2f}".format(rating_1)
+    ui_output["pub_rating_score_2"] = "{:.2f}".format(rating_2)

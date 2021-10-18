@@ -96,15 +96,6 @@ function dispatchSetField(dispatch, prefix, field_name, value) {
 
 function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
     return (prevProps, nextProps) => {
-        if (getPrefix(nextProps.prefix ?? null) === "ProjectRating_") {
-            console.log("prevProps", prevProps)
-            console.log("nextProps", nextProps)
-            console.log("result", _.isEqual({
-                    ...prevProps,
-                    state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))
-                },
-                {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))}))
-        }
         return _.isEqual({...prevProps, state: getVarsFromState(prevProps.state, getPrefix(prevProps.prefix ?? null))},
             {...nextProps, state: getVarsFromState(nextProps.state, getPrefix(nextProps.prefix ?? null))})
     }
@@ -192,12 +183,20 @@ function isErrorStatusCode(status_code) {
     return Math.floor(status_code / 100) === 4
 }
 
+function safeN(n) {
+    n = parseInt(n)
+    return !isNaN(n) ? n : ""
+}
+
 function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
-    }).then(r => dispatch(prefixUpdateAction(state_name, r.data)))
+    }).then(r => {
+        dispatch(prefixUpdateAction(state_name, r.data))
+        return r
+    })
 }
 
 function financialSaveParamsToDB(project_id, project_params, params) {
@@ -218,5 +217,5 @@ function financialSaveParamsToDB(project_id, project_params, params) {
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation
+    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN
 }
