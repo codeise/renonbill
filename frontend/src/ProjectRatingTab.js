@@ -323,12 +323,14 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: '95% c.b.',
             selector: 'cb95',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style readOnly" size="sm" type="text"
-                              value={row.cb95}
-                              disabled
-                              placeholder="" readOnly={true}/>
-            </div>
+            cell: row => {
+                return <div className="mt-1 mb-1">
+                    <Form.Control className="input-style readOnly" size="sm" type="text"
+                                         value={parseFloat(row.cb95) === -1000000.0 ? NaN : row.cb95}
+                                         disabled
+                                         placeholder="" readOnly={true}/>
+                </div>
+            }
         },
         {
             name: 'Rating (0...100)',
