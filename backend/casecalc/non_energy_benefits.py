@@ -1,4 +1,4 @@
-def calculate_benefits(project, case, benefits_output, total_cost, totals):
+def calculate_benefits(case, benefits_output, total_cost, totals):
     nw = 7
     rating = [0] * nw
     weight = [0] * nw
