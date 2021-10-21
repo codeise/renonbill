@@ -27,9 +27,14 @@ def consumi(project, cases, constants, year, irun, statics, statics_per_case, vi
 def consumi_common(cases, constants, irun, outflag, project, pub_rating, report, statics, statics_per_case, ui_output,
                    vita, year, noisematrix, mc_van, matrices):
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
-    total_vc_variables, vc_variables = init_consumi_variables()
+        total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
     for case in cases:
+        if "hdd" in ui_output:
+            hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
+            ui_output["hdd"][case.id] = hdd_rad["hdd"]
+            ui_output["rad"][case.id] = round(hdd_rad["rad"] / 3.6, 1)
+            ui_output["tday"][case.id] = hdd_rad["tday"]
         calc_dispersed_eff, index, vc_e, vc_f = \
             consumi_dispersed(case, constants, dispersed_heat_values, index, total_sel_variables,
                               total_vc_variables, vc_variables, year, noisematrix)
@@ -42,6 +47,10 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
                 pub_rating, outflag, noisematrix, mc_van, total_sel_variables["current_params"]["s_floor_area"],
                 matrices, project)
+        if "t_min" in ui_output and "t_med" in ui_output:
+            if fixed_costs["t_min"] != -1000000 and fixed_costs["t_med"] != -1000000:
+                ui_output["t_min"][case.id] = round(fixed_costs["t_min"], 1)
+                ui_output["t_med"][case.id] = round(fixed_costs["t_med"], 1)
     if year == 0:
         consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables)
     if year == 0 or year == 1:
@@ -192,7 +201,7 @@ def init_consumi_variables():
     total_costs = {"total_heating_cost": 0, "total_dhw_cost": 0, "cases": []}
     billnew, schurn, sdefau, schurn95, sdefau95 = 0, 0, 0, 0, 0
     # todo: confirm this is correct, put on this scope as it seems this is global in consumi
-    fixed_costs = {"heating_cost": 0, "dhw_cost": 0}
+    fixed_costs = {"heating_cost": 0, "dhw_cost": 0, "t_min": -1000000, "t_med": -1000000}
     return dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, total_vc_variables, vc_variables
 
 

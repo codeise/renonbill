@@ -32,7 +32,7 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_non_energy_benefits(self):
+    def atest_non_energy_benefits(self):
         report = {}
         pub_rating = {}
         ui_output = {}
@@ -60,7 +60,6 @@ class TestDatabaseCalc(SimpleTestCase):
         for case in self.cases:
             benefits_output[case.id] = {}
             calculate_benefits(case, benefits_output, total_cost, totals)
-        x = 1
 
     def atest_costifissie(self):
         report = {}
@@ -94,6 +93,7 @@ class TestDatabaseCalc(SimpleTestCase):
                 consumi_van_mc(self.cases, self.constants, irun, nrun, outflag, self.project, pub_rating, report,
                                statics,
                                p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
+        x = 1
 
     def atest_consumi_van(self):
         report = {}
@@ -115,6 +115,7 @@ class TestDatabaseCalc(SimpleTestCase):
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
             consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year, matrices)
+        x = 1
 
     def atest_consumi_mc(self):
         project = self.project_no_variance
@@ -142,10 +143,10 @@ class TestDatabaseCalc(SimpleTestCase):
                        pub_rating, report, statics, p, ui_output, vita, 0, vitamax, mc_values, matrices)
             # year = 0 for MC, loop through year for VAN
 
-    def atest_costifissi(self):
+    def test_costifissi(self):
         report = {}
         pub_rating = {}
-        ui_output = {}
+        ui_output = {"t_min": {}, "t_med": {}, "hdd": {}, "rad": {}, "tday": {}}
         p, statics, vcs = get_npv_params(self.constants)
         p = {}
         matrices = {
@@ -164,6 +165,7 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag, matrices)
         fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         self.check_output(ui_output)
+        x = 1
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")
