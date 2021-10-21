@@ -574,18 +574,29 @@ body {
 .MuiSlider-markLabel MuiSlider-markLabelActive {
 }
 
-[data-index="0"].MuiSlider-markLabel{
+[data-index="0"].MuiSlider-markLabel {
     right: 95% !important;
 }
-[data-index="1"].MuiSlider-markLabel{
+
+[data-index="1"].MuiSlider-markLabel {
     right: 60% !important;
 }
-[data-index="2"].MuiSlider-markLabel{
+
+[data-index="2"].MuiSlider-markLabel {
     right: 28% !important;
 }
-[data-index="3"].MuiSlider-markLabel{
+
+[data-index="3"].MuiSlider-markLabel {
     right: 11% !important;
 }
+
 .PrivateValueLabel-thumb-1.PrivateValueLabel-open-2 .PrivateValueLabel-offset-3 {
     transform: scale(1) translateY(-5px);
+}
+
+.MuiSlider-valueLabel{
+    z-index: 10000 !important;
+}
+.rdt_TableBody {
+    overflow-x: visible !important;
 }

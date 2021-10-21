@@ -118,20 +118,20 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             selector: 'slide',
             cell: row => (row.slide !== '' ?
                 (
-                        <ThemeProvider theme={theme}>
-                            <Slider
-                                defaultValue={parseInt(row.slide)}
-                                aria-labelledby="discrete-slider-restrict"
-                                step={1}
-                                min={0}
-                                max={100}
-                                valueLabelDisplay="auto"
-                                marks={marks}
-                                /*   track="inverted"*/
-                                className="ml-3 mr-4"
-                              /*  valueLabelDisplay="on"*/
-                            />
-                        </ThemeProvider>
+                    <ThemeProvider theme={theme}>
+                        <Slider
+                            defaultValue={parseInt(row.slide)}
+                            aria-labelledby="discrete-slider-restrict"
+                            step={1}
+                            min={0}
+                            max={100}
+                            valueLabelDisplay="auto"
+                            marks={marks}
+                            /*   track="inverted"*/
+                            className="ml-3 mr-4"
+                           /* valueLabelDisplay="on"*/
+                        />
+                    </ThemeProvider>
                 ) : "")
             ,
             style: {marginBottom: '7px', marginTop: '12px'}
@@ -354,6 +354,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                     </Card>
 
                 </Col>
+
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
