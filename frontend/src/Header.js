@@ -70,41 +70,41 @@ const Header = React.memo(function (props) {
                                                                              onClick={() => window.location.href = "/"}>Go
                             back to Home</Button></div>
                         : null}
-                    <div className="ml-3">
-                        <Card>
-                            <Card.Body className="p-2">
-                                <Row>
-                                    <Col className="pr-0">
+                    <div className="ml-5">
+                        <Card className="small-border-radius">
+                            <Card.Body className="pt-2 pb-1 pl-1 pr-1">
+                                <div className="d-flex">
+                                    <div className="flex-grow-1">
                                         <div className="item-block border-right">
                                             <h5 className="climate-box-item">HDD</h5>
-                                            <span className="climate-box-it-value">1415</span>
+                                            <div className="climate-box-it-value">1415</div>
                                         </div>
-                                    </Col>
-                                    <Col className="pr-0">
+                                    </div>
+                                    <div className="flex-grow-1">
                                         <div className="item-block border-right">
                                             <h5 className="climate-box-item">RAD</h5>
-                                            <span className="climate-box-it-value">519.1</span>
+                                            <div className="climate-box-it-value">519.1</div>
                                         </div>
-                                    </Col>
-                                    <Col className="pr-0">
+                                    </div>
+                                    <div className="flex-grow-1">
                                         <div className="item-block border-right">
                                             <h5 className="climate-box-item">Hdays</h5>
-                                            <span className="climate-box-it-value">166</span>
+                                            <div className="climate-box-it-value">166</div>
                                         </div>
-                                    </Col>
-                                    <Col className="pr-0">
+                                    </div>
+                                    <div className="flex-grow-1">
                                         <div className="item-block border-right">
                                             <h5 className="climate-box-item">Tmed</h5>
-                                            <span className="climate-box-it-value">11.5</span>
+                                            <div className="climate-box-it-value">11.5</div>
                                         </div>
-                                    </Col>
-                                    <Col className="pr-0">
+                                    </div>
+                                    <div className="flex-grow-1">
                                         <div className="item-block">
                                             <h5 className="climate-box-item">Tmin</h5>
-                                            <span className="climate-box-it-value">3.0</span>
+                                            <div className="climate-box-it-value">3.0</div>
                                         </div>
-                                    </Col>
-                                </Row>
+                                    </div>
+                                </div>
                             </Card.Body>
                         </Card>
                     </div>

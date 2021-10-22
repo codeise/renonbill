@@ -600,15 +600,17 @@ body {
 
 .climate-box-item {
     font-size: 13px;
-    margin-bottom: 2px !important;
+    margin-bottom: 0.005em !important;
 }
 
 .climate-box-it-value {
     font-size: 12px;
+    margin-top: 1px;
 }
 
 .item-block {
-    padding-right: 15px;
+    padding-right: 12px;
+    padding-left: 12px;
 }
 
 /*.rdt_TableBody {*/
