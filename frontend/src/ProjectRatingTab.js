@@ -16,6 +16,7 @@ import {default_project_rating_params, ProjectRating_updateLabel_default} from "
 import TextInputControl from "./TextInputControl";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import CasesTable from "./CasesTable";
 import _ from "lodash"
 
 function getVarsFromState(state, prefix) {
@@ -368,6 +369,7 @@ const ProjectRatingTab = React.memo(function (props) {
 
     return (
         <div>
+            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}/>
             <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>
                 <Col sm="12">
