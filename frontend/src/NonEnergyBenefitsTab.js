@@ -8,81 +8,21 @@ import {conditionalRowStyles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import CasesTable from "./CasesTable";
 
 
 function getVarsFromState(state, prefix) {
     return state
 }
 
+function getPrefix(prefix = null) {
+    return "NonEnergyBenefits_"
+}
+
 const NonEnergyBenefitsTab = React.memo(function (props) {
-    let tableColumns = [
-        {
-            name: 'n',
-            selector: 'n',
-            minWidth: "80px",
-            maxWidth: "80px"
-        },
-        {
-            name: 'n dw',
-            selector: 'ndw',
-        },
-        {
-            name: 'n flo',
-            selector: 'nflo',
-        },
-        {
-            name: 'country',
-            selector: 'country',
-        },
-        {
-            name: 'Build. Type',
-            selector: 'buildType',
-            minWidth: "150px",
-            maxWidth: "150px"
-        },
-        {
-            name: 'Year',
-            selector: 'year',
-        },
-        {
-            name: '',
-            selector: 'none',
-            minWidth: "80px",
-            maxWidth: "80px"
-        }
-    ];
-    const tableData = [
-        {
-            n: 1,
-            ndw: '2.',
-            nflo: '1.',
-            country: 'Italy',
-            city: 'Roma',
-            buildType: 'apartment',
-            year: '1991-2005',
-            none: '115.',
-        },
-        {
-            n: 2,
-            ndw: '5.',
-            nflo: '8.',
-            country: 'Italy',
-            city: 'Torino',
-            buildType: 'multistorey',
-            year: '>2005',
-            none: '90.',
-        },
-        {
-            n: 3,
-            ndw: '6.',
-            nflo: '1.',
-            country: 'Italy',
-            city: 'Milano',
-            buildType: 'detached house',
-            year: '1946-1960',
-            none: '125.',
-        }
-    ]
+    const prefix = getPrefix()
+    const state = getVarsFromState(props.state, prefix)
+    const {dispatch, project_id} = props
 
     // let ifActions = false;
     let energyBenefitsColumn = [
@@ -188,7 +128,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             textBox: 9.7,
         }
     ]
-
     let resultsColumn = [
         {
             name: '',
@@ -258,7 +197,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             totalScore: 47.3
         },
     ]
-
     const styles = {
         table: {
             style: {
@@ -316,21 +254,14 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         },
     ];
 
-
     return (
         <div>
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">
-                        <DataTable
-                            data={tableData}
-                            columns={tableColumns}
-                            customStyles={styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
+                        <CasesTable state={props.state} dispatch={dispatch}
+                                    prefix={"Project_"} project_id={project_id} disableUI={true}/>
                     </Card>
-
                 </Col>
                 <Col sm="12">
                     <Card className="mt-4">

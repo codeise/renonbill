@@ -159,7 +159,7 @@ function Project(props) {
                             <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id} key="projectRatingTab1"/>
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={tabs_disabled}>
-                            <NonEnergyBenefitsTab/>
+                            <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id} key="nonEnergyBenefitsTab1"/>
                         </Tab>
                         <Tab eventKey="report" title="Report">
                             <ReportTab/>
