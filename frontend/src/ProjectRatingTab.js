@@ -327,9 +327,9 @@ const ProjectRatingTab = React.memo(function (props) {
             cell: row => {
                 return <div className="mt-1 mb-1">
                     <Form.Control className="input-style readOnly" size="sm" type="text"
-                                         value={parseFloat(row.cb95) === -1000000.0 ? NaN.toString() : row.cb95}
-                                         disabled
-                                         placeholder="" readOnly={true}/>
+                                  value={parseFloat(row.cb95) === -1000000.0 ? NaN.toString() : row.cb95}
+                                  disabled
+                                  placeholder="" readOnly={true}/>
                 </div>
             }
         },
@@ -369,7 +369,8 @@ const ProjectRatingTab = React.memo(function (props) {
 
     return (
         <div>
-            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}/>
+            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
+                        project_id={project_id} disableUI={true}/>
             <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>
                 <Col sm="12">

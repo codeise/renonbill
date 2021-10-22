@@ -116,7 +116,8 @@ const EngineeringAnalysis = React.memo(function (props) {
 
     return (
         <Row>
-            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}/>
+            <CasesTable state={props.state} dispatch={dispatch}
+                        prefix={"Project_"} project_id={project_id} disableUI={true}/>
 
             <Col sm="7">
                 <div className="graphs-title">Energy (Planned)</div>
