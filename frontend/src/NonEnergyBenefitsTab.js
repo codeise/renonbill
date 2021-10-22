@@ -9,6 +9,7 @@ import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
+import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
 
 
 function getVarsFromState(state, prefix) {
@@ -23,6 +24,11 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
+
+    const theme = createTheme({
+        direction: 'rtl',
+    });
+
 
     // let ifActions = false;
     let energyBenefitsColumn = [
@@ -52,17 +58,22 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: '',
             selector: 'slide',
             cell: row => (row.slide !== '' ?
-                (<Slider
-                    defaultValue={parseInt(row.slide)}
-                    aria-labelledby="discrete-slider-restrict"
-                    step={1}
-                    min={0}
-                    max={100}
-                    valueLabelDisplay="auto"
-                    marks={marks}
-                    /*   track="inverted"*/
-                    className="ml-3 mr-4"
-                />) : "")
+                (
+                    <ThemeProvider theme={theme}>
+                        <Slider
+                            defaultValue={parseInt(row.slide)}
+                            aria-labelledby="discrete-slider-restrict"
+                            step={1}
+                            min={0}
+                            max={100}
+                            valueLabelDisplay="auto"
+                            marks={marks}
+                            /*   track="inverted"*/
+                            className="ml-3 mr-4"
+                           /* valueLabelDisplay="on"*/
+                        />
+                    </ThemeProvider>
+                ) : "")
             ,
             style: {marginBottom: '7px', marginTop: '12px'}
         },
@@ -275,6 +286,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                     </Card>
 
                 </Col>
+
                 <Col sm="12">
                     <Card className="mt-4">
                         <DataTable
