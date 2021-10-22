@@ -106,7 +106,7 @@ class TestDatabaseCalc(SimpleTestCase):
 
         for case in self.cases:
             benefits_output[case.id] = {}
-            calculate_benefits(self.project, case, benefits_output, total_cost, totals)
+            calculate_benefits(case, benefits_output, total_cost, totals)
         x = 1
 
     def atest_costifissie(self):
