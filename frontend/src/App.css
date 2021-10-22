@@ -597,6 +597,7 @@ body {
 .MuiSlider-valueLabel{
     z-index: 10000 !important;
 }
-.rdt_TableBody {
-    overflow-x: visible !important;
-}
+
+/*.rdt_TableBody {*/
+/*    overflow-x: visible !important;*/
+/*}*/

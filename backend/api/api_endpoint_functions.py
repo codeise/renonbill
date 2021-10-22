@@ -122,7 +122,7 @@ def get_plant_types(request):
 
 @api_view(['POST'])
 def get_consumption_data(request):
-    common_data = get_calc_endpoint_common_data(request)
+    common_data = get_calc_endpoint_common_data(request, {"t_min": {}, "t_med": {}, "hdd": {}, "rad": {}, "tday": {}})
     if type(common_data) is not tuple:
         return common_data
     else:

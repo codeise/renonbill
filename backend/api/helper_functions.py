@@ -27,7 +27,7 @@ def get_endpoint_common_data(request):
     return user_id, project_id, case_ids, constants, project, cases
 
 
-def get_calc_endpoint_common_data(request):
+def get_calc_endpoint_common_data(request, ui_output_init=None):
     common_data = get_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
@@ -37,6 +37,8 @@ def get_calc_endpoint_common_data(request):
     report = {}
     pub_rating = project.rating_data
     ui_output = {}
+    if ui_output_init:
+        ui_output = ui_output_init
     p, statics, vcs = get_npv_params(constants)
     p = {}
     matrices = {
