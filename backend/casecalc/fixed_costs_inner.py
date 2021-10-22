@@ -46,6 +46,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     hdd = hdd_rad_params["hdd"]
     t_base = efficiency_coefficients["t_base"]
     t_min = t_base - 2 * hdd / hdd_rad_params["tday"]
+    t_med = t_base - hdd / hdd_rad_params["tday"]
     t_base_t_min = (t_base - t_min) / hdd / 1000
     pgen_ = e_disp / ndw * 1000000 / 3600 / get_hhours(hdd) * t_base_t_min
     pgen = int(pgen_ / 5 + 0.5) * 5
@@ -169,5 +170,7 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
 
     return {
         "heating_cost": invest_heating,
-        "dhw_cost": invest_dhw
+        "dhw_cost": invest_dhw,
+        "t_min": t_min,
+        "t_med": t_med
     }
