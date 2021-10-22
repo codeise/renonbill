@@ -7,6 +7,7 @@ import {editProjectParams} from "./Services/Project";
 import {fetchConsumptionData} from "./CoreFunctions";
 import {BASE_URL} from "./environment_vars";
 import {keyValueUpdateAction} from "./actions";
+import Card from "react-bootstrap/Card";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -69,18 +70,56 @@ const Header = React.memo(function (props) {
                                                                              onClick={() => window.location.href = "/"}>Go
                             back to Home</Button></div>
                         : null}
-
+                    <div className="ml-3">
+                        <Card>
+                            <Card.Body className="p-2">
+                                <Row>
+                                    <Col className="pr-0">
+                                        <div className="item-block border-right">
+                                            <h5 className="climate-box-item">HDD</h5>
+                                            <span className="climate-box-it-value">1415</span>
+                                        </div>
+                                    </Col>
+                                    <Col className="pr-0">
+                                        <div className="item-block border-right">
+                                            <h5 className="climate-box-item">RAD</h5>
+                                            <span className="climate-box-it-value">519.1</span>
+                                        </div>
+                                    </Col>
+                                    <Col className="pr-0">
+                                        <div className="item-block border-right">
+                                            <h5 className="climate-box-item">Hdays</h5>
+                                            <span className="climate-box-it-value">166</span>
+                                        </div>
+                                    </Col>
+                                    <Col className="pr-0">
+                                        <div className="item-block border-right">
+                                            <h5 className="climate-box-item">Tmed</h5>
+                                            <span className="climate-box-it-value">11.5</span>
+                                        </div>
+                                    </Col>
+                                    <Col className="pr-0">
+                                        <div className="item-block">
+                                            <h5 className="climate-box-item">Tmin</h5>
+                                            <span className="climate-box-it-value">3.0</span>
+                                        </div>
+                                    </Col>
+                                </Row>
+                            </Card.Body>
+                        </Card>
+                    </div>
                 </div>
             </Col>
-            <Col>
+            <Col sm={5}>
                 <Row>
-                    <Col sm="3"> </Col>
+                    <Col sm="2"> </Col>
                     <Col sm="5" className="pr-0">
-                        {props.project_id && props.monteCarloVisible ? <Button className="rb-button rb-purple-button float-right"
-                                                           onClick={handleMonteCarloShow}>Monte Carlo
-                            Setup</Button> : null}
+                        {props.project_id && props.monteCarloVisible ?
+                            <Button className="rb-button rb-purple-button float-right"
+                                    onClick={handleMonteCarloShow}>Monte Carlo
+                                Setup</Button> : null}
                     </Col>
-                    <Col sm="4" className="center">
+                    <Col sm="5" className="center">
 
                         <Image src="/renonbill_logo.png" className="rb-logo"/>
                     </Col>

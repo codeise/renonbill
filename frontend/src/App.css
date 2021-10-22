@@ -594,8 +594,21 @@ body {
     transform: scale(1) translateY(-5px);
 }
 
-.MuiSlider-valueLabel{
+.MuiSlider-valueLabel {
     z-index: 10000 !important;
+}
+
+.climate-box-item {
+    font-size: 13px;
+    margin-bottom: 2px !important;
+}
+
+.climate-box-it-value {
+    font-size: 12px;
+}
+
+.item-block {
+    padding-right: 15px;
 }
 
 /*.rdt_TableBody {*/
