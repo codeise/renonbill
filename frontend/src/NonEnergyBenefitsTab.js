@@ -70,7 +70,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             marks={marks}
                             /*   track="inverted"*/
                             className="ml-3 mr-4"
-                           /* valueLabelDisplay="on"*/
+                            /* valueLabelDisplay="on"*/
                         />
                     </ThemeProvider>
                 ) : "")
@@ -175,7 +175,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Score (0...100)',
             selector: 'score',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.score !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -183,12 +183,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.score}
                               disabled=""
                               placeholder=""/>
-            </div>
+            </div>) : ""),
         },
         {
             name: 'Total Score (0...100)',
             selector: 'totalScore',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.totalScore !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -196,7 +196,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.totalScore}
                               disabled=""
                               placeholder=""/>
-            </div>
+            </div>) : ""),
         },
     ]
     const resultData = [
@@ -206,6 +206,13 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             all: 689153.5,
             score: 41,
             totalScore: 47.3
+        },
+        {
+            type: 'non energy benefits',
+            selected: 843157.7,
+            all: 874999.8,
+            score: '',
+            totalScore: ''
         },
     ]
     const styles = {
