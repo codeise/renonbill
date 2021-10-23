@@ -13,7 +13,9 @@ import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
 
 
 function getVarsFromState(state, prefix) {
-    return state
+    return {
+        params: state[prefix + "params"]
+    }
 }
 
 function getPrefix(prefix = null) {
@@ -23,6 +25,7 @@ function getPrefix(prefix = null) {
 const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
+    const {params} = state
     const {dispatch, project_id} = props
 
     const theme = createTheme({
@@ -95,47 +98,47 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     ];
     const energyBenefitsData = [
         {
-            weight: 6,
+            weight: params['non_energy_benefit_weight_1'],
             dimToEval: 'Energy expenses represent an important part of household income',
-            slide: '30',
+            slide: params['non_energy_benefit_rating_1'],
             textBox: 5.1,
             actions: 'Edit'
         },
         {
-            weight: 5,
+            weight: params['non_energy_benefit_weight_2'],
             dimToEval: 'Market reflects higher prices for energy efficient buildings',
-            slide: '29',
+            slide: params['non_energy_benefit_rating_2'],
             textBox: 4.1,
             actions: 'Cancel'
         },
         {
-            weight: 1,
+            weight: params['non_energy_benefit_weight_3'],
             dimToEval: 'Energy efficiency is promoted by mass media and in legislation',
-            slide: '76',
+            slide: params['non_energy_benefit_rating_3'],
             textBox: 2.9,
         },
         {
-            weight: 7,
+            weight: params['non_energy_benefit_weight_4'],
             dimToEval: 'Energy price increases fast',
-            slide: '26',
+            slide: params['non_energy_benefit_rating_4'],
             textBox: 4.9,
         },
         {
-            weight: 2,
+            weight: params['non_energy_benefit_weight_5'],
             dimToEval: 'Penalties/restrictions (e.g higher tax rate) are applied for non-energy efficient properties',
-            slide: '78',
+            slide: params['non_energy_benefit_rating_5'],
             textBox: 5.6,
         },
         {
-            weight: 3,
+            weight: params['non_energy_benefit_weight_6'],
             dimToEval: 'The considered property achieves passive house standard',
-            slide: '80',
+            slide: params['non_energy_benefit_rating_6'],
             textBox: 8.7,
         },
         {
-            weight: 3,
+            weight: params['non_energy_benefit_weight_7'],
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
-            slide: '90',
+            slide: params['non_energy_benefit_rating_7'],
             textBox: 9.7,
         }
     ]
