@@ -282,6 +282,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
+                            className="sliderTable"
                         />
                     </Card>
 
