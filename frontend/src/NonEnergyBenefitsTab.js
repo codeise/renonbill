@@ -10,6 +10,8 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
 import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
+import {prefixUpdateAction} from "./actions";
+import TextInputControl from "./TextInputControl";
 
 
 function getVarsFromState(state, prefix) {
@@ -22,6 +24,26 @@ function getPrefix(prefix = null) {
     return "NonEnergyBenefits_"
 }
 
+const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
+    let form_control_props = {
+        className: "input-style",
+        is_integer_input: true,
+        onValChange: (v, id) => {
+            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
+            setTimeout(() => document.getElementById(id).focus())
+        },
+        value: row[type],
+        name: row.id,
+        id: 'non_energy_benefit_' + type + '_' + row.id,
+        key: 'non_energy_benefit_' + type + '_' + row.id,
+        placeholder: ""
+    }
+    return (
+        <div className="mt-1 mb-1">
+            <TextInputControl {...form_control_props}/>
+        </div>
+    )
+}
 const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
@@ -39,13 +61,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: 'Weight',
             selector: 'weight',
             cell: row => (row.weight !== '' ? (<div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.weight}
-                              disabled=""
-                              placeholder=""/>
+                <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={null} max={null}/>
             </div>) : ""),
             minWidth: "100px",
             maxWidth: "100px"
@@ -98,44 +114,49 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     ];
     const energyBenefitsData = [
         {
+            id: 1,
             weight: params['non_energy_benefit_weight_1'],
             dimToEval: 'Energy expenses represent an important part of household income',
             slide: params['non_energy_benefit_rating_1'],
             textBox: 5.1,
-            actions: 'Edit'
         },
         {
+            id: 2,
             weight: params['non_energy_benefit_weight_2'],
             dimToEval: 'Market reflects higher prices for energy efficient buildings',
             slide: params['non_energy_benefit_rating_2'],
             textBox: 4.1,
-            actions: 'Cancel'
         },
         {
+            id: 3,
             weight: params['non_energy_benefit_weight_3'],
             dimToEval: 'Energy efficiency is promoted by mass media and in legislation',
             slide: params['non_energy_benefit_rating_3'],
             textBox: 2.9,
         },
         {
+            id: 4,
             weight: params['non_energy_benefit_weight_4'],
             dimToEval: 'Energy price increases fast',
             slide: params['non_energy_benefit_rating_4'],
             textBox: 4.9,
         },
         {
+            id: 5,
             weight: params['non_energy_benefit_weight_5'],
             dimToEval: 'Penalties/restrictions (e.g higher tax rate) are applied for non-energy efficient properties',
             slide: params['non_energy_benefit_rating_5'],
             textBox: 5.6,
         },
         {
+            id: 6,
             weight: params['non_energy_benefit_weight_6'],
             dimToEval: 'The considered property achieves passive house standard',
             slide: params['non_energy_benefit_rating_6'],
             textBox: 8.7,
         },
         {
+            id: 7,
             weight: params['non_energy_benefit_weight_7'],
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
             slide: params['non_energy_benefit_rating_7'],
