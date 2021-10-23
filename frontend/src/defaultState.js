@@ -232,6 +232,11 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    Project_EditCase_discountRateConstants: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
     ProjectRating_updateLabel: ProjectRating_updateLabel_default,
     ProjectRating_data: {},
     ProjectRating_params: {

@@ -58,6 +58,7 @@ const CasesTable = React.memo(function (props) {
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
+    const {floor_count, floor_area} = temporaryCase
     const caseInfoConstants = state["caseInfoConstants"]
     const discountRateConstants = state["discountRateConstants"]
     const disabled = state["disabled"]
@@ -168,7 +169,7 @@ const CasesTable = React.memo(function (props) {
 
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
-            loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases)
+            loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
         }
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
@@ -247,7 +248,7 @@ const CasesTable = React.memo(function (props) {
                     fetchCases(caseToEdit.project_id, dispatch, prefix)
                         .then(() => {
                             deselectAllCases(dispatch, prefix)
-                            loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, new_cases)
+                            loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, new_cases)
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
             }
@@ -280,7 +281,7 @@ const CasesTable = React.memo(function (props) {
             selectedCount: 0,
             data: last_case.id ? cases.data : other_data
         }))
-        loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases)
+        loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
         dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
     }
 

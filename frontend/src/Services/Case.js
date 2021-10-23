@@ -100,14 +100,25 @@ function fetchCases(project_id, dispatch) {
         "Project_cases")
 }
 
-function setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch) {
+function setTTDefaults(country, building_type, building_year, floor_count, floor_area, caseInfoConstants, dispatch) {
     const td_defaults = caseInfoConstants.data.td_defaults[country][building_type][building_year]
+    let s_v_norm = null;
+    let s_v_ratio = parseFloat(td_defaults["disp_v_ratio"])
+    let height = parseFloat(td_defaults["height"])
+    let floor_area_sqrt = Math.sqrt(floor_area);
+    if (building_type === "multistorey") {
+        s_v_norm = 2 * (1 / (height * floor_count) + 2.31 / floor_area_sqrt)
+    } else if (building_type === "detached house") {
+        s_v_norm = 2 * (1 / height + 2.31 / floor_area_sqrt)
+    }
+    if (s_v_norm) s_v_ratio = Math.floor(s_v_norm * 100 + 0.5) / 100
+
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
-        wall_height: parseFloat(td_defaults["height"]),
+        wall_height: height,
         roof_thermal_transmittance: parseFloat(td_defaults["roof_trans"]),
         wall_thermal_transmittance: parseFloat(td_defaults["wall_trans"]),
         floor_thermal_transmittance: parseFloat(td_defaults["floor_trans"]),
-        total_surface_area_to_volume_ratio: parseFloat(td_defaults["disp_v_ratio"]),
+        total_surface_area_to_volume_ratio: s_v_ratio,
     }))
 }
 
@@ -128,7 +139,7 @@ function updateDiscountRate(dispatch, country, discountRateConstants) {
     }
 }
 
-function onChangeCountry(country, caseInfoConstants, discountRateConstants, dispatch, tt_update = true) {
+function onChangeCountry(country, floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, tt_update = true) {
     if (caseInfoConstants.data.countries && caseInfoConstants.data.td_defaults) {
         const city = caseInfoConstants.data.countries[country]['cities'][0]
         const building_type = caseInfoConstants.data.countries[country]['building_types'][0]
@@ -138,10 +149,10 @@ function onChangeCountry(country, caseInfoConstants, discountRateConstants, disp
             country: country,
             city: city,
         }))
-        onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update)
+        onBuildingTypeChange(country, building_type, floor_count, floor_area, caseInfoConstants, dispatch, tt_update)
 
         if (tt_update) {
-            setTTDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
+            setTTDefaults(country, building_type, building_year, floor_count, floor_area, caseInfoConstants, dispatch)
         }
 
         setEnvelopeDefaults(country, building_type, building_year, caseInfoConstants, dispatch)
@@ -150,7 +161,7 @@ function onChangeCountry(country, caseInfoConstants, discountRateConstants, disp
     updateDiscountRate(dispatch, country, discountRateConstants)
 }
 
-function onBuildingTypeChange(country, building_type, caseInfoConstants, dispatch, tt_update) {
+function onBuildingTypeChange(country, building_type, floor_count, floor_area, caseInfoConstants, dispatch, tt_update) {
     const _building_year = Object.keys(caseInfoConstants.data.td_defaults[country][building_type])[0]
     dispatch(prefixUpdateAction("Project_EditCase_temporaryCase", {
         building_type: building_type,
@@ -168,12 +179,12 @@ function onBuildingTypeChange(country, building_type, caseInfoConstants, dispatc
             "floor_count", 1)
     }
     if (tt_update) {
-        setTTDefaults(country, building_type, _building_year, caseInfoConstants, dispatch)
+        setTTDefaults(country, building_type, _building_year, floor_count, floor_area, caseInfoConstants, dispatch)
     }
     setEnvelopeDefaults(country, building_type, _building_year, caseInfoConstants, dispatch)
 }
 
-function loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, cases) {
+function loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases) {
     let country
     if (caseInfoConstants.data && caseInfoConstants.data.countries) {
         const default_country = Object.keys(caseInfoConstants.data.countries)[0]
@@ -185,7 +196,7 @@ function loadDefaultInput(caseInfoConstants, discountRateConstants, dispatch, ca
             country = default_country
         }
 
-        onChangeCountry(country, caseInfoConstants, discountRateConstants, dispatch)
+        onChangeCountry(country, floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch)
     }
 
     for (const [key, value] of Object.entries(Project_EditCase_temporaryCase_default)) {
