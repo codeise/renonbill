@@ -41,7 +41,7 @@ function getVarsFromState(state, prefix) {
         npvLabel: state[prefix + "npvLabel"],
         mcnpvLabel: state[prefix + "mcnpvLabel"],
         consumptionData: state["Project_Details_consumptionData"],
-        cases: state["Project_cases"]
+        cases: state["Project_CasesTable_cases"]
     }
 }
 
@@ -123,8 +123,7 @@ const UpperGraphs = React.memo(function (props) {
         }
 
         return <div>
-            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
-                        project_id={props.project_id} disableUI={true}/>
+            <CasesTable state={props.state} dispatch={dispatch} project_id={props.project_id} disableUI={true}/>
 
             <Row>
                 <Col sm="6">

@@ -25,7 +25,7 @@ function getVarsFromState(state, prefix) {
         project_params: state["Project_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
-        cases: state["Project_cases"]
+        cases: state["Project_CasesTable_cases"]
     }
 }
 
@@ -369,7 +369,7 @@ const ProjectRatingTab = React.memo(function (props) {
 
     return (
         <div>
-            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
+            <CasesTable state={props.state} dispatch={dispatch}
                         project_id={project_id} disableUI={true}/>
             <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>

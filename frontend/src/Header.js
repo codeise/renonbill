@@ -11,7 +11,7 @@ import {keyValueUpdateAction} from "./actions";
 function getVarsFromState(state, prefix) {
     return {
         project_params: state["Project_params"],
-        project_cases: state["Project_cases"],
+        project_cases: state["Project_CasesTable_cases"],
         unitOptions: state[prefix + "unitOptions"],
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"]
     }

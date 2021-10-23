@@ -16,7 +16,7 @@ function getVarsFromState(state, prefix) {
         unit_option: state["Project_params"].unit_option,
         unit_options: state["Header_unitOptions"],
         unit_currencies: state[prefix + "unitCurrencies"],
-        cases: state["Project_cases"],
+        cases: state["Project_CasesTable_cases"],
     }
 }
 
@@ -341,7 +341,7 @@ const Details = React.memo(function (props) {
     return <Row>
         <Col sm="12">
             <Card>
-                <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"} project_id={project_id}
+                <CasesTable state={props.state} dispatch={dispatch} project_id={project_id}
                             disableUI={true}
                             onSelectedRowsChange={useCallback(o => {
                                 let case_ids

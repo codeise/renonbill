@@ -15,7 +15,6 @@ import Button from "react-bootstrap/Button";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {
     _parseInputFloat,
-    _parseInputInt,
     getErrorsHTML,
     getPropsAreEqualFunction,
     isSuccessStatusCode
@@ -36,7 +35,8 @@ function getVarsFromState(state, prefix) {
         caseInfoConstants: state["Project_EditCase_caseInfoConstants"],
         discountRateConstants: state["Project_EditCase_discountRateConstants"],
         disabled: state[prefix + "disabled"],
-        cases: state["Project_cases"],
+        forceRender: state[prefix + "forceRender"],
+        cases: state[prefix + "cases"],
         heating_current: state["Project_EquipmentSetup_heating_current"],
         heating_planned: state["Project_EquipmentSetup_heating_planned"],
         dhw_current: state["Project_EquipmentSetup_dhw_current"],
@@ -47,14 +47,14 @@ function getVarsFromState(state, prefix) {
     }
 }
 
-function getPrefix(prefix = null) {
-    return "Project_CasesTable_"
+function getPrefix(prefix) {
+    return prefix + "CasesTable_"
 }
 
 const CasesTable = React.memo(function (props) {
     const MySwal = withReactContent(Swal)
 
-    const prefix = getPrefix()
+    const prefix = getPrefix(props.prefix)
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
     const temporaryCase = state["temporaryCase"]
@@ -70,6 +70,7 @@ const CasesTable = React.memo(function (props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
     const disableUI = props.disableUI
+    const forceRender = () => dispatch(keyValueUpdateAction(prefix + "forceRender", !state["forceRender"]))
 
     let cases_table_columns = [
         {
@@ -170,7 +171,11 @@ const CasesTable = React.memo(function (props) {
     function onSelectedRowsChange(o) {
         if (o.selectedCount === 0) {
             loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
+        } else if (props.singular_selection && o.selectedCount > 1) {
+            forceRender(true)
+            return
         }
+
         updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
     }
@@ -183,7 +188,7 @@ const CasesTable = React.memo(function (props) {
             planned_params: default_case_planned_params,
             fixed_costs: default_case_fixed_costs,
         }
-        dispatch(prefixUpdateAction("Project_cases", {
+        dispatch(prefixUpdateAction(prefix + "cases", {
             selectedCount: cases.selectedCount + 1,
             selected: cases.selected.concat(new_case),
             data: cases.data.concat(new_case)
@@ -276,7 +281,7 @@ const CasesTable = React.memo(function (props) {
         const other_data = [...cases.data]
         const last_case = other_data.pop()
 
-        dispatch(prefixUpdateAction("Project_cases", {
+        dispatch(prefixUpdateAction(prefix + "cases", {
             selected: [],
             selectedCount: 0,
             data: last_case.id ? cases.data : other_data
@@ -313,7 +318,10 @@ const CasesTable = React.memo(function (props) {
         actions={actions}
         title={""}
         customStyles={tableStyles}
-        selectableRowSelected={r => cases.selected.filter(c => c.id === r.id).length > 0}
+        selectableRowSelected={r => {
+            console.log(r, cases.selected.filter(c => c.id === r.id).length > 0)
+            return cases.selected.filter(c => c.id === r.id).length > 0
+        }}
         selectableRows={true}
         selectableRowsOnClick={true}
         theme="solarized"

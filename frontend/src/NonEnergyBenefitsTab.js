@@ -270,8 +270,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">
-                        <CasesTable state={props.state} dispatch={dispatch}
-                                    prefix={"Project_"} project_id={project_id} disableUI={true}/>
+                        <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
+                                    postfix={prefix} project_id={project_id} disableUI={true}/>
                     </Card>
                 </Col>
                 <Col sm="12">

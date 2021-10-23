@@ -218,15 +218,25 @@ const defaultState = {
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
     Project_params: default_project_params,
-    Project_cases: {
+    Project_country: null,
+    Project_CasesTable_cases: {
         data: [],
         isLoading: false,
         isError: false,
         selectedCount: 0,
         selected: []
     },
-    Project_country: null,
     Project_CasesTable_disabled: false,
+    Project_CasesTable_forceRender: false,
+    NonEnergyBenefits_CasesTable_cases: {
+        data: [],
+        isLoading: false,
+        isError: false,
+        selectedCount: 0,
+        selected: []
+    },
+    NonEnergyBenefits_CasesTable_disabled: false,
+    NonEnergyBenefits_CasesTable_forceRender: false,
     Project_EditCase_caseInfoConstants: {
         data: [],
         isLoading: false,

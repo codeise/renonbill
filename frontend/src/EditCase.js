@@ -45,7 +45,7 @@ function EditCase(props) {
         wall_height,
     } = temporaryCase;
     const caseToEdit = props.caseToEdit;
-    const all_cases = state["Project_cases"]
+    const all_cases = state["Project_CasesTable_cases"]
     let countryOptions
     if (all_cases.data.length > 0 && all_cases.data[0].common_params.country &&
         all_cases.data[0].common_params.country !== "") {

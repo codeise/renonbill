@@ -24,7 +24,7 @@ function getVarsFromState(state, prefix) {
         type: state[prefix + "type"],
         project_params: state["Project_params"],
         monte_carlo_label: state[prefix + "monteCarloLabel"],
-        cases: state["Project_cases"]
+        cases: state["Project_CasesTable_cases"]
     }
 }
 
