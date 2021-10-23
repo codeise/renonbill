@@ -38,6 +38,8 @@ const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
         key: 'non_energy_benefit_' + type + '_' + row.id,
         placeholder: ""
     }
+    if (min !== null) form_control_props["min"] = min
+    if (max !== null) form_control_props["max"] = max
     return (
         <div className="mt-1 mb-1">
             <TextInputControl {...form_control_props}/>
@@ -90,6 +92,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             /*   track="inverted"*/
                             className="ml-3 mr-4"
                             /* valueLabelDisplay="on"*/
+                            value={2}
+                            onChange={e=>{
+                                let input_elem = e.target.getElementsByTagName('input')[0]
+                                if(input_elem)
+                                    console.log(input_elem.value)
+                            }}
                         />
                     </ThemeProvider>
                 ) : "")
@@ -335,6 +343,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
         </div>
     )
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default NonEnergyBenefitsTab
