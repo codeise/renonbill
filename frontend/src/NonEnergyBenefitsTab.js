@@ -24,6 +24,14 @@ function getPrefix(prefix = null) {
     return "NonEnergyBenefits_"
 }
 
+function onChangeSlider(dispatch, prefix, key, value) {
+    /*   console.log(prefix)
+       console.log(key)
+       console.log(value)*/
+    dispatch(prefixUpdateAction(prefix + "params", {[key]: parseInt(value)}))
+}
+
+
 const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
     let form_control_props = {
         className: "input-style",
@@ -92,11 +100,15 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             /*   track="inverted"*/
                             className="ml-3 mr-4"
                             /* valueLabelDisplay="on"*/
-                            value={2}
-                            onChange={e=>{
+                            value={params['non_energy_benefit_rating' + row.id]}
+                            id={'non_energy_benefit_rating_' + row.id}
+                            key={'non_energy_benefit_rating_' + row.id}
+                            onChange={e => {
                                 let input_elem = e.target.getElementsByTagName('input')[0]
-                                if(input_elem)
+                                if (input_elem) {
+                                    onChangeSlider(dispatch, prefix, e.target.id, input_elem.value)
                                     console.log(input_elem.value)
+                                }
                             }}
                         />
                     </ThemeProvider>
