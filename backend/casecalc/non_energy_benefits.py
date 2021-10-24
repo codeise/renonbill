@@ -37,7 +37,7 @@ def calculate_benefits(case, benefits_output, total_cost, totals):
                  get_by_key_from_arr(total_cost["cases"], case.id, 'case_id')["dhw_cost"])
     benefits_output[case.id]["lab_benefit"] = formatoc(benefit)
     benefits_output["lab_total_investment"] = formatoc(total_cost["total_heating_cost"] + total_cost["total_dhw_cost"])
-    benefits_output["lab_total_benefit"] = totals["project_benefit"]
+    benefits_output["lab_total_benefit"] = formatoc(totals["project_benefit"])
 
 
 def formatoc(value):
