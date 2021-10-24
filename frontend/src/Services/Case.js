@@ -85,7 +85,7 @@ function deleteCase(id) {
 }
 
 function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
-    dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {
+    dispatch(prefixUpdateAction(prefix, {
         selectedCount: selectedCount,
         selected: selectedRows
     }));
@@ -97,7 +97,7 @@ function deselectAllCases(dispatch, prefix) {
 
 function fetchCases(project_id, dispatch, prefix) {
     return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET",
-        {user_id: localStorage.getItem('user_id')}, dispatch, prefix + "CasesTable_cases")
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
 }
 
 function setTTDefaults(country, building_type, building_year, floor_count, floor_area, caseInfoConstants, dispatch) {

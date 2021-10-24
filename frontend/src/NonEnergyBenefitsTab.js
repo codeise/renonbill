@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -10,10 +10,14 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
 import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
+import {prefixUpdateAction} from "./actions";
 
 
 function getVarsFromState(state, prefix) {
-    return state
+    return {
+        project_cases: state["Project_CasesTable_cases"],
+        cases: state["NonEnergyBenefits_CasesTable_cases"],
+    }
 }
 
 function getPrefix(prefix = null) {
@@ -24,13 +28,16 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
+    const {project_cases, cases} = state
 
     const theme = createTheme({
         direction: 'rtl',
     });
 
+    useEffect(() => {
+        dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
+    }, [project_cases])
 
-    // let ifActions = false;
     let energyBenefitsColumn = [
         {
             name: 'Weight',
@@ -70,7 +77,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             marks={marks}
                             /*   track="inverted"*/
                             className="ml-3 mr-4"
-                           /* valueLabelDisplay="on"*/
+                            /* valueLabelDisplay="on"*/
                         />
                     </ThemeProvider>
                 ) : "")
@@ -271,7 +278,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                 <Col sm="12">
                     <Card className="mt-4">
                         <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
-                                    postfix={prefix} project_id={project_id} disableUI={true}/>
+                                    prefix={prefix} project_id={project_id} disableUI={true}/>
                     </Card>
                 </Col>
                 <Col sm="12">

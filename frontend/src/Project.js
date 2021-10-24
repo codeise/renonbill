@@ -29,7 +29,7 @@ function Project(props) {
     const state = props.state
     const prefix = "Project_"
     const project_id = parseInt(props.match.params.id);
-    const cases = state[prefix + "cases"]
+    const cases = state[prefix + "CasesTable_cases"]
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
@@ -81,7 +81,7 @@ function Project(props) {
     ]
 
     useEffect(() => {
-        fetchCases(project_id, dispatch, prefix).then(r => setCasesFetched(true))
+        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {

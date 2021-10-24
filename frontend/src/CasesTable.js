@@ -176,7 +176,7 @@ const CasesTable = React.memo(function (props) {
             return
         }
 
-        updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix)
+        updateSelectedCases(dispatch, o.selectedCount, o.selectedRows, prefix + "cases")
         if (props.onSelectedRowsChange) props.onSelectedRowsChange(o)
     }
 
@@ -197,7 +197,8 @@ const CasesTable = React.memo(function (props) {
 
     function onClickDelete() {
         const deleteCases = () => cases.selected.reduce((a, c) =>
-            a.then(() => deleteCase(c.id)), Promise.resolve()).then(() => fetchCases(props.project_id, dispatch))
+            a.then(() => deleteCase(c.id)), Promise.resolve())
+            .then(() => fetchCases(props.project_id, dispatch, prefix + "cases"))
         if (cases.selected.length > 1) {
             MySwal.fire({
                 title: 'Are you sure you want to delete these cases?',
@@ -250,9 +251,9 @@ const CasesTable = React.memo(function (props) {
                         html: getErrorsHTML(r.data)
                     })
                 } else {
-                    fetchCases(caseToEdit.project_id, dispatch, prefix)
+                    fetchCases(caseToEdit.project_id, dispatch, prefix + "cases")
                         .then(() => {
-                            deselectAllCases(dispatch, prefix)
+                            deselectAllCases(dispatch, prefix + "cases")
                             loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, new_cases)
                         }).then(() => fetchConsumptionData(dispatch, props.project_id))
                 }
@@ -318,10 +319,7 @@ const CasesTable = React.memo(function (props) {
         actions={actions}
         title={""}
         customStyles={tableStyles}
-        selectableRowSelected={r => {
-            console.log(r, cases.selected.filter(c => c.id === r.id).length > 0)
-            return cases.selected.filter(c => c.id === r.id).length > 0
-        }}
+        selectableRowSelected={r => cases.selected.filter(c => c.id === r.id).length > 0}
         selectableRows={true}
         selectableRowsOnClick={true}
         theme="solarized"

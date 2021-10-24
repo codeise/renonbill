@@ -341,7 +341,7 @@ const Details = React.memo(function (props) {
     return <Row>
         <Col sm="12">
             <Card>
-                <CasesTable state={props.state} dispatch={dispatch} project_id={project_id}
+                <CasesTable state={props.state} dispatch={dispatch} project_id={project_id} prefix={"Project_"}
                             disableUI={true}
                             onSelectedRowsChange={useCallback(o => {
                                 let case_ids

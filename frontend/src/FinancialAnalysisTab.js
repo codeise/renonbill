@@ -123,7 +123,8 @@ const UpperGraphs = React.memo(function (props) {
         }
 
         return <div>
-            <CasesTable state={props.state} dispatch={dispatch} project_id={props.project_id} disableUI={true}/>
+            <CasesTable state={props.state} dispatch={dispatch} project_id={props.project_id}
+                        disableUI={true} prefix={"Project_"}/>
 
             <Row>
                 <Col sm="6">

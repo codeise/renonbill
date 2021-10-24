@@ -369,7 +369,7 @@ const ProjectRatingTab = React.memo(function (props) {
 
     return (
         <div>
-            <CasesTable state={props.state} dispatch={dispatch}
+            <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
             <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
             <Row>
