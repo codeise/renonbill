@@ -15,7 +15,8 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
-from casecalc.core_functions import fixed_costs, npv
+from casecalc.core_functions import fixed_costs, npv, full_consumi
+from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.public_rating import project_rating_update
 
 
@@ -245,3 +246,27 @@ def get_rating_data(request):
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area)
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def get_nonenergy_data(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+
+    if len(cases) > 1:
+        return Response({}, status=status.HTTP_400_BAD_REQUEST)
+
+    case = cases[0]
+    benefits_output = {}
+    total_cost = full_consumi(project, cases, constants, vitamax, statics, p, vita, report,
+                              pub_rating, ui_output, outflag, matrices)
+    totals = {
+        "project_benefit": 0,
+        "project_rating": 0
+    }
+    benefits_output[case.id] = {}
+    calculate_benefits(case, benefits_output, total_cost, totals)
+    return Response(benefits_output, status=status.HTTP_200_OK)

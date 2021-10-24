@@ -29,6 +29,11 @@ function fetchRatingData(dispatch, project_id, case_ids = null) {
         "ProjectRating_data")
 }
 
+function fetchNonEnergyData(dispatch, project_id, case_ids = null) {
+    return calcFetch(dispatch, "nonenergy_data/", project_id, case_ids,
+        "NonEnergyBenefits_outputData")
+}
+
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
     return ((s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)).toFixed(2)
 }
@@ -39,5 +44,5 @@ function calculate_volume(floor_area, floor_count, wall_height) {
 
 export {
     fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-    fetchRatingData
+    fetchRatingData, fetchNonEnergyData
 }

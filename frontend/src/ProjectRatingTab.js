@@ -131,7 +131,6 @@ const ProjectRatingTab = React.memo(function (props) {
         if (project_params) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
                 Object.keys(default_project_rating_params))))
-
         }
     }, [dispatch, prefix, project_params])
 

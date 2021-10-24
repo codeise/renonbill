@@ -3,7 +3,7 @@ import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
     default_case_common_params,
     default_case_current_params,
-    default_case_planned_params,
+    default_case_planned_params, NonEnergyBenefits_params_default,
     Project_EditCase_temporaryCase_default,
     Project_EquipmentSetup_dhw_default,
     Project_EquipmentSetup_envelope_default,
@@ -65,7 +65,10 @@ function validateCase(caseObj) {
 function addCase(project_id, common, current, planned) {
     return fetch(BASE_URL + 'api/cases/', "POST", {
         project_id: project_id,
-        common_params: common,
+        common_params: {
+            ...common,
+            ...NonEnergyBenefits_params_default
+        },
         current_params: current,
         planned_params: planned
     })

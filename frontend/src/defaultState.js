@@ -1,3 +1,5 @@
+import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
+
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
     burner_type: 1,
@@ -42,6 +44,29 @@ const Project_EditCase_temporaryCase_default = {
     discount_rate: 0,
     shape: null,
     volume: null,
+}
+
+const NonEnergyBenefits_params_default = {
+    non_energy_benefit_weight_1: 1,
+    non_energy_benefit_weight_2: 1,
+    non_energy_benefit_weight_3: 1,
+    non_energy_benefit_weight_4: 1,
+    non_energy_benefit_weight_5: 1,
+    non_energy_benefit_weight_6: 1,
+    non_energy_benefit_weight_7: 1,
+    non_energy_benefit_rating_1: 50,
+    non_energy_benefit_rating_2: 50,
+    non_energy_benefit_rating_3: 50,
+    non_energy_benefit_rating_4: 50,
+    non_energy_benefit_rating_5: 50,
+    non_energy_benefit_rating_6: 50,
+    non_energy_benefit_rating_7: 50,
+}
+
+const NonEnergyBenefits_outputData_default = {
+    project_score: '',
+    lab_total_investment: '',
+    lab_total_benefit: ''
 }
 
 const MonteCarlo_default = {
@@ -201,6 +226,7 @@ const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
 const FinancialAnalysis_npvLabel_default = "Run"
 const FinancialAnalysis_mcnpvLabel_default = "Run"
 const ProjectRating_updateLabel_default = "Update"
+const NonEnergyBenefits_updateLabel_default = "Update"
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -227,7 +253,6 @@ const defaultState = {
         selected: []
     },
     Project_CasesTable_disabled: false,
-    Project_CasesTable_forceRender: false,
     Project_EditCase_caseInfoConstants: {
         data: [],
         isLoading: false,
@@ -271,23 +296,9 @@ const defaultState = {
         selected: []
     },
     NonEnergyBenefits_CasesTable_disabled: false,
-    NonEnergyBenefits_CasesTable_forceRender: false,
-    NonEnergyBenefits_params: {
-        non_energy_benefit_weight_1: 1,
-        non_energy_benefit_weight_2: 1,
-        non_energy_benefit_weight_3: 1,
-        non_energy_benefit_weight_4: 1,
-        non_energy_benefit_weight_5: 1,
-        non_energy_benefit_weight_6: 1,
-        non_energy_benefit_weight_7: 1,
-        non_energy_benefit_rating_1: 50,
-        non_energy_benefit_rating_2: 50,
-        non_energy_benefit_rating_3: 50,
-        non_energy_benefit_rating_4: 50,
-        non_energy_benefit_rating_5: 50,
-        non_energy_benefit_rating_6: 50,
-        non_energy_benefit_rating_7: 50,
-    },
+    NonEnergyBenefits_params: NonEnergyBenefits_params_default,
+    NonEnergyBenefits_outputData: NonEnergyBenefits_outputData_default,
+    NonEnergyBenefits_updateLabel: NonEnergyBenefits_updateLabel_default,
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
@@ -408,5 +419,8 @@ export {
     default_case_planned_params,
     default_case_fixed_costs,
     default_project_params,
-    default_project_rating_params
+    default_project_rating_params,
+    NonEnergyBenefits_params_default,
+    NonEnergyBenefits_outputData_default,
+    NonEnergyBenefits_updateLabel_default
 }

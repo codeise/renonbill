@@ -1,4 +1,4 @@
-import React, {useEffect} from "react"
+import React, {useEffect, useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -9,14 +9,25 @@ import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {createTheme, ThemeProvider} from '@material-ui/core/styles'
-import {prefixUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Field} from "./commonComponents";
+import Button from "react-bootstrap/Button";
+import {editProjectParams} from "./Services/Project";
+import {fetchNonEnergyData} from "./CoreFunctions";
+import {
+    NonEnergyBenefits_params_default,
+    NonEnergyBenefits_updateLabel_default
+} from "./defaultState";
+import _ from 'lodash'
 
 function getVarsFromState(state, prefix) {
     return {
+        project_params: state["Project_params"],
         project_cases: state["Project_CasesTable_cases"],
-        cases: state["NonEnergyBenefits_CasesTable_cases"],
-        params: state[prefix + "params"]
+        cases: state[prefix + "CasesTable_cases"],
+        params: state[prefix + "params"],
+        outputData: state[prefix + "outputData"],
+        updateLabel: state[prefix + "updateLabel"]
     }
 }
 
@@ -26,16 +37,49 @@ function getPrefix(prefix = null) {
 
 const theme = createTheme({direction: 'rtl'});
 
+const OutputTextField = ({value, sign = null}) => {
+    return (
+        (value !== null) ? <div className="mt-1 mb-1 d-flex">
+            <Form.Control className="input-style" size="sm" type="text"
+                          value={value}
+                          disabled/>
+            {sign ? <div className="mt-2 ml-3">{sign}</div> : null}
+        </div> : null
+    )
+};
+
 const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {params} = state
     const {dispatch, project_id} = props
-    const {project_cases, cases} = state
+    const {project_params, project_cases, cases, outputData, updateLabel} = state
+    let selectedOutputData = {}
+    if (cases.selected.length === 1) {
+        selectedOutputData = outputData[cases.selected[0].id] ?? {}
+    }
+    const {
+        lab_score, lab_value_1, lab_value_2, lab_value_3, lab_value_4, lab_value_5, lab_value_6,
+        lab_value_7, lab_investment, lab_benefit
+    } = selectedOutputData
+    const {project_score, lab_total_investment, lab_total_benefit} = outputData
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
+
+    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
     useEffect(() => {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
     }, [project_cases])
+
+    useEffect(() => {
+        const selectedCase = cases.selected[0]
+        if (selectedCase) {
+            dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
+                Object.keys(NonEnergyBenefits_params_default))))
+        } else if (cases.selectedCount === 0) {
+            dispatch(prefixUpdateAction(prefix + "params", NonEnergyBenefits_params_default))
+        }
+    }, [dispatch, prefix, cases])
 
     let energyBenefitsColumn = [
         {
@@ -81,16 +125,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         },
         {
             name: '',
-            selector: 'textBox',
-            cell: row => (row.textBox !== '' ? (<div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.textBox}
-                              disabled=""
-                              placeholder=""/>
-            </div>) : ""),
+            selector: 'lab_value',
+            cell: row => <OutputTextField value={row.lab_value}/>,
             minWidth: "100px",
             maxWidth: "100px"
         },
@@ -101,49 +137,49 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             weight: params['non_energy_benefit_weight_1'],
             dimToEval: 'Energy expenses represent an important part of household income',
             slide: params['non_energy_benefit_rating_1'],
-            textBox: 5.1,
+            lab_value: lab_value_1,
         },
         {
             id: 2,
             weight: params['non_energy_benefit_weight_2'],
             dimToEval: 'Market reflects higher prices for energy efficient buildings',
             slide: params['non_energy_benefit_rating_2'],
-            textBox: 4.1,
+            lab_value: lab_value_2,
         },
         {
             id: 3,
             weight: params['non_energy_benefit_weight_3'],
             dimToEval: 'Energy efficiency is promoted by mass media and in legislation',
             slide: params['non_energy_benefit_rating_3'],
-            textBox: 2.9,
+            lab_value: lab_value_3,
         },
         {
             id: 4,
             weight: params['non_energy_benefit_weight_4'],
             dimToEval: 'Energy price increases fast',
             slide: params['non_energy_benefit_rating_4'],
-            textBox: 4.9,
+            lab_value: lab_value_4,
         },
         {
             id: 5,
             weight: params['non_energy_benefit_weight_5'],
             dimToEval: 'Penalties/restrictions (e.g higher tax rate) are applied for non-energy efficient properties',
             slide: params['non_energy_benefit_rating_5'],
-            textBox: 5.6,
+            lab_value: lab_value_5,
         },
         {
             id: 6,
             weight: params['non_energy_benefit_weight_6'],
             dimToEval: 'The considered property achieves passive house standard',
             slide: params['non_energy_benefit_rating_6'],
-            textBox: 8.7,
+            lab_value: lab_value_6,
         },
         {
             id: 7,
             weight: params['non_energy_benefit_weight_7'],
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
             slide: params['non_energy_benefit_rating_7'],
-            textBox: 9.7,
+            lab_value: lab_value_7,
         }
     ]
     let resultsColumn = [
@@ -154,72 +190,39 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'selected',
             selector: 'selected',
-            cell: row => <div className="mt-1 mb-1 d-flex">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.selected}
-                              disabled=""
-                              placeholder=""/>
-                <div className="mt-2 ml-3">€</div>
-            </div>
+            cell: row => <OutputTextField value={row.selected} sign={"€"}/>
         },
         {
             name: 'all',
             selector: 'all',
-            cell: row => <div className="mt-1 mb-1 d-flex">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.all}
-                              disabled=""
-                              placeholder=""/>
-                <div className="mt-2 ml-3">€</div>
-            </div>
+            cell: row => <OutputTextField value={row.all} sign={"€"}/>
         },
         {
             name: 'Score (0...100)',
             selector: 'score',
-            cell: row => (row.score !== '' ? (<div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.score}
-                              disabled=""
-                              placeholder=""/>
-            </div>) : ""),
+            cell: row => <OutputTextField value={row.score}/>
+
         },
         {
             name: 'Total Score (0...100)',
             selector: 'totalScore',
-            cell: row => (row.totalScore !== '' ? (<div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.totalScore}
-                              disabled=""
-                              placeholder=""/>
-            </div>) : ""),
+            cell: row => <OutputTextField value={row.total_score}/>
         },
     ]
     const resultData = [
         {
             type: 'investment cost',
-            selected: 174366.1,
-            all: 689153.5,
-            score: 41,
-            totalScore: 47.3
+            selected: lab_investment,
+            all: lab_total_investment,
+            score: lab_score,
+            total_score: project_score
         },
         {
             type: 'non energy benefits',
-            selected: 843157.7,
-            all: 874999.8,
-            score: '',
-            totalScore: ''
+            selected: lab_benefit,
+            all: lab_total_benefit,
+            score: null,
+            total_score: null
         },
     ]
     const marks = [
@@ -246,6 +249,13 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         },
     ];
 
+    function update() {
+        setUpdateLabel("Updating...")
+        return editProjectParams(project_id, {...project_params, ...params})
+            .then(() => fetchNonEnergyData(dispatch, project_id, selected_cases_ids)
+                .then(r => setUpdateLabel(NonEnergyBenefits_updateLabel_default)))
+    }
+
     return (
         <div>
             <Row>
@@ -256,6 +266,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                     </Card>
                 </Col>
                 <Col sm="12">
+                    <Button className="mt-3 rb-button rb-purple-button" disabled={cases.selected.length !== 1}
+                            onClick={update}>{updateLabel}</Button>
                     <Card className="mt-4">
                         <DataTable
                             data={energyBenefitsData}

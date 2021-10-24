@@ -1,6 +1,6 @@
 import Table from "./Table";
 import {tableStyles} from "./common_styles";
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {
     addCase, deleteCase,
     deselectAllCases,
@@ -35,7 +35,6 @@ function getVarsFromState(state, prefix) {
         caseInfoConstants: state["Project_EditCase_caseInfoConstants"],
         discountRateConstants: state["Project_EditCase_discountRateConstants"],
         disabled: state[prefix + "disabled"],
-        forceRender: state[prefix + "forceRender"],
         cases: state[prefix + "cases"],
         heating_current: state["Project_EquipmentSetup_heating_current"],
         heating_planned: state["Project_EquipmentSetup_heating_planned"],
@@ -70,7 +69,8 @@ const CasesTable = React.memo(function (props) {
     }
     const inputsDisabled = cases.selected.length !== 1;
     const disableUI = props.disableUI
-    const forceRender = () => dispatch(keyValueUpdateAction(prefix + "forceRender", !state["forceRender"]))
+    const [forceRenderFlag, setForceRenderFlag] = useState(false)
+    const forceRender = () => setForceRenderFlag(!forceRenderFlag)
 
     let cases_table_columns = [
         {
@@ -172,7 +172,7 @@ const CasesTable = React.memo(function (props) {
         if (o.selectedCount === 0) {
             loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
         } else if (props.singular_selection && o.selectedCount > 1) {
-            forceRender(true)
+            forceRender()
             return
         }
 
