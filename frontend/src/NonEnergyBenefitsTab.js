@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react"
+import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -12,17 +12,16 @@ import {createTheme, ThemeProvider} from '@material-ui/core/styles'
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Field} from "./commonComponents";
 import Button from "react-bootstrap/Button";
-import {editProjectParams} from "./Services/Project";
 import {fetchNonEnergyData} from "./CoreFunctions";
 import {
     NonEnergyBenefits_params_default,
     NonEnergyBenefits_updateLabel_default
 } from "./defaultState";
 import _ from 'lodash'
+import {editCase, fetchCases, updateSelectedCases} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
     return {
-        project_params: state["Project_params"],
         project_cases: state["Project_CasesTable_cases"],
         cases: state[prefix + "CasesTable_cases"],
         params: state[prefix + "params"],
@@ -53,26 +52,28 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const {params} = state
     const {dispatch, project_id} = props
-    const {project_params, project_cases, cases, outputData, updateLabel} = state
+    const {project_cases, cases, outputData, updateLabel} = state
     let selectedOutputData = {}
+    let selectedCase = null
     if (cases.selected.length === 1) {
-        selectedOutputData = outputData[cases.selected[0].id] ?? {}
+        selectedCase = cases.selected[0]
+        selectedOutputData = outputData[selectedCase.id] ?? {}
     }
     const {
         lab_score, lab_value_1, lab_value_2, lab_value_3, lab_value_4, lab_value_5, lab_value_6,
         lab_value_7, lab_investment, lab_benefit
     } = selectedOutputData
     const {project_score, lab_total_investment, lab_total_benefit} = outputData
-    const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const selected_cases_ids = cases.selected.map(c => c.id)
 
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+    const inputsDisabled = !selectedCase
 
     useEffect(() => {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
     }, [project_cases])
 
     useEffect(() => {
-        const selectedCase = cases.selected[0]
         if (selectedCase) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
                 Object.keys(NonEnergyBenefits_params_default))))
@@ -86,7 +87,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: 'Weight',
             selector: 'weight',
             cell: row => <Field type="weight" row={row} prefix={prefix} prefix2={"non_energy_benefit_weight"}
-                                dispatch={dispatch} min={null} max={null}/>,
+                                dispatch={dispatch} min={null} max={null} disabled={inputsDisabled}/>,
             minWidth: "100px",
             maxWidth: "100px"
         },
@@ -112,6 +113,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             defaultValue={row.slide}
                             valueLabelDisplay="auto"
                             marks={marks}
+                            disabled={inputsDisabled}
                             id={'non_energy_benefit_rating_' + row.id}
                             key={'non_energy_benefit_rating_' + row.id}
                             value={params['non_energy_benefit_rating' + row.id]}
@@ -251,9 +253,14 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
     function update() {
         setUpdateLabel("Updating...")
-        return editProjectParams(project_id, {...project_params, ...params})
-            .then(() => fetchNonEnergyData(dispatch, project_id, selected_cases_ids)
-                .then(r => setUpdateLabel(NonEnergyBenefits_updateLabel_default)))
+        const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
+        return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
+            newSelectedCase.planned_params)
+            .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
+                    prefix + "CasesTable_cases"))
+            .then(() => fetchNonEnergyData(dispatch, project_id, selected_cases_ids))
+            .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
+            .then(() => setUpdateLabel(NonEnergyBenefits_updateLabel_default))
     }
 
     return (
@@ -266,7 +273,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                     </Card>
                 </Col>
                 <Col sm="12">
-                    <Button className="mt-3 rb-button rb-purple-button" disabled={cases.selected.length !== 1}
+                    <Button className="mt-3 rb-button rb-purple-button" disabled={inputsDisabled}
                             onClick={update}>{updateLabel}</Button>
                     <Card className="mt-4">
                         <DataTable

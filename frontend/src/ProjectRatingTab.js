@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from "react"
+import React, {useEffect, useState} from "react"
 import {Col, ProgressBar} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
@@ -8,12 +8,10 @@ import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import CommercialRatingManagerModal from "./CommercialRatingManagerModal";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchRatingData} from "./CoreFunctions";
 import {editProjectParams, validateRatingParams} from "./Services/Project";
 import {default_project_rating_params, ProjectRating_updateLabel_default} from "./defaultState";
-import TextInputControl from "./TextInputControl";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import CasesTable from "./CasesTable";
@@ -316,8 +314,8 @@ const ProjectRatingTab = React.memo(function (props) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
             setUpdateLabel("Updating...")
             return editProjectParams(project_id, {...project_params, ...params})
-                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids)
-                    .then(r => setUpdateLabel(ProjectRating_updateLabel_default)))
+                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
+                .then(() => setUpdateLabel(ProjectRating_updateLabel_default))
         } else {
             MySwal.fire({
                 title: "Validation errors!",

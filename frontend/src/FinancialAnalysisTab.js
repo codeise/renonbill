@@ -19,7 +19,6 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {
-    _parseInputFloat, _parseInputInt,
     financialSaveParamsToDB,
     getPropsAreEqualFunction,
 } from "./commonFunctions";
@@ -27,7 +26,6 @@ import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
-import _ from "lodash"
 import TextInputControl from "./TextInputControl";
 import CasesTable from "./CasesTable";
 
@@ -95,10 +93,9 @@ const UpperGraphs = React.memo(function (props) {
 
         function runNpv() {
             setNpvLabel("Running...")
-            financialSaveParamsToDB(props.project_id, project_params, params).then(() => {
-                fetchNpvData(dispatch, props.project_id, selected_cases_ids)
-                    .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
-            })
+            financialSaveParamsToDB(props.project_id, project_params, params)
+                .then(() => fetchNpvData(dispatch, props.project_id, selected_cases_ids))
+                .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
         }
 
         function getParamTextbox(key, value, label, min = null, max = null, float = false) {
@@ -268,8 +265,8 @@ const LowerGraphs = React.memo(function (props) {
     function runMCNpv() {
         setMCNpvLabel("Running...")
         financialSaveParamsToDB(props.project_id, project_params, params)
-            .then(() => fetchMCNpvData(dispatch, props.project_id, selected_cases_ids)
-                .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default)))
+            .then(() => fetchMCNpvData(dispatch, props.project_id, selected_cases_ids))
+            .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
     }
 
     return <React.Fragment>

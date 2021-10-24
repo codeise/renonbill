@@ -1,9 +1,7 @@
 import {dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
-    default_case_common_params,
-    default_case_current_params,
-    default_case_planned_params, NonEnergyBenefits_params_default,
+    NonEnergyBenefits_params_default,
     Project_EditCase_temporaryCase_default,
     Project_EquipmentSetup_dhw_default,
     Project_EquipmentSetup_envelope_default,

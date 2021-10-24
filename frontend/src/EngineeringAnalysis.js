@@ -1,5 +1,4 @@
 import React from "react"
-import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import Typography from "@material-ui/core/Typography";
@@ -110,8 +109,8 @@ const EngineeringAnalysis = React.memo(function (props) {
     function runMonteCarlo() {
         setMonteCarloLabel("Running...")
         return editProjectParams(props.project_id, {...project_params, number_of_monte_carlo_runs: numberOfRuns})
-            .then(() => fetchMonteCarloData(dispatch, project_id, selected_cases_ids).then(() =>
-                setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel)))
+            .then(() => fetchMonteCarloData(dispatch, project_id, selected_cases_ids))
+            .then(() => setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel))
     }
 
     return (
@@ -147,8 +146,8 @@ const EngineeringAnalysis = React.memo(function (props) {
                     </Col>
                     <Col sm="4">
                         <TextInputControl min={1} value={numberOfRuns} is_integer_input={true}
-                                      onValChange={(v, id) => setNumberOfRuns(v)}
-                                      placeholder="number of runs"/>
+                                          onValChange={(v, id) => setNumberOfRuns(v)}
+                                          placeholder="number of runs"/>
                     </Col>
                     <Col sm="4">
                         <div className="d-flex">
