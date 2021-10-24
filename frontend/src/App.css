@@ -604,3 +604,5 @@ body {
 .sliderTable .rdt_TableBody{
     overflow-x: visible !important;
 }
+
+.input-range__slider-container { transition: none; }

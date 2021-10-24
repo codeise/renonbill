@@ -4,15 +4,13 @@ import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import {conditionalRowStyles} from "./common_styles";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
-import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
-import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
+import {createTheme, ThemeProvider} from '@material-ui/core/styles'
 import {prefixUpdateAction} from "./actions";
-import TextInputControl from "./TextInputControl";
-
+import {Field} from "./commonComponents";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -26,46 +24,14 @@ function getPrefix(prefix = null) {
     return "NonEnergyBenefits_"
 }
 
-function onChangeSlider(dispatch, prefix, key, value) {
-    /*   console.log(prefix)
-       console.log(key)
-       console.log(value)*/
-    dispatch(prefixUpdateAction(prefix + "params", {[key]: parseInt(value)}))
-}
+const theme = createTheme({direction: 'rtl'});
 
-
-const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
-    let form_control_props = {
-        className: "input-style",
-        is_integer_input: true,
-        onValChange: (v, id) => {
-            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
-            setTimeout(() => document.getElementById(id).focus())
-        },
-        value: row[type],
-        name: row.id,
-        id: 'non_energy_benefit_' + type + '_' + row.id,
-        key: 'non_energy_benefit_' + type + '_' + row.id,
-        placeholder: ""
-    }
-    if (min !== null) form_control_props["min"] = min
-    if (max !== null) form_control_props["max"] = max
-    return (
-        <div className="mt-1 mb-1">
-            <TextInputControl {...form_control_props}/>
-        </div>
-    )
-}
 const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {params} = state
     const {dispatch, project_id} = props
     const {project_cases, cases} = state
-
-    const theme = createTheme({
-        direction: 'rtl',
-    });
 
     useEffect(() => {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
@@ -75,9 +41,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => (row.weight !== '' ? (<div className="mt-1 mb-1">
-                <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={null} max={null}/>
-            </div>) : ""),
+            cell: row => <Field type="weight" row={row} prefix={prefix} prefix2={"non_energy_benefit_weight"}
+                                dispatch={dispatch} min={null} max={null}/>,
             minWidth: "100px",
             maxWidth: "100px"
         },
@@ -95,26 +60,19 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                 (
                     <ThemeProvider theme={theme}>
                         <Slider
-                            defaultValue={parseInt(row.slide)}
+                            className="ml-3 mr-4"
                             aria-labelledby="discrete-slider-restrict"
                             step={1}
                             min={0}
                             max={100}
+                            defaultValue={row.slide}
                             valueLabelDisplay="auto"
                             marks={marks}
-                            /*   track="inverted"*/
-                            className="ml-3 mr-4"
-                            /* valueLabelDisplay="on"*/
-                            value={params['non_energy_benefit_rating' + row.id]}
                             id={'non_energy_benefit_rating_' + row.id}
                             key={'non_energy_benefit_rating_' + row.id}
-                            onChange={e => {
-                                let input_elem = e.target.getElementsByTagName('input')[0]
-                                if (input_elem) {
-                                    onChangeSlider(dispatch, prefix, e.target.id, input_elem.value)
-                                    console.log(input_elem.value)
-                                }
-                            }}
+                            value={params['non_energy_benefit_rating' + row.id]}
+                            onChangeCommitted={(e, v) => dispatch(prefixUpdateAction(
+                                prefix + "params", {[e.target.parentNode.id]: v}))}
                         />
                     </ThemeProvider>
                 ) : "")
@@ -264,39 +222,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             totalScore: ''
         },
     ]
-    const styles = {
-        table: {
-            style: {
-                backgroundColor: "transparent",
-            },
-        },
-        rows: {
-            style: {
-                backgroundColor: "transparent",
-                minHeight: '26px',
-            }
-        },
-        headCells: {
-            style: {
-                fontSize: '13px',
-                fontWeight: 500,
-            },
-        },
-        headRow: {
-            style: {
-                backgroundColor: '#e6ebff',
-                minHeight: '32px',
-            },
-        },
-        cells: {
-            style: {
-                backgroundColor: "transparent",
-                fontSize: '12px',
-                /*   paddingLeft: '8px', // override the cell padding for data cells
-                   paddingRight: '8px',*/
-            },
-        }
-    };
     const marks = [
         {
             value: 100,
@@ -335,7 +260,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                         <DataTable
                             data={energyBenefitsData}
                             columns={energyBenefitsColumn}
-                            customStyles={styles}
+                            customStyles={project_styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                             className="sliderTable"
@@ -349,7 +274,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                         <DataTable
                             data={resultData}
                             columns={resultsColumn}
-                            customStyles={styles}
+                            customStyles={project_styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
                         />

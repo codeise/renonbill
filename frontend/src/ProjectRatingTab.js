@@ -18,6 +18,7 @@ import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import CasesTable from "./CasesTable";
 import _ from "lodash"
+import {Field} from "./commonComponents";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -32,41 +33,6 @@ function getVarsFromState(state, prefix) {
 function getPrefix(prefix = null) {
     return "ProjectRating_"
 }
-
-const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
-    let form_control_props = {
-        className: "input-style",
-        is_integer_input: false,
-        step: 0.01,
-        onValChange: (v, id) => {
-            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
-            setTimeout(() => document.getElementById(id).focus())
-        },
-        onFocus: (e) => {
-            /* console.log(e);*/
-        },
-        onKeyDown: (e) => {
-            if (e.which === 8) {
-                // console.log("delete")
-                /* e.target.selectionStart = e.target.selectionStart - 1;
-                 console.log("after delete" + e.target.selectionStart)*/
-            }
-            // console.log(e.target.selectionStart)
-        },
-        value: row[type],
-        name: row.id,
-        id: type + '_' + row.id,
-        key: type + '_' + row.id,
-        placeholder: ""
-    }
-    if (min !== null) form_control_props["min"] = min
-    if (max !== null) form_control_props["max"] = max
-    return (
-        <div className="mt-1 mb-1">
-            <TextInputControl {...form_control_props}/>
-        </div>
-    )
-};
 
 const Graphs = React.memo(function (props) {
     const prefix = getPrefix()
