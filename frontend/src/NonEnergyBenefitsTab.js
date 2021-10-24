@@ -11,12 +11,14 @@ import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
 import {makeStyles, createTheme, ThemeProvider} from '@material-ui/core/styles'
 import {prefixUpdateAction} from "./actions";
+import TextInputControl from "./TextInputControl";
 
 
 function getVarsFromState(state, prefix) {
     return {
         project_cases: state["Project_CasesTable_cases"],
         cases: state["NonEnergyBenefits_CasesTable_cases"],
+        params: state[prefix + "params"]
     }
 }
 
@@ -24,9 +26,40 @@ function getPrefix(prefix = null) {
     return "NonEnergyBenefits_"
 }
 
+function onChangeSlider(dispatch, prefix, key, value) {
+    /*   console.log(prefix)
+       console.log(key)
+       console.log(value)*/
+    dispatch(prefixUpdateAction(prefix + "params", {[key]: parseInt(value)}))
+}
+
+
+const Field = ({type, row, prefix, dispatch, min = null, max = null}) => {
+    let form_control_props = {
+        className: "input-style",
+        is_integer_input: true,
+        onValChange: (v, id) => {
+            dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
+            setTimeout(() => document.getElementById(id).focus())
+        },
+        value: row[type],
+        name: row.id,
+        id: 'non_energy_benefit_' + type + '_' + row.id,
+        key: 'non_energy_benefit_' + type + '_' + row.id,
+        placeholder: ""
+    }
+    if (min !== null) form_control_props["min"] = min
+    if (max !== null) form_control_props["max"] = max
+    return (
+        <div className="mt-1 mb-1">
+            <TextInputControl {...form_control_props}/>
+        </div>
+    )
+}
 const NonEnergyBenefitsTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
+    const {params} = state
     const {dispatch, project_id} = props
     const {project_cases, cases} = state
 
@@ -43,13 +76,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: 'Weight',
             selector: 'weight',
             cell: row => (row.weight !== '' ? (<div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.weight}
-                              disabled=""
-                              placeholder=""/>
+                <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={null} max={null}/>
             </div>) : ""),
             minWidth: "100px",
             maxWidth: "100px"
@@ -78,6 +105,16 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             /*   track="inverted"*/
                             className="ml-3 mr-4"
                             /* valueLabelDisplay="on"*/
+                            value={params['non_energy_benefit_rating' + row.id]}
+                            id={'non_energy_benefit_rating_' + row.id}
+                            key={'non_energy_benefit_rating_' + row.id}
+                            onChange={e => {
+                                let input_elem = e.target.getElementsByTagName('input')[0]
+                                if (input_elem) {
+                                    onChangeSlider(dispatch, prefix, e.target.id, input_elem.value)
+                                    console.log(input_elem.value)
+                                }
+                            }}
                         />
                     </ThemeProvider>
                 ) : "")
@@ -102,47 +139,52 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     ];
     const energyBenefitsData = [
         {
-            weight: 6,
+            id: 1,
+            weight: params['non_energy_benefit_weight_1'],
             dimToEval: 'Energy expenses represent an important part of household income',
-            slide: '30',
+            slide: params['non_energy_benefit_rating_1'],
             textBox: 5.1,
-            actions: 'Edit'
         },
         {
-            weight: 5,
+            id: 2,
+            weight: params['non_energy_benefit_weight_2'],
             dimToEval: 'Market reflects higher prices for energy efficient buildings',
-            slide: '29',
+            slide: params['non_energy_benefit_rating_2'],
             textBox: 4.1,
-            actions: 'Cancel'
         },
         {
-            weight: 1,
+            id: 3,
+            weight: params['non_energy_benefit_weight_3'],
             dimToEval: 'Energy efficiency is promoted by mass media and in legislation',
-            slide: '76',
+            slide: params['non_energy_benefit_rating_3'],
             textBox: 2.9,
         },
         {
-            weight: 7,
+            id: 4,
+            weight: params['non_energy_benefit_weight_4'],
             dimToEval: 'Energy price increases fast',
-            slide: '26',
+            slide: params['non_energy_benefit_rating_4'],
             textBox: 4.9,
         },
         {
-            weight: 2,
+            id: 5,
+            weight: params['non_energy_benefit_weight_5'],
             dimToEval: 'Penalties/restrictions (e.g higher tax rate) are applied for non-energy efficient properties',
-            slide: '78',
+            slide: params['non_energy_benefit_rating_5'],
             textBox: 5.6,
         },
         {
-            weight: 3,
+            id: 6,
+            weight: params['non_energy_benefit_weight_6'],
             dimToEval: 'The considered property achieves passive house standard',
-            slide: '80',
+            slide: params['non_energy_benefit_rating_6'],
             textBox: 8.7,
         },
         {
-            weight: 3,
+            id: 7,
+            weight: params['non_energy_benefit_weight_7'],
             dimToEval: 'The increase in comfort of the energy efficient property is relevant',
-            slide: '90',
+            slide: params['non_energy_benefit_rating_7'],
             textBox: 9.7,
         }
     ]
@@ -182,7 +224,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         {
             name: 'Score (0...100)',
             selector: 'score',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.score !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -190,12 +232,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.score}
                               disabled=""
                               placeholder=""/>
-            </div>
+            </div>) : ""),
         },
         {
             name: 'Total Score (0...100)',
             selector: 'totalScore',
-            cell: row => <div className="mt-1 mb-1">
+            cell: row => (row.totalScore !== '' ? (<div className="mt-1 mb-1">
                 <Form.Control className="input-style" size="sm" type="text"
                               onChange={() => {
                                   console.log("changed")
@@ -203,7 +245,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                               value={row.totalScore}
                               disabled=""
                               placeholder=""/>
-            </div>
+            </div>) : ""),
         },
     ]
     const resultData = [
@@ -213,6 +255,13 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             all: 689153.5,
             score: 41,
             totalScore: 47.3
+        },
+        {
+            type: 'non energy benefits',
+            selected: 843157.7,
+            all: 874999.8,
+            score: '',
+            totalScore: ''
         },
     ]
     const styles = {
@@ -289,6 +338,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             customStyles={styles}
                             noHeader={true}
                             conditionalRowStyles={conditionalRowStyles}
+                            className="sliderTable"
                         />
                     </Card>
 
@@ -310,6 +360,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
         </div>
     )
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 
 export default NonEnergyBenefitsTab

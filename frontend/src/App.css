@@ -594,10 +594,13 @@ body {
     transform: scale(1) translateY(-5px);
 }
 
-.MuiSlider-valueLabel{
+.MuiSlider-valueLabel {
     z-index: 10000 !important;
 }
 
-/*.rdt_TableBody {*/
-/*    overflow-x: visible !important;*/
-/*}*/
+/*.rdt_TableBody {
+    overflow-x: visible !important;
+}*/
+.sliderTable .rdt_TableBody{
+    overflow-x: visible !important;
+}

@@ -272,6 +272,23 @@ const defaultState = {
         weight_churn_rate: 1,
         weight_default_rate: 1
     },
+    NonEnergyBenefits_params: {
+        non_energy_benefit_weight_1: 11,
+        non_energy_benefit_weight_2: 5,
+        non_energy_benefit_weight_3: 1,
+        non_energy_benefit_weight_4: 7,
+        non_energy_benefit_weight_5: 2,
+        non_energy_benefit_weight_6: 3,
+        non_energy_benefit_weight_7: 3,
+        non_energy_benefit_rating_1: 25,
+        non_energy_benefit_rating_2: 50,
+        non_energy_benefit_rating_3: 65,
+        non_energy_benefit_rating_4: 15,
+        non_energy_benefit_rating_5: 100,
+        non_energy_benefit_rating_6: 55,
+        non_energy_benefit_rating_7: 0,
+    },
+
     Header_showMonteCarloSetup: false,
     MonteCarlo_previous: MonteCarlo_default,
     MonteCarlo_current: MonteCarlo_default,
