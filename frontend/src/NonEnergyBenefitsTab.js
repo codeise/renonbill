@@ -83,6 +83,10 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         }
     }, [dispatch, prefix, cases])
 
+    useEffect(() => {
+        console.log("params", params)
+    }, [params])
+
     let energyBenefitsColumn = [
         {
             name: 'Weight',
@@ -111,15 +115,15 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             step={1}
                             min={0}
                             max={100}
-                            defaultValue={row.slide}
+                            defaultValue={row.slide * 100}
                             valueLabelDisplay="auto"
                             marks={marks}
                             disabled={inputsDisabled}
                             id={'non_energy_benefit_rating_' + row.id}
                             key={'non_energy_benefit_rating_' + row.id}
-                            value={params['non_energy_benefit_rating_' + row.id] * 100}
                             onChangeCommitted={(e, v) => dispatch(prefixUpdateAction(
-                                prefix + "params", {[e.target.parentNode.id]: v / 100}))}
+                                prefix + "params", {['non_energy_benefit_rating_' + row.id]: v / 100}))
+                            }
                         />
                     </ThemeProvider>
                 ) : "")
