@@ -46,18 +46,10 @@ const Graphs = React.memo(function (props) {
             <Card className="w-85 mt-3">
                 <Card.Header className="graph-header">Ratings</Card.Header>
                 <Card.Body>
-                    <ComposedChart
-                        layout="vertical"
-                        width={400}
-                        height={320}
-                        data={pub_rating_bar_graph}
-                        margin={{
-                            bottom: -30
-                        }}
-
-                    >
+                    <ComposedChart layout="vertical" width={400} height={320}
+                                   data={pub_rating_bar_graph} margin={{bottom: -30}}>
                         <CartesianGrid/>
-                        <XAxis type="number" tick={false}/>
+                        <XAxis type="number" domain={[0, 100]} tick={false}/>
                         <YAxis width={0} dataKey="name" type="category" scale="band" tick={false}/>
                         <Tooltip/>
                         <Bar dataKey="pv" fill="#8884d8"/>
