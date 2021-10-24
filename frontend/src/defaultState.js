@@ -54,13 +54,13 @@ const NonEnergyBenefits_params_default = {
     non_energy_benefit_weight_5: 1,
     non_energy_benefit_weight_6: 1,
     non_energy_benefit_weight_7: 1,
-    non_energy_benefit_rating_1: 50,
-    non_energy_benefit_rating_2: 50,
-    non_energy_benefit_rating_3: 50,
-    non_energy_benefit_rating_4: 50,
-    non_energy_benefit_rating_5: 50,
-    non_energy_benefit_rating_6: 50,
-    non_energy_benefit_rating_7: 50,
+    non_energy_benefit_rating_1: 0.5,
+    non_energy_benefit_rating_2: 0.5,
+    non_energy_benefit_rating_3: 0.5,
+    non_energy_benefit_rating_4: 0.5,
+    non_energy_benefit_rating_5: 0.5,
+    non_energy_benefit_rating_6: 0.5,
+    non_energy_benefit_rating_7: 0.5,
 }
 
 const NonEnergyBenefits_outputData_default = {

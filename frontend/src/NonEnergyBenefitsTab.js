@@ -116,9 +116,9 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             disabled={inputsDisabled}
                             id={'non_energy_benefit_rating_' + row.id}
                             key={'non_energy_benefit_rating_' + row.id}
-                            value={params['non_energy_benefit_rating' + row.id]}
+                            value={params['non_energy_benefit_rating_' + row.id] * 100}
                             onChangeCommitted={(e, v) => dispatch(prefixUpdateAction(
-                                prefix + "params", {[e.target.parentNode.id]: v}))}
+                                prefix + "params", {[e.target.parentNode.id]: v / 100}))}
                         />
                     </ThemeProvider>
                 ) : "")
@@ -257,7 +257,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
-                    prefix + "CasesTable_cases"))
+                prefix + "CasesTable_cases"))
             .then(() => fetchNonEnergyData(dispatch, project_id, selected_cases_ids))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
             .then(() => setUpdateLabel(NonEnergyBenefits_updateLabel_default))
