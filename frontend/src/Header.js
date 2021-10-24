@@ -70,7 +70,8 @@ const Header = React.memo(function (props) {
                                                                              onClick={() => window.location.href = "/"}>Go
                             back to Home</Button></div>
                         : null}
-                    <div className="ml-5">
+                    {props.show_back_to_home ?
+                        <div className="ml-5">
                         <Card className="small-border-radius">
                             <Card.Body className="pt-2 pb-1 pl-1 pr-1">
                                 <div className="d-flex">
@@ -108,6 +109,7 @@ const Header = React.memo(function (props) {
                             </Card.Body>
                         </Card>
                     </div>
+                        : null}
                 </div>
             </Col>
             <Col sm={5}>
