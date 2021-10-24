@@ -24,7 +24,8 @@ function getVarsFromState(state, prefix) {
         project_params: state["Project_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
-        cases: state["Project_CasesTable_cases"]
+        cases: state["Project_CasesTable_cases"],
+        cases_table_disabled: state["Project_CasesTable_disabled"]
     }
 }
 

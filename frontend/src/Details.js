@@ -17,6 +17,7 @@ function getVarsFromState(state, prefix) {
         unit_options: state["Header_unitOptions"],
         unit_currencies: state[prefix + "unitCurrencies"],
         cases: state["Project_CasesTable_cases"],
+        cases_table_disabled: state["Project_CasesTable_disabled"]
     }
 }
 

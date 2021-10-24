@@ -39,7 +39,8 @@ function getVarsFromState(state, prefix) {
         npvLabel: state[prefix + "npvLabel"],
         mcnpvLabel: state[prefix + "mcnpvLabel"],
         consumptionData: state["Project_Details_consumptionData"],
-        cases: state["Project_CasesTable_cases"]
+        cases: state["Project_CasesTable_cases"],
+        cases_table_disabled: state["Project_CasesTable_disabled"]
     }
 }
 
