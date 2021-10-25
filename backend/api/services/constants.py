@@ -1,3 +1,5 @@
+import math
+
 from api.models import Constants
 from api.repositories import constants as constants_repo
 from openpyxl import load_workbook
@@ -399,7 +401,7 @@ def get_v_costs(user_id):
             countries[country][source] = {}
 
         countries[country][source] = {
-            "variation_rate_per_year": vc['variation_rate_per_year'] * 100
+            "variation_rate_per_year": round(vc['variation_rate_per_year'] * 100)
         }
 
     return countries
