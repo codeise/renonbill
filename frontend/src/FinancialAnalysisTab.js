@@ -73,7 +73,18 @@ const UpperGraphs = React.memo(function (props) {
         }, [dispatch, prefix, project_params])
 
         const setParam = (key, value) => {
+            const params_map = {
+                taxCheck: 'incentives_check',
+                taxAmount: 'incentives_amount_%',
+                taxRefundTime: 'incentives_refund_years',
+                loanCheck: 'loan_check',
+                loanAmount: 'loan_amount_%',
+                loanRefundTime: 'loan_refund_years',
+                timeHorizonYears: 'time_horizon_years',
+                loanRate: 'loan_rate',
+            }
             dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
+            dispatch(prefixUpdateAction("Project_params", {[params_map[key]]: value}))
         }
 
         const intervention_cost = state["consumptionData"]["intervention_cost"]
