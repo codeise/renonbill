@@ -250,16 +250,15 @@ def get_rating_data(request):
 
 @api_view(['POST'])
 def get_nonenergy_data(request):
+    if not request.data["selected_case_id"]:
+        return Response({}, status=status.HTTP_400_BAD_REQUEST)
+
     common_data = get_calc_endpoint_common_data(request)
     if type(common_data) is not tuple:
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
-    if len(cases) > 1:
-        return Response({}, status=status.HTTP_400_BAD_REQUEST)
-
-    case = cases[0]
     benefits_output = {}
     total_cost = full_consumi(project, cases, constants, vitamax, statics, p, vita, report,
                               pub_rating, ui_output, outflag, matrices)
@@ -267,6 +266,11 @@ def get_nonenergy_data(request):
         "project_benefit": 0,
         "project_rating": 0
     }
-    benefits_output[case.id] = {}
-    calculate_benefits(case, benefits_output, total_cost, totals)
+
+    selected_case_id = request.data["selected_case_id"]
+    for case in cases:
+        if case.id == selected_case_id:
+            benefits_output[case.id] = {}
+            calculate_benefits(case, benefits_output, total_cost, totals)
+
     return Response(benefits_output, status=status.HTTP_200_OK)
