@@ -83,10 +83,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         }
     }, [dispatch, prefix, cases])
 
-    useEffect(() => {
-        console.log("params", params)
-    }, [params])
-
     let energyBenefitsColumn = [
         {
             name: 'Weight',
