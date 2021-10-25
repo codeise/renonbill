@@ -269,8 +269,7 @@ def get_nonenergy_data(request):
 
     selected_case_id = request.data["selected_case_id"]
     for case in cases:
-        if case.id == selected_case_id:
-            benefits_output[case.id] = {}
-            calculate_benefits(case, benefits_output, total_cost, totals)
+        benefits_output[case.id] = {}
+        calculate_benefits(case, benefits_output, total_cost, totals)
 
     return Response(benefits_output, status=status.HTTP_200_OK)
