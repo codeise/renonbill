@@ -29,16 +29,9 @@ function fetchRatingData(dispatch, project_id, case_ids = null) {
         "ProjectRating_data")
 }
 
-function fetchNonEnergyData(dispatch, project_id, selected_case_id) {
-    return fetch(BASE_URL + 'api/nonenergy_data/', "POST", {
-        user_id: localStorage.getItem("user_id"),
-        project_id: project_id,
-        case_ids: null,
-        selected_case_id: selected_case_id,
-    }).then(r => {
-        dispatch(prefixUpdateAction("NonEnergyBenefits_outputData", r.data))
-        return r
-    })
+function fetchNonEnergyData(dispatch, project_id) {
+    return calcFetch(dispatch, "nonenergy_data/", project_id, null,
+        "NonEnergyBenefits_outputData")
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {

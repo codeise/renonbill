@@ -65,7 +65,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         lab_value_7, lab_investment, lab_benefit
     } = selectedOutputData
     const {project_score, lab_total_investment, lab_total_benefit} = outputData
-    const selected_cases_ids = cases.selected.map(c => c.id)
 
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
     const inputsDisabled = !selectedCase
@@ -259,7 +258,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))
-            .then(() => fetchNonEnergyData(dispatch, project_id, selectedCase.id))
+            .then(() => fetchNonEnergyData(dispatch, project_id))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
             .then(() => setUpdateLabel(NonEnergyBenefits_updateLabel_default))
     }
