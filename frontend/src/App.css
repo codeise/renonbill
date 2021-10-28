@@ -598,9 +598,21 @@ body {
     z-index: 10000 !important;
 }
 
-/*.rdt_TableBody {
-    overflow-x: visible !important;
-}*/
+.climate-box-item {
+    font-size: 13px;
+    margin-bottom: 0.005em !important;
+}
+
+.climate-box-it-value {
+    font-size: 12px;
+    margin-top: 1px;
+}
+
+.item-block {
+    padding-right: 12px;
+    padding-left: 12px;
+}
+
 .sliderTable .rdt_TableBody{
     overflow-x: visible !important;
 }
