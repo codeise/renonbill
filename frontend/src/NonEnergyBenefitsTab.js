@@ -284,7 +284,47 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             conditionalRowStyles={conditionalRowStyles}
                             className="sliderTable"
                         />
+
                     </Card>
+                    <Card className="mt-4">
+                        <Card.Header>
+                            <div className="d-flex">
+                                <div className="flex-one column-one pr-15">
+                                    Weight
+                                </div>
+                                <div className="flex-one column-two prl-15">
+                                    Dimension to Evaluate
+                                </div>
+                                <div className="flex-one column-three prl-15">
+                                    Slidebar
+                                </div>
+                                <div className="flex-one column-four prl-15">
+                                    heh
+                                </div>
+                            </div>
+                        </Card.Header>
+                        <div className="d-flex">
+                            <div className="flex-one column-one pt-3 pb-3">
+                                <Form.Control
+                                    type={"number"}
+                                    size={"sm"}
+                                    />
+                            </div>
+                            <div className="flex-one column-two prl-15 ">
+                                Energy expenses represent an important part of household income
+
+                            </div>
+                            <div className="flex-one column-three prl-15">
+                            </div>
+                            <div className="flex-one column-four prl-15">
+                            </div>
+                        </div>
+
+                        <div className="myTable">
+
+                        </div>
+                    </Card>
+
 
                 </Col>
 
