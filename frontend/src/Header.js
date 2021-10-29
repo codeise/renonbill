@@ -15,7 +15,8 @@ function getVarsFromState(state, prefix) {
         project_cases: state["Project_CasesTable_cases"],
         case_edited: state["Project_CasesTable_disabled"],
         unitOptions: state[prefix + "unitOptions"],
-        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"]
+        showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
+        consumptionData: state["Project_Details_consumptionData"],
     }
 }
 
@@ -33,6 +34,14 @@ const Header = React.memo(function (props) {
     const unit_option = project_params.unit_option
     const selected_cases_ids = cases.selected.map(c => c.id)
     const case_edited = state["case_edited"]
+    const consumptionData = state["consumptionData"]
+    const {t_min, t_med, hdd, rad, tday} = consumptionData;
+    const singular_case_id = selected_cases_ids.length !== 1 ? null : selected_cases_ids[0]
+    const t_min_val = t_min ? (t_min[singular_case_id] ?? "") : ""
+    const t_med_val = t_med ? (t_med[singular_case_id] ?? "") : ""
+    const hdd_val = hdd ? (hdd[singular_case_id] ?? "") : ""
+    const rad_val = rad ? (rad[singular_case_id] ?? "") : ""
+    const tday_val = tday ? (tday[singular_case_id] ?? "") : ""
 
     const handleMonteCarloShow = () => {
         dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
@@ -68,7 +77,7 @@ const Header = React.memo(function (props) {
                                                                              onClick={() => window.location.href = "/"}>Go
                             back to Home</Button></div>
                         : null}
-                    {props.show_back_to_home ?
+                    {(props.show_back_to_home && singular_case_id) ?
                         <div className="ml-5">
                             <Card className="small-border-radius">
                                 <Card.Body className="pt-2 pb-1 pl-1 pr-1">
@@ -76,31 +85,31 @@ const Header = React.memo(function (props) {
                                         <div className="flex-grow-1">
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">HDD</h5>
-                                                <div className="climate-box-it-value">1415</div>
+                                                <div className="climate-box-it-value">{hdd_val}</div>
                                             </div>
                                         </div>
                                         <div className="flex-grow-1">
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">RAD</h5>
-                                                <div className="climate-box-it-value">519.1</div>
+                                                <div className="climate-box-it-value">{rad_val}</div>
                                             </div>
                                         </div>
                                         <div className="flex-grow-1">
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">Hdays</h5>
-                                                <div className="climate-box-it-value">166</div>
+                                                <div className="climate-box-it-value">{tday_val}</div>
                                             </div>
                                         </div>
                                         <div className="flex-grow-1">
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">Tmed</h5>
-                                                <div className="climate-box-it-value">11.5</div>
+                                                <div className="climate-box-it-value">{t_med_val}</div>
                                             </div>
                                         </div>
                                         <div className="flex-grow-1">
                                             <div className="item-block">
                                                 <h5 className="climate-box-item">Tmin</h5>
-                                                <div className="climate-box-it-value">3.0</div>
+                                                <div className="climate-box-it-value">{t_min_val}</div>
                                             </div>
                                         </div>
                                     </div>
