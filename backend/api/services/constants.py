@@ -46,7 +46,10 @@ def get_case_data(user_id):
 
         for key in td:
             if key != "country" and key != "building_year" and key != "building_type":
-                td_defaults[td["country"]][td["building_type"]][td["building_year"]][key] = td[key]
+                val = td[key]
+                if key == 'disp_v_ratio':
+                    val = round(val, 2)
+                td_defaults[td["country"]][td["building_type"]][td["building_year"]][key] = val
 
         safe_append(countries[td["country"]], "building_types", td["building_type"])
         safe_append(countries[td["country"]], "building_years", td["building_year"])
