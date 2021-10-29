@@ -287,36 +287,51 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
                     </Card>
                     <Card className="mt-4">
-                        <Card.Header>
+                        <div className="our-table-header">
                             <div className="d-flex">
-                                <div className="flex-one column-one pr-15">
+                                <div className="flex-one column-one prl-15">
                                     Weight
                                 </div>
                                 <div className="flex-one column-two prl-15">
                                     Dimension to Evaluate
                                 </div>
                                 <div className="flex-one column-three prl-15">
-                                    Slidebar
+
                                 </div>
                                 <div className="flex-one column-four prl-15">
-                                    heh
+
                                 </div>
                             </div>
-                        </Card.Header>
-                        <div className="d-flex">
-                            <div className="flex-one column-one pt-3 pb-3">
+                        </div>
+                        <div className="d-flex our-table">
+                            <div className="flex-one column-one prl-15">
                                 <Form.Control
                                     type={"number"}
                                     size={"sm"}
-                                    />
+                                />
                             </div>
-                            <div className="flex-one column-two prl-15 ">
+                            <div className="flex-one column-two prl-15">
                                 Energy expenses represent an important part of household income
 
                             </div>
                             <div className="flex-one column-three prl-15">
+                                <ThemeProvider theme={theme}>
+                                    <Slider
+                                        className="ml-3 mr-4"
+                                        aria-labelledby="discrete-slider-restrict"
+                                        step={1}
+                                        min={0}
+                                        max={100}
+                                        valueLabelDisplay="auto"
+                                        marks={marks}
+                                    />
+                                </ThemeProvider>
                             </div>
                             <div className="flex-one column-four prl-15">
+                                <Form.Control
+                                    type={"number"}
+                                    size={"sm"}
+                                />
                             </div>
                         </div>
 

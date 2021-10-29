@@ -638,14 +638,37 @@ body {
     padding-right: 15px;
 }
 .column-one{
-    flex-basis: 100px;
+    flex-basis: 60px;
 }
 .column-two{
-    flex-basis: 150px;
+    flex-basis: 250px;
 }
 .column-three{
-    flex-basis: 400px;
+    flex-basis: 450px;
 }
 .column-four{
-    flex-basis: 100px;
+    flex-basis: 60px;
+}
+.our-table-header{
+    padding-top: 9.25px;
+    padding-bottom: 9.25px;
+    background-color: #e6ebff;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(0,0,0,.12);
+    border-bottom-style: solid;
+}
+.our-table-header .d-flex{
+    font-size: 0.95em;
+    font-weight: 500;
+}
+.tb-small-font{
+    font-size: 12px;
+}
+.our-table .flex-one{
+    padding-top: 1em;
+    padding-bottom: 1em;
+    font-size: 12px;
+}
+.our-table-header .d-flex{
+    font-size: 13px;
 }
