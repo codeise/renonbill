@@ -214,10 +214,10 @@ function loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRa
     }
 
     updateDiscountRate(dispatch, country, discountRateConstants)
-    setHeating(dispatch, defaultHeatingState, defaultHeatingState);
+    setHeating(dispatch, defaultHeatingState, defaultHeatingState, false)
 }
 
-function setHeating(dispatch, current, planned) {
+function setHeating(dispatch, current, planned, set_envelope = true) {
     function getHeating(obj) {
         return {
             heating_type: obj.heating_type ?? 1,
@@ -258,8 +258,10 @@ function setHeating(dispatch, current, planned) {
     dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_current", getDHW(current)))
     dispatch(prefixUpdateAction("Project_EquipmentSetup_dhw_planned", getDHW(planned)))
     dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_default", current.window_flag))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", getEnvelope(current)))
-    dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", getEnvelope(planned)))
+    if (set_envelope) {
+        dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_current", getEnvelope(current)))
+        dispatch(prefixUpdateAction("Project_EquipmentSetup_envelope_planned", getEnvelope(planned)))
+    }
 }
 
 export {

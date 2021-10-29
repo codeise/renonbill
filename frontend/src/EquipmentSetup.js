@@ -83,7 +83,7 @@ const EquipmentSetup = React.memo(function (props) {
     }, [dispatch, prefix])
 
     useEffect(() => {
-        if (caseToEdit) {
+        if (caseToEdit && caseToEdit.id) {
             setHeating(dispatch, caseToEdit.current_params, caseToEdit.planned_params)
         }
     }, [dispatch, caseToEdit])
