@@ -308,6 +308,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                                 <Form.Control
                                     type={"number"}
                                     size={"sm"}
+                                    className="table-sm-input"
                                 />
                             </div>
                             <div className="flex-one column-two prl-15">
@@ -331,6 +332,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                                 <Form.Control
                                     type={"number"}
                                     size={"sm"}
+                                    className="table-sm-input float-right"
                                 />
                             </div>
                         </div>

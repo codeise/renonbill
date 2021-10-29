@@ -650,8 +650,8 @@ body {
     flex-basis: 20px;
 }
 .our-table-header{
-    padding-top: 9.25px;
-    padding-bottom: 9.25px;
+    padding-top: 6px;
+    padding-bottom:6px;
     background-color: #e6ebff;
     border-bottom-width: 1px;
     border-bottom-color: rgba(0,0,0,.12);
@@ -674,4 +674,8 @@ body {
 }
 .mt-minus{
     margin-top: -5px;
+}
+.table-sm-input{
+    width: 88% !important;
+    height: 60% !important;
 }
