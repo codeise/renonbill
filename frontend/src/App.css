@@ -638,16 +638,16 @@ body {
     padding-right: 15px;
 }
 .column-one{
-    flex-basis: 60px;
+    flex-basis: 20px;
 }
 .column-two{
-    flex-basis: 250px;
+    flex-basis: 260px;
 }
 .column-three{
-    flex-basis: 450px;
+    flex-basis: 430px;
 }
 .column-four{
-    flex-basis: 60px;
+    flex-basis: 20px;
 }
 .our-table-header{
     padding-top: 9.25px;
@@ -665,10 +665,13 @@ body {
     font-size: 12px;
 }
 .our-table .flex-one{
-    padding-top: 1em;
-    padding-bottom: 1em;
+    padding-top: 18px;
+    padding-bottom: 2px;
     font-size: 12px;
 }
 .our-table-header .d-flex{
     font-size: 13px;
+}
+.mt-minus{
+    margin-top: -5px;
 }

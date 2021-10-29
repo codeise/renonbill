@@ -317,7 +317,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             <div className="flex-one column-three prl-15">
                                 <ThemeProvider theme={theme}>
                                     <Slider
-                                        className="ml-3 mr-4"
+                                        className="mt-minus"
                                         aria-labelledby="discrete-slider-restrict"
                                         step={1}
                                         min={0}
