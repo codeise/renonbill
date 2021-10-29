@@ -48,16 +48,16 @@ def init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e, mc_total_vc_
 
 
 def somme(mc_values, irun, nrun, project, cp, mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
-          mc_total_vc_f, mc_total_vc_e, mc_total_cost, pub_rating):
+          mc_total_vc_f, mc_total_vc_e, mc_total_cost, pub_rating, report):
     mc_values[irun].update(init_mc_dict(mc_total_selq_d, mc_total_selq_f, mc_total_selq_e,
                                         mc_total_vc_f, mc_total_vc_e, mc_total_cost))
 
     if irun == nrun:
-        return {"print_values": mc_output_values(mc_values, nrun, project, cp, pub_rating),
+        return {"print_values": mc_output_values(mc_values, nrun, project, cp, pub_rating, report),
                 "graph_values": mc_out_isto(nrun, mc_values)}
 
 
-def mc_output_values(mc_values, nrun, project, cp, pub_rating):
+def mc_output_values(mc_values, nrun, project, cp, pub_rating, report):
     mm_values = init_mm_values()
     erate = 0
     verate = {}
@@ -129,7 +129,27 @@ def mc_output_values(mc_values, nrun, project, cp, pub_rating):
         }
     }
 
-    # todo some values will be written to myreport here
+    one_digit = "{:.1f}"
+    report["monte_carlo_values"] = {
+        "energy_saving": {
+            "value": one_digit.format(mm_values["saving"]["mm_total"] / 3.6),
+            "conf_bound": one_digit.format(cb_values["saving"]["cbtot2"] / 3.6),
+            "value_at_risk": one_digit.format(top_bottom_values["top_five"]["evar_bp"]["saving"] / 3.6),
+            "cond_value_at_risk": one_digit.format(top_bottom_values["top_five"]["ecvar_bp"]["saving"] / 3.6)
+        },
+        "bill_savings": {
+            "value": one_digit.format(mm_values["saving"]["mm_vc_total"]),
+            "conf_bound": one_digit.format(cb_values["saving"]["cbvc2"]),
+            "value_at_risk": one_digit.format(top_bottom_values["top_five"]["bvar_bp"]["saving"]),
+            "cond_value_at_risk": one_digit.format(top_bottom_values["top_five"]["bcvar_bp"]["saving"])
+        },
+        "intervention_cost": {
+            "value": one_digit.format(- mm_values["saving"]["mm_cost_total"]),
+            "conf_bound": one_digit.format(cb_values["saving"]["cbfixc2"]),
+            "value_at_risk": one_digit.format(- top_bottom_values["top_five"]["fixvar_bp"]["saving"]),
+            "cond_value_at_risk": one_digit.format(- top_bottom_values["top_five"]["fixcvar_bp"]["saving"])
+        }
+    }
     seperated_ui_output = {
         "current": {},
         "planned": {},

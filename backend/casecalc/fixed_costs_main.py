@@ -53,6 +53,6 @@ def fixed_costs_main(project, cases, constants, report, noisematrix, year, vitam
         costifissi_totals(costifissi_case_values, costifissi_total_values, cases[i - 1].id)
         costifissi_report_fill(costifissi_case_values, cases[i - 1].id, report)
     costifissi_report_fill_total(costifissi_total_values, report)
-    costifissi_report_fill_investment(loan, npv_values, project, report, total_project_cost, total_project_cost_loan)
+    costifissi_report_fill_investment(loan, project, report, total_project_cost, total_project_cost_loan)
 
     return proj_target

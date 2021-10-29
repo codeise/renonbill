@@ -5,7 +5,7 @@ def get_by_key_from_arr(arr, key_val, key_name):
     return None
 
 
-def calculate_benefits(case, benefits_output, total_cost, totals):
+def calculate_benefits(case, benefits_output, total_cost, totals, report):
     nw = 7
     rating = [0] * nw
     weight = [0] * nw
@@ -25,7 +25,10 @@ def calculate_benefits(case, benefits_output, total_cost, totals):
     if total_cost["total_heating_cost"] + total_cost["total_dhw_cost"] != 0:
         totals["project_rating"] = totals["project_benefit"] / \
                                    (total_cost["total_heating_cost"] + total_cost["total_dhw_cost"])
-    # todo my_report
+    report["benefits"] = {
+        "project_rating": totals["project_rating"],
+        "project_benefit": totals["project_benefit"]
+    }
     one_digit = "{:.1f}"
     benefits_output[case.id]["lab_score"] = one_digit.format(total_rating * 100)
     benefits_output["project_score"] = one_digit.format(totals["project_rating"] * 100)

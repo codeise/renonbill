@@ -1,5 +1,5 @@
 
-def project_rating_update(project, pub_rating, ui_output, floor_area):
+def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     if project.params["unit_option"] in ["mjm2", "kwhm"]:
         area = floor_area
     else:
@@ -80,30 +80,57 @@ def project_rating_update(project, pub_rating, ui_output, floor_area):
 
     one_digit = "{:.1f}"
     ui_output["pub_rating_print_values"] = {
-        "exp_esav": one_digit.format(r[0]),
-        "exp_npv": one_digit.format(r[1]),
-        "exp_irr": one_digit.format(r[2]),
-        "exp_d_payback": one_digit.format(r[3]),
-        "exp_loss_risk": one_digit.format(r[4]),
-        "exp_churn_rate": one_digit.format(r[5]),
-        "exp_default_rate": one_digit.format(r[6]),
-        "cb_esav": one_digit.format(cb[0]),
-        "cb_npv": one_digit.format(cb[1]),
-        "cb_irr": one_digit.format(cb[2]),
-        "cb_d_payback": one_digit.format(cb[3]),
-        "cb_loss_risk": one_digit.format(cb[4]),
-        "cb_churn_rate": one_digit.format(cb[5]),
-        "cb_default_rate": one_digit.format(cb[6]),
-        "rating_esav": one_digit.format(rr[0] * 100),
-        "rating_npv": one_digit.format(rr[1] * 100),
-        "rating_irr": one_digit.format(rr[2] * 100),
-        "rating_d_payback": one_digit.format(rr[3] * 100),
-        "rating_loss_risk": one_digit.format(rr[4] * 100),
-        "rating_churn_rate": one_digit.format(rr[5] * 100),
-        "rating_default_rate": one_digit.format(rr[6] * 100)
+        "exp_values": {
+            "exp_esav": one_digit.format(r[0]),
+            "exp_npv": one_digit.format(r[1]),
+            "exp_irr": one_digit.format(r[2]),
+            "exp_d_payback": one_digit.format(r[3]),
+            "exp_loss_risk": one_digit.format(r[4]),
+            "exp_churn_rate": one_digit.format(r[5]),
+            "exp_default_rate": one_digit.format(r[6]),
+        },
+        "cb_values": {
+            "cb_esav": one_digit.format(cb[0]),
+            "cb_npv": one_digit.format(cb[1]),
+            "cb_irr": one_digit.format(cb[2]),
+            "cb_d_payback": one_digit.format(cb[3]),
+            "cb_loss_risk": one_digit.format(cb[4]),
+            "cb_churn_rate": one_digit.format(cb[5]),
+            "cb_default_rate": one_digit.format(cb[6]),
+        },
+        "rating_values": {
+            "rating_esav": one_digit.format(rr[0] * 100),
+            "rating_npv": one_digit.format(rr[1] * 100),
+            "rating_irr": one_digit.format(rr[2] * 100),
+            "rating_d_payback": one_digit.format(rr[3] * 100),
+            "rating_loss_risk": one_digit.format(rr[4] * 100),
+            "rating_churn_rate": one_digit.format(rr[5] * 100),
+            "rating_default_rate": one_digit.format(rr[6] * 100)
+        }
     }
     for i in range(0, nd):
         rr[i] = "{:.2f}".format(rr[i] * 100)
     ui_output["pub_rating_bar_graph"] = rr
     ui_output["pub_rating_score_1"] = "{:.2f}".format(rating_1)
     ui_output["pub_rating_score_2"] = "{:.2f}".format(rating_2)
+
+    report["pub_rating"] = {
+        "weight_values": {},
+        "min_values": {},
+        "max_values": {},
+        "exp_values": {},
+        "cb_values": {},
+        "rating_values": {},
+        "score_1": ui_output["pub_rating_score_1"],
+        "score_2": ui_output["pub_rating_score_2"]
+    }
+    for i in range(0, nd):
+        report["pub_rating"]["weight_values"][i + 1] = project.params[weight_val[i]]
+        report["pub_rating"]["min_values"][i + 1] = project.params[min_val[i]]
+        report["pub_rating"]["max_values"][i + 1] = project.params[max_val[i]]
+
+    for outer_key, outer_val in ui_output["pub_rating_print_values"].items():
+        i = 1
+        for inner_key, inner_val in outer_val.items():
+            report["pub_rating"][outer_key][i] = inner_val
+            i += 1

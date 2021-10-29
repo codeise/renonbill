@@ -222,7 +222,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
                    vets(total_sel_variables, "selq_e", "selqDHW_e"),
                    vets(total_vc_variables, "selVC_f", "selVCDHW_f"),
                    vets(total_vc_variables, "selVC_e", "selVCDHW_e"),
-                   total_costs["total_heating_cost"] + total_costs["total_dhw_cost"], pub_rating)
+                   total_costs["total_heating_cost"] + total_costs["total_dhw_cost"], pub_rating, report)
     if output is not None:
         ui_output['print_values'] = output['print_values']
         ui_output['graph_values'] = output['graph_values']

@@ -76,7 +76,7 @@ class TestDatabaseCalc(SimpleTestCase):
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
             floor_area = consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                                      p, ui_output, vita, year, matrices)
-        project_rating_update(self.project, pub_rating, ui_output, floor_area)
+        project_rating_update(self.project, pub_rating, ui_output, floor_area, report)
 
     def atest_non_energy_benefits(self):
         report = {}
@@ -105,7 +105,7 @@ class TestDatabaseCalc(SimpleTestCase):
 
         for case in self.cases:
             benefits_output[case.id] = {}
-            calculate_benefits(case, benefits_output, total_cost, totals)
+            calculate_benefits(case, benefits_output, total_cost, totals, report)
 
     def atest_costifissie(self):
         report = {}
@@ -153,14 +153,15 @@ class TestDatabaseCalc(SimpleTestCase):
             "dpb": {},
             "pb": {}
         }
+        floor_area = 0
         vita = min(self.project.params["time_horizon_years"], vitamax)
         for case in self.cases:
             p[case.id] = get_npv_per_case_params()
         outflag = 1
         for year in range(0, vitamax + 1):  # self.project["number_of_monte_carlo_runs"]
-            consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
+            floor_area = consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                        p, ui_output, vita, year, matrices)
-        project_rating_update(self.project, pub_rating, ui_output)
+        project_rating_update(self.project, pub_rating, ui_output, floor_area, report)
 
     def atest_consumi_mc(self):
         project = self.project_no_variance
