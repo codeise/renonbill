@@ -32,8 +32,9 @@ function Project(props) {
     const cases = state[prefix + "CasesTable_cases"]
     const inputsDisabled = cases.selected.length !== 1;
     const [casesFetched, setCasesFetched] = useState(false)
+    const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
-    const tabs_disabled = !cases.isError && !cases.isLoading && !cases.data.length
+    const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
 
     let rateColumn = [
         {

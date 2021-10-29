@@ -13,6 +13,7 @@ function getVarsFromState(state, prefix) {
     return {
         project_params: state["Project_params"],
         project_cases: state["Project_CasesTable_cases"],
+        case_edited: state["Project_CasesTable_disabled"],
         unitOptions: state[prefix + "unitOptions"],
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"]
     }
@@ -30,6 +31,8 @@ const Header = React.memo(function (props) {
     const cases = state["project_cases"]
     const unit_options = state["unitOptions"] ? state["unitOptions"].data : []
     const unit_option = project_params.unit_option
+    const selected_cases_ids = cases.selected.map(c => c.id)
+    const case_edited = state["case_edited"]
 
     const handleMonteCarloShow = () => {
         dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
@@ -42,13 +45,8 @@ const Header = React.memo(function (props) {
         const new_unit_option = getKeyByValue(unit_options, e.target.value)
         editProjectParams(props.project_id, {...project_params, unit_option: new_unit_option})
             .then(r => {
-                let case_ids
-                if (cases.selectedCount > 0) {
-                    case_ids = cases.selected.map(row => row.id)
-                } else {
-                    case_ids = null
-                }
-                fetchConsumptionData(dispatch, props.project_id, case_ids)
+                fetchConsumptionData(dispatch, props.project_id, selected_cases_ids.length ?
+                    selected_cases_ids : null)
             })
         dispatchSetField(dispatch, "Project_params", "unit_option", new_unit_option)
     }
@@ -72,43 +70,43 @@ const Header = React.memo(function (props) {
                         : null}
                     {props.show_back_to_home ?
                         <div className="ml-5">
-                        <Card className="small-border-radius">
-                            <Card.Body className="pt-2 pb-1 pl-1 pr-1">
-                                <div className="d-flex">
-                                    <div className="flex-grow-1">
-                                        <div className="item-block border-right">
-                                            <h5 className="climate-box-item">HDD</h5>
-                                            <div className="climate-box-it-value">1415</div>
+                            <Card className="small-border-radius">
+                                <Card.Body className="pt-2 pb-1 pl-1 pr-1">
+                                    <div className="d-flex">
+                                        <div className="flex-grow-1">
+                                            <div className="item-block border-right">
+                                                <h5 className="climate-box-item">HDD</h5>
+                                                <div className="climate-box-it-value">1415</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex-grow-1">
+                                            <div className="item-block border-right">
+                                                <h5 className="climate-box-item">RAD</h5>
+                                                <div className="climate-box-it-value">519.1</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex-grow-1">
+                                            <div className="item-block border-right">
+                                                <h5 className="climate-box-item">Hdays</h5>
+                                                <div className="climate-box-it-value">166</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex-grow-1">
+                                            <div className="item-block border-right">
+                                                <h5 className="climate-box-item">Tmed</h5>
+                                                <div className="climate-box-it-value">11.5</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex-grow-1">
+                                            <div className="item-block">
+                                                <h5 className="climate-box-item">Tmin</h5>
+                                                <div className="climate-box-it-value">3.0</div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div className="flex-grow-1">
-                                        <div className="item-block border-right">
-                                            <h5 className="climate-box-item">RAD</h5>
-                                            <div className="climate-box-it-value">519.1</div>
-                                        </div>
-                                    </div>
-                                    <div className="flex-grow-1">
-                                        <div className="item-block border-right">
-                                            <h5 className="climate-box-item">Hdays</h5>
-                                            <div className="climate-box-it-value">166</div>
-                                        </div>
-                                    </div>
-                                    <div className="flex-grow-1">
-                                        <div className="item-block border-right">
-                                            <h5 className="climate-box-item">Tmed</h5>
-                                            <div className="climate-box-it-value">11.5</div>
-                                        </div>
-                                    </div>
-                                    <div className="flex-grow-1">
-                                        <div className="item-block">
-                                            <h5 className="climate-box-item">Tmin</h5>
-                                            <div className="climate-box-it-value">3.0</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </Card.Body>
-                        </Card>
-                    </div>
+                                </Card.Body>
+                            </Card>
+                        </div>
                         : null}
                 </div>
             </Col>
@@ -116,7 +114,7 @@ const Header = React.memo(function (props) {
                 <Row>
                     <Col sm="2"> </Col>
                     <Col sm="5" className="pr-0">
-                        {props.project_id && props.monteCarloVisible ?
+                        {props.project_id && props.monteCarloVisible && !case_edited ?
                             <Button className="rb-button rb-purple-button float-right"
                                     onClick={handleMonteCarloShow}>Monte Carlo
                                 Setup</Button> : null}
