@@ -77,6 +77,7 @@ class TestDatabaseCalc(SimpleTestCase):
             floor_area = consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                                      p, ui_output, vita, year, matrices)
         project_rating_update(self.project, pub_rating, ui_output, floor_area, report)
+        x = 1
 
     def atest_non_energy_benefits(self):
         report = {}

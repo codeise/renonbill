@@ -134,3 +134,6 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
         for inner_key, inner_val in outer_val.items():
             report["pub_rating"][outer_key][i] = inner_val
             i += 1
+
+    report["pub_rating"]["score_1"] = ui_output["pub_rating_score_1"]
+    report["pub_rating"]["score_2"] = ui_output["pub_rating_score_2"]
