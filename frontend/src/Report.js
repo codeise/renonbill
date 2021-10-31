@@ -34,6 +34,9 @@ function Report(props) {
     const investment_values = data["investment_values"] ?? {}
     const financial_values = data["financial_values"] ?? {}
     const pub_rating = data["pub_rating"] ?? {}
+    const energy_values = data["total_costifissi_values"] ?? {}
+    const mc_values = data["monte_carlo_values"] ?? {}
+    const benefits_values = data["benefits"] ?? {}
 
     //investment values
     let {
@@ -69,6 +72,22 @@ function Report(props) {
         bonus_refund_years = ""
     }
 
+    //energy values
+    const {total_current_fuel_energy, total_planned_fuel_energy, total_saved_fuel_energy, total_current_electric_energy,
+        total_planned_electric_energy, total_saved_electric_energy, total_current_fuel_bill, total_planned_fuel_bill,
+        total_saved_fuel_bill, total_current_electric_bill, total_planned_electric_bill, total_saved_electric_bill,
+        total_current_energy_cons, total_planned_energy_cons, total_saved_energy_cons, total_current_energy_bill,
+        total_planned_energy_bill, total_saved_energy_bill, total_current_heating_energy_loss, total_planned_heating_energy_loss,
+        total_saved_heating_energy_loss, total_current_dhw_energy_loss, total_planned_dhw_energy_loss, total_saved_dhw_energy_loss,
+        total_current_energy_loss, total_planned_energy_loss, total_saved_energy_loss
+    } = energy_values
+
+    //monte carlo values
+    const {energy_saving, bill_savings, intervention_cost} = mc_values
+
+    //non energy benefits values
+    const {project_rating, project_benefit} = benefits_values
+
     useEffect(() => {
         fetchReportData(dispatch, project_id)
     }, [dispatch, project_id])
@@ -84,28 +103,28 @@ function Report(props) {
     const investment_data = [
         {
             columnName: "Intervention Costs",
-            amount: total_cost,
+            amount: total_cost ?? "",
             amountPerc: "",
             refundTime: "",
             rate: "",
         },
         {
             columnName: "Loan",
-            amount: loan_amount,
-            amountPerc: loan_amount_p,
-            refundTime: loan_refund_years,
-            rate: loan_rate,
+            amount: loan_amount ?? "",
+            amountPerc: loan_amount_p ?? "",
+            refundTime: loan_refund_years ?? "",
+            rate: loan_rate ?? "",
         },
         {
             columnName: "Tax Incentive",
-            amount: bonus_amount,
-            amountPerc: bonus_amount_p,
-            refundTime: bonus_refund_years,
+            amount: bonus_amount ?? "",
+            amountPerc: bonus_amount_p ?? "",
+            refundTime: bonus_refund_years ?? "",
             rate: "",
         },
         {
             columnName: "Initial Investment",
-            amount: total_cost_loan,
+            amount: total_cost_loan ?? "",
             amountPerc: "",
             refundTime: "",
             rate: "",
@@ -183,57 +202,56 @@ function Report(props) {
     const energy_analysis_data = [
         {
             columnName: "current",
-            fuelCons: total_current_fuel_energy,
-            electricCons: 73073.7,
-            fuelBill: 29354.2,
-            electricBill: 17982.8,
-            consumption: 361355.4,
-            bill: 47337,
+            fuelCons: total_current_fuel_energy ?? "",
+            electricCons: total_current_electric_energy ?? "",
+            fuelBill: total_current_fuel_bill ?? "",
+            electricBill: total_current_electric_bill ?? "",
+            consumption: total_current_energy_cons ?? "",
+            bill: total_current_energy_bill ?? "",
         },
         {
             columnName: "planned",
-            fuelCons: total_planned_fuel_energy,
-            electricCons: 26883.5,
-            fuelBill: 10589.2,
-            electricBill: 6615.8,
-            consumption: 130388.1,
-            bill: 17205,
+            fuelCons: total_planned_fuel_energy ?? "",
+            electricCons: total_planned_electric_energy ?? "",
+            fuelBill: total_planned_fuel_bill ?? "",
+            electricBill: total_planned_electric_bill ?? "",
+            consumption: total_planned_energy_cons ?? "",
+            bill: total_planned_energy_bill ?? "",
         },
         {
             columnName: "savings",
-            fuelCons: total_saved_fuel_energy,
-            electricCons: 46190.2,
-            fuelBill: 18765,
-            electricBill: 11367,
-            consumption: 230967.4,
-            bill: 301301.9,
+            fuelCons: total_saved_fuel_energy ?? "",
+            electricCons: total_saved_electric_energy ?? "",
+            fuelBill: total_saved_fuel_bill ?? "",
+            electricBill: total_saved_electric_bill ?? "",
+            consumption: total_saved_energy_cons ?? "",
+            bill: total_saved_energy_bill ?? "",
         },
-
     ]
     const energy_losses_data = [
         {
             columnName: "current",
-            heatingLosses: 208604.2,
-            dhwLosses: 69910.5,
-            energyLosses: 278514.7,
+            heatingLosses: total_current_heating_energy_loss ?? "",
+            dhwLosses: total_current_dhw_energy_loss ?? "",
+            energyLosses: total_current_energy_loss ?? "",
         },
         {
             columnName: "planned",
-            heatingLosses: 140491.5,
-            dhwLosses: 69910.5,
-            energyLosses: 210402,
+            heatingLosses: total_planned_heating_energy_loss ?? "",
+            dhwLosses: total_planned_dhw_energy_loss ?? "",
+            energyLosses: total_planned_energy_loss ?? "",
         },
         {
             columnName: "savings",
-            heatingLosses: 68112.7,
-            dhwLosses: 0,
-            energyLosses: 68112.7,
+            heatingLosses: total_saved_heating_energy_loss ?? "",
+            dhwLosses: total_saved_dhw_energy_loss ?? "",
+            energyLosses: total_saved_energy_loss ?? "",
         },
     ]
     const monte_carlo_data = [
         {
             columnName: "value",
-            energySavings: 0,
+            energySavings: energy_saving["value"] ?? "",
             billSavings: 0,
             interventionCosts: 0,
             npv: 0,
@@ -270,8 +288,8 @@ function Report(props) {
     ]
     const non_energy_benefits_data = [
         {
-            score: "47.28%",
-            benefits: 325864.57,
+            score: project_rating ?? "",
+            benefits: project_benefit ?? "",
         },
     ]
     const dwelling_data = [
