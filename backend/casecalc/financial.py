@@ -58,9 +58,11 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                         calc_mcs(matrices["pb"], "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
 
         if not mc_van:
-            report["qNPV"] = {}
+            one_digit = "{:.1f}"
+            report["financial_values"] = {}
+            report["financial_values"]["qNPV"] = {}
             for i in range(0, vita + 1):
-                report["qNPV"][i] = matrices["matrices_van"][irun][i]
+                report["financial_values"]["qNPV"][i] = one_digit.format(matrices["matrices_van"][irun][i])
             y_min, y_max = calc_y_values(vita, nvp["n_mc"])
             ui_output["npv_vector"] = convert_graph_to_array(nvp["n_mc"])
             ui_output["Labvan"] = format_s(matrices["matrices_van"][irun][year], area)
@@ -73,23 +75,24 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                 ui_output["LabIRR"] = "{:.2f}".format(qirr * 100)
                 ui_output["Labvan_max"] = format_s(y_max, area)
                 ui_output["Labvan_min"] = format_s(y_min, area)
-                ui_output["pb_zero"] = "{:.1f}".format(matrices["pb"][0])
-                ui_output["dpb_zero"] = "{:.1f}".format(matrices["dpb"][0])
+                ui_output["pb_zero"] = one_digit.format(matrices["pb"][0])
+                ui_output["dpb_zero"] = one_digit.format(matrices["dpb"][0])
                 if matrices["matrices_van"][irun][0] != 0:
                     ui_output["LabPI"] = "{:.2f}".format(1 - matrices["matrices_van"][irun][year] /
                                                          matrices["matrices_van"][irun][0])
-                    report["LabPI"] = 1 - matrices["matrices_van"][irun][year] / \
-                        matrices["matrices_van"][irun][0]
-            report["DPBP"] = matrices["dpb"][0]
+                    report["financial_values"]["LabPI"] = one_digit.format(1 - matrices["matrices_van"][irun][year] /
+                                                                          matrices["matrices_van"][irun][0])
+            report["financial_values"]["DPBP"] = one_digit.format(matrices["dpb"][0])
+            report["vita"] = vita
         elif irun == project_params["number_of_monte_carlo_runs"]:
             nrun = project_params["number_of_monte_carlo_runs"]
             calculate_mc_van_output(project_params, case, ui_output, vita, nrun, tot_area,
-                                    matrices, project, noisematrix, pub_rating)
+                                    matrices, project, noisematrix, pub_rating, report)
 
 
 # noinspection PyTypeChecker
 def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_area, matrices,
-                            project, noisematrix, pub_rating):
+                            project, noisematrix, pub_rating, report):
     if nrun < 2:
         return
     area = 1
@@ -182,14 +185,38 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     pub_rating["irr_cb_95"] = irr_cb_95
     y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
 
+    one_digit = "{:.1f}"
+    two_digit = "{:.2f}"
+
     ui_output["green_graph"] = point_graph_conversion(vets_org(exp_van, dev_2))
     ui_output["blue_graph"] = point_graph_conversion(exp_van)
     ui_output["red_graph"] = point_graph_conversion(vetd_org(exp_van, dev_2))
     ui_output["bar_graph"] = convert_graph_to_array(vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun))
     ui_output["print_values"] = {}
-    # todo pubrtaing and my_report assignments
-    one_digit = "{:.1f}"
-    two_digit = "{:.2f}"
+    report["van_mc_values"] = {
+        "qNPV": exp_van,
+        "cb+": cb_1,
+        "cb-": cb_2,
+        "npv": {
+            "value": one_digit.format(exp_van[vita]),
+            "conf_bound": one_digit.format(dev_2[vita]),
+            "value_at_risk": one_digit.format(npv_var_bp),
+            "cond_value_at_risk": one_digit.format(npv_cond_var_bp)
+        },
+        "irr": {
+            "value": one_digit.format(irr_xi * 100),
+            "conf_bound": one_digit.format(irr_cb_95 * 100),
+            "value_at_risk": one_digit.format(irr_var_bp * 100),
+            "cond_value_at_risk": one_digit.format(irr_cvar_bp * 100)
+        },
+        "dpbp": {
+            "value": one_digit.format(exp_dpbp),
+            "conf_bound": one_digit.format(dev_dpbp_2),
+            "value_at_risk": one_digit.format(dpb_var_bp),
+            "cond_value_at_risk": one_digit.format(dpb_cvar_bp)
+        }
+    }
+
     ui_output["print_values"]["y_max"] = y_max
     ui_output["print_values"]["y_min"] = y_min
     ui_output["print_values"]["nrun"] = nrun

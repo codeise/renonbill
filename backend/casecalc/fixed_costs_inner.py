@@ -157,16 +157,18 @@ def calculate_costs(current_params, planned_params, common_params, constants, e_
     invest_heating = (cost + cost1 + cost2 + cost5 + cost6 + cost7 + cost8) * ndw
     invest_dhw = (cost3 + cost4) * ndw
 
-    report["heating_generator_cost"] = cost * ndw
-    report["heating_emitter_cost"] = cost1 * ndw
-    report["heating_solar_cost"] = cost2 * ndw
-    report["dhw_generator_cost"] = cost3 * ndw
-    report["dhw_solar_cost"] = cost4 * ndw
-    report["window_cost"] = cost8 * ndw
-    report["wall_envelope_cost"] = cost5 * ndw
-    report["roof_envelope_cost"] = cost6 * ndw
-    report["floor_envelope_cost"] = cost7 * ndw
-    report["total_cost"] = invest_heating + invest_dhw
+    report["individual_costs"] = {
+        "heating_generator_cost": cost * ndw,
+        "heating_emitter_cost": cost1 * ndw,
+        "heating_solar_cost": cost2 * ndw,
+        "dhw_generator_cost": cost3 * ndw,
+        "dhw_solar_cost": cost4 * ndw,
+        "window_cost": cost8 * ndw,
+        "wall_envelope_cost": cost5 * ndw,
+        "roof_envelope_cost": cost6 * ndw,
+        "floor_envelope_cost": cost7 * ndw,
+        "total_cost": invest_heating + invest_dhw
+    }
 
     return {
         "heating_cost": invest_heating,

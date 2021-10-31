@@ -63,24 +63,41 @@ def costifissi_cos_val(cdf, npv_values, case, total_costs, loan, bonus):
 
 # costifissi_total_values = ctv
 def costifissi_report_fill_total(ctv, report):
-    report["total_current_fuel_energy"] = ctv["current_fuel_energy"] / 3.6
-    report["total_planned_fuel_energy"] = ctv["planned_fuel_energy"] / 3.6
-    report["total_saved_fuel_energy"] = ctv["saved_fuel_energy"] / 3.6
-    report["total_current_fuel_bill"] = ctv["current_fuel_bill"]
-    report["total_planned_fuel_bill"] = ctv["planned_fuel_bill"]
-    report["total_saved_fuel_bill"] = ctv["saved_fuel_bill"]
-    report["total_current_electric_energy"] = ctv["current_electric_energy"] / 3.6
-    report["total_planned_electric_energy"] = ctv["planned_electric_energy"] / 3.6
-    report["total_saved_electric_energy"] = ctv["saved_electric_energy"] / 3.6
-    report["total_current_electric_bill"] = ctv["current_electric_bill"]
-    report["total_planned_electric_bill"] = ctv["planned_electric_bill"]
-    report["total_saved_electric_bill"] = ctv["saved_electric_bill"]
-    report["total_current_heating_energy_loss"] = ctv["current_heating_energy_loss"] / 3.6
-    report["total_planned_heating_energy_loss"] = ctv["planned_heating_energy_loss"] / 3.6
-    report["total_saved_heating_energy_loss"] = ctv["saved_heating_energy_loss"] / 3.6
-    report["total_current_dhw_energy_loss"] = ctv["current_dhw_energy_loss"] / 3.6
-    report["total_planned_dhw_energy_loss"] = ctv["planned_dhw_energy_loss"] / 3.6
-    report["total_saved_dhw_energy_loss"] = ctv["saved_dhw_energy_loss"] / 3.6
+    one_digit = "{:.1f}"
+    report["total_costifissi_values"] = {
+        "total_current_fuel_energy": one_digit.format(ctv["current_fuel_energy"] / 3.6),
+        "total_planned_fuel_energy": one_digit.format(ctv["planned_fuel_energy"] / 3.6),
+        "total_saved_fuel_energy": one_digit.format(ctv["saved_fuel_energy"] / 3.6),
+        "total_current_electric_energy": one_digit.format(ctv["current_electric_energy"] / 3.6),
+        "total_planned_electric_energy": one_digit.format(ctv["planned_electric_energy"] / 3.6),
+        "total_saved_electric_energy": one_digit.format(ctv["saved_electric_energy"] / 3.6),
+        "total_current_fuel_bill": one_digit.format(ctv["current_fuel_bill"]),
+        "total_planned_fuel_bill": one_digit.format(ctv["planned_fuel_bill"]),
+        "total_saved_fuel_bill": one_digit.format(ctv["saved_fuel_bill"]),
+        "total_current_electric_bill": one_digit.format(ctv["current_electric_bill"]),
+        "total_planned_electric_bill": one_digit.format(ctv["planned_electric_bill"]),
+        "total_saved_electric_bill": one_digit.format(ctv["saved_electric_bill"]),
+        "total_current_energy_cons":
+            one_digit.format((ctv["current_fuel_energy"] + ctv["current_electric_energy"]) / 3.6),
+        "total_planned_energy_cons":
+            one_digit.format((ctv["planned_fuel_energy"] + ctv["planned_electric_energy"]) / 3.6),
+        "total_saved_energy_cons": one_digit.format((ctv["saved_fuel_energy"] + ctv["saved_electric_energy"]) / 3.6),
+        "total_current_energy_bill": one_digit.format(ctv["current_fuel_bill"] + ctv["current_electric_bill"]),
+        "total_planned_energy_bill": one_digit.format(ctv["planned_fuel_bill"] + ctv["planned_electric_bill"]),
+        "total_saved_energy_bill": one_digit.format(ctv["saved_fuel_bill"] + ctv["saved_electric_bill"]),
+        "total_current_heating_energy_loss": one_digit.format(ctv["current_heating_energy_loss"] / 3.6),
+        "total_planned_heating_energy_loss": one_digit.format(ctv["planned_heating_energy_loss"] / 3.6),
+        "total_saved_heating_energy_loss": one_digit.format(ctv["saved_heating_energy_loss"] / 3.6),
+        "total_current_dhw_energy_loss": one_digit.format(ctv["current_dhw_energy_loss"] / 3.6),
+        "total_planned_dhw_energy_loss": one_digit.format(ctv["planned_dhw_energy_loss"] / 3.6),
+        "total_saved_dhw_energy_loss": one_digit.format(ctv["saved_dhw_energy_loss"] / 3.6),
+        "total_current_energy_loss":
+            one_digit.format((ctv["current_heating_energy_loss"] + ctv["current_dhw_energy_loss"]) / 3.6),
+        "total_planned_energy_loss":
+            one_digit.format((ctv["planned_heating_energy_loss"] + ctv["planned_dhw_energy_loss"]) / 3.6),
+        "total_saved_energy_loss":
+            one_digit.format((ctv["saved_heating_energy_loss"] + ctv["saved_dhw_energy_loss"]) / 3.6)
+    }
 
 
 # costifissi_case_values = ccv
@@ -130,7 +147,7 @@ def costifissi_totals(ccv, ctv, i):
 
 
 def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematrix, year):
-    dr = case.common_params["discount_rate"]/100 + get_noise_value(noisematrix, case, "dr", year)
+    dr = case.common_params["discount_rate"] / 100 + get_noise_value(noisematrix, case, "dr", year)
     p_t = {
         "total_case_cost": round(get_total_case_cost(total_costs, case)["total_case_cost"], 1),
         "cost_loan_bonus": round(cos_val["cost_loan_bonus"], 1), "qvan": round(npv_values["qvan"], 1),
@@ -146,11 +163,18 @@ def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematri
     return p_t
 
 
-def costifissi_report_fill_investment(loan, npv_values, project, report, total_project_cost, total_project_cost_loan):
-    report["vita"] = npv_values["vita"]
-    report["investment"] = total_project_cost
-    report["investment_loan"] = total_project_cost_loan
-    report["loan"] = loan
-    report["loan_refund_time"] = project.params["loan_refund_years"]
-    report["loan_rate"] = project.params["loan_rate"]
-    report["tax_refund_time"] = project.params["incentives_refund_years"]
+def costifissi_report_fill_investment(loan, project, report, total_project_cost, total_project_cost_loan):
+    bonus = 0
+    if project.params["incentives_check"]:
+        bonus = project.params["incentives_amount_%"]
+    report["investment_values"] = {
+        "loan_check": project.params["loan_check"],
+        "loan_amount": loan * 100,
+        "loan_refund_years": project.params["loan_refund_years"],
+        "loan_rate": project.params["loan_rate"],
+        "bonus_check": project.params["incentives_check"],
+        "bonus_amount": bonus,
+        "bonus_refund_years": project.params["incentives_refund_years"],
+        "total_cost": total_project_cost,
+        "total_cost_loan": total_project_cost_loan
+    }
