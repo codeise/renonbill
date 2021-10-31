@@ -55,7 +55,7 @@ class TestDatabaseCalc(SimpleTestCase):
     def tearDownClass(cls):
         pass
 
-    def test_public_rating(self):
+    def atest_public_rating(self):
         report = {}
         pub_rating = init_pub_rating()
         ui_output = {}
@@ -77,7 +77,6 @@ class TestDatabaseCalc(SimpleTestCase):
             floor_area = consumi_van(self.cases, self.constants, 0, outflag, self.project, pub_rating, report, statics,
                                      p, ui_output, vita, year, matrices)
         project_rating_update(self.project, pub_rating, ui_output, floor_area, report)
-        x = 1
 
     def atest_non_energy_benefits(self):
         report = {}
@@ -190,7 +189,7 @@ class TestDatabaseCalc(SimpleTestCase):
                        pub_rating, report, statics, p, ui_output, vita, 0, vitamax, mc_values, matrices)
             # year = 0 for MC, loop through year for VAN
 
-    def atest_costifissi(self):
+    def test_costifissi(self):
         report = {}
         pub_rating = {}
         ui_output = {"t_min": {}, "t_med": {}, "hdd": {}, "rad": {}, "tday": {}}
@@ -212,6 +211,7 @@ class TestDatabaseCalc(SimpleTestCase):
                      outflag, matrices)
         fixed_costs_main(self.project, self.cases, self.constants, report, None, 0, vitamax)
         self.check_output(ui_output)
+        x = 1
 
     def check_output(self, ui_output):
         self.assertEqual(ui_output["current_heating_en_losses"], "208604")

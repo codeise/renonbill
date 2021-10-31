@@ -16,6 +16,7 @@ import os.path
 
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
+from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.public_rating import project_rating_update
 
@@ -130,6 +131,7 @@ def get_consumption_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+    fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
     save_rating_data(project.id, pub_rating)
     return Response(ui_output, status=status.HTTP_200_OK)
 
