@@ -115,23 +115,18 @@ const ProjectRatingTab = React.memo(function (props) {
     const {data, params, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
-    const [initialRun, setInitialRun] = useState(false)
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
 
     useEffect(() => {
         if (project_params) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
                 Object.keys(default_project_rating_params))))
+            const errors = validateRatingParams(project_params)
+            if (Object.keys(errors).length === 0) {
+                update(project_params)
+            }
         }
     }, [dispatch, prefix, project_params])
-
-    useEffect(() => {
-        const errors = validateRatingParams(params)
-        if (Object.keys(errors).length === 0 && !initialRun) {
-            update()
-            setInitialRun(true)
-        }
-    }, [params])
 
     const ratingData = [
         {
@@ -301,12 +296,12 @@ const ProjectRatingTab = React.memo(function (props) {
         },
     ];
 
-    function update() {
+    function update(params) {
         const errors = validateRatingParams(params)
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
             setUpdateLabel("Updating...")
-            return editProjectParams(project_id, {...project_params, ...params})
+            editProjectParams(project_id, {...project_params, ...params})
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
                 .then(() => setUpdateLabel(ProjectRating_updateLabel_default))
         } else {
@@ -327,7 +322,7 @@ const ProjectRatingTab = React.memo(function (props) {
         <div>
             <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
-            <Button className="mt-3 rb-button rb-purple-button" onClick={update}>{updateLabel}</Button>
+            <Button className="mt-3 rb-button rb-purple-button" onClick={e => update(params)}>{updateLabel}</Button>
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">
