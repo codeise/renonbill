@@ -12,7 +12,7 @@ function getVarsFromState(state, prefix) {
 }
 
 const ReportTab = React.memo(function (props) {
-
+    const project_id = props.project_id
     return (
         <div>
             <Card>
@@ -40,7 +40,7 @@ const ReportTab = React.memo(function (props) {
                             <div className="d-flex mt-4 ml-4">
                                 <Col sm="3">
                                     <div className="mt-1 mb-1">
-                                        <Link to="/report" className="rb-button rb-purple-button">Report</Link>
+                                        <Link to={"/report/" + project_id} className="rb-button rb-purple-button">Report</Link>
                                     </div>
                                 </Col>
                                 <Col sm="9">

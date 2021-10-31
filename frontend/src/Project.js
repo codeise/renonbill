@@ -162,8 +162,8 @@ function Project(props) {
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={tabs_disabled}>
                             <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id} key="nonEnergyBenefitsTab1"/>
                         </Tab>
-                        <Tab eventKey="report" title="Report">
-                            <ReportTab/>
+                        <Tab eventKey="report" title="Report" disabled={tabs_disabled}>
+                            <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                     </Tabs>
                 </Card.Body>

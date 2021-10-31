@@ -377,6 +377,7 @@ const defaultState = {
     },
     Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
+    Report_data: {},
 }
 
 const default_case_common_params = {

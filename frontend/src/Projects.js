@@ -9,9 +9,6 @@ import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {Project_EquipmentSetup_envelope_default} from "./defaultState";
-import {setEnvelopeDefaults} from "./Services/Case";
 
 const customStyles = {
     table: {

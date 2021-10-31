@@ -1,9 +1,8 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
-import {getPropsAreEqualFunction} from "./commonFunctions";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import Header from "./Header";
 import DataTable from "react-data-table-component";
@@ -17,98 +16,87 @@ import {
     Tooltip,
     Label,
 } from 'recharts';
+import {fetchReportData} from "./CoreFunctions";
+import {
+    dwelling_columns,
+    energy_analysis_columns, energy_losses_columns,
+    financial_analysis_columns,
+    investment_columns, monte_carlo_columns, non_energy_benefits_columns, npv_table_columns,
+    project_rating_columns
+} from "./report_tables_columns";
 
-function getVarsFromState(state, prefix) {
-    return state
-}
+function Report(props) {
+    const {state, dispatch} = props
+    const project_id = parseInt(props.match.params.id);
 
-const Report = React.memo(function (props) {
-    const dispatch = props.dispatch
-    const state = props.state
+    const data = state["Report_data"]
+    const investment_values = data["investment_values"] ?? {}
+    const financial_values = data["financial_values"] ?? {}
 
-    const investmentValues = [
+    let loan_check = investment_values["loan_check"]
+    let loan_amount = investment_values["loan_amount"] ?? ""
+    let loan_refund_years = investment_values["loan_refund_years"] ?? ""
+    let loan_amount_p = investment_values["loan_amount_%"] ?? ""
+    let loan_rate = investment_values["loan_rate"] ?? ""
+    let bonus_check = investment_values["bonus_check"]
+    let bonus_amount = investment_values["bonus_amount"] ?? ""
+    let bonus_amount_p = investment_values["bonus_amount_%"] ?? ""
+    let bonus_refund_years = investment_values["bonus_refund_years"] ?? ""
+    let total_cost = investment_values["total_cost"] ?? ""
+    let total_cost_loan = investment_values["total_cost_loan"] ?? ""
+
+
+    if (loan_check !== undefined && !loan_check) {
+        loan_amount = ""
+        loan_refund_years = ""
+        loan_rate = ""
+    }
+
+    if (bonus_check !== undefined && !bonus_check) {
+        bonus_amount = ""
+        bonus_refund_years = ""
+    }
+
+    useEffect(() => {
+        fetchReportData(dispatch, project_id)
+    }, [dispatch, project_id])
+
+    useEffect(() => {
+        console.log("Report_data", data)
+    }, [data])
+
+    const investment_data = [
         {
             columnName: "Intervention Costs",
-            amount: 689153.5,
+            amount: total_cost,
             amountPerc: "",
             refundTime: "",
             rate: "",
         },
         {
             columnName: "Loan",
-            amount: 585780.5,
-            amountPerc: 85,
-            refundTime: 20,
-            rate: 5,
+            amount: loan_amount,
+            amountPerc: loan_amount_p,
+            refundTime: loan_refund_years,
+            rate: loan_rate,
         },
         {
             columnName: "Tax Incentive",
-            amount: -413492.1,
-            amountPerc: 60,
-            refundTime: 15,
+            amount: bonus_amount,
+            amountPerc: bonus_amount_p,
+            refundTime: bonus_refund_years,
             rate: "",
         },
         {
             columnName: "Initial Investment",
-            amount: 103373,
+            amount: total_cost_loan,
             amountPerc: "",
             refundTime: "",
             rate: "",
         },
 
     ]
-    let investment = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'amount',
-            selector: 'amount',
-        },
-        {
-            name: 'amount %',
-            selector: 'amountPerc',
-        },
-        {
-            name: 'refund time, yrs.',
-            selector: 'refundTime',
-        },
-        {
-            name: 'rate %',
-            selector: 'rate',
-        },
-
-    ];
-
-    let financialAnalysis = [
-        {
-            name: 'Time horizon',
-            selector: 'timeHorizon',
-        },
-        {
-            name: 'Initial Investment',
-            selector: 'InitInvestment',
-        },
-        {
-            name: 'NPV, €',
-            selector: 'npv',
-        },
-        {
-            name: 'IRR',
-            selector: 'irr',
-        },
-        {
-            name: 'PI',
-            selector: 'pi',
-        },
-        {
-            name: 'DPB, yrs.',
-            selector: 'dpb',
-        },
-
-    ];
-    const financialAnalysisValues = [
+    const financial_analysis_data = [
         {
             timeHorizon: 25,
             InitInvestment: 103373,
@@ -118,35 +106,7 @@ const Report = React.memo(function (props) {
             dpb: 36.8,
         },
     ]
-
-    let projectRating = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'Weights',
-            selector: 'weights',
-        },
-        {
-            name: 'min | max',
-            selector: 'minMax',
-        },
-        {
-            name: 'Values',
-            selector: 'values',
-        },
-        {
-            name: 'Confidence',
-            selector: 'confidence',
-        },
-        {
-            name: 'Ratings',
-            selector: 'ratings',
-        },
-
-    ];
-    const projectRatingValues = [
+    const project_rating_data = [
         {
             columnName: "Energy Savings, %",
             weights: 2,
@@ -204,39 +164,7 @@ const Report = React.memo(function (props) {
             ratings: 0,
         },
     ]
-
-    let energyAnalysis = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'Fuel Energy consumption, k Wh',
-            selector: 'fuelCons',
-        },
-        {
-            name: 'Electric Energy consumption, k Wh',
-            selector: 'electricCons',
-        },
-        {
-            name: 'Fuel Energy Bill, €',
-            selector: 'fuelBill',
-        },
-        {
-            name: 'Electric Energy Bill',
-            selector: 'electricBill',
-        },
-        {
-            name: 'Energy Consumption, k Wh',
-            selector: 'consumption',
-        },
-        {
-            name: 'Energy Bill, €',
-            selector: 'bill',
-        },
-
-    ];
-    const energyAnalysisValues = [
+    const energy_analysis_data = [
         {
             columnName: "current",
             fuelCons: 288281.7,
@@ -266,27 +194,7 @@ const Report = React.memo(function (props) {
         },
 
     ]
-
-    let energyAnalysisLosses = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'Heating Energy losses, k Wh',
-            selector: 'heatingLosses',
-        },
-        {
-            name: 'DHW Energy losses, k Wh',
-            selector: 'dhwLosses',
-        },
-        {
-            name: 'Energy losses',
-            selector: 'energyLosses',
-        },
-
-    ];
-    const energyAnalysisLossesValues = [
+    const energy_losses_data = [
         {
             columnName: "current",
             heatingLosses: 208604.2,
@@ -306,43 +214,7 @@ const Report = React.memo(function (props) {
             energyLosses: 68112.7,
         },
     ]
-
-    let monteCarlo = [
-        {
-            name: '',
-            selector: 'columnName',
-            minWidth: '270px',
-            maxWidth: '270px'
-        },
-        {
-            name: 'Energy Savings',
-            selector: 'energySavings',
-        },
-        {
-            name: 'Bill Savings',
-            selector: 'billSavings',
-        },
-        {
-            name: 'Intervention Costs',
-            selector: 'interventionCosts',
-            minWidth: '170px',
-            maxWidth: '170px'
-        },
-        {
-            name: 'NPV',
-            selector: 'npv',
-        },
-        {
-            name: 'IRR',
-            selector: 'irr',
-        },
-        {
-            name: 'DPBP',
-            selector: 'dpbp',
-        },
-
-    ];
-    const monteCarloValues = [
+    const monte_carlo_data = [
         {
             columnName: "value",
             energySavings: 0,
@@ -380,99 +252,13 @@ const Report = React.memo(function (props) {
             dpbp: 0,
         },
     ]
-
-    let nonEnergyBenefits = [
-        {
-            name: 'score',
-            selector: 'score',
-        },
-        {
-            name: 'benefits',
-            selector: 'benefits',
-        },
-
-    ];
-    const nonEnergyBenefitsValues = [
+    const non_energy_benefits_data = [
         {
             score: "47.28%",
             benefits: 325864.57,
         },
     ]
-
-    let dwelling = [
-        {
-            name: 'dwelling indices',
-            selector: 'indices',
-        },
-        {
-            name: 'num of dwelling',
-            selector: 'numOfDwellings',
-        },
-        {
-            name: 'n floors',
-            selector: 'nFloors',
-        },
-        {
-            name: 'Country',
-            selector: 'country',
-        },
-        {
-            name: 'City',
-            selector: 'city',
-        },
-        {
-            name: 'Building',
-            selector: 'building',
-            minWidth: '130px',
-            maxWidth: '130px'
-        },
-        {
-            name: 'Age',
-            selector: 'age',
-        },
-        {
-            name: 'Plant Area',
-            selector: 'plantArea',
-        },
-        {
-            name: 'Costs',
-            selector: 'costs',
-        },
-        {
-            name: 'Investment',
-            selector: 'investment',
-        },
-        {
-            name: 'NPV',
-            selector: 'npv',
-        },
-        {
-            name: 'NPV/m2',
-            selector: 'npvm2',
-        },
-        {
-            name: 'IRR',
-            selector: 'irr',
-        },
-        {
-            name: 'IRR-Drate',
-            selector: 'irrDrate',
-        },
-        {
-            name: 'Drate',
-            selector: 'drate',
-        },
-        {
-            name: 'PI',
-            selector: 'pi',
-        },
-        {
-            name: 'DPBP',
-            selector: 'dpbp',
-        },
-
-    ];
-    const dwellingValues = [
+    const dwelling_data = [
         {
             indices: "#1",
             numOfDwellings: 2,
@@ -531,27 +317,7 @@ const Report = React.memo(function (props) {
             dpbp: 4.8,
         },
     ]
-
-    let graphTable = [
-        {
-            name: 'year',
-            selector: 'year',
-        },
-        {
-            name: 'NPV',
-            selector: 'npv',
-        },
-        {
-            name: 'CB+',
-            selector: 'cbPlus',
-        },
-        {
-            name: 'CB-',
-            selector: 'cbMinus',
-        },
-
-    ];
-    const graphTableValues = [
+    const npv_table_data = [
         {
             year: 0,
             npv: -103373.0,
@@ -709,8 +475,7 @@ const Report = React.memo(function (props) {
             cbMinus: "0",
         },
     ]
-
-    const data = [
+    const npv_graph_data = [
         {
             x: 0,
             y: -100500,
@@ -818,6 +583,19 @@ const Report = React.memo(function (props) {
 
     ];
 
+    function getTablePart(title, data, columns) {
+        return <React.Fragment>
+            {title ? <div className="mt-4">{title}</div> : null}
+            <Card className="mt-1">
+                <DataTable
+                    data={data}
+                    columns={columns}
+                    customStyles={project_styles}
+                    noHeader={true}
+                    conditionalRowStyles={conditionalRowStyles}
+                />
+            </Card></React.Fragment>
+    }
 
     return (
         <Container className="pt-3">
@@ -826,98 +604,18 @@ const Report = React.memo(function (props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
                 <Card.Body className="h-100 card-min-height" style={{backgroundColor: 'transparent', zIndex: 999}}>
-                    <Header dispatch={dispatch} state={state} comboboxVisible={false} project_id={props.project_id}/>
-                    <div className="mt-4">Investment</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={investmentValues}
-                            columns={investment}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <div className="mt-4">Financial Analysis</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={financialAnalysisValues}
-                            columns={financialAnalysis}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-
-                    <div className="mt-4">Project Rating</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={projectRatingValues}
-                            columns={projectRating}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <div className="mt-4">Energy Analysis</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={energyAnalysisValues}
-                            columns={energyAnalysis}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <Card className="mt-3">
-                        <DataTable
-                            data={energyAnalysisLossesValues}
-                            columns={energyAnalysisLosses}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <div className="mt-4">Monte Carlo & At Risk Analysis</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={monteCarloValues}
-                            columns={monteCarlo}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <div className="mt-4">Non Energy Benefits</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={nonEnergyBenefitsValues}
-                            columns={nonEnergyBenefits}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
-                    <div className="mt-4">Dwelling indices</div>
-                    <Card className="mt-1">
-                        <DataTable
-                            data={dwellingValues}
-                            columns={dwelling}
-                            customStyles={project_styles}
-                            noHeader={true}
-                            conditionalRowStyles={conditionalRowStyles}
-                        />
-                    </Card>
+                    <Header dispatch={dispatch} state={state} comboboxVisible={false} project_id={project_id}/>
+                    {getTablePart("Investment", investment_columns, investment_data)}
+                    {getTablePart("Financial Analysis", financial_analysis_columns, financial_analysis_data)}
+                    {getTablePart("Project Rating", project_rating_columns, project_rating_data)}
+                    {getTablePart("Energy Analysis", energy_analysis_columns, energy_analysis_data)}
+                    {getTablePart(null, energy_losses_columns, energy_losses_data)}
+                    {getTablePart("Monte Carlo & At Risk Analysis", monte_carlo_columns, monte_carlo_data)}
+                    {getTablePart("Non Energy Benefits", non_energy_benefits_columns, non_energy_benefits_data)}
+                    {getTablePart("Dwelling indices", dwelling_columns, dwelling_data)}
                     <Row>
                         <Col sm="6">
-                            <Card className="mt-4">
-                                <DataTable
-                                    data={graphTableValues}
-                                    columns={graphTable}
-                                    customStyles={project_styles}
-                                    noHeader={true}
-                                    conditionalRowStyles={conditionalRowStyles}
-                                />
-                            </Card>
+                            {getTablePart(null, npv_table_columns, npv_table_data)}
                         </Col>
                         <Col sm="6">
                             <Card className="mt-4">
@@ -942,9 +640,8 @@ const Report = React.memo(function (props) {
                                         </YAxis>
                                         <ZAxis type="number" range={[100]}/>
                                         <Tooltip/>
-                                        <Scatter name="yrs" data={data} fill="#8884d8" line shape="dots"/>
+                                        <Scatter name="yrs" data={npv_graph_data} fill="#8884d8" line shape="dots"/>
                                     </ScatterChart>
-
                                 </Card.Body>
                             </Card>
 
@@ -955,6 +652,6 @@ const Report = React.memo(function (props) {
             </Card>
         </Container>
     )
-}, getPropsAreEqualFunction(getVarsFromState, () => null))
+}
 
 export default Report

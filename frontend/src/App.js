@@ -28,9 +28,8 @@ function App() {
                                         component={Projects} dispatch={dispatch} state={state}/>
                     <AuthenticatedRoute exact path="/project/:id"
                                         component={Project} dispatch={dispatch} state={state}/>
-                    <AuthenticatedRoute exact path="/report"
+                    <AuthenticatedRoute exact path="/report/:id"
                                         component={Report} dispatch={dispatch} state={state}/>
-
                 </Switch>
             </Router> : null
     );

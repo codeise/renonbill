@@ -18,7 +18,8 @@ from django.urls import include, path
 from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_project_id, get_projects_by_user_id, \
     upload_constants, get_constants_by_user_id, get_heating_types, download_constants, \
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
-    run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data
+    run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
+    get_report_data
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -54,4 +55,5 @@ urlpatterns = [
     path('default_discount_rates/<int:user_id>', get_default_discount_rates, name='get-default-discount-rates'),
     path('rating_data/', get_rating_data, name='get-rating-data'),
     path('nonenergy_data/', get_nonenergy_data, name='get-nonenergy-data'),
+    path('report_data/', get_report_data, name='get-report-data'),
 ]

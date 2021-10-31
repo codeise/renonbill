@@ -276,3 +276,13 @@ def get_nonenergy_data(request):
     save_rating_data(project.id, pub_rating)
     save_report_data(project.id, report)
     return Response(benefits_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def get_report_data(request):
+    project_id = request.data["project_id"]
+    if not project_id:
+        return Response({}, status=status.HTTP_400_BAD_REQUEST)
+
+    data = project_service.get_by_id(project_id).rating_data
+    return Response(data, status=status.HTTP_200_OK)
