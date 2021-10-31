@@ -4,7 +4,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
-from api.services.project import save_rating_data
+from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
@@ -131,6 +131,7 @@ def get_consumption_data(request):
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
     save_rating_data(project.id, pub_rating)
+    save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -176,6 +177,7 @@ def run_monte_carlo(request):
     ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
 
     save_rating_data(project.id, pub_rating)
+    save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -189,6 +191,7 @@ def run_npv(request):
     pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
                                  ui_output, vita)
     save_rating_data(project.id, pub_rating)
+    save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -210,6 +213,7 @@ def run_mc_npv(request):
                            statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
 
     save_rating_data(project.id, pub_rating)
+    save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -244,7 +248,8 @@ def get_rating_data(request):
     pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
                                  matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
-    project_rating_update(project, project.rating_data, ui_output, floor_area)
+    project_rating_update(project, project.rating_data, ui_output, floor_area, report)
+    save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -266,6 +271,8 @@ def get_nonenergy_data(request):
 
     for case in cases:
         benefits_output[case.id] = {}
-        calculate_benefits(case, benefits_output, total_cost, totals)
+        calculate_benefits(case, benefits_output, total_cost, totals, report)
 
+    save_rating_data(project.id, pub_rating)
+    save_report_data(project.id, report)
     return Response(benefits_output, status=status.HTTP_200_OK)

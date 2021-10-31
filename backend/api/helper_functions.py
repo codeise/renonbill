@@ -34,7 +34,7 @@ def get_calc_endpoint_common_data(request, ui_output_init=None):
     else:
         user_id, project_id, case_ids, constants, project, cases = common_data
 
-    report = {}
+    report = project.report_data
     pub_rating = project.rating_data
     ui_output = {}
     if ui_output_init:

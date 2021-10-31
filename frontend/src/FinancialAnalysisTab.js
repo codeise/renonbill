@@ -53,8 +53,14 @@ const UpperGraphs = React.memo(function (props) {
         const state = getVarsFromState(props.state, prefix)
         const dispatch = props.dispatch
         const {project_params, params, npvData, npvLabel} = state
-        const {taxCheck, taxAmount, taxRefundTime, loanCheck, loanAmount, loanRate, loanRefundTime, timeHorizonYears}
-            = params
+        const taxCheck = params["taxCheck"] ?? false;
+        const taxAmount = params["taxAmount"] ?? 0;
+        const taxRefundTime = params["taxRefundTime"] ?? 0;
+        const loanCheck = params["loanCheck"] ?? false;
+        const loanAmount = params["loanAmount"] ?? 0;
+        const loanRate = params["loanRate"] ?? 0;
+        const loanRefundTime = params["loanRefundTime"] ?? 0;
+        const timeHorizonYears = params["timeHorizonYears"] ?? 0;
         const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
         useEffect(() => {

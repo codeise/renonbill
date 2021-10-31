@@ -6,8 +6,11 @@ import {BASE_URL} from "./environment_vars";
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
     return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
         "Project_Details_consumptionData").then(r => {
-        if (r.data) dispatchSetField(dispatch, "ProjectRating_params",
-            "max_NPV", Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100)
+        if (r.data) {
+            const max_npv = Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100;
+            dispatchSetField(dispatch, "ProjectRating_params",
+                "max_NPV", !isNaN(max_npv) ? max_npv : 0)
+        }
     })
 }
 
