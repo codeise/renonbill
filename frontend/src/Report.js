@@ -30,21 +30,33 @@ function Report(props) {
     const project_id = parseInt(props.match.params.id);
 
     const data = state["Report_data"]
+    const time_horizon_years = data["vita"] ?? ""
     const investment_values = data["investment_values"] ?? {}
     const financial_values = data["financial_values"] ?? {}
+    const pub_rating = data["pub_rating"] ?? {}
 
-    let loan_check = investment_values["loan_check"]
-    let loan_amount = investment_values["loan_amount"] ?? ""
-    let loan_refund_years = investment_values["loan_refund_years"] ?? ""
+    //investment values
+    let {
+        loan_check, loan_amount, loan_refund_years, loan_rate, bonus_check, bonus_amount,
+        bonus_refund_years, total_cost, total_cost_loan
+    } = investment_values
     let loan_amount_p = investment_values["loan_amount_%"] ?? ""
-    let loan_rate = investment_values["loan_rate"] ?? ""
-    let bonus_check = investment_values["bonus_check"]
-    let bonus_amount = investment_values["bonus_amount"] ?? ""
     let bonus_amount_p = investment_values["bonus_amount_%"] ?? ""
-    let bonus_refund_years = investment_values["bonus_refund_years"] ?? ""
-    let total_cost = investment_values["total_cost"] ?? ""
-    let total_cost_loan = investment_values["total_cost_loan"] ?? ""
 
+    //project rating values
+    let [weight1, weight2, weight3, weight4, weight5, weight6, weight7] = (pub_rating["weight_values"] ?? [])
+    let [min1, min2, min3, min4, min5, min6, min7] = (pub_rating["min_values"] ?? [])
+    let [max1, max2, max3, max4, max5, max6, max7] = (pub_rating["max_values"] ?? [])
+    let [exp1, exp2, exp3, exp4, exp5, exp6, exp7] = (pub_rating["exp_values"] ?? [])
+    let [cb1, cb2, cb3, cb4, cb5, cb6, cb7] = (pub_rating["cb_values"] ?? [])
+    let [rating1, rating2, rating3, rating4, rating5, rating6, rating7] = (pub_rating["rating_values"] ?? [])
+    const {score1, score2} = pub_rating
+
+    //financial values
+    const npv = exp2
+    const irr = exp3
+    let lab_pi = financial_values["LabPI"]
+    let dpbp = financial_values["DPBP"]
 
     if (loan_check !== undefined && !loan_check) {
         loan_amount = ""
@@ -64,6 +76,10 @@ function Report(props) {
     useEffect(() => {
         console.log("Report_data", data)
     }, [data])
+
+    function getMinMax(min, max) {
+        return (min ?? "") + " | " + (max ?? "");
+    }
 
     const investment_data = [
         {
@@ -98,76 +114,76 @@ function Report(props) {
     ]
     const financial_analysis_data = [
         {
-            timeHorizon: 25,
-            InitInvestment: 103373,
-            npv: -82391,
-            irr: -1.3,
-            pi: 0.2,
-            dpb: 36.8,
+            timeHorizon: time_horizon_years ?? "",
+            InitInvestment: total_cost_loan ?? "",
+            npv: npv ?? "",
+            irr: irr ?? "",
+            pi: lab_pi ?? "",
+            dpb: dpbp ?? "",
         },
     ]
     const project_rating_data = [
         {
             columnName: "Energy Savings, %",
-            weights: 2,
-            minMax: "5 | 60",
-            values: 63.9,
-            confidence: "n/a",
-            ratings: 82.9,
+            weights: weight1 ?? "",
+            minMax: getMinMax(min1, max1),
+            values: exp1 ?? "",
+            confidence: cb1 ?? "",
+            ratings: rating1 ?? "",
         },
         {
             columnName: "NPV, €",
-            weights: 5,
-            minMax: "0 | 10000",
-            values: -82391,
-            confidence: "n/a",
-            ratings: 0,
+            weights: weight2 ?? "",
+            minMax: getMinMax(min2, max2),
+            values: exp2 ?? "",
+            confidence: cb2 ?? "",
+            ratings: rating2 ?? "",
         },
         {
             columnName: "IRR, %",
-            weights: 1,
-            minMax: "7 | 15",
-            values: -1.3,
-            confidence: "n/a",
-            ratings: 0,
+            weights: weight3 ?? "",
+            minMax: getMinMax(min3, max3),
+            values: exp3 ?? "",
+            confidence: cb3 ?? "",
+            ratings: rating3 ?? "",
         },
         {
             columnName: "Disc. PayBack, yrs.",
-            weights: 7,
-            minMax: "20 | 7",
-            values: 36.8,
-            confidence: "n/a",
-            ratings: 0,
+            weights: weight4 ?? "",
+            minMax: getMinMax(min4, max4),
+            values: exp4 ?? "",
+            confidence: cb4 ?? "",
+            ratings: rating4 ?? "",
         },
         {
             columnName: "Loss Risk, %",
-            weights: 3,
-            minMax: "10 | 0",
-            values: 0,
-            confidence: "-",
-            ratings: 100,
+            weights: weight5 ?? "",
+            minMax: getMinMax(min5, max5),
+            values: exp5 ?? "",
+            confidence: cb5 ?? "",
+            ratings: rating5 ?? "",
         },
         {
             columnName: "Churn Rate, %",
-            weights: 1,
-            minMax: "15 | 0",
-            values: 6.6,
-            confidence: 8.5,
-            ratings: 89.3,
+            weights: weight6 ?? "",
+            minMax: getMinMax(min6, max6),
+            values: exp6 ?? "",
+            confidence: cb6 ?? "",
+            ratings: rating6 ?? "",
         },
         {
             columnName: "Default Rate, %",
-            weights: 4,
-            minMax: "5 | 0",
-            values: 4.8,
-            confidence: 9.8,
-            ratings: 0,
+            weights: weight7 ?? "",
+            minMax: getMinMax(min7, max7),
+            values: exp7 ?? "",
+            confidence: cb7 ?? "",
+            ratings: rating7 ?? "",
         },
     ]
     const energy_analysis_data = [
         {
             columnName: "current",
-            fuelCons: 288281.7,
+            fuelCons: total_current_fuel_energy,
             electricCons: 73073.7,
             fuelBill: 29354.2,
             electricBill: 17982.8,
@@ -176,7 +192,7 @@ function Report(props) {
         },
         {
             columnName: "planned",
-            fuelCons: 103504.5,
+            fuelCons: total_planned_fuel_energy,
             electricCons: 26883.5,
             fuelBill: 10589.2,
             electricBill: 6615.8,
@@ -185,7 +201,7 @@ function Report(props) {
         },
         {
             columnName: "savings",
-            fuelCons: 184777.2,
+            fuelCons: total_saved_fuel_energy,
             electricCons: 46190.2,
             fuelBill: 18765,
             electricBill: 11367,
