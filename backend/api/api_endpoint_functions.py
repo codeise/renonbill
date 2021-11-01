@@ -286,11 +286,12 @@ def get_report_data(request):
         return Response({}, status=status.HTTP_400_BAD_REQUEST)
 
     project = project_service.get_by_id(project_id)
-    data = project.rating_data
+    data = project.report_data
     cases = case_service.get_by_project_id(project_id)
     f_costs = fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     for case in cases:
         case.common_params = {**(case.common_params), **(f_costs[case.id])}
-    data["dwellings"] = cases
+    case_serializer = CaseSerializer(cases, many=True)
+    data["dwellings"] = case_serializer.data
 
     return Response(data, status=status.HTTP_200_OK)

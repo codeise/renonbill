@@ -19,7 +19,6 @@ const investment_columns = [
         name: 'rate %',
         selector: 'rate',
     },
-
 ];
 const financial_analysis_columns = [
     {

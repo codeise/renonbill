@@ -47,7 +47,10 @@ def get_calc_endpoint_common_data(request, ui_output_init=None):
         "dpb": {},
         "pb": {}
     }
+    
     vitamax = get_vita(vcs)
+    report['vitamax'] = vitamax
+
     vita = min(project.params["time_horizon_years"], vitamax)
     for case in cases:
         p[case.id] = get_npv_per_case_params()

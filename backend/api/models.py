@@ -127,7 +127,7 @@ def get_default_report_data():
             "total_saved_energy_loss": 0
         },
         "financial_values": {
-            "qNPV": {"from_zero_to_vita": 0},
+            "qNPV": {},
             "LabPI": 0,
             "DPBP": 0
         },
@@ -156,9 +156,9 @@ def get_default_report_data():
             }
         },
         "van_mc_values": {
-            "qNPV": {"from_zero_to_vita": 0},
-            "cb+": {"from_zero_to_vita": 0},
-            "cb-": {"from_zero_to_vita": 0},
+            "qNPV": {},
+            "cb+": {},
+            "cb-": {},
             "npv": {
                 "value": 0,
                 "conf_bound": 0,
