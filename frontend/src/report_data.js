@@ -1,12 +1,13 @@
 import _ from 'lodash'
+import {_parseInputFloat, _parseInputInt} from "./commonFunctions";
 
 function getMinMax(min, max) {
-    return (min ?? "") + " | " + (max ?? "");
+    return _parseInputFloat(min, "") + " | " + _parseInputFloat(max, "");
 }
 
 function extractReportData(data) {
-    const vita = data["vita"] ?? 0
-    const vitamax = data["vitamax"] ?? 0
+    const vita = _parseInputInt(data["vita"], 0)
+    const vitamax = _parseInputInt(data["vitamax"], 0)
     const investment_values = data["investment_values"] ?? {}
     const financial_values = data["financial_values"] ?? {}
     const pub_rating = data["pub_rating"] ?? {}
@@ -21,8 +22,8 @@ function extractReportData(data) {
         loan_check, loan_amount, loan_refund_years, loan_rate, bonus_check, bonus_amount,
         bonus_refund_years, total_cost, total_cost_loan
     } = investment_values
-    let loan_amount_p = investment_values["loan_amount_%"] ?? ""
-    let bonus_amount_p = investment_values["bonus_amount_%"] ?? ""
+    let loan_amount_p = _parseInputFloat(investment_values["loan_amount_%"], "")
+    let bonus_amount_p = _parseInputFloat(investment_values["bonus_amount_%"], "")
 
     //project rating values
     let [weight1, weight2, weight3, weight4, weight5, weight6, weight7] = (Object.values(pub_rating["weight_values"] ?? {}) ?? [])
@@ -98,28 +99,28 @@ function extractReportData(data) {
     const investment_data = [
         {
             columnName: "Intervention Costs",
-            amount: total_cost ?? "",
+            amount: _parseInputFloat(total_cost, ""),
             amountPerc: "",
             refundTime: "",
             rate: "",
         },
         {
             columnName: "Loan",
-            amount: loan_amount ?? "",
-            amountPerc: loan_amount_p ?? "",
-            refundTime: loan_refund_years ?? "",
-            rate: loan_rate ?? "",
+            amount: _parseInputFloat(loan_amount, ""),
+            amountPerc: _parseInputFloat(loan_amount_p, ""),
+            refundTime: _parseInputFloat(loan_refund_years, ""),
+            rate: _parseInputFloat(loan_rate, ""),
         },
         {
             columnName: "Tax Incentive",
-            amount: bonus_amount ?? "",
-            amountPerc: bonus_amount_p ?? "",
-            refundTime: bonus_refund_years ?? "",
+            amount: _parseInputFloat(bonus_amount, ""),
+            amountPerc: _parseInputFloat(bonus_amount_p, ""),
+            refundTime: _parseInputFloat(bonus_refund_years, ""),
             rate: "",
         },
         {
             columnName: "Initial Investment",
-            amount: total_cost_loan ?? "",
+            amount: _parseInputFloat(total_cost_loan, ""),
             amountPerc: "",
             refundTime: "",
             rate: "",
@@ -128,163 +129,163 @@ function extractReportData(data) {
     ]
     const financial_analysis_data = [
         {
-            timeHorizon: vita ?? "",
-            InitInvestment: total_cost_loan ?? "",
-            npv: npv ?? "",
-            irr: irr ?? "",
-            pi: lab_pi ?? "",
-            dpb: dpbp ?? "",
+            timeHorizon: _parseInputFloat(vita, ""),
+            InitInvestment: _parseInputFloat(total_cost_loan, ""),
+            npv: _parseInputFloat(npv, ""),
+            irr: _parseInputFloat(irr, ""),
+            pi: _parseInputFloat(lab_pi, ""),
+            dpb: _parseInputFloat(dpbp, ""),
         },
     ]
     const project_rating_data = [
         {
             columnName: "Energy Savings, %",
-            weights: weight1 ?? "",
+            weights: _parseInputFloat(weight1, ""),
             minMax: getMinMax(min1, max1),
-            values: exp1 ?? "",
-            confidence: cb1 ?? "",
-            ratings: rating1 ?? "",
+            values: _parseInputFloat(exp1, ""),
+            confidence: _parseInputFloat(cb1, ""),
+            ratings: _parseInputFloat(rating1, ""),
         },
         {
             columnName: "NPV, €",
-            weights: weight2 ?? "",
+            weights: _parseInputFloat(weight2, ""),
             minMax: getMinMax(min2, max2),
-            values: exp2 ?? "",
-            confidence: cb2 ?? "",
-            ratings: rating2 ?? "",
+            values: _parseInputFloat(exp2, ""),
+            confidence: _parseInputFloat(cb2, ""),
+            ratings: _parseInputFloat(rating2, ""),
         },
         {
             columnName: "IRR, %",
-            weights: weight3 ?? "",
+            weights: _parseInputFloat(weight3, ""),
             minMax: getMinMax(min3, max3),
-            values: exp3 ?? "",
-            confidence: cb3 ?? "",
-            ratings: rating3 ?? "",
+            values: _parseInputFloat(exp3, ""),
+            confidence: _parseInputFloat(cb3, ""),
+            ratings: _parseInputFloat(rating3, ""),
         },
         {
             columnName: "Disc. PayBack, yrs.",
-            weights: weight4 ?? "",
+            weights: _parseInputFloat(weight4, ""),
             minMax: getMinMax(min4, max4),
-            values: exp4 ?? "",
-            confidence: cb4 ?? "",
-            ratings: rating4 ?? "",
+            values: _parseInputFloat(exp4, ""),
+            confidence: _parseInputFloat(cb4, ""),
+            ratings: _parseInputFloat(rating4, ""),
         },
         {
             columnName: "Loss Risk, %",
-            weights: weight5 ?? "",
+            weights: _parseInputFloat(weight5, ""),
             minMax: getMinMax(min5, max5),
-            values: exp5 ?? "",
-            confidence: cb5 ?? "",
-            ratings: rating5 ?? "",
+            values: _parseInputFloat(exp5, ""),
+            confidence: _parseInputFloat(cb5, ""),
+            ratings: _parseInputFloat(rating5, ""),
         },
         {
             columnName: "Churn Rate, %",
-            weights: weight6 ?? "",
+            weights: _parseInputFloat(weight6, ""),
             minMax: getMinMax(min6, max6),
-            values: exp6 ?? "",
-            confidence: cb6 ?? "",
-            ratings: rating6 ?? "",
+            values: _parseInputFloat(exp6, ""),
+            confidence: _parseInputFloat(cb6, ""),
+            ratings: _parseInputFloat(rating6, ""),
         },
         {
             columnName: "Default Rate, %",
-            weights: weight7 ?? "",
+            weights: _parseInputFloat(weight7, ""),
             minMax: getMinMax(min7, max7),
-            values: exp7 ?? "",
-            confidence: cb7 ?? "",
-            ratings: rating7 ?? "",
+            values: _parseInputFloat(exp7, ""),
+            confidence: _parseInputFloat(cb7, ""),
+            ratings: _parseInputFloat(rating7, ""),
         },
     ]
     const energy_analysis_data = [
         {
             columnName: "current",
-            fuelCons: total_current_fuel_energy ?? "",
-            electricCons: total_current_electric_energy ?? "",
-            fuelBill: total_current_fuel_bill ?? "",
-            electricBill: total_current_electric_bill ?? "",
-            consumption: total_current_energy_cons ?? "",
-            bill: total_current_energy_bill ?? "",
+            fuelCons: _parseInputFloat(total_current_fuel_energy, ""),
+            electricCons: _parseInputFloat(total_current_electric_energy, ""),
+            fuelBill: _parseInputFloat(total_current_fuel_bill, ""),
+            electricBill: _parseInputFloat(total_current_electric_bill, ""),
+            consumption: _parseInputFloat(total_current_energy_cons, ""),
+            bill: _parseInputFloat(total_current_energy_bill, ""),
         },
         {
             columnName: "planned",
-            fuelCons: total_planned_fuel_energy ?? "",
-            electricCons: total_planned_electric_energy ?? "",
-            fuelBill: total_planned_fuel_bill ?? "",
-            electricBill: total_planned_electric_bill ?? "",
-            consumption: total_planned_energy_cons ?? "",
-            bill: total_planned_energy_bill ?? "",
+            fuelCons: _parseInputFloat(total_planned_fuel_energy, ""),
+            electricCons: _parseInputFloat(total_planned_electric_energy, ""),
+            fuelBill: _parseInputFloat(total_planned_fuel_bill, ""),
+            electricBill: _parseInputFloat(total_planned_electric_bill, ""),
+            consumption: _parseInputFloat(total_planned_energy_cons, ""),
+            bill: _parseInputFloat(total_planned_energy_bill, ""),
         },
         {
             columnName: "savings",
-            fuelCons: total_saved_fuel_energy ?? "",
-            electricCons: total_saved_electric_energy ?? "",
-            fuelBill: total_saved_fuel_bill ?? "",
-            electricBill: total_saved_electric_bill ?? "",
-            consumption: total_saved_energy_cons ?? "",
-            bill: total_saved_energy_bill ?? "",
+            fuelCons: _parseInputFloat(total_saved_fuel_energy, ""),
+            electricCons: _parseInputFloat(total_saved_electric_energy, ""),
+            fuelBill: _parseInputFloat(total_saved_fuel_bill, ""),
+            electricBill: _parseInputFloat(total_saved_electric_bill, ""),
+            consumption: _parseInputFloat(total_saved_energy_cons, ""),
+            bill: _parseInputFloat(total_saved_energy_bill, ""),
         },
     ]
     const energy_losses_data = [
         {
             columnName: "current",
-            heatingLosses: total_current_heating_energy_loss ?? "",
-            dhwLosses: total_current_dhw_energy_loss ?? "",
-            energyLosses: total_current_energy_loss ?? "",
+            heatingLosses: _parseInputFloat(total_current_heating_energy_loss, ""),
+            dhwLosses: _parseInputFloat(total_current_dhw_energy_loss, ""),
+            energyLosses: _parseInputFloat(total_current_energy_loss, ""),
         },
         {
             columnName: "planned",
-            heatingLosses: total_planned_heating_energy_loss ?? "",
-            dhwLosses: total_planned_dhw_energy_loss ?? "",
-            energyLosses: total_planned_energy_loss ?? "",
+            heatingLosses: _parseInputFloat(total_planned_heating_energy_loss, ""),
+            dhwLosses: _parseInputFloat(total_planned_dhw_energy_loss, ""),
+            energyLosses: _parseInputFloat(total_planned_energy_loss, ""),
         },
         {
             columnName: "savings",
-            heatingLosses: total_saved_heating_energy_loss ?? "",
-            dhwLosses: total_saved_dhw_energy_loss ?? "",
-            energyLosses: total_saved_energy_loss ?? "",
+            heatingLosses: _parseInputFloat(total_saved_heating_energy_loss, ""),
+            dhwLosses: _parseInputFloat(total_saved_dhw_energy_loss, ""),
+            energyLosses: _parseInputFloat(total_saved_energy_loss, ""),
         },
     ]
     const monte_carlo_data = [
         {
             columnName: "value",
-            energySavings: energy_saving["value"] ?? "",
-            billSavings: bill_savings["value"] ?? "",
-            interventionCosts: intervention_cost["value"] ?? "",
-            npv: van_npv["value"] ?? "",
-            irr: van_irr["value"] ?? "",
-            dpbp: van_dpbp["value"] ?? "",
+            energySavings: _parseInputFloat(energy_saving["value"], ""),
+            billSavings: _parseInputFloat(bill_savings["value"], ""),
+            interventionCosts: _parseInputFloat(intervention_cost["value"], ""),
+            npv: _parseInputFloat(van_npv["value"], ""),
+            irr: _parseInputFloat(van_irr["value"], ""),
+            dpbp: _parseInputFloat(van_dpbp["value"], ""),
         },
         {
             columnName: "99 % confidence bounds",
-            energySavings: energy_saving["conf_bound"] ?? "",
-            billSavings: bill_savings["conf_bound"] ?? "",
-            interventionCosts: intervention_cost["conf_bound"] ?? "",
-            npv: van_npv["conf_bound"] ?? "",
-            irr: van_irr["conf_bound"] ?? "",
-            dpbp: van_dpbp["conf_bound"] ?? "",
+            energySavings: _parseInputFloat(energy_saving["conf_bound"], ""),
+            billSavings: _parseInputFloat(bill_savings["conf_bound"], ""),
+            interventionCosts: _parseInputFloat(intervention_cost["conf_bound"], ""),
+            npv: _parseInputFloat(van_npv["conf_bound"], ""),
+            irr: _parseInputFloat(van_irr["conf_bound"], ""),
+            dpbp: _parseInputFloat(van_dpbp["conf_bound"], ""),
         },
         {
             columnName: "Value at Risk",
-            energySavings: energy_saving["value_at_risk"] ?? "",
-            billSavings: bill_savings["value_at_risk"] ?? "",
-            interventionCosts: intervention_cost["value_at_risk"] ?? "",
-            npv: van_npv["value_at_risk"] ?? "",
-            irr: van_irr["value_at_risk"] ?? "",
-            dpbp: van_dpbp["value_at_risk"] ?? "",
+            energySavings: _parseInputFloat(energy_saving["value_at_risk"], ""),
+            billSavings: _parseInputFloat(bill_savings["value_at_risk"], ""),
+            interventionCosts: _parseInputFloat(intervention_cost["value_at_risk"], ""),
+            npv: _parseInputFloat(van_npv["value_at_risk"], ""),
+            irr: _parseInputFloat(van_irr["value_at_risk"], ""),
+            dpbp: _parseInputFloat(van_dpbp["value_at_risk"], ""),
         },
         {
             columnName: " Conditional Value at Risk",
-            energySavings: energy_saving["cond_value_at_risk"] ?? "",
-            billSavings: bill_savings["cond_value_at_risk"] ?? "",
-            interventionCosts: intervention_cost["cond_value_at_risk"] ?? "",
-            npv: van_npv["cond_value_at_risk"] ?? "",
-            irr: van_irr["cond_value_at_risk"] ?? "",
-            dpbp: van_dpbp["cond_value_at_risk"] ?? "",
+            energySavings: _parseInputFloat(energy_saving["cond_value_at_risk"], ""),
+            billSavings: _parseInputFloat(bill_savings["cond_value_at_risk"], ""),
+            interventionCosts: _parseInputFloat(intervention_cost["cond_value_at_risk"], ""),
+            npv: _parseInputFloat(van_npv["cond_value_at_risk"], ""),
+            irr: _parseInputFloat(van_irr["cond_value_at_risk"], ""),
+            dpbp: _parseInputFloat(van_dpbp["cond_value_at_risk"], ""),
         },
     ]
     const non_energy_benefits_data = [
         {
-            score: project_rating ?? "",
-            benefits: project_benefit ?? "",
+            score: _parseInputFloat(project_rating, ""),
+            benefits: _parseInputFloat(project_benefit, ""),
         },
     ]
     const dwelling_data = dwelling_values.map(c => {
@@ -313,22 +314,24 @@ function extractReportData(data) {
     const npv_table_data = zero_to_vita.map(year => {
         return {
             year: year,
-            npv: qnpv[year] ?? 0,
-            mc_npv: mc_qnpv[year] ?? 0,
-            cbPlus: cbplus[year] ?? 0,
-            cbMinus: cbminus[year] ?? 0,
+            npv: _parseInputFloat(qnpv[year], 0),
+            mc_npv: _parseInputFloat(mc_qnpv[year], 0),
+            cbPlus: _parseInputFloat(cbplus[year], 0),
+            cbMinus: _parseInputFloat(cbminus[year], 0),
         }
     })
     const npv_graph_data = zero_to_vita.map(year => {
         return {
             x: year,
-            y: qnpv[year] ?? 0,
-            mc_y: mc_qnpv[year] ?? 0
+            y: _parseInputFloat(qnpv[year], 0),
+            mc_y: _parseInputFloat(mc_qnpv[year], 0)
         }
     })
 
-    return {investment_data, financial_analysis_data, project_rating_data, energy_analysis_data, energy_losses_data,
-            monte_carlo_data, non_energy_benefits_data, dwelling_data, npv_table_data, npv_graph_data, vitamax}
+    return {
+        investment_data, financial_analysis_data, project_rating_data, energy_analysis_data, energy_losses_data,
+        monte_carlo_data, non_energy_benefits_data, dwelling_data, npv_table_data, npv_graph_data, vitamax
+    }
 }
 
 export {extractReportData}

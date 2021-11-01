@@ -1,6 +1,6 @@
 import React, {useEffect} from "react"
 import Container from "react-bootstrap/Container";
-import {Col} from "react-bootstrap";
+import {Button, Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
 import {conditionalRowStyles, project_styles} from "./common_styles";
@@ -64,6 +64,9 @@ function Report(props) {
                            style={{backgroundColor: 'rgb(243 243 243)', backgroundImage: "url(/renonbill_home1.jpg)"}}>
                 </Card.Body>
                 <Card.Body className="h-100 card-min-height" style={{backgroundColor: 'transparent', zIndex: 999}}>
+                    <div className="ml-3"><Button className="rb-button rb-purple-button"
+                                                  onClick={() => window.location.href = "/project/" + project_id}>Go
+                        back to Project</Button></div>
                     <Header dispatch={dispatch} state={state} comboboxVisible={false} project_id={project_id}/>
                     {getTablePart("Investment", investment_columns, investment_data)}
                     {getTablePart("Financial Analysis", financial_analysis_columns, financial_analysis_data)}
@@ -101,7 +104,6 @@ function Report(props) {
                                     </ScatterChart>
                                 </Card.Body>
                             </Card>
-
                         </Col>
                     </Row>
                 </Card.Body>
