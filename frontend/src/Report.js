@@ -24,19 +24,22 @@ import {
     investment_columns, monte_carlo_columns, non_energy_benefits_columns, npv_table_columns,
     project_rating_columns
 } from "./report_tables_columns";
+import _ from 'lodash'
 
 function Report(props) {
     const {state, dispatch} = props
     const project_id = parseInt(props.match.params.id);
 
     const data = state["Report_data"]
-    const time_horizon_years = data["vita"] ?? ""
+    const vita = data["vita"] ?? ""
     const investment_values = data["investment_values"] ?? {}
     const financial_values = data["financial_values"] ?? {}
     const pub_rating = data["pub_rating"] ?? {}
     const energy_values = data["total_costifissi_values"] ?? {}
     const mc_values = data["monte_carlo_values"] ?? {}
+    const van_mc_values = data["van_mc_values"] ?? {}
     const benefits_values = data["benefits"] ?? {}
+    const dwelling_values = data["dwellings"] ?? []
 
     //investment values
     let {
@@ -71,20 +74,49 @@ function Report(props) {
         bonus_amount = ""
         bonus_refund_years = ""
     }
+    const qnpv = (financial_values ?? {})["qNPV"] ?? {}
+    const mc_qnpv = (van_mc_values ?? {})["qNPV"] ?? {}
+    const cbplus = (van_mc_values ?? {})["cb+"] ?? {}
+    const cbminus = (van_mc_values ?? {})["cb-"] ?? {}
 
     //energy values
-    const {total_current_fuel_energy, total_planned_fuel_energy, total_saved_fuel_energy, total_current_electric_energy,
-        total_planned_electric_energy, total_saved_electric_energy, total_current_fuel_bill, total_planned_fuel_bill,
-        total_saved_fuel_bill, total_current_electric_bill, total_planned_electric_bill, total_saved_electric_bill,
-        total_current_energy_cons, total_planned_energy_cons, total_saved_energy_cons, total_current_energy_bill,
-        total_planned_energy_bill, total_saved_energy_bill, total_current_heating_energy_loss, total_planned_heating_energy_loss,
-        total_saved_heating_energy_loss, total_current_dhw_energy_loss, total_planned_dhw_energy_loss, total_saved_dhw_energy_loss,
-        total_current_energy_loss, total_planned_energy_loss, total_saved_energy_loss
+    const {
+        total_current_fuel_energy,
+        total_planned_fuel_energy,
+        total_saved_fuel_energy,
+        total_current_electric_energy,
+        total_planned_electric_energy,
+        total_saved_electric_energy,
+        total_current_fuel_bill,
+        total_planned_fuel_bill,
+        total_saved_fuel_bill,
+        total_current_electric_bill,
+        total_planned_electric_bill,
+        total_saved_electric_bill,
+        total_current_energy_cons,
+        total_planned_energy_cons,
+        total_saved_energy_cons,
+        total_current_energy_bill,
+        total_planned_energy_bill,
+        total_saved_energy_bill,
+        total_current_heating_energy_loss,
+        total_planned_heating_energy_loss,
+        total_saved_heating_energy_loss,
+        total_current_dhw_energy_loss,
+        total_planned_dhw_energy_loss,
+        total_saved_dhw_energy_loss,
+        total_current_energy_loss,
+        total_planned_energy_loss,
+        total_saved_energy_loss
     } = energy_values
 
     //monte carlo values
-    const {energy_saving, bill_savings, intervention_cost} = mc_values
-
+    const energy_saving = mc_values["energy_saving"] ?? {}
+    const bill_savings = mc_values["bill_savings"] ?? {}
+    const intervention_cost = mc_values["intervention_cost"] ?? {}
+    const van_npv = van_mc_values["npv"] ?? {}
+    const van_irr = van_mc_values["irr"] ?? {}
+    const van_dpbp = van_mc_values["dpbp"] ?? {}
     //non energy benefits values
     const {project_rating, project_benefit} = benefits_values
 
@@ -133,7 +165,7 @@ function Report(props) {
     ]
     const financial_analysis_data = [
         {
-            timeHorizon: time_horizon_years ?? "",
+            timeHorizon: vita ?? "",
             InitInvestment: total_cost_loan ?? "",
             npv: npv ?? "",
             irr: irr ?? "",
@@ -252,38 +284,38 @@ function Report(props) {
         {
             columnName: "value",
             energySavings: energy_saving["value"] ?? "",
-            billSavings: 0,
-            interventionCosts: 0,
-            npv: 0,
-            irr: 0,
-            dpbp: 0,
+            billSavings: bill_savings["value"] ?? "",
+            interventionCosts: intervention_cost["value"] ?? "",
+            npv: van_npv["value"] ?? "",
+            irr: van_irr["value"] ?? "",
+            dpbp: van_dpbp["value"] ?? "",
         },
         {
             columnName: "99 % confidence bounds",
-            energySavings: 0,
-            billSavings: 0,
-            interventionCosts: 0,
-            npv: 0,
-            irr: 0,
-            dpbp: 0,
+            energySavings: energy_saving["conf_bound"] ?? "",
+            billSavings: bill_savings["conf_bound"] ?? "",
+            interventionCosts: intervention_cost["conf_bound"] ?? "",
+            npv: van_npv["conf_bound"] ?? "",
+            irr: van_irr["conf_bound"] ?? "",
+            dpbp: van_dpbp["conf_bound"] ?? "",
         },
         {
             columnName: "Value at Risk",
-            energySavings: 0,
-            billSavings: 0,
-            interventionCosts: 0,
-            npv: 0,
-            irr: 0,
-            dpbp: 0,
+            energySavings: energy_saving["value_at_risk"] ?? "",
+            billSavings: bill_savings["value_at_risk"] ?? "",
+            interventionCosts: intervention_cost["value_at_risk"] ?? "",
+            npv: van_npv["value_at_risk"] ?? "",
+            irr: van_irr["value_at_risk"] ?? "",
+            dpbp: van_dpbp["value_at_risk"] ?? "",
         },
         {
             columnName: " Conditional Value at Risk",
-            energySavings: 0,
-            billSavings: 0,
-            interventionCosts: 0,
-            npv: 0,
-            irr: 0,
-            dpbp: 0,
+            energySavings: energy_saving["cond_value_at_risk"] ?? "",
+            billSavings: bill_savings["cond_value_at_risk"] ?? "",
+            interventionCosts: intervention_cost["cond_value_at_risk"] ?? "",
+            npv: van_npv["cond_value_at_risk"] ?? "",
+            irr: van_irr["cond_value_at_risk"] ?? "",
+            dpbp: van_dpbp["cond_value_at_risk"] ?? "",
         },
     ]
     const non_energy_benefits_data = [
@@ -292,330 +324,43 @@ function Report(props) {
             benefits: project_benefit ?? "",
         },
     ]
-    const dwelling_data = [
-        {
-            indices: "#1",
-            numOfDwellings: 2,
-            nFloors: 1,
-            country: "Italy",
-            city: "Roma",
-            building: "apartment",
-            age: "1991-2005",
-            plantArea: 115,
-            costs: 67945.01,
-            investment: 10191.75,
-            npv: -3179.00,
-            npvm2: -13.82,
-            irr: 0,
-            irrDrate: -8,
-            drate: 8,
-            pi: 0.69,
-            dpbp: 12.5,
-        },
-        {
-            indices: "#2",
-            numOfDwellings: 5,
-            nFloors: 8,
-            country: "Italy",
-            city: "Torino",
-            building: "multistorey",
-            age: ">2005",
-            plantArea: 90,
-            costs: 446842.41,
-            investment: 67026.36,
-            npv: 150575.60,
-            npvm2: 41.83,
-            irr: 0.9,
-            irrDrate: -4.1,
-            drate: 5,
-            pi: 3.25,
-            dpbp: 4,
-        },
-        {
-            indices: "#3",
-            numOfDwellings: 6,
-            nFloors: 1,
-            country: "Italy",
-            city: "Milano",
-            building: "detached house",
-            age: "1946-1960",
-            plantArea: 125,
-            costs: 174366.11,
-            investment: 26154.92,
-            npv: 29152.10,
-            npvm2: 38.87,
-            irr: 0.6,
-            irrDrate: -10.4,
-            drate: 11,
-            pi: 2.12,
-            dpbp: 4.8,
-        },
-    ]
-    const npv_table_data = [
-        {
-            year: 0,
-            npv: -103373.0,
-            cbPlus: "",
-            cbMinus: "",
-        },
-        {
-            year: 1,
-            npv: -104014.7,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 2,
-            npv: -104268.7,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 3,
-            npv: -104173.7,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 4,
-            npv: -103765.0,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 5,
-            npv: -103074.5, //rounded number is: -103074.543744691
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 6,
-            npv: -102131.527606916,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 7,
-            npv: -100962.480393779,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 8,
-            npv: -99591.5597913602,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 9,
-            npv: -98040.7684253568,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 10,
-            npv: -96330.1520130757,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 11,
-            npv: -94477.9782930045,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 12,
-            npv: -92500.8986627148,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 13,
-            npv: -90414.0942589394,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 14,
-            npv: -88231.4080369136,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 15,
-            npv: -85965.4642474116,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 16,
-            npv: -93922.4940799527,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 17,
-            npv: -101239.462354945,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 18,
-            npv: -107961.763324861,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 19,
-            npv: -114131.463022815,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 20,
-            npv: -119787.564844844,
-            cbPlus: "0.0",
-            cbMinus: "0.0",
-        },
-        {
-            year: 21,
-            npv: -111777.055503153,
-            cbPlus: "0",
-            cbMinus: "0",
-        },
-        {
-            year: 22,
-            npv: -104043.542002067,
-            cbPlus: "0",
-            cbMinus: "0",
-        },
-        {
-            year: 23,
-            npv: -96575.3042599017,
-            cbPlus: "0",
-            cbMinus: "0",
-        },
-        {
-            year: 24,
-            npv: -89361.260306423,
-            cbPlus: "0",
-            cbMinus: "0",
-        },
-        {
-            year: 25,
-            npv: -82390.9237595177,
-            cbPlus: "0",
-            cbMinus: "0",
-        },
-    ]
-    const npv_graph_data = [
-        {
+    const dwelling_data = dwelling_values.map(c => {
+        return {
+            indices: "#" + c.id,
+            numOfDwellings: c.dwelling_count,
+            nFloors: c.floor_count,
+            country: c.country,
+            city: c.city,
+            building: c.building_type,
+            age: c.building_year,
+            plantArea: c.floor_area,
+            costs: c.total_case_cost,
+            investment: c.cost_loan_bonus,
+            npv: c.qvan,
+            npvm2: c.qvan_m2,
+            irr: c.qirr,
+            irrDrate: c.qirr_discount,
+            drate: c.discount_rate,
+            pi: c.quick_pi,
+            dpbp: c.qpb,
+        }
+    })
+    const zero_to_vita = _.range(0, vita + 1)
+    const npv_table_data = zero_to_vita.map(year => {
+        return {
+            year: year,
+            npv: qnpv[year],
+            mc_npv: mc_qnpv[year],
+            cbPlus: cbplus[year],
+            cbMinus: cbminus[year],
+        }
+    })
+    const npv_graph_data = zero_to_vita.map(year => {
+        return {
             x: 0,
             y: -100500,
-        },
-        {
-            x: 1,
-            y: -100550,
-        },
-        {
-            x: 2,
-            y: -100580,
-        },
-        {
-            x: 3,
-            y: -100550,
-        },
-        {
-            x: 4,
-            y: -100500,
-        },
-        {
-            x: 5,
-            y: -100300,
-        },
-        {
-            x: 6,
-            y: -98500,
-        },
-        {
-            x: 7,
-            y: -96000,
-        },
-        {
-            x: 8,
-            y: -95000,
-        },
-        {
-            x: 9,
-            y: -93000,
-        },
-        {
-            x: 10,
-            y: -92000,
-        },
-        {
-            x: 11,
-            y: -90000,
-        },
-        {
-            x: 12,
-            y: -88000,
-        },
-        {
-            x: 13,
-            y: -87000,
-        },
-        {
-            x: 14,
-            y: -85000,
-        },
-        {
-            x: 15,
-            y: -83000,
-        },
-        {
-            x: 16,
-            y: -92000,
-        },
-        {
-            x: 17,
-            y: -103000,
-        },
-        {
-            x: 18,
-            y: -112000,
-        },
-        {
-            x: 19,
-            y: -116000,
-        },
-        {
-            x: 20,
-            y: -120000,
-        },
-        {
-            x: 21,
-            y: -113000,
-        },
-        {
-            x: 22,
-            y: -107000,
-        },
-        {
-            x: 23,
-            y: -95000,
-        },
-        {
-            x: 24,
-            y: -90000,
-        },
-        {
-            x: 25,
-            y: -80000,
-        },
-
-    ];
+        }
+    })
 
     function getTablePart(title, data, columns) {
         return <React.Fragment>
