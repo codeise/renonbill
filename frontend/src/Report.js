@@ -93,6 +93,7 @@ function Report(props) {
                                             <Label value="yrs" position="insideBottomRight" offset={-10}/>
                                         </XAxis>
                                         <YAxis type="number" dataKey="y" name="NPV"
+                                               tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}
                                                domain={[dataMin => (dataMin - Math.abs(dataMin * 10 / 100)),
                                                    dataMax => (dataMax + Math.abs(dataMax * 10 / 100))]}>
                                             <Label value="Net Present Value, €" position="insideTopLeft" /*angle={-90}*/
