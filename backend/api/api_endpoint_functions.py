@@ -129,8 +129,11 @@ def get_consumption_data(request):
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
+    user_id = request.data["user_id"]
+
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
     save_rating_data(project.id, pub_rating)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -176,7 +179,10 @@ def run_monte_carlo(request):
     ui_output['print_values']['savings'] = ui_output['print_values'].pop('saving')
     ui_output['graph_values']['savings'] = ui_output['graph_values'].pop('saving')
 
+    user_id = request.data["user_id"]
+
     save_rating_data(project.id, pub_rating)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -190,7 +196,10 @@ def run_npv(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
     pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
                                  ui_output, vita)
+    user_id = request.data["user_id"]
+
     save_rating_data(project.id, pub_rating)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -212,7 +221,10 @@ def run_mc_npv(request):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
                            statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
 
+    user_id = request.data["user_id"]
+
     save_rating_data(project.id, pub_rating)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -247,8 +259,10 @@ def get_rating_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
     pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
                                  matrices, ui_output, vita)
+    user_id = request.data["user_id"]
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area, report)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(ui_output, status=status.HTTP_200_OK)
 
@@ -260,7 +274,7 @@ def get_nonenergy_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-
+    user_id = request.data["user_id"]
     benefits_output = {}
     total_cost = full_consumi(project, cases, constants, vitamax, statics, p, vita, report,
                               pub_rating, ui_output, outflag, matrices)
@@ -274,6 +288,7 @@ def get_nonenergy_data(request):
         calculate_benefits(case, benefits_output, total_cost, totals, report)
 
     save_rating_data(project.id, pub_rating)
+    fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
     save_report_data(project.id, report)
     return Response(benefits_output, status=status.HTTP_200_OK)
 
