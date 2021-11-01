@@ -26,8 +26,8 @@ def calculate_benefits(case, benefits_output, total_cost, totals, report):
         totals["project_rating"] = totals["project_benefit"] / \
                                    (total_cost["total_heating_cost"] + total_cost["total_dhw_cost"])
     report["benefits"] = {
-        "project_rating": totals["project_rating"],
-        "project_benefit": totals["project_benefit"]
+        "project_rating": "{:.1f}".format(totals["project_rating"]),
+        "project_benefit": "{:.1f}".format(totals["project_benefit"])
     }
     one_digit = "{:.1f}"
     benefits_output[case.id]["lab_score"] = one_digit.format(total_rating * 100)

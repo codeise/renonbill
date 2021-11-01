@@ -175,6 +175,6 @@ def costifissi_report_fill_investment(loan, project, report, total_project_cost,
         "bonus_check": project.params["incentives_check"],
         "bonus_amount": bonus,
         "bonus_refund_years": project.params["incentives_refund_years"],
-        "total_cost": total_project_cost,
-        "total_cost_loan": total_project_cost_loan
+        "total_cost": "{:.1f}".format(total_project_cost),
+        "total_cost_loan": "{:.1f}".format(total_project_cost_loan)
     }
