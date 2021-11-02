@@ -122,7 +122,7 @@ const monte_carlo_desc_obj = {
                 id: "fixed_costs_noise_check",
                 checkbox_alias: "fixed_costs_noise_check",
                 checkbox_label: "Fixed Costs",
-                input_alias: "Sfloor_confidence"
+                input_alias: "fixed_costs_confidence"
             },
             {
                 id: "discount_rate_noise_check",

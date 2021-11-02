@@ -4,7 +4,7 @@ import Row from "react-bootstrap/Row";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import ComboBox from "./ComboBox";
-import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
+import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {monte_carlo_desc_obj} from "./constants";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {editProjectParams} from "./Services/Project";

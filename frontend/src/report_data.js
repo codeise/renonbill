@@ -5,6 +5,11 @@ function getMinMax(min, max) {
     return _parseInputFloat(min, "") + " | " + _parseInputFloat(max, "");
 }
 
+function parseRatingConfidence(confidence) {
+    const float_confidence = _parseInputFloat(confidence, "")
+    return float_confidence === -1000000.0 ? NaN.toString() : float_confidence
+}
+
 function extractReportData(data) {
     const vita = _parseInputInt(data["vita"], 0)
     const vitamax = _parseInputInt(data["vitamax"], 0)
@@ -143,7 +148,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight1, ""),
             minMax: getMinMax(min1, max1),
             values: _parseInputFloat(exp1, ""),
-            confidence: _parseInputFloat(cb1, ""),
+            confidence: parseRatingConfidence(cb1),
             ratings: _parseInputFloat(rating1, ""),
         },
         {
@@ -151,7 +156,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight2, ""),
             minMax: getMinMax(min2, max2),
             values: _parseInputFloat(exp2, ""),
-            confidence: _parseInputFloat(cb2, ""),
+            confidence: parseRatingConfidence(cb2),
             ratings: _parseInputFloat(rating2, ""),
         },
         {
@@ -159,7 +164,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight3, ""),
             minMax: getMinMax(min3, max3),
             values: _parseInputFloat(exp3, ""),
-            confidence: _parseInputFloat(cb3, ""),
+            confidence: parseRatingConfidence(cb3),
             ratings: _parseInputFloat(rating3, ""),
         },
         {
@@ -167,7 +172,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight4, ""),
             minMax: getMinMax(min4, max4),
             values: _parseInputFloat(exp4, ""),
-            confidence: _parseInputFloat(cb4, ""),
+            confidence: parseRatingConfidence(cb4),
             ratings: _parseInputFloat(rating4, ""),
         },
         {
@@ -175,7 +180,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight5, ""),
             minMax: getMinMax(min5, max5),
             values: _parseInputFloat(exp5, ""),
-            confidence: _parseInputFloat(cb5, ""),
+            confidence: parseRatingConfidence(cb5),
             ratings: _parseInputFloat(rating5, ""),
         },
         {
@@ -183,7 +188,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight6, ""),
             minMax: getMinMax(min6, max6),
             values: _parseInputFloat(exp6, ""),
-            confidence: _parseInputFloat(cb6, ""),
+            confidence: parseRatingConfidence(cb6),
             ratings: _parseInputFloat(rating6, ""),
         },
         {
@@ -191,7 +196,7 @@ function extractReportData(data) {
             weights: _parseInputFloat(weight7, ""),
             minMax: getMinMax(min7, max7),
             values: _parseInputFloat(exp7, ""),
-            confidence: _parseInputFloat(cb7, ""),
+            confidence: parseRatingConfidence(cb7),
             ratings: _parseInputFloat(rating7, ""),
         },
     ]
