@@ -9,8 +9,8 @@ def create_workbook(workbook, worksheet, data):
                                         'align': 'center', 'valign': 'vcenter',
                                         'bottom': 1, 'top': 1, 'text_wrap': True})
     row_names = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'valign': 'bottom'})
-    value = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, "bg_color": '#F2F2F2',
-                                 'align': 'center', 'valign': 'bottom', 'bottom': 1, 'top': 1})
+    value_format = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, "bg_color": '#F2F2F2',
+                                        'align': 'center', 'valign': 'bottom', 'bottom': 1, 'top': 1})
     text = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'align': 'left', 'valign': 'vcenter'})
     score = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 11, 'align': 'right'})
     # headers
@@ -18,173 +18,127 @@ def create_workbook(workbook, worksheet, data):
     # todo take these values from website
     worksheet.write(0, 4, "This will be taken from website", header)
     worksheet.write(1, 5, "This will be taken from website", sub_header)
-    # general case data
+    # general project data
     worksheet.write(3, 1, "Country", row_names)
     worksheet.write(3, 2, data["country"], text)
     worksheet.write(4, 1, "num of dwellings", row_names)
     worksheet.write(4, 2, data["number_of_dwellings"], text)
     worksheet.write(5, 1, "total surfase, m2", row_names)
     worksheet.write(5, 2, data["floor_area"], text)
-    # 'nvestment data
+    # investment data
     worksheet.write(8, 1, "Investment", part_header)
-    worksheet.write(8, 3, "amount", column_names)
-    worksheet.write(8, 4, "amount%", column_names)
-    worksheet.write(8, 5, "refund time yrs.", column_names)
-    worksheet.write(8, 6, "rate%", column_names)
-    worksheet.write(9, 2, "Intervention cost", row_names)
-    worksheet.write(9, 3, data["investment_values"]["total_cost"], value)
-    worksheet.write(10, 2, "Loan", row_names)
-    worksheet.write(10, 3, data["investment_values"]["loan_amount"], value)
-    worksheet.write(10, 4, data["investment_values"]["loan_amount_%"], value)
-    worksheet.write(10, 5, data["investment_values"]["loan_refund_years"], value)
-    worksheet.write(10, 6, data["investment_values"]["loan_rate"], value)
-    worksheet.write(11, 2, "Tax Incentive", row_names)
-    worksheet.write(11, 3, data["investment_values"]["bonus_amount"], value)
-    worksheet.write(11, 4, data["investment_values"]["bonus_amount_%"], value)
-    worksheet.write(11, 5, data["investment_values"]["bonus_refund_years"], value)
-    worksheet.write(12, 2, "Initial Investment", row_names)
-    worksheet.write(12, 3, data["investment_values"]["total_cost_loan"], value)
+    investment_columns = ["amount", "amount%", "refund time yrs.", "rate%"]
+    for i in range(0, len(investment_columns)):
+        worksheet.write(8, i + 3, investment_columns[i], column_names)
+
+    investment_rows = ["Intervention cost", "Loan", "Tax Incentive", "Initial Investment"]
+    for i in range(0, len(investment_rows)):
+        worksheet.write(9 + i, 2, investment_rows[i], row_names)
+
+    worksheet.write(9, 3, data["investment_values"]["total_cost"], value_format)
+
+    loan_values = ["loan_amount", "loan_amount_%", "loan_refund_years", "loan_rate"]
+    for i in range(0, len(loan_values)):
+        worksheet.write(10, 3 + i, data["investment_values"][loan_values[i]], value_format)
+
+    bonus_values = ["bonus_amount", "bonus_amount_%", "bonus_refund_years"]
+    for i in range(0, len(bonus_values)):
+        worksheet.write(11, 3 + i, data["investment_values"][bonus_values[i]], value_format)
+
+    worksheet.write(12, 3, data["investment_values"]["total_cost_loan"], value_format)
     # financial values
     worksheet.write(14, 1, "Financial Analysis", part_header)
-    worksheet.write(14, 3, "Time horizon", column_names)
-    worksheet.write(15, 3, data["vita"], value)
-    worksheet.write(14, 4, "Initial Investment", column_names)
-    worksheet.write(15, 4, data["investment_values"]["total_cost_loan"], value)
-    worksheet.write(14, 5, "NPV, €", column_names)
-    worksheet.write(15, 5, data["pub_rating"]["exp_values"]["2"], value)
-    worksheet.write(14, 6, "IRR", column_names)
-    worksheet.write(15, 6, data["pub_rating"]["exp_values"]["3"], value)
-    worksheet.write(14, 7, "PI", column_names)
-    worksheet.write(15, 7, data["financial_values"]["LabPI"], value)
-    worksheet.write(14, 8, "DPB, yrs.", column_names)
-    worksheet.write(15, 8, data["financial_values"]["DPBP"], value)
+    financial_columns = ["Financial Analysis", "Time horizon", "Initial Investment", "NPV, €", "IRR", "PI", "DPB, yrs."]
+    for i in range(0, len(financial_columns)):
+        worksheet.write(14, 3 + i, financial_columns[i], column_names)
+
+    worksheet.write(15, 3, data["vita"], value_format)
+    worksheet.write(15, 4, data["investment_values"]["total_cost_loan"], value_format)
+    worksheet.write(15, 5, data["pub_rating"]["exp_values"]["2"], value_format)
+    worksheet.write(15, 6, data["pub_rating"]["exp_values"]["3"], value_format)
+    worksheet.write(15, 7, data["financial_values"]["LabPI"], value_format)
+    worksheet.write(15, 8, data["financial_values"]["DPBP"], value_format)
     # project rating
     worksheet.write(17, 1, "Project Rating", part_header)
-    worksheet.write(17, 3, "Weights", column_names)
-    worksheet.write(17, 4, "Min", column_names)
-    worksheet.write(17, 5, "Max", column_names)
-    worksheet.write(17, 6, "Values", column_names)
-    worksheet.write(17, 7, "Confidence", column_names)
-    worksheet.write(17, 8, "Ratings", column_names)
-    worksheet.write(18, 2, "Energy Savings, %", row_names)
-    worksheet.write(19, 2, "NPV, €", row_names)
-    worksheet.write(20, 2, "IRR, %", row_names)
-    worksheet.write(21, 2, "Disc. PayBack, yrs.", row_names)
-    worksheet.write(22, 2, "Loss Risk, %", row_names)
-    worksheet.write(23, 2, "Churn Rate, %", row_names)
-    worksheet.write(24, 2, "Default Rate, %", row_names)
-    add_multiple_data_downwards(workbook, worksheet, 18, 3, data["pub_rating"]["weight_values"], value)
-    add_multiple_data_downwards(workbook, worksheet, 18, 4, data["pub_rating"]["min_values"], value)
-    add_multiple_data_downwards(workbook, worksheet, 18, 5, data["pub_rating"]["max_values"], value)
-    add_multiple_data_downwards(workbook, worksheet, 18, 6, data["pub_rating"]["exp_values"], value)
-    add_multiple_data_downwards(workbook, worksheet, 18, 7, data["pub_rating"]["cb_values"], value)
-    add_multiple_data_downwards(workbook, worksheet, 18, 8, data["pub_rating"]["rating_values"], value)
-    worksheet.write(25, 8, data["pub_rating"]["score_1"], score)
-    worksheet.write(25, 9, "Score #1", text)
-    worksheet.write(26, 8, data["pub_rating"]["score_2"], score)
-    worksheet.write(26, 9, "Score #2", text)
+    rating_columns = ["Weights", "Min", "Max", "Values", "Confidence", "Ratings"]
+    for i in range(0, len(rating_columns)):
+        worksheet.write(17, 3 + i, rating_columns[i], column_names)
+
+    rating_rows = ["Energy Savings, %", "NPV, €", "IRR, %", "Disc. PayBack, yrs.", "Loss Risk, %",
+                   "Churn Rate, %", "Default Rate, %"]
+    for i in range(0, len(rating_rows)):
+        worksheet.write(18 + i, 2, rating_rows[i], row_names)
+
+    rating_values = ["weight_values", "min_values", "max_values", "exp_values", "cb_values", "rating_values"]
+    for i in range(0, len(rating_values)):
+        add_multiple_data_downwards(workbook, worksheet, 18, 3 + i, data["pub_rating"][rating_values[i]], value_format)
+
+    for i in range(1, 2):
+        worksheet.write(25 + i - 1, 8, data["pub_rating"]["score_" + str(i)], score)
+        worksheet.write(25 + i - 1, 9, "Score #" + str(i), text)
     # energy analysis
     worksheet.write(27, 1, "Energy Analysis", part_header)
-    worksheet.write(27, 3, "Fuel Energy consumption, kWh", column_names)
-    worksheet.write(27, 4, "Electric Energy consumption, kWh", column_names)
-    worksheet.write(27, 5, "Fuel Energy Bill, €", column_names)
-    worksheet.write(27, 6, "Electric Energy Bill, €", column_names)
-    worksheet.write(27, 7, "Energy consumption, kWh", column_names)
-    worksheet.write(27, 8, "Energy Bill, €", column_names)
-    worksheet.write(27, 9, "Heating Energy losses, kWh", column_names)
-    worksheet.write(27, 10, "DHW Energy losses, kWh", column_names)
-    worksheet.write(27, 11, "Energy losses, kWh", column_names)
-    worksheet.write(28, 2, "current", row_names)
-    worksheet.write(29, 2, "planned", row_names)
-    worksheet.write(30, 2, "savings", row_names)
-    worksheet.write(28, 3, data["total_costifissi_values"]["total_current_fuel_energy"], value)
-    worksheet.write(29, 3, data["total_costifissi_values"]["total_planned_fuel_energy"], value)
-    worksheet.write(30, 3, data["total_costifissi_values"]["total_saved_fuel_energy"], value)
-    worksheet.write(28, 4, data["total_costifissi_values"]["total_current_electric_energy"], value)
-    worksheet.write(29, 4, data["total_costifissi_values"]["total_planned_electric_energy"], value)
-    worksheet.write(30, 4, data["total_costifissi_values"]["total_saved_electric_energy"], value)
-    worksheet.write(28, 5, data["total_costifissi_values"]["total_current_fuel_bill"], value)
-    worksheet.write(29, 5, data["total_costifissi_values"]["total_planned_fuel_bill"], value)
-    worksheet.write(30, 5, data["total_costifissi_values"]["total_saved_fuel_bill"], value)
-    worksheet.write(28, 6, data["total_costifissi_values"]["total_current_electric_bill"], value)
-    worksheet.write(29, 6, data["total_costifissi_values"]["total_planned_electric_bill"], value)
-    worksheet.write(30, 6, data["total_costifissi_values"]["total_saved_electric_bill"], value)
-    worksheet.write(28, 7, data["total_costifissi_values"]["total_current_energy_cons"], value)
-    worksheet.write(29, 7, data["total_costifissi_values"]["total_planned_energy_cons"], value)
-    worksheet.write(30, 7, data["total_costifissi_values"]["total_saved_energy_cons"], value)
-    worksheet.write(28, 8, data["total_costifissi_values"]["total_current_energy_bill"], value)
-    worksheet.write(29, 8, data["total_costifissi_values"]["total_planned_energy_bill"], value)
-    worksheet.write(30, 8, data["total_costifissi_values"]["total_saved_energy_bill"], value)
-    worksheet.write(28, 9, data["total_costifissi_values"]["total_current_heating_energy_loss"], value)
-    worksheet.write(29, 9, data["total_costifissi_values"]["total_planned_heating_energy_loss"], value)
-    worksheet.write(30, 9, data["total_costifissi_values"]["total_saved_heating_energy_loss"], value)
-    worksheet.write(28, 10, data["total_costifissi_values"]["total_current_dhw_energy_loss"], value)
-    worksheet.write(29, 10, data["total_costifissi_values"]["total_planned_dhw_energy_loss"], value)
-    worksheet.write(30, 10, data["total_costifissi_values"]["total_saved_dhw_energy_loss"], value)
-    worksheet.write(28, 11, data["total_costifissi_values"]["total_current_energy_loss"], value)
-    worksheet.write(29, 11, data["total_costifissi_values"]["total_planned_energy_loss"], value)
-    worksheet.write(30, 11, data["total_costifissi_values"]["total_saved_energy_loss"], value)
+    energy_columns = ["Fuel Energy consumption, kWh", "Electric Energy consumption, kWh", "Fuel Energy Bill, €",
+                      "Electric Energy Bill, €", "Energy consumption, kWh", "Energy Bill, €",
+                      "Heating Energy losses, kWh", "DHW Energy losses, kWh", "Energy losses, kWh", ]
+    for i in range(0, len(energy_columns)):
+        worksheet.write(27, 3 + i, energy_columns[i], column_names)
+    energy_rows = ["current", "planned", "savings"]
+    for i in range(0, len(energy_rows)):
+        worksheet.write(28 + i, 2, energy_rows[i], row_names)
+
+    energy_timings = ["current", "planned", "saved"]
+    energy_values = ["fuel_energy", "electric_energy", "fuel_bill", "electric_bill", "energy_cons", "energy_bill",
+                     "heating_energy_loss", "dhw_energy_loss", "energy_loss"]
+    for i in range(0, len(energy_values)):
+        for j in range(0, len(energy_timings)):
+            worksheet.write(28 + j, 3 + i, data["total_costifissi_values"]
+            ["total_" + energy_timings[j] + "_" + energy_values[i]], value_format)
+
     # monte carlo values
     worksheet.write(33, 1, "Monte Carlo & Risk Analysis", part_header)
-    worksheet.write(33, 3, "Energy Savings", column_names)
-    worksheet.write(33, 4, "Bill Savings", column_names)
-    worksheet.write(33, 5, "Intervention Costs", column_names)
-    worksheet.write(33, 6, "NPV", column_names)
-    worksheet.write(33, 7, "IRR", column_names)
-    worksheet.write(33, 8, "DPBP", column_names)
-    worksheet.write(34, 2, "Value", row_names)
-    worksheet.write(35, 2, "99% Confidence Bounds", row_names)
-    worksheet.write(36, 2, "Value at Risk", row_names)
-    worksheet.write(37, 2, "Conditional Value at Risk", row_names)
-    add_multiple_data_downwards(workbook, worksheet, 34, 3, data["monte_carlo_values"]["energy_saving"], value)
-    add_multiple_data_downwards(workbook, worksheet, 34, 4, data["monte_carlo_values"]["bill_savings"], value)
-    add_multiple_data_downwards(workbook, worksheet, 34, 5, data["monte_carlo_values"]["intervention_cost"], value)
-    add_multiple_data_downwards(workbook, worksheet, 34, 6, data["van_mc_values"]["npv"], value)
-    add_multiple_data_downwards(workbook, worksheet, 34, 7, data["van_mc_values"]["irr"], value)
-    add_multiple_data_downwards(workbook, worksheet, 34, 8, data["van_mc_values"]["dpbp"], value)
+    monte_carlo_columns = ["Energy Savings", "Bill Savings", "Intervention Costs", "NPV", "IRR", "DPBP"]
+    for i in range(0, len(monte_carlo_columns)):
+        worksheet.write(33, 3 + i, monte_carlo_columns[i], column_names)
+
+    monte_carlo_rows = ["Value", "99% Confidence Bounds", "Value at Risk", "Conditional Value at Risk"]
+    for i in range(0, len(monte_carlo_rows)):
+        worksheet.write(34 + i, 2, monte_carlo_rows[i], row_names)
+
+    monte_carlo_values = ["energy_saving", "bill_savings", "intervention_cost", "npv", "irr", "dpbp"]
+    for i in range(0, len(monte_carlo_values)):
+        add_multiple_data_downwards(workbook, worksheet, 34, 3 + i,
+                                    data["monte_carlo_values"][monte_carlo_values[i]], value_format)
+
     # non energy benefits
     worksheet.write(40, 1, "Non Energy Benefits", part_header)
-    worksheet.write(40, 2, "score", column_names)
-    worksheet.write(41, 2, data["benefits"]["project_rating"], value)
-    worksheet.write(40, 3, "benefits", column_names)
-    worksheet.write(41, 3, data["benefits"]["project_benefit"], value)
+    benefit_map = {"score": "project_rating", "benefits": "project_benefit"}
+    tmp_index = 0
+    for key, value in benefit_map.items():
+        worksheet.write(40, 2 + tmp_index, key, column_names)
+        worksheet.write(41, 2 + tmp_index, data["benefits"][value], value_format)
+        tmp_index += 1
+
     # cases
     worksheet.write(45, 1, "Dwelling Indices", part_header)
-    worksheet.write(45, 2, "Num of Dwellings", column_names)
-    worksheet.write(45, 3, "Num of Floors", column_names)
-    worksheet.write(45, 4, "Country", column_names)
-    worksheet.write(45, 5, "City", column_names)
-    worksheet.write(45, 6, "Building", column_names)
-    worksheet.write(45, 7, "Age", column_names)
-    worksheet.write(45, 8, "Plant Area", column_names)
-    worksheet.write(45, 9, "Costs", column_names)
-    worksheet.write(45, 10, "Investment", column_names)
-    worksheet.write(45, 11, "NPV", column_names)
-    worksheet.write(45, 12, "NPV/m2", column_names)
-    worksheet.write(45, 13, "IRR", column_names)
-    worksheet.write(45, 14, "IRR-Drate", column_names)
-    worksheet.write(45, 15, "Drate", column_names)
-    worksheet.write(45, 16, "PI", column_names)
-    worksheet.write(45, 17, "DPBP", column_names)
-    starting_row = 46
+    cases_columns = ["Num of Dwellings", "Num of Floors", "Country", "City", "Building", "Age", "Plant Area", "Costs",
+                     "Investment", "NPV", "NPV/m2", "IRR", "IRR-Drate", "Drate", "PI", "DPBP"]
+    for i in range(0, len(cases_columns)):
+        worksheet.write(45, 2 + i, cases_columns[i], column_names)
+
+    cases_starting_row = 46
     index = 1
+    cases_values = ["dwelling_count", "floor_count", "country", "city", "building_type", "building_year", "floor_area"]
     for tmp_dict in data["dwellings"]:
-        worksheet.write(starting_row, 1, "#" + str(index))
-        worksheet.write(starting_row, 2, tmp_dict["common_params"]["dwelling_count"])
-        worksheet.write(starting_row, 3, tmp_dict["common_params"]["floor_count"])
-        worksheet.write(starting_row, 4, tmp_dict["common_params"]["country"])
-        worksheet.write(starting_row, 5, tmp_dict["common_params"]["city"])
-        worksheet.write(starting_row, 6, tmp_dict["common_params"]["building_type"])
-        worksheet.write(starting_row, 7, tmp_dict["common_params"]["building_year"])
-        worksheet.write(starting_row, 8, tmp_dict["common_params"]["floor_area"])
+        worksheet.write(cases_starting_row, 1, "#" + str(index))
+        for i in range(0, len(cases_values)):
+            worksheet.write(cases_starting_row, 2 + i, tmp_dict["common_params"][cases_values[i]])
         index += 1
     # todo complete rest of the values
     # npv table
-    worksheet.write(3, 13, "year", column_names)
-    worksheet.write(3, 14, "NPV", column_names)
-    worksheet.write(3, 15, "MC_NPV", column_names)
-    worksheet.write(3, 16, "CB+", column_names)
-    worksheet.write(3, 17, "CB-", column_names)
+    npv_columns = ["year", "NPV", "MC_NPV", "CB+", "CB-"]
+    for i in range(0, len(npv_columns)):
+        worksheet.write(3, 13 + i, npv_columns[i], column_names)
     for i in range(0, data["vita"] + 1):
         worksheet.write(3 + i + 1, 13, i)
         worksheet.write(3 + i + 1, 14, data["financial_values"]["qNPV"][str(i)])
