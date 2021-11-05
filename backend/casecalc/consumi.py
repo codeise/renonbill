@@ -29,7 +29,13 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
     dispersed_heat_values, fixed_costs, schurn, schurn95, sdefau, sdefau95, total_costs, total_sel_variables, \
         total_vc_variables, vc_variables = init_consumi_variables()
     index = 0
+    total_number_of_dwellings = 0
+    total_floor_area = 0
     for case in cases:
+        report["country"] = case.common_params["country"]
+        total_number_of_dwellings += case.common_params["dwelling_count"]
+        tmp = case.common_params["dwelling_count"] * case.common_params["floor_count"]
+        total_floor_area += tmp * case.common_params["floor_area"]
         if "hdd" in ui_output:
             hdd_rad = get_hdd_rad(case.common_params, constants, noisematrix, case, year)
             ui_output["hdd"][case.id] = hdd_rad["hdd"]
@@ -55,6 +61,8 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
         consumi_year0_bill(pub_rating, schurn, schurn95, sdefau, sdefau95, total_vc_variables)
     if year == 0 or year == 1:
         consumi_year0_year1(pub_rating, total_sel_variables)
+    report["number_of_dwellings"] = total_number_of_dwellings
+    report["floor_area"] = total_floor_area
     return total_costs, total_sel_variables, total_vc_variables
 
 

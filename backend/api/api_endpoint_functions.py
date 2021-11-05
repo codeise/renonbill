@@ -18,6 +18,7 @@ from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
+from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
 
@@ -315,21 +316,8 @@ def generate_report_excel(request, user_id, project_id):
     worksheet = workbook.add_worksheet('Report')
 
     # Widen the first column to make the text clearer.
-    worksheet.set_column('A:A', 20)
+    worksheet.set_column('A:A', 40)
 
-    # Add a bold format to use to highlight cells.
-    bold = workbook.add_format({'bold': True})
-
-    # Write some simple text.
-    worksheet.write('A1', 'Hello')
-
-    # Text with formatting.
-    worksheet.write('A2', 'World', bold)
-
-    # Write some numbers, with row/column notation.
-    worksheet.write(2, 0, 123)
-    worksheet.write(3, 0, 123.456)
-    worksheet.write(4, 0, data['vitamax'])
-
+    create_workbook(workbook, worksheet, data)
     workbook.close()
     return response
