@@ -135,6 +135,7 @@ def get_consumption_data(request):
     user_id = request.data["user_id"]
 
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+    fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
     save_rating_data(project.id, pub_rating)
     fixed_costs_main(project, cases, constants_service.get_by_user_id(user_id), report, None, 0, vitamax)
     save_report_data(project.id, report)

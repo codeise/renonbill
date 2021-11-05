@@ -166,14 +166,20 @@ def costifissi_project_target(case, cos_val, npv_values, total_costs, noisematri
 def costifissi_report_fill_investment(loan, project, report, total_project_cost, total_project_cost_loan):
     bonus = 0
     if project.params["incentives_check"]:
-        bonus = project.params["incentives_amount_%"]
+        bonus = min(project.params["incentives_amount_%"] / 100, 1)
+
+    bonus_amount = bonus * total_project_cost
+    if project.params["loan_refund_years"] != 0:
+        bonus_amount *= -1
     report["investment_values"] = {
         "loan_check": project.params["loan_check"],
-        "loan_amount": loan * 100,
+        "loan_amount": "{:.1f}".format(loan * total_project_cost),
+        "loan_amount_%": loan * 100,
         "loan_refund_years": project.params["loan_refund_years"],
         "loan_rate": project.params["loan_rate"],
         "bonus_check": project.params["incentives_check"],
-        "bonus_amount": bonus,
+        "bonus_amount": "{:.1f}".format(bonus_amount),
+        "bonus_amount_%": bonus,
         "bonus_refund_years": project.params["incentives_refund_years"],
         "total_cost": "{:.1f}".format(total_project_cost),
         "total_cost_loan": "{:.1f}".format(total_project_cost_loan)
