@@ -3,13 +3,15 @@ def create_workbook(workbook, worksheet, data):
                                       'align': 'center', 'valign': 'top'})
     header = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 26, 'valign': 'top'})
     sub_header = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 14, 'valign': 'top'})
-    part_header = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 11, 'valign': 'vcenter'})
+    part_header = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 11,
+                                       'valign': 'vcenter', 'text_wrap': True})
     column_names = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'bg_color': '#D9E1F2',
-                                        'align': 'center', 'valign': 'bottom', 'bottom': 1, 'top': 1})
+                                        'align': 'center', 'valign': 'vcenter',
+                                        'bottom': 1, 'top': 1, 'text_wrap': True})
     row_names = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'valign': 'bottom'})
     value = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, "bg_color": '#F2F2F2',
                                  'align': 'center', 'valign': 'bottom', 'bottom': 1, 'top': 1})
-    text = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'align': 'left'})
+    text = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'align': 'left', 'valign': 'vcenter'})
     score = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 11, 'align': 'right'})
     # headers
     worksheet.write(0, 0, "Summary of Intervention", first_cell)
@@ -83,7 +85,7 @@ def create_workbook(workbook, worksheet, data):
     worksheet.write(26, 9, "Score #2", text)
     # energy analysis
     worksheet.write(27, 1, "Energy Analysis", part_header)
-    worksheet.write(27, 3, "EFuel Energy consumption, kWh", column_names)
+    worksheet.write(27, 3, "Fuel Energy consumption, kWh", column_names)
     worksheet.write(27, 4, "Electric Energy consumption, kWh", column_names)
     worksheet.write(27, 5, "Fuel Energy Bill, €", column_names)
     worksheet.write(27, 6, "Electric Energy Bill, €", column_names)

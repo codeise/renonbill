@@ -320,6 +320,10 @@ def generate_report_excel(request, user_id, project_id):
     worksheet.set_column('A:A', 40)
     worksheet.set_column('B:B', 17)
     worksheet.set_column('C:C', 20)
+    worksheet.set_column('D:L', 16)
+    worksheet.set_column('O:R', 13)
+    worksheet.set_row(27, 42)
+    worksheet.set_row(33, 42)
 
     create_workbook(workbook, worksheet, data)
     workbook.close()
