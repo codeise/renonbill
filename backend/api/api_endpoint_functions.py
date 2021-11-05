@@ -318,6 +318,8 @@ def generate_report_excel(request, user_id, project_id):
 
     # Widen the first column to make the text clearer.
     worksheet.set_column('A:A', 40)
+    worksheet.set_column('B:B', 17)
+    worksheet.set_column('C:C', 20)
 
     create_workbook(workbook, worksheet, data)
     workbook.close()
