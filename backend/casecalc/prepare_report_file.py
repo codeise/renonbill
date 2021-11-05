@@ -105,10 +105,14 @@ def create_workbook(workbook, worksheet, data):
     for i in range(0, len(monte_carlo_rows)):
         worksheet.write(34 + i, 2, monte_carlo_rows[i], row_names)
 
-    monte_carlo_values = ["energy_saving", "bill_savings", "intervention_cost", "npv", "irr", "dpbp"]
+    monte_carlo_values = ["energy_saving", "bill_savings", "intervention_cost"]
     for i in range(0, len(monte_carlo_values)):
         add_multiple_data_downwards(workbook, worksheet, 34, 3 + i,
                                     data["monte_carlo_values"][monte_carlo_values[i]], value_format)
+    mc_npv = ["npv", "irr", "dpbp"]
+    for i in range(0, len(mc_npv)):
+        add_multiple_data_downwards(workbook, worksheet, 34, 6 + i,
+                                    data["van_mc_values"][mc_npv[i]], value_format)
 
     # non energy benefits
     worksheet.write(40, 1, "Non Energy Benefits", part_header)
