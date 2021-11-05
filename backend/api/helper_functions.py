@@ -1,9 +1,11 @@
 from rest_framework import status
 from rest_framework.response import Response
 
+from api.serializers import CaseSerializer
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
+from casecalc.core_functions import fixed_costs
 
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.variable_costs import get_vita
@@ -47,7 +49,7 @@ def get_calc_endpoint_common_data(request, ui_output_init=None):
         "dpb": {},
         "pb": {}
     }
-    
+
     vitamax = get_vita(vcs)
     report['vitamax'] = vitamax
 
@@ -56,3 +58,15 @@ def get_calc_endpoint_common_data(request, ui_output_init=None):
         p[case.id] = get_npv_per_case_params()
     outflag = 1
     return vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita
+
+
+def get_all_report_data(user_id, project_id):
+    project = project_service.get_by_id(project_id)
+    data = project.report_data
+    cases = case_service.get_by_project_id(project_id)
+    f_costs = fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
+    for case in cases:
+        case.common_params = {**(case.common_params), **(f_costs[case.id])}
+    case_serializer = CaseSerializer(cases, many=True)
+    data["dwellings"] = case_serializer.data
+    return data

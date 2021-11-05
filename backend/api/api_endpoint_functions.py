@@ -3,7 +3,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data
+from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants
@@ -19,6 +19,7 @@ from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.public_rating import project_rating_update
+import xlsxwriter
 
 
 @api_view(['POST'])
@@ -301,13 +302,34 @@ def get_report_data(request):
     if not project_id or not user_id:
         return Response({}, status=status.HTTP_400_BAD_REQUEST)
 
-    project = project_service.get_by_id(project_id)
-    data = project.report_data
-    cases = case_service.get_by_project_id(project_id)
-    f_costs = fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
-    for case in cases:
-        case.common_params = {**(case.common_params), **(f_costs[case.id])}
-    case_serializer = CaseSerializer(cases, many=True)
-    data["dwellings"] = case_serializer.data
+    return Response(get_all_report_data(user_id, project_id), status=status.HTTP_200_OK)
 
-    return Response(data, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+def generate_report_excel(request, user_id, project_id):
+    response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    response['Content-Disposition'] = "attachment; filename=report.xlsx"
+    data = get_all_report_data(user_id, project_id)
+    # Create an new Excel file and add a worksheet.
+    workbook = xlsxwriter.Workbook(response, {'in_memory': True})
+    worksheet = workbook.add_worksheet('Report')
+
+    # Widen the first column to make the text clearer.
+    worksheet.set_column('A:A', 20)
+
+    # Add a bold format to use to highlight cells.
+    bold = workbook.add_format({'bold': True})
+
+    # Write some simple text.
+    worksheet.write('A1', 'Hello')
+
+    # Text with formatting.
+    worksheet.write('A2', 'World', bold)
+
+    # Write some numbers, with row/column notation.
+    worksheet.write(2, 0, 123)
+    worksheet.write(3, 0, 123.456)
+    worksheet.write(4, 0, data['vitamax'])
+
+    workbook.close()
+    return response
