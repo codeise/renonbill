@@ -56,5 +56,5 @@ urlpatterns = [
     path('rating_data/', get_rating_data, name='get-rating-data'),
     path('nonenergy_data/', get_nonenergy_data, name='get-nonenergy-data'),
     path('report_data/', get_report_data, name='get-report-data'),
-    path('generate_report_excel/<int:user_id>/<int:project_id>/', generate_report_excel, name='generate-report-excel'),
+    path('generate_report_excel/', generate_report_excel, name='generate-report-excel'),
 ]

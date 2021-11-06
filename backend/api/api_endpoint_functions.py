@@ -307,11 +307,19 @@ def get_report_data(request):
     return Response(get_all_report_data(user_id, project_id), status=status.HTTP_200_OK)
 
 
-@api_view(['GET'])
-def generate_report_excel(request, user_id, project_id):
+@api_view(['POST'])
+def generate_report_excel(request):
+    user_id = int(request.data["user_id"])
+    project_id = int(request.data["project_id"])
+    header_label = request.data["headerLabel"]
+    sub_header_label = request.data["subHeaderLabel"]
     response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Content-Disposition'] = "attachment; filename=report.xlsx"
+
     data = get_all_report_data(user_id, project_id)
+    data["headerLabel"] = header_label
+    data["subHeaderLabel"] = sub_header_label
+
     # Create an new Excel file and add a worksheet.
     workbook = xlsxwriter.Workbook(response, {'in_memory': True})
     worksheet = workbook.add_worksheet('Report')

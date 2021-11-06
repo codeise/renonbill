@@ -49,6 +49,23 @@ function fetchReportData(dispatch, project_id) {
     })
 }
 
+function generateReportExcel(project_id, headerLabel, subHeaderLabel) {
+    return fetch(BASE_URL + 'api/generate_report_excel/', 'POST',
+        {
+            user_id: localStorage.getItem("user_id"),
+            project_id: project_id,
+            headerLabel: headerLabel,
+            subHeaderLabel: subHeaderLabel
+        }, null, null, null, true).then(r => {
+        const url = window.URL.createObjectURL(new Blob([r.data]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', "report.xlsx"); //or any other extension
+        document.body.appendChild(link);
+        link.click();
+    })
+}
+
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
     return ((s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)).toFixed(2)
 }
@@ -59,5 +76,5 @@ function calculate_volume(floor_area, floor_count, wall_height) {
 
 export {
     fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-    fetchRatingData, fetchNonEnergyData, fetchReportData
+    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel
 }

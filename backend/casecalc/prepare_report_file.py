@@ -16,8 +16,8 @@ def create_workbook(workbook, worksheet, data):
     # headers
     worksheet.write(0, 0, "Summary of Intervention", first_cell)
     # todo take these values from website
-    worksheet.write(0, 4, "This will be taken from website", header)
-    worksheet.write(1, 5, "This will be taken from website", sub_header)
+    worksheet.write(0, 4, data["headerLabel"], header)
+    worksheet.write(1, 5, data["subHeaderLabel"], sub_header)
     # general project data
     worksheet.write(3, 1, "Country", row_names)
     worksheet.write(3, 2, data["country"], text)
