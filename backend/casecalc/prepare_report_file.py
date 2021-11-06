@@ -132,13 +132,14 @@ def create_workbook(workbook, worksheet, data):
 
     cases_starting_row = 46
     index = 1
-    cases_values = ["dwelling_count", "floor_count", "country", "city", "building_type", "building_year", "floor_area"]
+    cases_values = ["dwelling_count", "floor_count", "country", "city", "building_type", "building_year", "floor_area",
+                    "discount_rate", "total_case_cost", "cost_loan_bonus", "qvan", "qvan_m2", "qirr", "qirr_discount",
+                    "quick_pi", "qpb"]
     for tmp_dict in data["dwellings"]:
         worksheet.write(cases_starting_row, 1, "#" + str(index))
         for i in range(0, len(cases_values)):
             worksheet.write(cases_starting_row, 2 + i, tmp_dict["common_params"][cases_values[i]])
         index += 1
-    # todo complete rest of the values
     # npv table
     npv_columns = ["year", "NPV", "MC_NPV", "CB+", "CB-"]
     for i in range(0, len(npv_columns)):
