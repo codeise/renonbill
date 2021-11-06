@@ -48,7 +48,7 @@ def create_workbook(workbook, worksheet, data):
     worksheet.write(12, 3, data["investment_values"]["total_cost_loan"], value_format)
     # financial values
     worksheet.write(14, 1, "Financial Analysis", part_header)
-    financial_columns = ["Financial Analysis", "Time horizon", "Initial Investment", "NPV, €", "IRR", "PI", "DPB, yrs."]
+    financial_columns = ["Time horizon", "Initial Investment", "NPV, €", "IRR", "PI", "DPB, yrs."]
     for i in range(0, len(financial_columns)):
         worksheet.write(14, 3 + i, financial_columns[i], column_names)
 
@@ -144,13 +144,16 @@ def create_workbook(workbook, worksheet, data):
     npv_columns = ["year", "NPV", "MC_NPV", "CB+", "CB-"]
     for i in range(0, len(npv_columns)):
         worksheet.write(3, 13 + i, npv_columns[i], column_names)
+
+    is_npv, is_mc_npv = True, True
+    if not data["financial_values"]["qNPV"]:
+        is_npv = False
+    if not data["van_mc_values"]["qNPV"]:
+        is_mc_npv = False
+
     for i in range(0, data["vita"] + 1):
         worksheet.write(3 + i + 1, 13, i)
-        worksheet.write(3 + i + 1, 14, data["financial_values"]["qNPV"][str(i)])
-        worksheet.write(3 + i + 1, 15, data["van_mc_values"]["qNPV"][str(i)])
-        if i != 0:
-            worksheet.write(3 + i + 1, 16, data["van_mc_values"]["cb+"][str(i)])
-            worksheet.write(3 + i + 1, 17, data["van_mc_values"]["cb-"][str(i)])
+        fill_npv_values(worksheet, data, i, is_npv, is_mc_npv)
 
 
 def add_multiple_data_downwards(workbook, worksheet, initial_row, initial_column, values_dict, tmpformat=None):
@@ -163,3 +166,18 @@ def add_multiple_data_downwards(workbook, worksheet, initial_row, initial_column
             value = "n/a"
         worksheet.write(tmp_row, initial_column, value, cell_format)
         tmp_row += 1
+
+
+def fill_npv_values(worksheet, data, index, is_npv, is_mc_npv):
+    npv, mc_npv, cb_plus, cb_minus = 0, 0, 0, 0
+    if is_npv:
+        npv = data["financial_values"]["qNPV"][str(index)]
+    if is_mc_npv:
+        mc_npv = data["van_mc_values"]["qNPV"][str(index)]
+        cb_plus = data["van_mc_values"]["cb+"][str(index)]
+        cb_minus = data["van_mc_values"]["cb-"][str(index)]
+    worksheet.write(3 + index + 1, 14, npv)
+    worksheet.write(3 + index + 1, 15, mc_npv)
+    if index != 0:
+        worksheet.write(3 + index + 1, 16, cb_plus)
+        worksheet.write(3 + index + 1, 17, cb_minus)
