@@ -613,8 +613,14 @@ body {
     padding-left: 12px;
 }
 
-.sliderTable .rdt_TableBody{
+.sliderTable .rdt_TableBody {
     overflow-x: visible !important;
 }
 
-.input-range__slider-container { transition: none; }
+.input-range__slider-container {
+    transition: none;
+}
+
+.report-button {
+    width: 95px;
+}

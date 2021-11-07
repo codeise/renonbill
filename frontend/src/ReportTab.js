@@ -44,23 +44,19 @@ const ReportTab = React.memo(function (props) {
                                           value={subHeaderLabel}/>
                         </Col>
                         <Col sm="6">
-                            <div className="d-flex mt-4 ml-4">
-                                <Col sm="3">
-                                    <div className="mt-1 mb-1">
+                            <Col sm="7">
+                                <div style={{marginTop: "30px"}} className="d-flex">
+                                    <div className="mb-1 mr-3">
                                         <Link to={"/report/" + project_id}
-                                              className="rb-button rb-purple-button">Open</Link>
+                                              className="rb-button rb-purple-button btn btn-primary report-button">Open</Link>
                                     </div>
-                                </Col>
-                                <Col sm="4">
-                                    <div className="mt-1 mb-1">
-                                        <Button size="sm" onClick={e => generateReportExcel(project_id, headerLabel, subHeaderLabel)}
-                                                className="rb-button rb-purple-button">Download</Button>
+                                    <div className="mb-1">
+                                        <Button size="sm"
+                                                onClick={e => generateReportExcel(project_id, headerLabel, subHeaderLabel)}
+                                                className="rb-button rb-purple-button btn btn-primary report-button">Download</Button>
                                     </div>
-                                </Col>
-                                <Col sm="9">
-                                </Col>
-                            </div>
-
+                                </div>
+                            </Col>
                         </Col>
                     </Row>
                     <Row className="mt-3">

@@ -119,7 +119,7 @@ const EngineeringAnalysis = React.memo(function (props) {
             <CasesTable state={props.state} dispatch={dispatch}
                         prefix={"Project_"} project_id={project_id} disableUI={true}/>
 
-            <Col sm="7">
+            <Col sm="7" className="mt-3">
                 <div className="graphs-title">Energy (Planned)</div>
                 <Row>
                     {getGraph(graph_values["mc_q_d"] ?? [], "needed")}
@@ -137,7 +137,7 @@ const EngineeringAnalysis = React.memo(function (props) {
                     {getGraph(graph_values["mc_total_cost"] ?? [])}
                 </Row>
             </Col>
-            <Col sm="5">
+            <Col sm="5" className="mt-3">
                 <Row className="mt-1">
                     <Col sm="4">
                         <Button className="equipment-modal-button rb-button rb-purple-button"

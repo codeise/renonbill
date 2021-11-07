@@ -142,7 +142,7 @@ const UpperGraphs = React.memo(function (props) {
                         disableUI={true} prefix={"Project_"}/>
 
             <Row>
-                <Col sm="6">
+                <Col sm="6" className="mt-3">
                     <Card className="npv-graph">
                         <Card.Header className="graph-header">NPV</Card.Header>
                         <div className="mt-3">
@@ -172,9 +172,9 @@ const UpperGraphs = React.memo(function (props) {
                     </div>
 
                 </Col>
-                <Col sm="6">
+                <Col sm="6" className="mt-3">
                     <div className="d-flex">
-                        <Button className="fa-small-button rb-button rb-purple-button"
+                        <Button className="fa-small-button rb-button rb-purple-button mr-3"
                                 onClick={runNpv}>{npvLabel}</Button>
                         {getParamTextbox("timeHorizonYears", timeHorizonYears, "time horizon, yrs.", 1)}
                     </div>
