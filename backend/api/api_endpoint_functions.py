@@ -218,7 +218,7 @@ def run_mc_npv(request):
 
     mc_values = {}
     nrun = project.params["number_of_monte_carlo_runs"]
-    for irun in range(1, nrun + 1):
+    for irun in range(0, nrun + 1):
         mc_values[irun] = {}
         noise_matrix = generate_noise(cases, constants, project, vitamax, 0)
         for year in range(0, vita + 1):
