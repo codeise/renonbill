@@ -1,50 +1,58 @@
 import React from "react";
 
-let energyColumns = [
-    {
-        name: 'Energy khw',
-        selector: 'energy',
-    },
-    {
-        name: 'exp.values',
-        selector: 'exp',
-    },
-    {
-        name: '95% confidence',
-        selector: 'confidence',
-    },
+function getEnergyColumns(confidence_level) {
+    return [
+        {
+            name: 'Energy khw',
+            selector: 'energy',
+        },
+        {
+            name: 'exp.values',
+            selector: 'exp',
+        },
+        {
+            name: `${confidence_level}% confidence`,
+            selector: 'confidence',
+        },
+    ]
+}
 
-];
-let billColumns = [
-    {
-        name: 'Bill €',
-        selector: 'bill',
-        format: (row, index) => row.bill === "Bill At Risk" ? <div style={{fontWeight: 500}}>{row.bill}</div> : row.bill
-    },
-    {
-        name: 'exp.values',
-        selector: 'exp',
-    },
-    {
-        name: '95% confidence',
-        selector: 'confidence',
-    },
+function getBillColumns(confidence_level) {
+    return [
+        {
+            name: 'Bill €',
+            selector: 'bill',
+            format: (row, index) => row.bill === "Bill At Risk" ?
+                <div style={{fontWeight: 500}}>{row.bill}</div> : row.bill
+        },
+        {
+            name: 'exp.values',
+            selector: 'exp',
+        },
+        {
+            name: `${confidence_level}% confidence`,
+            selector: 'confidence',
+        },
+    ]
+}
 
-];
-let investColumns = [
-    {
-        name: 'Invest. €',
-        selector: 'invest'
-    },
-    {
-        name: 'exp.values',
-        selector: 'exp',
-    },
-    {
-        name: '95% confidence',
-        selector: 'confidence',
-    },
-]
+function getInvestColumns(confidence_level) {
+    return [
+        {
+            name: 'Invest. €',
+            selector: 'invest'
+        },
+        {
+            name: 'exp.values',
+            selector: 'exp',
+        },
+        {
+            name: `${confidence_level}% confidence`,
+            selector: 'confidence',
+        },
+    ]
+}
+
 let detailsColumns = [
     {
         name: '',
@@ -151,31 +159,34 @@ let npvColumns = [
         selector: 'dpbp',
     },
 ];
-let mcNpvColumns = [
-    {
-        name: '',
-        selector: 'type',
-        maxWidth: "73px",
-        minWidth: "73px"
-    },
-    {
-        name: 'exp.values',
-        selector: 'exp_val',
-        minWidth: "135px"
-    },
-    {
-        name: '99% confidence',
-        selector: 'confidence',
-        minWidth: "135px"
-    },
-    {
-        name: '',
-        selector: 'symbol',
-        maxWidth: "57px",
-        minWidth: "57px"
-    },
 
-];
+function getMCNPVColumns(confidence_level) {
+    return [
+        {
+            name: '',
+            selector: 'type',
+            maxWidth: "73px",
+            minWidth: "73px"
+        },
+        {
+            name: 'exp.values',
+            selector: 'exp_val',
+            minWidth: "135px"
+        },
+        {
+            name: `${confidence_level}% confidence`,
+            selector: 'confidence',
+            minWidth: "135px"
+        },
+        {
+            name: '',
+            selector: 'symbol',
+            maxWidth: "57px",
+            minWidth: "57px"
+        },
+    ]
+}
+
 let mcNpvRiskColumns = [
     {
         name: '',

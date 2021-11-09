@@ -268,7 +268,7 @@ const defaultState = {
     ProjectRating_params: {
         min_Esav: 5,
         min_NPV: 0,
-        max_NPV: 0,
+        max_NPV: 10000,
         min_IRR: 7,
         min_Dpayback: 20,
         min_loss_risk: 10,

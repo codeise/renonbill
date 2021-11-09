@@ -6,11 +6,11 @@ import {BASE_URL} from "./environment_vars";
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
     return calcFetch(dispatch, "consumption_data/", project_id, case_ids,
         "Project_Details_consumptionData").then(r => {
-        if (r.data) {
-            const max_npv = Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100;
-            dispatchSetField(dispatch, "ProjectRating_params",
-                "max_NPV", !isNaN(max_npv) ? max_npv : 0)
-        }
+        // if (r.data) { TODO: max_NPV calculation function, for now this is disabled and max_NPV default val is 10000
+        //     const max_npv = Math.floor(r.data.intervention_cost * 0.3 * 100 + 0.5) / 100;
+        //     dispatchSetField(dispatch, "ProjectRating_params",
+        //         "max_NPV", !isNaN(max_npv) ? max_npv : 0)
+        // }
     })
 }
 
