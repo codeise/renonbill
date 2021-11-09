@@ -212,6 +212,6 @@ let mcNpvRiskColumns = [
 ];
 
 export {
-    energyColumns, billColumns, investColumns, detailsColumns, energyBalanceColumns, npvColumns, mcNpvColumns,
+    getEnergyColumns, getBillColumns, getInvestColumns, detailsColumns, energyBalanceColumns, npvColumns, getMCNPVColumns,
     mcNpvRiskColumns
 }

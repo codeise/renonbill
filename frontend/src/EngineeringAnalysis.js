@@ -7,7 +7,7 @@ import {Bar, BarChart} from "recharts";
 import Button from "react-bootstrap/Button";
 import ComboBox from "./ComboBox";
 import DataTable from "react-data-table-component";
-import {billColumns, energyColumns, investColumns} from "./tables_columns";
+import {getBillColumns, getEnergyColumns, getInvestColumns} from "./tables_columns";
 import {conditionalRowStyles, energyStyles} from "./common_styles";
 import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import {fetchMonteCarloData} from "./CoreFunctions";
@@ -44,6 +44,7 @@ const EngineeringAnalysis = React.memo(function (props) {
     const monteCarloLabel = state["monte_carlo_label"]
     const setMonteCarloLabel = l => dispatch(keyValueUpdateAction(prefix + "monteCarloLabel", l))
     const {print_values} = state["monteCarloData"]
+    const {confidence_level} = project_params
     const {
         mm_d, cbd2, mm_f, cbf2, mm_e, cbe2, mm_total, cbtot2, evar_bp, evar, ecvar_bp, ecvar, mm_vc_f, cbvcf2, mm_vc_e,
         cbvce2, mm_vc_total, cbvc2, bvar_bp, bvar, bcvar_bp, bcvar, mm_cost_total, cbfixc2, fixvar_bp, fixvar,
@@ -161,9 +162,9 @@ const EngineeringAnalysis = React.memo(function (props) {
                     </Col>
                 </Row>
                 <div className="mt-4">
-                    {getDataTable(energyData, energyColumns, energyStyles, conditionalRowStyles)}
-                    {getDataTable(billData, billColumns, energyStyles, conditionalRowStyles)}
-                    {getDataTable(investData, investColumns, energyStyles, conditionalRowStyles)}
+                    {getDataTable(energyData, getEnergyColumns(confidence_level), energyStyles, conditionalRowStyles)}
+                    {getDataTable(billData, getBillColumns(confidence_level), energyStyles, conditionalRowStyles)}
+                    {getDataTable(investData, getInvestColumns(confidence_level), energyStyles, conditionalRowStyles)}
                 </div>
             </Col>
         </Row>

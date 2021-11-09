@@ -116,15 +116,19 @@ const ProjectRatingTab = React.memo(function (props) {
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
+    const {confidence_level} = project_params
+
+    useEffect(() => {
+        const errors = validateRatingParams(project_params)
+        if (Object.keys(errors).length === 0) {
+            update(project_params)
+        }
+    }, [])
 
     useEffect(() => {
         if (project_params) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
                 Object.keys(default_project_rating_params))))
-            const errors = validateRatingParams(project_params)
-            if (Object.keys(errors).length === 0) {
-                update(project_params)
-            }
         }
     }, [dispatch, prefix, project_params])
 
@@ -273,7 +277,7 @@ const ProjectRatingTab = React.memo(function (props) {
 
         },
         {
-            name: '95% c.b.',
+            name: `${confidence_level}% c.b.`,
             selector: 'cb95',
             cell: row => {
                 return <div className="mt-1 mb-1">

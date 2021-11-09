@@ -25,7 +25,7 @@ import {
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchMCNpvData, fetchNpvData} from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
-import {mcNpvColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
+import {getMCNPVColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 import TextInputControl from "./TextInputControl";
 import CasesTable from "./CasesTable";
 
@@ -252,6 +252,7 @@ const LowerGraphs = React.memo(function (props) {
         lab_pi_cb95, lab_van_cb95, nrun, y_max, y_min
     } = print_values
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const {confidence_level} = project_params
 
     const mcValues = [
         {type: "NPV", exp_val: lab_mc_van, confidence: lab_van_cb95, symbol: "€"},
@@ -350,7 +351,8 @@ const LowerGraphs = React.memo(function (props) {
                 </Card>
             </div>
             <Card style={{height: "max-content"}}>
-                <DataTable data={mcValues} columns={mcNpvColumns} customStyles={tableStyles} noHeader={true}
+                <DataTable data={mcValues} columns={getMCNPVColumns(confidence_level)} customStyles={tableStyles}
+                           noHeader={true}
                            conditionalRowStyles={conditionalRowStyles}
                 />
             </Card>
