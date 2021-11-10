@@ -121,7 +121,9 @@ const ProjectRatingTab = React.memo(function (props) {
     useEffect(() => {
         const errors = validateRatingParams(project_params)
         if (Object.keys(errors).length === 0) {
-            update(project_params)
+            setUpdateLabel("Updating...")
+            fetchRatingData(dispatch, project_id, selected_cases_ids)
+                .then(() => setUpdateLabel(ProjectRating_updateLabel_default))
         }
     }, [])
 
@@ -301,6 +303,7 @@ const ProjectRatingTab = React.memo(function (props) {
     ];
 
     function update(params) {
+        console.log("update", {...project_params, ...params})
         const errors = validateRatingParams(params)
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
