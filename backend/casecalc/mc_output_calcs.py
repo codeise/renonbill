@@ -264,13 +264,13 @@ def confidence_bound(verate, project):
 
 def calc_top_and_bottom(sorted_mc_values, mm_values, nrun, top_bottom, mm_name, return_prefix):
     if top_bottom:
-        nx = round(nrun * 0.95 + 0.5) - 2
-        n1 = nx
+        nx = int(nrun * 0.95 + 0.5) - 1
+        n1 = nx - 1
         n2 = nrun - 1
     else:
-        nx = round(nrun * 0.05 + 0.5) - 2
+        nx = int(nrun * 0.05 + 0.5)
         n1 = 0
-        n2 = nx
+        n2 = nx - 1
     evar_bp = {
         "current": sorted_mc_values["current"][n1],
         "planned": sorted_mc_values["planned"][n1],
