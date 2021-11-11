@@ -31,6 +31,13 @@ const Project_EquipmentSetup_envelope_default = {
     window_to_surface_area_ratio: 0.1, // Envelope properties
 }
 
+const default_case_common_params = {
+    churn_rate: 0,
+    default_churn_rate: 0,
+    churn_rate_95: 0,
+    default_churn_rate_95: 0,
+}
+
 const Project_EditCase_temporaryCase_default = {
     country: "",
     city: "",
@@ -44,6 +51,7 @@ const Project_EditCase_temporaryCase_default = {
     discount_rate: 0,
     shape: null,
     volume: null,
+    ...default_case_common_params,
 }
 
 const NonEnergyBenefits_params_default = {
@@ -380,13 +388,6 @@ const defaultState = {
     Report_data: {},
     Report_headerLabel: "Ren On Bill Feasibility Report",
     Report_subHeaderLabel: "AlterFlex Energy Ltd",
-}
-
-const default_case_common_params = {
-    churn_rate: 0,
-    default_churn_rate: 0,
-    churn_rate_95: 0,
-    default_churn_rate_95: 0,
 }
 
 const default_case_current_params = {

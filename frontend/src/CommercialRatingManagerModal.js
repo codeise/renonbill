@@ -5,8 +5,6 @@ import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 
 function CommercialRatingManagerModal(props) {
-
-
     let commercialRatingColumns = [
         {
             name: 'n',

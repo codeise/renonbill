@@ -23,6 +23,7 @@ import DataTable from "react-data-table-component";
 import Form from "react-bootstrap/Form";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
+import CommercialRating from "./CommercialRating";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -35,51 +36,6 @@ function Project(props) {
     const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
     const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
-
-    let rateColumn = [
-        {
-            name: '',
-            selector: 'columnName',
-        },
-        {
-            name: 'Churn Rate',
-            selector: 'churnRate',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.churnRate}
-                              disabled=""
-                              placeholder=""/>
-            </div>
-        },
-        {
-            name: 'Default Rate',
-            selector: 'defaultRate',
-            cell: row => <div className="mt-1 mb-1">
-                <Form.Control className="input-style" size="sm" type="text"
-                              onChange={() => {
-                                  console.log("changed")
-                              }}
-                              value={row.defaultRate}
-                              disabled=""
-                              placeholder=""/>
-            </div>
-        }
-    ];
-    const rateData=[
-        {
-            columnName:'exp. val',
-            churnRate: '0',
-            defaultRate: '0',
-        },
-        {
-            columnName:'95% c.b.',
-            churnRate: '0',
-            defaultRate: '0',
-        },
-    ]
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
@@ -121,24 +77,7 @@ function Project(props) {
                             </Row>
                             <Row className="mt-3 ">
                                 <Col sm="5">
-                                    <Card className="small-border-radius">
-                                        <Card.Header className="my-card-header bold-headers">
-                                           Commercial Rating
-                                        </Card.Header>
-                                        <Card.Body>
-                                            <Card>
-                                                <DataTable
-                                                    data={rateData}
-                                                    columns={rateColumn}
-                                                    customStyles={project_styles}
-                                                    noHeader={true}
-                                                    conditionalRowStyles={conditionalRowStyles}
-
-                                                />
-                                            </Card>
-                                        </Card.Body>
-                                    </Card>
-
+                                    <CommercialRating dispatch={dispatch} state={state} prefix={prefix}/>
                                 </Col>
                                 <Col sm="7">
                                     <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
