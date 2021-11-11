@@ -161,13 +161,24 @@ body {
 }
 
 .flex-one {
-    flex-grow: 3;
+    flex-grow: 1;
+}
+.flex-06 {
+    flex-grow: 0.6;
 }
 
 .flex-two {
+    flex-grow: 2;
+}
+.flex-three {
+    flex-grow: 3;
+}
+.flex-three {
     flex-grow: 4;
 }
-
+.flex-one-half{
+    flex-grow: 1.5;
+}
 .label-width {
     width: 100px;
 }
@@ -623,4 +634,54 @@ body {
 
 .report-button {
     width: 95px;
+}
+
+.prl-15{
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.pr-15{
+    padding-right: 15px;
+}
+.column-one{
+    flex-basis: 20px;
+}
+.column-two{
+    flex-basis: 260px;
+}
+.column-three{
+    flex-basis: 430px;
+}
+.column-four{
+    flex-basis: 20px;
+}
+.our-table-header{
+    padding-top: 6px;
+    padding-bottom:6px;
+    background-color: #e6ebff;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(0,0,0,.12);
+    border-bottom-style: solid;
+}
+.our-table-header .d-flex{
+    font-size: 0.95em;
+    font-weight: 500;
+}
+.tb-small-font{
+    font-size: 12px;
+}
+.our-table .flex-one{
+    padding-top: 18px;
+    padding-bottom: 2px;
+    font-size: 12px;
+}
+.our-table-header .d-flex{
+    font-size: 13px;
+}
+.mt-minus{
+    margin-top: -5px;
+}
+.table-sm-input{
+    width: 88% !important;
+    height: 60% !important;
 }
