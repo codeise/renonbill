@@ -326,7 +326,7 @@ const LowerGraphs = React.memo(function (props) {
                     <div className="d-flex" style={{marginLeft: "-30px"}}>
                         <div className="">Cond. loss</div>
                         &nbsp;&nbsp;
-                        <div className="important-results">-{lab_cond_loss}</div>
+                        <div className="important-results">{lab_cond_loss}</div>
                         &nbsp; €
                     </div>
                 </div>

@@ -117,7 +117,6 @@ function EditCase(props) {
                             </Form.Label>
                             <Col sm="5">
                                 <ComboBox disabled={props.inputsDisabled}
-
                                           onChange={e => onBuildingTypeChange(country, e.target.value, floor_count,
                                               floor_area, caseInfoConstants, dispatch, !thermal_transmittance_check)}
                                           value={building_type}
