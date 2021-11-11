@@ -285,7 +285,6 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             className="sliderTable"
                         />
                     </Card>
-
                 </Col>
 
                 <Col sm="12">
@@ -298,10 +297,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                             conditionalRowStyles={conditionalRowStyles}
                         />
                     </Card>
-
                 </Col>
             </Row>
-
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))

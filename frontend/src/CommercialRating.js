@@ -4,6 +4,7 @@ import {conditionalRowStyles, project_styles} from "./common_styles";
 import React from "react";
 import {dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import TextInputControl from "./TextInputControl";
+import Form from "react-bootstrap/Form";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -61,14 +62,58 @@ const CommercialRating = React.memo(function (props) {
             Commercial Rating
         </Card.Header>
         <Card.Body>
-            <Card>
-                <DataTable
-                    data={rateData}
-                    columns={rateColumns}
-                    customStyles={project_styles}
-                    noHeader={true}
-                    conditionalRowStyles={conditionalRowStyles}
-                />
+            <Card className="mt-4">
+                <div className="our-table-header">
+                    <div className="d-flex">
+                        <div className="flex-one column-one prl-15">
+
+                        </div>
+                        <div className="flex-one column-two prl-15">
+                            Churn Rate
+                        </div>
+                        <div className="flex-one column-three prl-15">
+                            Default Rate
+                        </div>
+                    </div>
+                </div>
+                <div className="d-flex our-table">
+                    <div className="flex-one column-one prl-15">
+                        exp. val
+                    </div>
+                    <div className="flex-one column-two prl-15">
+                        <Form.Control
+                            type={"number"}
+                            size={"sm"}
+                            className="table-sm-input"
+                        />
+                    </div>
+                    <div className="flex-one column-three prl-15">
+                        <Form.Control
+                            type={"number"}
+                            size={"sm"}
+                            className="table-sm-input float-right"
+                        />
+                    </div>
+                </div>
+                <div className="d-flex our-table">
+                    <div className="flex-one column-one prl-15">
+                        95% c.b.
+                    </div>
+                    <div className="flex-one column-two prl-15">
+                        <Form.Control
+                            type={"number"}
+                            size={"sm"}
+                            className="table-sm-input"
+                        />
+                    </div>
+                    <div className="flex-one column-three prl-15">
+                        <Form.Control
+                            type={"number"}
+                            size={"sm"}
+                            className="table-sm-input float-right"
+                        />
+                    </div>
+                </div>
             </Card>
         </Card.Body>
     </Card>
