@@ -79,18 +79,22 @@ def mc_output_values(mc_values, nrun, project, cp, pub_rating, report):
     pub_rating["erate"] = erate
     erate_cb952 = confidence_bound(verate, project)
     pub_rating["erate_cb952"] = erate_cb952
+
+    sorted_mc_q_total = get_sorted_mc_value(mc_values, "mc_q_total", nrun)
+    sorted_mc_vc_total = get_sorted_mc_value(mc_values, "mc_vc_total", nrun)
+    sorted_mc_total_cost = get_sorted_mc_value(mc_values, "mc_total_cost", nrun)
     top_bottom_values = {
-        "top_five": calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_q_total", "mm_total", "e"),
-        "bottom_five": calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_q_total", "mm_total", "e")
+        "top_five": calc_top_and_bottom(sorted_mc_q_total, mm_values, nrun, True, "mm_total", "e"),
+        "bottom_five": calc_top_and_bottom(sorted_mc_q_total, mm_values, nrun, False, "mm_total", "e")
     }
     top_bottom_values["top_five"].update(
-        calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_vc_total", "mm_vc_total", "b"))
+        calc_top_and_bottom(sorted_mc_vc_total, mm_values, nrun, True, "mm_vc_total", "b"))
     top_bottom_values["bottom_five"].update(
-        calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_vc_total", "mm_vc_total", "b"))
+        calc_top_and_bottom(sorted_mc_vc_total, mm_values, nrun, False, "mm_vc_total", "b"))
     top_bottom_values["top_five"].update(
-        calc_top_and_bottom(mc_values, mm_values, nrun, True, "mc_total_cost", "mm_cost_total", "fix"))
+        calc_top_and_bottom(sorted_mc_total_cost, mm_values, nrun, True, "mm_cost_total", "fix"))
     top_bottom_values["bottom_five"].update(
-        calc_top_and_bottom(mc_values, mm_values, nrun, False, "mc_total_cost", "mm_cost_total", "fix"))
+        calc_top_and_bottom(sorted_mc_total_cost, mm_values, nrun, False, "mm_cost_total", "fix"))
 
     cb_values = {
         "current": {
@@ -175,19 +179,22 @@ def mc_output_values(mc_values, nrun, project, cp, pub_rating, report):
         formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_vc_e", "cbvce2")
         formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_vc_total", "cbvc2")
         formatx(tmp_name, mm_values, seperated_ui_output, cb_values, "mm_cost_total", "cbfixc2")
-
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "evar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "evar", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "ecvar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "ecvar", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bvar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bvar", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bcvar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "bcvar", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixvar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixvar", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar_bp", False)
-        format_mc_output(cp, tmp_name, top_bottom_values["top_five"], seperated_ui_output, "fixcvar", False)
+        if tmp_name == "planned":
+            top_bottom = "bottom_five"
+        else:
+            top_bottom = "top_five"
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "evar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "evar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "ecvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "ecvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "bvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "bvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "bcvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "bcvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "fixvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "fixvar", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "fixcvar_bp", False)
+        format_mc_output(cp, tmp_name, top_bottom_values[top_bottom], seperated_ui_output, "fixcvar", False)
     return seperated_ui_output
 
 
@@ -255,19 +262,19 @@ def confidence_bound(verate, project):
     return abs(cb1 - cb2) / 2
 
 
-def calc_top_and_bottom(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name, return_prefix):
+def calc_top_and_bottom(sorted_mc_values, mm_values, nrun, top_bottom, mm_name, return_prefix):
     if top_bottom:
-        nx = round(nrun * 0.95 + 0.5)
+        nx = round(nrun * 0.95 + 0.5) - 2
         n1 = nx
-        n2 = nrun
+        n2 = nrun - 1
     else:
-        nx = round(nrun * 0.05 + 0.5)
-        n1 = 1
+        nx = round(nrun * 0.05 + 0.5) - 2
+        n1 = 0
         n2 = nx
     evar_bp = {
-        "current": mc_values[nx]["current"][mc_name],
-        "planned": mc_values[nx]["planned"][mc_name],
-        "saving": mc_values[nx]["saving"][mc_name]
+        "current": sorted_mc_values["current"][n1],
+        "planned": sorted_mc_values["planned"][n1],
+        "saving": sorted_mc_values["saving"][n1]
     }
     evar = {
         "current": -(mm_values["current"][mm_name] - evar_bp["current"]),
@@ -280,9 +287,9 @@ def calc_top_and_bottom(mc_values, mm_values, nrun, top_bottom, mc_name, mm_name
         "saving": 0
     }
     for i in range(n1, n2 + 1):
-        ecvar_bp["current"] += mc_values[i]["current"][mc_name] / (nrun - nx + 1)
-        ecvar_bp["planned"] += mc_values[i]["planned"][mc_name] / (nrun - nx + 1)
-        ecvar_bp["saving"] += mc_values[i]["saving"][mc_name] / (nrun - nx + 1)
+        ecvar_bp["current"] += sorted_mc_values["current"][i] / (n2 - n1 + 1)
+        ecvar_bp["planned"] += sorted_mc_values["planned"][i] / (n2 - n1 + 1)
+        ecvar_bp["saving"] += sorted_mc_values["saving"][i] / (n2 - n1 + 1)
     ecvar = {
         "current": -(mm_values["current"][mm_name] - ecvar_bp["current"]),
         "planned": -(mm_values["planned"][mm_name] - ecvar_bp["planned"]),
@@ -359,3 +366,18 @@ def convert_graph_to_array(graph_dict):
     for i in tmp:
         val_arr.append(i[1])
     return val_arr
+
+
+def get_sorted_mc_value(mc_values, value_name, nrun):
+    all_sorted_arrays = {
+        "current": [],
+        "planned": [],
+        "saving": []
+    }
+    for type in ["current", "planned", "saving"]:
+        for i in range(1, nrun + 1):
+            all_sorted_arrays[type].append(mc_values[i][type][value_name])
+
+    for type in ["current", "planned", "saving"]:
+        all_sorted_arrays[type].sort(reverse=True)
+    return all_sorted_arrays
