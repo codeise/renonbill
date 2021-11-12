@@ -17,7 +17,7 @@ const CommercialRating = React.memo(function (props) {
     const state = getVarsFromState(props.state)
     const {dispatch} = props
     const {churn_rate, churn_rate_95, default_churn_rate, default_churn_rate_95} = state["temporaryCase"]
-    const {confidence_level} = state["project_params"]
+    // const {confidence_level} = state["project_params"]
 
     // const rateColumns = [
     //     {
@@ -82,26 +82,32 @@ const CommercialRating = React.memo(function (props) {
                     </div>
                     <div className="flex-one column-two prl-15">
                         <TextInputControl is_integer_input={false} value={churn_rate} disabled={props.inputsDisabled}
+                                          min={0} max={99}
                                           onValChange={(v, id) => dispatchSetField(dispatch,
                                               "Project_EditCase_temporaryCase", "churn_rate", v)}/>
                     </div>
                     <div className="flex-one column-three prl-15">
-                        <TextInputControl is_integer_input={false} value={default_churn_rate} disabled={props.inputsDisabled}
+                        <TextInputControl is_integer_input={false} value={default_churn_rate}
+                                          disabled={props.inputsDisabled}
+                                          min={0} max={99}
                                           onValChange={(v, id) => dispatchSetField(dispatch,
                                               "Project_EditCase_temporaryCase", "default_churn_rate", v)}/>
                     </div>
                 </div>
                 <div className="d-flex our-table">
                     <div className="flex-one column-one prl-15">
-                        {confidence_level} c.b.
+                        95% c.b.
                     </div>
                     <div className="flex-one column-two prl-15">
                         <TextInputControl is_integer_input={false} value={churn_rate_95} disabled={props.inputsDisabled}
+                                          min={0} max={99}
                                           onValChange={(v, id) => dispatchSetField(dispatch,
                                               "Project_EditCase_temporaryCase", "churn_rate_95", v)}/>
                     </div>
                     <div className="flex-one column-three prl-15">
-                        <TextInputControl is_integer_input={false} value={default_churn_rate_95} disabled={props.inputsDisabled}
+                        <TextInputControl is_integer_input={false} value={default_churn_rate_95}
+                                          disabled={props.inputsDisabled}
+                                          min={0} max={99}
                                           onValChange={(v, id) => dispatchSetField(dispatch,
                                               "Project_EditCase_temporaryCase", "default_churn_rate_95", v)}/>
                     </div>
