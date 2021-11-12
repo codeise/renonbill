@@ -19,9 +19,6 @@ import ReportTab from "./ReportTab";
 import {fetch} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {prefixUpdateAction} from "./actions";
-import DataTable from "react-data-table-component";
-import Form from "react-bootstrap/Form";
-import {conditionalRowStyles, project_styles} from "./common_styles";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
 
@@ -77,7 +74,8 @@ function Project(props) {
                             </Row>
                             <Row className="mt-3 ">
                                 <Col sm="5">
-                                    <CommercialRating dispatch={dispatch} state={state} prefix={prefix}/>
+                                    <CommercialRating dispatch={dispatch} state={state} prefix={prefix}
+                                                      inputsDisabled={inputsDisabled}/>
                                 </Col>
                                 <Col sm="7">
                                     <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
