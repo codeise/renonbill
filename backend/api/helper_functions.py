@@ -17,6 +17,8 @@ def get_endpoint_common_data(request):
     case_ids = request.data["case_ids"]
 
     constants = constants_service.get_by_user_id(user_id)
+    constants.coefficients_memo = {}
+
     project = project_service.get_by_id(project_id)
 
     if not case_ids:
@@ -57,6 +59,7 @@ def get_calc_endpoint_common_data(request, ui_output_init=None):
     for case in cases:
         p[case.id] = get_npv_per_case_params()
     outflag = 1
+
     return vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita
 
 
@@ -64,7 +67,9 @@ def get_all_report_data(user_id, project_id):
     project = project_service.get_by_id(project_id)
     data = project.report_data
     cases = case_service.get_by_project_id(project_id)
-    f_costs = fixed_costs(project, cases, constants_service.get_by_user_id(user_id))
+    constants = constants_service.get_by_user_id(user_id)
+    constants.coefficients_memo = {}
+    f_costs = fixed_costs(project, cases, constants)
     for case in cases:
         case.common_params = {**(case.common_params), **(f_costs[case.id])}
     case_serializer = CaseSerializer(cases, many=True)

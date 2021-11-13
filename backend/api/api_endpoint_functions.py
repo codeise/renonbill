@@ -38,7 +38,11 @@ def get_cases_by_project_id(request, project_id):
     cases = case_service.get_by_project_id(project_id)
     project = project_service.get_by_id(project_id)
     context = {}
-    cases_fixed_costs = fixed_costs(project, cases, constants_service.get_by_user_id(project.user_id))
+
+    constants = constants_service.get_by_user_id(project.user_id)
+    constants.coefficients_memo = {}
+
+    cases_fixed_costs = fixed_costs(project, cases, constants)
     if cases_fixed_costs:
         context["fixed_costs"] = cases_fixed_costs
     case_serializer = CaseSerializer(cases, many=True, context=context)
@@ -133,7 +137,6 @@ def get_consumption_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
     user_id = request.data["user_id"]
-
     consumi(project, cases, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
     save_rating_data(project.id, pub_rating)
@@ -198,6 +201,7 @@ def run_npv(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+
     pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
                                  ui_output, vita)
     user_id = request.data["user_id"]
