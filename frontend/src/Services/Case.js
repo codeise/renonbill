@@ -168,7 +168,7 @@ function onBuildingTypeChange(country, building_type, floor_count, floor_area, c
         building_type: building_type,
         building_year: _building_year,
     }))
-    if (building_type === "multistorey") {
+    if (building_type === "multistorey" || building_type === "detached house") {
         dispatchSetField(dispatch, "Project_EditCase_temporaryCase",
             "storey_position", "--")
     } else {
