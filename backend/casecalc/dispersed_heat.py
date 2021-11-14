@@ -36,11 +36,11 @@ def calculate(params, case, constants, noisematrix, param_type, year):
     s_netta = s_floor * 0.85
     v_netto = s_netta * (wh - 0.3)
     total_surface_to_vol = common_params["total_surface_area_to_volume_ratio"] + \
-        get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
+                           get_noise_value(noisematrix, case, "common", "total_surface_area_to_volume_ratio")
     s_tot = total_surface_to_vol * vol_risc
     lateral_params = lateral(common_params, s_tot, case, noisematrix)
     win_to_sur_rat = params["window_to_surface_area_ratio"] + \
-        get_noise_value(noisematrix, case, tmp, "window_to_surface_area_ratio")
+                     get_noise_value(noisematrix, case, tmp, "window_to_surface_area_ratio")
     s_win = min(win_to_sur_rat * s_floor, lateral_params["lateral_area"])
     s_wall = lateral_params["lateral_area"] - s_win * nfloor
     s_floor_area = s_floor * ndw * nfloor
@@ -114,14 +114,15 @@ def get_hdd_rad(common_params, constants, noisematrix, case, year):
     p = {}
     country = common_params["country"]
     city = common_params["city"]
-    rads = calculate_rad(constants.city_climate)
-    p["hdd"] = get_by_city_country(constants.city_climate, "city_climate", country, city, "hdd") + \
-        get_noise_value(noisematrix, case, "hdd", year)
-    p["tday"] = sum(get_by_city_country(rads, "rads", country, city, "rad_days")) + \
-        get_noise_value(noisematrix, case, "tday", year)
-    p["rad"] = get_by_city_country(rads, "rads", country, city, "rad") + \
-        get_noise_value(noisematrix, case, "rad", year)
-    p["rad_total"] = get_by_city_country(rads, "rads", country, city, "rad_total")
+    rads = calculate_rad(constants.city_climate, constants.rad_memo)
+    p["hdd"] = get_by_city_country(constants.city_climate, "city_climate", country, city, "hdd",
+                                   constants.sheet_multi_memo) + get_noise_value(noisematrix, case, "hdd", year)
+    p["tday"] = sum(
+        get_by_city_country(rads, "rads", country, city, "rad_days", constants.sheet_multi_memo)) + get_noise_value(
+        noisematrix, case, "tday", year)
+    p["rad"] = get_by_city_country(rads, "rads", country, city, "rad", constants.sheet_multi_memo) + get_noise_value(
+        noisematrix, case, "rad", year)
+    p["rad_total"] = get_by_city_country(rads, "rads", country, city, "rad_total", constants.sheet_multi_memo)
     return p
 
 
@@ -144,21 +145,21 @@ def get_transmittance(params, common_params, case, noisematrix, params_type):
     tmp = get_noise_type(params_type)
 
     uw = common_params["wall_thermal_transmittance"] + \
-        get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
+         get_noise_value(noisematrix, case, "common", "wall_thermal_transmittance")
     wall_cond = params["wall_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, tmp, "wall_envelope_thermal_conductivity")
+                get_noise_value(noisematrix, case, tmp, "wall_envelope_thermal_conductivity")
     wall_thick = params["wall_thickness"] + get_noise_value(noisematrix, case, tmp, "wall_thickness")
 
     ur = common_params["roof_thermal_transmittance"] + \
-        get_noise_value(noisematrix, case, "common", "roof_thermal_transmittance")
+         get_noise_value(noisematrix, case, "common", "roof_thermal_transmittance")
     roof_cond = params["roof_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, tmp, "roof_envelope_thermal_conductivity")
-    roof_thick = params["roof_thickness"] + get_noise_value(noisematrix, case, tmp,"roof_thickness")
+                get_noise_value(noisematrix, case, tmp, "roof_envelope_thermal_conductivity")
+    roof_thick = params["roof_thickness"] + get_noise_value(noisematrix, case, tmp, "roof_thickness")
 
     uf = common_params["floor_thermal_transmittance"] + \
-        get_noise_value(noisematrix, case, "common", "floor_thermal_transmittance")
+         get_noise_value(noisematrix, case, "common", "floor_thermal_transmittance")
     floor_cond = params["floor_envelope_thermal_conductivity"] + \
-        get_noise_value(noisematrix, case, tmp, "floor_envelope_thermal_conductivity")
+                 get_noise_value(noisematrix, case, tmp, "floor_envelope_thermal_conductivity")
     floor_thick = params["floor_thickness"] + get_noise_value(noisematrix, case, tmp, "floor_thickness")
     p = {
         "uwall": 1 / (1 / max(uw, 0.001) + wall_thick / wall_cond),

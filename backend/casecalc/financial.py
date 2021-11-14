@@ -400,7 +400,7 @@ def quick_npv(case, calc_dispersed_eff, constants, fixed_costs, project_params, 
         for params_type in ["current_params", "planned_params"]:
             vc_separated[params_type] = {}
             selected_variable_costs(calc_dispersed_eff, case, vcs, year, noisematrix,
-                                    params_type, vc_e, vc_f, vc_separated)
+                                    params_type, vc_e, vc_f, vc_separated, constants.sheet_multi_memo)
         total_cost = fixed_costs["heating_cost"] + fixed_costs["dhw_cost"]
         if year == 0:
             npv_year_eq_zero(statics, p, project_params, total_cost)

@@ -38,7 +38,7 @@ def fixed_costs_main(project, cases, constants, report, noisematrix, year, vitam
             year
         )
         total_investment_costs(case, fixed_costs, total_costs)
-        # italy_discount = get_discount_rate(vcs, "Italy")
+        # italy_discount = get_discount_rate(vcs, "Italy", constants.sheet_multi_memo)
         npv_values = quick_npv(case, calc_dispersed_eff, constants, fixed_costs, pp, noisematrix, vitamax)
         costifissi_case_values[case.id] = \
             costifissi_cos_val(calc_dispersed_eff, npv_values, case, total_costs, loan, bonus)

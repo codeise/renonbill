@@ -32,7 +32,7 @@ def init_output(case, vitamax):
         output["current"][current_name] = 0
     for planned_name in case.planned_params:
         output["planned"][planned_name] = 0
-    for i in range (0, vitamax + 1):
+    for i in range(0, vitamax + 1):
         output["hdd"][i] = 0
         output["rad"][i] = 0
         output["tday"][i] = 0
@@ -120,8 +120,8 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
                           change_list["dhw_heating_changed"], noise_type)
     noise_server_non_case(output, case, non_case_val, "hp_dhw_eff", change_list["dhw_heating_changed"], noise_type)
 
-    # dr = get_discount_rate(constants.variable_costs, case.common_params["country"])
-    dr = case.common_params["discount_rate"]/100
+    # dr = get_discount_rate(constants.variable_costs, case.common_params["country"], constants.sheet_multi_memo)
+    dr = case.common_params["discount_rate"] / 100
     for i in range(0, vitamax + 1):
         noise_server_hdd(output, i, hdd_rad["hdd"], case.id, noise_type)
         noise_server_rad(output, i, hdd_rad["rad"], case.id, noise_type)
@@ -136,13 +136,16 @@ def noise(constants, output, case, hdd_rad, vitamax, noise_type):
     }
     for i in range(0, vitamax + 1):
         noise_server_vc(output,
-                        get_fuel_cost(constants.variable_costs, case.common_params["country"], i),
+                        get_fuel_cost(constants.variable_costs, case.common_params["country"], i,
+                                      constants.sheet_multi_memo),
                         "fuel_costs", i, noise_type)
         noise_server_vc(output,
-                        get_electric_cost(constants.variable_costs, case.common_params["country"], i),
+                        get_electric_cost(constants.variable_costs, case.common_params["country"], i,
+                                          constants.sheet_multi_memo),
                         "electric_costs", i, noise_type)
         noise_server_vc(output,
-                        get_pellet_cost(constants.variable_costs, case.common_params["country"], i),
+                        get_pellet_cost(constants.variable_costs, case.common_params["country"], i,
+                                        constants.sheet_multi_memo),
                         "pellet_costs", i, noise_type)
 
     fixed_costs = get_fixed_costs(constants, output, case.planned_params)
@@ -530,8 +533,8 @@ def get_changed_conf_value(project, name):
         "dr": "discount_rate",
         "fixed_costs": "fixed_costs"
     }
-    return project.params[project_param_map[name] + "_noise_check"],\
-        project.params[project_param_map[name] + "_confidence"]
+    return project.params[project_param_map[name] + "_noise_check"], \
+           project.params[project_param_map[name] + "_confidence"]
 
 
 def get_value_names(advanced_flag):

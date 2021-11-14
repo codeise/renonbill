@@ -1,6 +1,3 @@
-calculate_rad_memo = None
-get_value_from_sheet_multi_memo = {}
-
 def is_number(s):
     try:
         float(s)
@@ -77,12 +74,13 @@ def get_fixed_cost_by_key_from_sheet_noise(sheet, search_name, search_value, noi
     return org_val + noisematrix["costs"]["fixed_costs"][search_value]
 
 
-def get_by_city_country(sheet, key, country, city, field):
+def get_by_city_country(sheet, key, country, city, field, memo):
     return get_value_from_sheet_multi(
         sheet,
         key,
         (("country", country), ("city", city)),
-        field
+        field,
+        memo
     )
 
 
@@ -100,11 +98,10 @@ def get_value_from_sheet(sheet, search_name, search_value, find_name):
     return None
 
 
-def get_value_from_sheet_multi(sheet, key, search_columns, find_column):
-    global get_value_from_sheet_multi_memo
+def get_value_from_sheet_multi(sheet, key, search_columns, find_column, memo):
     key_tuple_hash = hash((key, search_columns, find_column))
-    if key_tuple_hash in get_value_from_sheet_multi_memo:
-        return get_value_from_sheet_multi_memo[key_tuple_hash]
+    if key_tuple_hash in memo:
+        return memo[key_tuple_hash]
     for row in sheet:
         matches = 0
         for search_column in search_columns:
@@ -116,7 +113,7 @@ def get_value_from_sheet_multi(sheet, key, search_columns, find_column):
             if row_val == search_column_val:
                 matches += 1
         if matches == len(search_columns):
-            get_value_from_sheet_multi_memo[key_tuple_hash] = row[find_column]
+            memo[key_tuple_hash] = row[find_column]
             return row[find_column]
     return None
 
@@ -171,10 +168,9 @@ def get_rad_days(row, days):
     return rad_days
 
 
-def calculate_rad(city_climate_sheet):
-    global calculate_rad_memo
-    if calculate_rad_memo:
-        return calculate_rad_memo
+def calculate_rad(city_climate_sheet, memo):
+    if memo:
+        return memo
     rad_values = []  # RAD array in VB code
     days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
     for row in city_climate_sheet:
@@ -196,7 +192,8 @@ def calculate_rad(city_climate_sheet):
                 "rad_days": rad_days
             }
         )
-    calculate_rad_memo = rad_values
+    for rv in rad_values:
+        memo.append(rv)
     return rad_values
 
 
