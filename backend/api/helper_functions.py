@@ -32,6 +32,7 @@ def get_endpoint_common_data(request):
 def constants_memoization_init(constants):
     constants.coefficients_memo = {}
     constants.sheet_multi_memo = {}
+    constants.rad_memo = []
     return constants
 
 

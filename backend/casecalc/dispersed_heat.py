@@ -114,7 +114,7 @@ def get_hdd_rad(common_params, constants, noisematrix, case, year):
     p = {}
     country = common_params["country"]
     city = common_params["city"]
-    rads = calculate_rad(constants.city_climate)
+    rads = calculate_rad(constants.city_climate, constants.rad_memo)
     p["hdd"] = get_by_city_country(constants.city_climate, "city_climate", country, city, "hdd",
                                    constants.sheet_multi_memo) + get_noise_value(noisematrix, case, "hdd", year)
     p["tday"] = sum(
