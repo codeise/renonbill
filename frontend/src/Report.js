@@ -36,9 +36,6 @@ function Report(props) {
         monte_carlo_data, non_energy_benefits_data, dwelling_data, npv_table_data, npv_graph_data, vitamax
     } = extractReportData(data)
 
-    console.log("data", data)
-    console.log("extracted data", extractReportData(data))
-
     useEffect(() => {
         fetchReportData(dispatch, project_id)
     }, [dispatch, project_id])

@@ -303,7 +303,6 @@ const ProjectRatingTab = React.memo(function (props) {
     ];
 
     function update(params) {
-        console.log("update", {...project_params, ...params})
         const errors = validateRatingParams(params)
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))

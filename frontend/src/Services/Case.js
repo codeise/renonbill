@@ -238,7 +238,7 @@ function setHeating(dispatch, current, planned, set_envelope = true) {
     }
 
     function getEnvelope(obj) {
-        return {
+        const validated_obj = {
             wall_insulation_check: obj.wall_insulation_check ?? false,
             roof_insulation_check: obj.roof_insulation_check ?? false,
             floor_insulation_check: obj.floor_insulation_check ?? false,
@@ -251,6 +251,17 @@ function setHeating(dispatch, current, planned, set_envelope = true) {
             window_transmittance_value: obj.window_transmittance_value ?? 0,
             window_to_surface_area_ratio: obj.window_to_surface_area_ratio ?? 0,
         }
+
+        const inputs_keys = ['wall_thickness', 'roof_thickness', 'floor_thickness', 'wall_envelope_thermal_conductivity',
+            'roof_envelope_thermal_conductivity', 'floor_envelope_thermal_conductivity']
+
+        inputs_keys.forEach(key => {
+            if (validated_obj[key] === 0.000001 || validated_obj[key] === 1000000) {
+                validated_obj[key] = Project_EquipmentSetup_envelope_default[key]
+            }
+        })
+
+        return validated_obj
     }
 
     dispatch(prefixUpdateAction("Project_EquipmentSetup_heating_current", getHeating(current)))
