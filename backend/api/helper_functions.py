@@ -16,9 +16,7 @@ def get_endpoint_common_data(request):
     project_id = request.data["project_id"]
     case_ids = request.data["case_ids"]
 
-    constants = constants_service.get_by_user_id(user_id)
-    constants.coefficients_memo = {}
-
+    constants = constants_memoization_init(constants_service.get_by_user_id(user_id))
     project = project_service.get_by_id(project_id)
 
     if not case_ids:
@@ -29,6 +27,12 @@ def get_endpoint_common_data(request):
         return Response({}, status=status.HTTP_200_OK)
 
     return user_id, project_id, case_ids, constants, project, cases
+
+
+def constants_memoization_init(constants):
+    constants.coefficients_memo = {}
+    constants.sheet_multi_memo = {}
+    return constants
 
 
 def get_calc_endpoint_common_data(request, ui_output_init=None):

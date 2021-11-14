@@ -47,7 +47,8 @@ def prepare_pp(constants, pp, report):
         constants.city_climate,
         "city_climate",
         (("country", "Italy"), ("city", "Roma")),
-        "hdd"
+        "hdd",
+        constants.sheet_multi_memo
     )
     pp["loan_amount"] = loan_amount
     pp["bonus"] = bonus
