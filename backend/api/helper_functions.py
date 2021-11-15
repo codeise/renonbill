@@ -72,8 +72,7 @@ def get_all_report_data(user_id, project_id):
     project = project_service.get_by_id(project_id)
     data = project.report_data
     cases = case_service.get_by_project_id(project_id)
-    constants = constants_service.get_by_user_id(user_id)
-    constants.coefficients_memo = {}
+    constants = constants_memoization_init(constants_service.get_by_user_id(user_id))
     f_costs = fixed_costs(project, cases, constants)
     for case in cases:
         case.common_params = {**(case.common_params), **(f_costs[case.id])}

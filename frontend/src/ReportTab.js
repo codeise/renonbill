@@ -1,14 +1,13 @@
 import {Link} from 'react-router-dom';
-import React, {useEffect} from "react"
+import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
-import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction} from "./commonFunctions";
 import Form from "react-bootstrap/Form";
 import {keyValueUpdateAction} from "./actions";
 import Button from "react-bootstrap/Button";
 import {generateReportExcel} from "./CoreFunctions";
-import {BASE_URL} from "./environment_vars";
 
 
 function getVarsFromState(state, prefix) {
