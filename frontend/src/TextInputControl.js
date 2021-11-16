@@ -29,17 +29,23 @@ const TextInputControl = React.memo(function (props) {
         return new_value
     }
 
+    const isValidInput = text => {
+        if(text === "" || text === "-") return true
+        return is_integer_input ? !isNaN(parseInt(text)) : !isNaN(parseFloat(text))
+    }
+
     return (
         <Form.Control
-            type={"number"}
+            type={"text"}
             size={"sm"}
             onChange={e => {
+                if (!onValChange || !isValidInput(e.target.value)) return false
                 let new_value = getNewValue(e.target.value)
                 const fn = () => onValChange(new_value, e.target.id)
 
                 if (new_value === "") {
                     fn()
-                    return
+                    return false
                 }
                 if (min !== undefined && max !== undefined) {
                     minMaxValidation(fn, new_value, min, max)
@@ -52,6 +58,8 @@ const TextInputControl = React.memo(function (props) {
                 }
             }}
             onBlur={e => {
+                if (!onValChange || !isValidInput(e.target.value)) return false
+
                 if (e.target.value === "") {
                     onValChange(getNewValue(default_val), e.target.id)
                 }

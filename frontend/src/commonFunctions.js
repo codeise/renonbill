@@ -213,9 +213,43 @@ function financialSaveParamsToDB(project_id, project_params, params) {
     })
 }
 
+function setCaretPosition(elemId, caretPos) {
+    var elem = document.getElementById(elemId);
+
+    if (elem != null) {
+        if (elem.createTextRange) {
+            var range = elem.createTextRange();
+            range.move('character', caretPos);
+            range.select();
+        } else {
+            if (elem.selectionStart) {
+                elem.focus();
+                elem.setSelectionRange(caretPos, caretPos);
+            } else
+                elem.focus();
+        }
+    }
+}
+
+function getCaretPosition(ctrl) {
+    var CaretPos = 0;
+
+    if (ctrl.selectionStart || ctrl.selectionStart == 0) {// Standard.
+        CaretPos = ctrl.selectionStart;
+    } else if (document.selection) {// Legacy IE
+        ctrl.focus();
+        var Sel = document.selection.createRange();
+        Sel.moveStart('character', -ctrl.value.length);
+        CaretPos = Sel.text.length;
+    }
+
+    return (CaretPos);
+}
+
 
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN
+    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
+    setCaretPosition, getCaretPosition
 }

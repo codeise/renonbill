@@ -74,8 +74,7 @@ function Project(props) {
                             </Row>
                             <Row className="mt-3 ">
                                 <Col sm="5">
-                                    <CommercialRating dispatch={dispatch} state={state} prefix={prefix}
-                                                      inputsDisabled={inputsDisabled}/>
+                                    <CommercialRating state={state} dispatch={dispatch} inputsDisabled={inputsDisabled}/>
                                 </Col>
                                 <Col sm="7">
                                     <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
