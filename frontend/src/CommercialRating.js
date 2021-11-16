@@ -5,7 +5,6 @@ import React, {useEffect, useState} from "react";
 import {
     dispatchSetField,
     getCaretPosition,
-    getInputSelection,
     getPropsAreEqualFunction,
     setCaretPosition
 } from "./commonFunctions";
@@ -25,7 +24,6 @@ const CommercialRating = React.memo(function (props) {
     const {temporaryCase} = state
 
     useEffect(() => {
-        console.log("CommercialRating rendered!", currentFocus)
         if (currentFocus) {
             setCaretPosition(currentFocus.id, currentFocus.pos)
         }
