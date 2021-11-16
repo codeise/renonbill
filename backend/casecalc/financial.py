@@ -303,14 +303,14 @@ def irr_mc(confidence, nrun, vita, matrices, case, noisematrix):
     dev = (irr_arr[n_cb1][1] - irr_arr[n_cb2][1]) / 2
 
     n_95 = int(nrun * 0.95 + 0.5) - 1
-    var_bp = v_irr[n_95]
+    var_bp = irr_arr[n_95][1]
     var = -(sum - var_bp)
 
     if nrun - n_95 + 1 == 0:
         return sum, dev, var, var_bp, 0, 0
     c_var_bp = 0
-    for i in range(n_95, nrun + 1):
-        c_var_bp += v_irr[i] / (nrun - n_95 + 1)
+    for i in range(n_95, nrun):
+        c_var_bp += irr_arr[i][1] / (nrun - n_95)
     c_var = -(sum - c_var_bp)
     return sum, dev, var, var_bp, c_var, c_var_bp
 
