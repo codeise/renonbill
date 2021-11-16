@@ -1,4 +1,5 @@
 import operator
+import math
 
 from casecalc.ui_format import formato
 
@@ -264,11 +265,14 @@ def confidence_bound(verate, project):
 
 def calc_top_and_bottom(sorted_mc_values, mm_values, nrun, top_bottom, mm_name, return_prefix):
     if top_bottom:
-        nx = int(nrun * 0.95 + 0.5) - 1
+        if nrun % 20 == 10:
+            nx = math.floor(nrun * 0.95 + 0.5) - 1
+        else:
+            nx = math.floor(nrun * 0.95 + 0.5)
         n1 = nx - 1
         n2 = nrun - 1
     else:
-        nx = int(nrun * 0.05 + 0.5)
+        nx = math.floor(nrun * 0.05 + 0.5)
         n1 = 0
         n2 = nx - 1
     evar_bp = {

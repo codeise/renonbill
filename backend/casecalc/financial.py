@@ -302,7 +302,10 @@ def irr_mc(confidence, nrun, vita, matrices, case, noisematrix):
     n_cb1, n_cb2 = int((1 - conf) * nrun + 0.5), int(conf * nrun + 0.5) - 1
     dev = (irr_arr[n_cb1][1] - irr_arr[n_cb2][1]) / 2
 
-    n_95 = int(nrun * 0.95 + 0.5) - 1
+    if nrun % 20 == 10:
+        n_95 = math.floor(nrun * 0.95 + 0.5) - 1
+    else:
+        n_95 = math.floor(nrun * 0.95 + 0.5)
     var_bp = irr_arr[n_95][1]
     var = -(sum - var_bp)
 
