@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
     'casecalc',
-    'api'
+    'api',
+    'import_export',
 ]
 
 MIDDLEWARE = [
