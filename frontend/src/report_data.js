@@ -199,6 +199,14 @@ function extractReportData(data) {
             confidence: parseRatingConfidence(cb7),
             ratings: _parseInputFloat(rating7, ""),
         },
+        {
+            columnName: "Score #1",
+            ratings: "1980",
+        },
+        {
+            columnName: "Score #2",
+            ratings: "1987",
+        },
     ]
     const energy_analysis_data = [
         {
