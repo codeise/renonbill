@@ -253,6 +253,10 @@ const npv_table_columns = [
         selector: 'npv',
     },
     {
+        name: 'MC_NPV',
+        selector: 'mc_npv',
+    },
+    {
         name: 'CB+',
         selector: 'cbPlus',
     },
