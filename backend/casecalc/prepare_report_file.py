@@ -126,7 +126,7 @@ def set_project_rating(column_names, data, part_header, row_names, score, text, 
     rating_values = ["weight_values", "min_values", "max_values", "exp_values", "cb_values", "rating_values"]
     for i in range(0, len(rating_values)):
         add_multiple_data_downwards(workbook, worksheet, 18, 3 + i, data["pub_rating"][rating_values[i]], value_format)
-    for i in range(1, 2):
+    for i in range(1, 3):
         worksheet.write(25 + i - 1, 8, data["pub_rating"]["score_" + str(i)], score)
         worksheet.write(25 + i - 1, 9, "Score #" + str(i), text)
 

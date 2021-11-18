@@ -193,12 +193,15 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     ui_output["red_graph"] = point_graph_conversion(vetd_org(exp_van, dev_2))
     ui_output["bar_graph"] = convert_graph_to_array(vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun))
     ui_output["print_values"] = {}
+    exp_van_rounded = {}
+    for key, value in exp_van.items():
+        exp_van_rounded[key] = one_digit.format(value)
     tmp_cb_1, tmp_cb_2 = {}, {}
     for key in cb_1:
         tmp_cb_1[key] = one_digit.format(cb_1[key])
         tmp_cb_2[key] = one_digit.format(cb_2[key])
     report["van_mc_values"] = {
-        "qNPV": exp_van,
+        "qNPV": exp_van_rounded,
         "cb+": tmp_cb_1,
         "cb-": tmp_cb_2,
         "npv": {
