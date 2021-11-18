@@ -7,7 +7,7 @@ import Form from "react-bootstrap/Form";
 import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts";
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {fetchRatingData} from "./CoreFunctions";
 import {editProjectParams, validateRatingParams} from "./Services/Project";
@@ -110,6 +110,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const MySwal = withReactContent(Swal)
     const prefix = getPrefix()
     const dispatch = props.dispatch
+    const [currentFocus, setCurrentFocus] = useState(null)
     const project_id = props.project_id
     const state = getVarsFromState(props.state, prefix)
     const {data, params, project_params, updateLabel} = state
@@ -117,6 +118,12 @@ const ProjectRatingTab = React.memo(function (props) {
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
     const {confidence_level} = project_params
+
+    useEffect(() => {
+        if (currentFocus) {
+            setCaretPosition(currentFocus.id, currentFocus.pos)
+        }
+    })
 
     useEffect(() => {
         const errors = validateRatingParams(project_params)
@@ -217,7 +224,8 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} min={1} max={null}/>
+            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} setFocus={setCurrentFocus}
+                                min={1} max={null}/>
         },
         {
             name: 'Dimension',
@@ -231,7 +239,7 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Min (0)',
             selector: 'min',
             cell: row => {
-                let field_props = {type: "min", row: row, prefix: prefix, dispatch: dispatch}
+                let field_props = {type: "min", row: row, prefix: prefix, dispatch: dispatch, setFocus: setCurrentFocus}
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;
@@ -251,7 +259,7 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Max (100)',
             selector: 'max',
             cell: row => {
-                let field_props = {type: "max", row: row, prefix: prefix, dispatch: dispatch}
+                let field_props = {type: "max", row: row, prefix: prefix, dispatch: dispatch, setFocus: setCurrentFocus}
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;

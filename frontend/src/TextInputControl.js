@@ -22,24 +22,35 @@ const TextInputControl = React.memo(function (props) {
     const default_val = props.default_val ?? (min ?? 0)
     let is_integer_input = props["is_integer_input"] ?? true
 
-    const getNewValue = val => {
+    const getNewValue = (val, dot_check = true) => {
         let new_value
         if (is_integer_input) new_value = _parseInputInt(val)
-        else new_value = _parseInputFloat(val)
+        else if (dot_check && val.length > 1 && val.charAt(val.length - 1) === ".") {
+            if (val.substring(0, val.length - 1).indexOf('.') > -1) return null
+            return val
+        } else new_value = _parseInputFloat(val)
         return new_value
+    }
+
+    const isValidInput = text => {
+        if (text === "" || text === "-" || text === ".") return true
+        return is_integer_input ? !isNaN(parseInt(text)) : !isNaN(parseFloat(text))
     }
 
     return (
         <Form.Control
-            type={"number"}
+            type={"text"}
             size={"sm"}
             onChange={e => {
+                if (!onValChange || !isValidInput(e.target.value)) return false
                 let new_value = getNewValue(e.target.value)
                 const fn = () => onValChange(new_value, e.target.id)
 
-                if (new_value === "") {
+                if (new_value === null) {
+                    return false
+                } else if (new_value === "") {
                     fn()
-                    return
+                    return false
                 }
                 if (min !== undefined && max !== undefined) {
                     minMaxValidation(fn, new_value, min, max)
@@ -52,8 +63,13 @@ const TextInputControl = React.memo(function (props) {
                 }
             }}
             onBlur={e => {
-                if (e.target.value === "") {
+                const val = e.target.value
+                if (!onValChange || !isValidInput(val)) return false
+
+                if (val === "") {
                     onValChange(getNewValue(default_val), e.target.id)
+                } else if (val.charAt(val.length - 1) === ".") {
+                    onValChange(getNewValue(val, false), e.target.id)
                 }
             }}
             onWheel={e => e.target.blur()}

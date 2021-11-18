@@ -1,8 +1,9 @@
 import {prefixUpdateAction} from "./actions";
 import TextInputControl from "./TextInputControl";
 import React from "react";
+import {getCaretPosition} from "./commonFunctions";
 
-const Field = ({type, row, prefix, dispatch, min = null, max = null, prefix2 = null}) => {
+const Field = ({type, row, prefix, dispatch, setFocus, min = null, max = null, prefix2 = null}) => {
     if (prefix2 == null) prefix2 = type
     let form_control_props = {
         className: "input-style",
@@ -10,7 +11,7 @@ const Field = ({type, row, prefix, dispatch, min = null, max = null, prefix2 = n
         step: 0.01,
         onValChange: (v, id) => {
             dispatch(prefixUpdateAction(prefix + "params", {[id]: v}))
-            setTimeout(() => document.getElementById(id).focus())
+            setFocus({id: id, pos: getCaretPosition(document.getElementById(id))})
         },
         value: row[type],
         name: row.id,

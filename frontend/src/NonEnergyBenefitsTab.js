@@ -1,9 +1,9 @@
-import React, {useEffect} from "react"
+import React, {useEffect, useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
@@ -53,6 +53,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const {params} = state
     const {dispatch, project_id} = props
+    const [currentFocus, setCurrentFocus] = useState(null)
     const {project_cases, cases, outputData, updateLabel} = state
     let selectedOutputData = {}
     let selectedCase = null
@@ -68,6 +69,12 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
 
     const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
     const inputsDisabled = !selectedCase
+
+    useEffect(() => {
+        if (currentFocus) {
+            setCaretPosition(currentFocus.id, currentFocus.pos)
+        }
+    })
 
     useEffect(() => {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
@@ -87,7 +94,8 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
             name: 'Weight',
             selector: 'weight',
             cell: row => <Field type="weight" row={row} prefix={prefix} prefix2={"non_energy_benefit_weight"}
-                                dispatch={dispatch} min={null} max={null} disabled={inputsDisabled}/>,
+                                dispatch={dispatch} setFocus={setCurrentFocus} min={null} max={null}
+                                disabled={inputsDisabled}/>,
             minWidth: "100px",
             maxWidth: "100px"
         },
