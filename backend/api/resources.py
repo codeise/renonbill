@@ -8,3 +8,4 @@ class ProjectResource(resources.ModelResource):
 
     class Meta:
         model = Project
+        fields = ('id', 'name', 'params', 'user_id', 'rating_data', 'report_data')

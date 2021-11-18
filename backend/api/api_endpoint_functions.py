@@ -343,16 +343,20 @@ def export_project(request, project_id):
     project_resource.id = project_id
     dataset = project_resource.export()
     response = HttpResponse(dataset.json, content_type='application/json')
-    response['Content-Disposition'] = 'attachment; filename="exported_data.json"'
+    response['Content-Disposition'] = 'attachment; filename="project.json"'
     return response
 
 
 @api_view(['POST'])
-def import_data(request):
+def import_project(request):
     project_resource = ProjectResource()
     dataset = Dataset()
     new_project = request.FILES['importData']
 
-    imported_data = dataset.load(new_project.read().decode('utf-8'), format='json')
-    # Testing data import
+    dataset.load(new_project.read().decode('utf-8'), format='json')
     result = project_resource.import_data(dataset, dry_run=True)
+    if result.has_errors():
+        return HttpResponse({}, status=status.HTTP_400_BAD_REQUEST)
+    else:
+        result = project_resource.import_data(dataset, dry_run=False)
+    return HttpResponse({}, status=status.HTTP_200_OK)

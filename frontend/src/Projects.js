@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from "react"
+import React, {useCallback, useEffect, useRef, useState} from "react"
 import Button from "react-bootstrap/Button";
 import Table from "./Table";
 import {BoxArrowUp, FolderSymlink, XCircle} from "react-bootstrap-icons";
@@ -10,44 +10,7 @@ import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
 import {exportProject} from "./CoreFunctions";
-
-const customStyles = {
-    table: {
-        style: {
-            backgroundColor: "transparent",
-        },
-    },
-    rows: {
-        style: {
-            backgroundColor: "transparent",
-            minHeight: '40px',
-        }
-    },
-    headCells: {
-        style: {
-            fontSize: '14px',
-            fontWeight: 600,
-        },
-    },
-    headRow: {
-        style: {
-            backgroundColor: '#e6ebff',
-            minHeight: '45px',
-        },
-    },
-    header: {
-        style: {
-            fontSize: '16px',
-            minHeight: '48px',
-        },
-    },
-    cells: {
-        style: {
-            backgroundColor: "transparent",
-            fontSize: '12px',
-        },
-    }
-};
+import {projectsStyles} from "./common_styles";
 
 function Projects(props) {
     const MySwal = withReactContent(Swal)
@@ -58,6 +21,7 @@ function Projects(props) {
     const projects = state[prefix + "projects"];
     const [redirectProjectID, setRedirectProjectID] = useState(null)
     const constants = props.state["Home_Users_constants"]
+    const browseFileRef = useRef(null);
 
     const columns = [
         {
@@ -110,19 +74,35 @@ function Projects(props) {
             button: true,
         }];
 
+    const handleFileChange = (file) => {
+        if (!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
+        const formData = new FormData();
+        formData.append("importData", file, file.name);
+        fetch(BASE_URL + 'api/import_project/', 'POST', formData).then(r => fetchProjects())
+    }
+
     const handleClose = () => {
         setShow(false)
     };
+
     const handleSave = () => {
         fetchProjects().then(() => handleClose())
     }
+
     const handleShow = () => {
         setShow(true)
     };
-    const actions = (
+
+    const handleImport = () => {
+        browseFileRef.current?.click();
+    };
+
+    const actions = [
         <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add
+            Project</Button>,
+        <Button variant="info" size="sm" className="rb-button rb-blue-button" onClick={handleImport}>Import
             Project</Button>
-    );
+    ];
 
     const fetchProjects = useCallback(() => {
         return fetch(BASE_URL + 'api/user_projects/' + localStorage.getItem("user_id"),
@@ -141,6 +121,9 @@ function Projects(props) {
         redirectProjectID ? <Redirect to={"/project/" + redirectProjectID}/> : (
             (projects && !projects.isLoading) ?
                 <div>
+                    <input ref={browseFileRef} onChange={e => handleFileChange(e.target.files[0])}
+                           className="d-none" type="file"/>
+
                     <div className="row">
                         {show ? <AddProjectModal dispatch={dispatch}
                                                  handleClose={handleClose} handleSave={handleSave}/> : null}
@@ -149,7 +132,7 @@ function Projects(props) {
                     <Table selectableRows={false} data={projects.data} columns={columns} actions={actions}
                            title="Projects"
                            handleShow={handleShow}
-                           customStyles={customStyles}
+                           customStyles={projectsStyles}
                     />
                 </div>
                 : null)
