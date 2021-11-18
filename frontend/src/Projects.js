@@ -9,6 +9,7 @@ import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import {exportProject} from "./CoreFunctions";
 
 const customStyles = {
     table: {
@@ -85,7 +86,8 @@ function Projects(props) {
         },
         {
             name: 'Export',
-            cell: row => <Button variant="warning" size="sm" className="rb-icon"><BoxArrowUp/></Button>,
+            cell: row => <Button onClick={e => exportProject(row.id, row.name)} variant="warning" size="sm"
+                                 className="rb-icon"><BoxArrowUp/></Button>,
             allowOverflow: true,
             button: true,
         },

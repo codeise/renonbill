@@ -4,7 +4,7 @@ import Button from "react-bootstrap/Button";
 import {XSquare} from "react-bootstrap-icons";
 import DeleteUserModal from "./DeleteUserModal";
 import AddUserModal from "./AddUserModal";
-import {fetch} from "./commonFunctions";
+import {downloadFile, fetch} from "./commonFunctions";
 import Table from "./Table";
 import Swal from 'sweetalert2'
 import withReactContent from 'sweetalert2-react-content'
@@ -89,14 +89,8 @@ function Users(props) {
     function onClickDownloadConstants() {
         if (constants.data) {
             fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
-                null, null, null, null, true).then(r => {
-                const url = window.URL.createObjectURL(new Blob([r.data]));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', constantsFileName); //or any other extension
-                document.body.appendChild(link);
-                link.click();
-            })
+                null, null, null, null, true)
+                .then(r => downloadFile(r.data, constantsFileName))
         } else MySwal.fire({
             title: "Operation failed!",
             text: "No constants uploaded!"

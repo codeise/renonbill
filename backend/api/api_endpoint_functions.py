@@ -349,10 +349,10 @@ def export_project(request, project_id):
 
 @api_view(['POST'])
 def import_data(request):
-    employee_resource = ProjectResource()
+    project_resource = ProjectResource()
     dataset = Dataset()
-    new_employees = request.FILES['importData']
+    new_project = request.FILES['importData']
 
-    imported_data = dataset.load(new_employees.read().decode('utf-8'), format='json')
+    imported_data = dataset.load(new_project.read().decode('utf-8'), format='json')
     # Testing data import
-    result = employee_resource.import_data(dataset, dry_run=True)
+    result = project_resource.import_data(dataset, dry_run=True)
