@@ -325,17 +325,34 @@ function extractReportData(data) {
             cbMinus: _parseInputFloat(cbminus[year], 0),
         }
     })
+
     const npv_graph_data = zero_to_vita.map(year => {
         return {
             x: year,
             y: _parseInputFloat(qnpv[year], 0),
-            mc_y: _parseInputFloat(mc_qnpv[year], 0)
+        }
+    })
+
+    const mc_npv_graph_data = zero_to_vita.map(year => {
+        return {
+            x: year,
+            y: _parseInputFloat(mc_qnpv[year], 0)
         }
     })
 
     return {
-        investment_data, financial_analysis_data, project_rating_data, energy_analysis_data, energy_losses_data,
-        monte_carlo_data, non_energy_benefits_data, dwelling_data, npv_table_data, npv_graph_data, vitamax
+        investment_data,
+        financial_analysis_data,
+        project_rating_data,
+        energy_analysis_data,
+        energy_losses_data,
+        monte_carlo_data,
+        non_energy_benefits_data,
+        dwelling_data,
+        npv_table_data,
+        npv_graph_data,
+        mc_npv_graph_data,
+        vitamax
     }
 }
 

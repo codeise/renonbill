@@ -32,8 +32,18 @@ function Report(props) {
     const data = state["Report_data"]
 
     const {
-        investment_data, financial_analysis_data, project_rating_data, energy_analysis_data, energy_losses_data,
-        monte_carlo_data, non_energy_benefits_data, dwelling_data, npv_table_data, npv_graph_data, vitamax
+        investment_data,
+        financial_analysis_data,
+        project_rating_data,
+        energy_analysis_data,
+        energy_losses_data,
+        monte_carlo_data,
+        non_energy_benefits_data,
+        dwelling_data,
+        npv_table_data,
+        npv_graph_data,
+        mc_npv_graph_data,
+        vitamax
     } = extractReportData(data)
 
     useEffect(() => {
@@ -89,16 +99,17 @@ function Report(props) {
                                         <XAxis type="number" dataKey="x" name="yrs" tickCount={5} domain={[0, vitamax]}>
                                             <Label value="yrs" position="insideBottomRight" offset={-10}/>
                                         </XAxis>
-                                        <YAxis type="number" dataKey="y" name="NPV"
+                                        <YAxis type="number" dataKey="y" name="value"
                                                tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}
                                                domain={[dataMin => (dataMin - Math.abs(dataMin * 10 / 100)),
                                                    dataMax => (dataMax + Math.abs(dataMax * 10 / 100))]}>
-                                            <Label value="Net Present Value, €" position="insideTopLeft" /*angle={-90}*/
+                                            <Label value="Net Present Value, €" position="insideTopLeft"
                                                    offset={-25} dx={20} dy={-10}/>
                                         </YAxis>
                                         <ZAxis type="number" range={[100]}/>
                                         <Tooltip/>
                                         <Scatter name="yrs" data={npv_graph_data} fill="#8884d8" line shape="dots"/>
+                                        <Scatter name="yrs" data={mc_npv_graph_data} fill="#38761d" line shape="dots"/>
                                     </ScatterChart>
                                 </Card.Body>
                             </Card>
