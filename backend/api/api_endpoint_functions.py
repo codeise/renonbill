@@ -340,8 +340,8 @@ def generate_report_excel(request):
 @api_view(['GET'])
 def export_project(request, project_id):
     project_resource = ProjectResource()
-    project_resource.id = project_id
-    dataset = project_resource.export()
+    queryset = Project.objects.filter(pk=project_id)
+    dataset = project_resource.export(queryset)
     response = HttpResponse(dataset.json, content_type='application/json')
     response['Content-Disposition'] = 'attachment; filename="project.json"'
     return response
@@ -351,12 +351,13 @@ def export_project(request, project_id):
 def import_project(request):
     project_resource = ProjectResource()
     dataset = Dataset()
-    new_project = request.FILES['importData']
+    new_project = request.FILES['importFile']
 
-    dataset.load(new_project.read().decode('utf-8'), format='json')
+    imported_data = dataset.load(new_project.read().decode('utf-8'), format='json')
     result = project_resource.import_data(dataset, dry_run=True)
     if result.has_errors():
         return HttpResponse({}, status=status.HTTP_400_BAD_REQUEST)
     else:
         result = project_resource.import_data(dataset, dry_run=False)
+
     return HttpResponse({}, status=status.HTTP_200_OK)

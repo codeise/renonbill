@@ -77,7 +77,7 @@ function Projects(props) {
     const handleFileChange = (file) => {
         if (!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
         const formData = new FormData();
-        formData.append("importData", file, file.name);
+        formData.append("importFile", file, file.name);
         fetch(BASE_URL + 'api/import_project/', 'POST', formData).then(r => fetchProjects())
     }
 
