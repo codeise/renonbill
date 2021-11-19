@@ -39,7 +39,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework',
     'casecalc',
-    'api'
+    'api',
+    'import_export',
 ]
 
 MIDDLEWARE = [
@@ -155,3 +156,4 @@ CORS_ALLOWED_ORIGINS = [
 ]
 CORS_ALLOW_ALL_ORIGINS = True
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+IMPORT_EXPORT_USE_TRANSACTIONS = True

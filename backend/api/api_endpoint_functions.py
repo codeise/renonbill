@@ -2,12 +2,14 @@ from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from tablib import Dataset
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init
+from api.resources import ProjectResource
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants
+from api.models import Constants, Project
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
@@ -22,6 +24,8 @@ from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
+from django.core import serializers
+import json
 
 
 @api_view(['POST'])
@@ -331,3 +335,29 @@ def generate_report_excel(request):
     create_workbook(workbook, worksheet, data)
     workbook.close()
     return response
+
+
+@api_view(['GET'])
+def export_project(request, project_id):
+    project_resource = ProjectResource()
+    queryset = Project.objects.filter(pk=project_id)
+    dataset = project_resource.export(queryset)
+    response = HttpResponse(dataset.json, content_type='application/json')
+    response['Content-Disposition'] = 'attachment; filename="project.json"'
+    return response
+
+
+@api_view(['POST'])
+def import_project(request):
+    project_resource = ProjectResource()
+    dataset = Dataset()
+    new_project = request.FILES['importFile']
+
+    imported_data = dataset.load(new_project.read().decode('utf-8'), format='json')
+    result = project_resource.import_data(dataset, dry_run=True)
+    if result.has_errors():
+        return HttpResponse({}, status=status.HTTP_400_BAD_REQUEST)
+    else:
+        result = project_resource.import_data(dataset, dry_run=False)
+
+    return HttpResponse({}, status=status.HTTP_200_OK)

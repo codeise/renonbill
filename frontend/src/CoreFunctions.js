@@ -1,4 +1,4 @@
-import {calcFetch, dispatchSetField, fetch} from "./commonFunctions";
+import {calcFetch, dispatchSetField, downloadFile, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 
@@ -56,14 +56,16 @@ function generateReportExcel(project_id, headerLabel, subHeaderLabel) {
             project_id: project_id,
             headerLabel: headerLabel,
             subHeaderLabel: subHeaderLabel
-        }, null, null, null, true).then(r => {
-        const url = window.URL.createObjectURL(new Blob([r.data]));
-        const link = document.createElement('a');
-        link.href = url;
-        link.setAttribute('download', "report.xlsx"); //or any other extension
-        document.body.appendChild(link);
-        link.click();
-    })
+        }, null, null, null, true)
+        .then(r => downloadFile(r.data, "report.xlsx"))
+}
+
+function exportProject(project_id, project_name) {
+    return fetch(BASE_URL + 'api/export_project/' + project_id, "GET", {
+        user_id: localStorage.getItem("user_id"),
+        project_id: project_id,
+    }, null, null, null, true)
+        .then(r => downloadFile(r.data, project_name + project_id + ".json"))
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
@@ -76,5 +78,5 @@ function calculate_volume(floor_area, floor_count, wall_height) {
 
 export {
     fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel
+    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel, exportProject
 }

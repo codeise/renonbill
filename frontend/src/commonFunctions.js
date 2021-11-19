@@ -246,10 +246,18 @@ function getCaretPosition(ctrl) {
     return (CaretPos);
 }
 
+function downloadFile(data, filename) {
+    const url = window.URL.createObjectURL(new Blob([data]));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename); //or any other extension
+    document.body.appendChild(link);
+    link.click();
+}
 
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
     isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
-    setCaretPosition, getCaretPosition
+    setCaretPosition, getCaretPosition, downloadFile
 }

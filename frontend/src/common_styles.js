@@ -194,4 +194,50 @@ const project_styles = {
     }
 };
 
-export {tableStyles, energyStyles, detailsStyles, conditionalRowStyles, conditionalDetailsCellStyles, project_styles}
+const projectsStyles = {
+    table: {
+        style: {
+            backgroundColor: "transparent",
+        },
+    },
+    rows: {
+        style: {
+            backgroundColor: "transparent",
+            minHeight: '40px',
+        }
+    },
+    headCells: {
+        style: {
+            fontSize: '14px',
+            fontWeight: 600,
+        },
+    },
+    headRow: {
+        style: {
+            backgroundColor: '#e6ebff',
+            minHeight: '45px',
+        },
+    },
+    header: {
+        style: {
+            fontSize: '16px',
+            minHeight: '48px',
+        },
+    },
+    cells: {
+        style: {
+            backgroundColor: "transparent",
+            fontSize: '12px',
+        },
+    }
+};
+
+export {
+    tableStyles,
+    energyStyles,
+    detailsStyles,
+    conditionalRowStyles,
+    conditionalDetailsCellStyles,
+    project_styles,
+    projectsStyles
+}
