@@ -10,7 +10,6 @@ from tablib import Dataset
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init
-from api.resources import ProjectResource
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants, Project, Case
@@ -359,7 +358,7 @@ def import_project(request):
     if project_serializer.is_valid():
         project_serializer.save()
     project_id = project_serializer.data['id']
-    dict_cases = project_serializer.initial_data['cases']
+    dict_cases =     project_serializer.initial_data['cases']
     for dict_case in dict_cases:
         dict_case['project_id'] = project_id
     case_serializer = CaseSerializer(data=dict_cases, many=True)
