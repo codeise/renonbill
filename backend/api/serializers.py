@@ -14,15 +14,6 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
         return data
 
 
-class ProjectSerializer(serializers.ModelSerializer):
-    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
-    params = JSONField()
-
-    class Meta:
-        model = Project
-        fields = ['id', 'name', 'user_id', 'params']
-
-
 class ConstantsSerializer(serializers.ModelSerializer):
     file = serializers.FileField(read_only=True)
     file_name = serializers.CharField()
@@ -73,3 +64,13 @@ class CaseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Case
         fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params', 'fixed_costs']
+
+
+class ProjectSerializer(serializers.ModelSerializer):
+    user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
+    params = JSONField()
+    cases = CaseSerializer(many=True)
+
+    class Meta:
+        model = Project
+        fields = ['id', 'name', 'user_id', 'params', 'cases']

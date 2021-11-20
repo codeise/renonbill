@@ -1,6 +1,7 @@
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
+from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from tablib import Dataset
 
@@ -9,7 +10,7 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
 from api.resources import ProjectResource
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project
+from api.models import Constants, Project, Case
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
@@ -339,10 +340,10 @@ def generate_report_excel(request):
 
 @api_view(['GET'])
 def export_project(request, project_id):
-    project_resource = ProjectResource()
-    queryset = Project.objects.filter(pk=project_id)
-    dataset = project_resource.export(queryset)
-    response = HttpResponse(dataset.json, content_type='application/json')
+    project = Project.objects.filter(pk=project_id).get()
+    project_serializer = ProjectSerializer(project, many=False)
+    project_json = JSONRenderer().render(project_serializer.data)
+    response = HttpResponse(project_json, content_type='application/json')
     response['Content-Disposition'] = 'attachment; filename="project.json"'
     return response
 
