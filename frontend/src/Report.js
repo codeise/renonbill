@@ -52,7 +52,7 @@ function Report(props) {
 
     function getTablePart(title, columns, table_data) {
         return <React.Fragment>
-            {title ? <div className="mt-4">{title}</div> : null}
+            {title ? <div className="mt-3">{title}</div> : null}
             <Card className="mt-1">
                 <DataTable
                     columns={columns}
@@ -83,12 +83,12 @@ function Report(props) {
                     {getTablePart("Monte Carlo & At Risk Analysis", monte_carlo_columns, monte_carlo_data)}
                     {getTablePart("Non Energy Benefits", non_energy_benefits_columns, non_energy_benefits_data)}
                     {getTablePart("Dwelling indices", dwelling_columns, dwelling_data)}
-                    <Row>
+                    <Row className="mt-4">
                         <Col sm="6">
                             {getTablePart(null, npv_table_columns, npv_table_data)}
                         </Col>
-                        <Col sm="6">
-                            <Card className="mt-4">
+                        <Col sm="6" >
+                            <Card>
                                 <Card.Body>
                                     <ScatterChart
                                         width={500}
