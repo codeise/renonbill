@@ -1,6 +1,9 @@
+import io
+
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
+from rest_framework.parsers import JSONParser
 from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from tablib import Dataset
@@ -350,15 +353,17 @@ def export_project(request, project_id):
 
 @api_view(['POST'])
 def import_project(request):
-    project_resource = ProjectResource()
-    dataset = Dataset()
-    new_project = request.FILES['importFile']
-
-    imported_data = dataset.load(new_project.read().decode('utf-8'), format='json')
-    result = project_resource.import_data(dataset, dry_run=True)
-    if result.has_errors():
-        return HttpResponse({}, status=status.HTTP_400_BAD_REQUEST)
-    else:
-        result = project_resource.import_data(dataset, dry_run=False)
+    file = request.FILES['importFile']
+    data = json.load(file)
+    project_serializer = ProjectSerializer(data=data, many=False)
+    if project_serializer.is_valid():
+        project_serializer.save()
+    project_id = project_serializer.data['id']
+    dict_cases = project_serializer.initial_data['cases']
+    for dict_case in dict_cases:
+        dict_case['project_id'] = project_id
+    case_serializer = CaseSerializer(data=dict_cases, many=True)
+    if case_serializer.is_valid():
+        case_serializer.save()
 
     return HttpResponse({}, status=status.HTTP_200_OK)

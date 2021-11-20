@@ -69,7 +69,7 @@ class CaseSerializer(serializers.ModelSerializer):
 class ProjectSerializer(serializers.ModelSerializer):
     user_id = PrimaryKeyRelatedField(source='user', queryset=User.objects.all())
     params = JSONField()
-    cases = CaseSerializer(many=True)
+    cases = CaseSerializer(many=True, read_only=True)
 
     class Meta:
         model = Project
