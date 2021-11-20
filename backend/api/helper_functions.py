@@ -1,6 +1,7 @@
 from rest_framework import status
 from rest_framework.response import Response
 
+from api.models import Project
 from api.serializers import CaseSerializer
 from api.services import case as case_service
 from api.services import project as project_service
