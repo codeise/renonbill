@@ -43,7 +43,7 @@ function Report(props) {
         npv_table_data,
         npv_graph_data,
         mc_npv_graph_data,
-        vitamax
+        vitamax,
     } = extractReportData(data)
 
     useEffect(() => {

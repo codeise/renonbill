@@ -37,7 +37,7 @@ function extractReportData(data) {
     let [exp1, exp2, exp3, exp4, exp5, exp6, exp7] = (Object.values(pub_rating["exp_values"] ?? {}) ?? [])
     let [cb1, cb2, cb3, cb4, cb5, cb6, cb7] = (Object.values(pub_rating["cb_values"] ?? {}) ?? [])
     let [rating1, rating2, rating3, rating4, rating5, rating6, rating7] = (Object.values(pub_rating["rating_values"] ?? {}) ?? [])
-    const {score1, score2} = pub_rating
+    const {score_1, score_2} = pub_rating
 
     //financial values
     const npv = exp2
@@ -201,11 +201,11 @@ function extractReportData(data) {
         },
         {
             columnName: "Score #1",
-            ratings: "1980",
+            ratings: _parseInputFloat(score_1, ""),
         },
         {
             columnName: "Score #2",
-            ratings: "1987",
+            ratings: _parseInputFloat(score_2, ""),
         },
     ]
     const energy_analysis_data = [
@@ -360,7 +360,7 @@ function extractReportData(data) {
         npv_table_data,
         npv_graph_data,
         mc_npv_graph_data,
-        vitamax
+        vitamax,
     }
 }
 
