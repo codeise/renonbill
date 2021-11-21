@@ -2,8 +2,9 @@ import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import Form from "react-bootstrap/Form";
+import Button from "react-bootstrap/Button";
 
 
 function getVarsFromState(state, prefix) {
@@ -21,20 +22,90 @@ const ErvTab = React.memo(function (props) {
 
     return (
         <div>
-            <Card>
-                <Card.Body>
-                    <Row>
-                        <Col sm="6">
-                            <Form.Label>Header</Form.Label>
+            <Row>
+                <Col sm="6">
+                    <Card>
+                        <Card.Body>
+                            <Form className="font-size-95">
+                                <Form.Group as={Row}>
+                                    <Form.Label column sm="5" className="pr-0 pt-0 d-flex">
+                                        <div className="font-weight-bold mr-2">Tenure,</div>
+                                        <div>years</div>
+                                    </Form.Label>
+                                    <Col sm="7">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row}>
+                                    <Form.Label column sm="5" className="pr-0 pt-0">
+                                        <div className="font-weight-bold">Utility WACC</div>
+                                    </Form.Label>
+                                    <Col sm="7">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row}>
+                                    <Col sm="12">
+                                    <Button className="fa-small-button rb-button rb-purple-button float-right"
+                                            onClick="">
+                                        Calculate
+                                    </Button>
+                                    </Col>
+                                </Form.Group>
 
-                        </Col>
-                        <Col sm="6">
+                                <Form.Group as={Row} className="mt-3">
+                                    <Form.Label column sm="5" className="pr-0 pt-0 d-flex">
+                                        <div className="mr-2 font-weight-bold erv-result"> OnBill Amount,</div>
+                                        <div>€ / month</div>
+                                    </Form.Label>
+                                    <Col sm="7">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                            </Form>
+                        </Card.Body>
+                    </Card>
 
-                        </Col>
-                    </Row>
+                </Col>
+                <Col sm="6">
+                    <Card>
+                        <Card.Body>
+                            Card 2
+                        </Card.Body>
+                    </Card>
+                </Col>
+            </Row>
+            <Row className="mt-3">
+                <Col sm="6">
+                    <Card>
+                        <Card.Body>
+                            Card 3
+                        </Card.Body>
+                    </Card>
 
-                </Card.Body>
-            </Card>
+                </Col>
+                <Col sm="6">
+                    <Card>
+                        <Card.Body>
+                            Card 4
+                        </Card.Body>
+                    </Card>
+                </Col>
+            </Row>
+
+
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
