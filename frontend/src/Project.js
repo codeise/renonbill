@@ -21,6 +21,7 @@ import {BASE_URL} from "./environment_vars";
 import {prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
+import ErvTab from "./ErvTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -100,6 +101,9 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
                             <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
+                        </Tab>
+                        <Tab eventKey="ervTab" title="Erv" disabled={tabs_disabled}>
+                            <ErvTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                     </Tabs>
                 </Card.Body>

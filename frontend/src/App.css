@@ -243,6 +243,8 @@ input[type=number] {
 
 .nav-tabs .nav-link {
     color: #3c4e98;
+    padding: .3rem 0.9rem;
+    margin-top: 10px;
 }
 
 .my-card-header {
