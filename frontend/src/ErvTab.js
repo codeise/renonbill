@@ -28,11 +28,11 @@ const ErvTab = React.memo(function (props) {
                         <Card.Body>
                             <Form className="font-size-95">
                                 <Form.Group as={Row}>
-                                    <Form.Label column sm="5" className="pr-0 pt-0 d-flex">
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                                         <div className="font-weight-bold mr-2">Tenure,</div>
-                                        <div>years</div>
+                                        <div className="font-size-85">years</div>
                                     </Form.Label>
-                                    <Col sm="7">
+                                    <Col sm="6">
                                         <Form.Control value="2"
                                                       onChange={e => {
                                                           console.log("changed")
@@ -40,11 +40,11 @@ const ErvTab = React.memo(function (props) {
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
                                 </Form.Group>
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="5" className="pr-0 pt-0">
+                                <Form.Group as={Row} className="mb-2">
+                                    <Form.Label column sm="6" className="pr-0 pt-0">
                                         <div className="font-weight-bold">Utility WACC</div>
                                     </Form.Label>
-                                    <Col sm="7">
+                                    <Col sm="6">
                                         <Form.Control value="2"
                                                       onChange={e => {
                                                           console.log("changed")
@@ -54,19 +54,19 @@ const ErvTab = React.memo(function (props) {
                                 </Form.Group>
                                 <Form.Group as={Row}>
                                     <Col sm="12">
-                                    <Button className="fa-small-button rb-button rb-purple-button float-right"
-                                            onClick="">
-                                        Calculate
-                                    </Button>
+                                        <Button className="fa-small-button rb-button rb-purple-button float-right"
+                                                onClick="">
+                                            Calculate
+                                        </Button>
                                     </Col>
                                 </Form.Group>
 
                                 <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="5" className="pr-0 pt-0 d-flex">
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                                         <div className="mr-2 font-weight-bold erv-result"> OnBill Amount,</div>
-                                        <div>€ / month</div>
+                                        <div className="font-size-85">€ / month</div>
                                     </Form.Label>
-                                    <Col sm="7">
+                                    <Col sm="6">
                                         <Form.Control value="2"
                                                       onChange={e => {
                                                           console.log("changed")
@@ -82,7 +82,66 @@ const ErvTab = React.memo(function (props) {
                 <Col sm="6">
                     <Card>
                         <Card.Body>
-                            Card 2
+                            <Form className="font-size-95">
+                                <Form.Group as={Row}>
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
+                                        <div className="font-weight-bold">Golden rule</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row}>
+                                    <Form.Label column sm="6" className="pr-0 pt-0">
+                                        <div className="font-weight-bold">Utility WACC</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row} className="mt-3 mb-2" >
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
+                                        <div className="mr-2 font-weight-bold"> OnBill Amount,</div>
+                                        <div className="font-size-85">€ / month</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row} className="mt-3 mb-2" >
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
+                                        <div className="mr-2 font-weight-bold"> OnBill Amount,</div>
+                                        <div className="font-size-85">€ / month / dwill</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row}>
+                                    <Col sm="12">
+                                        <Button className="fa-small-button rb-button rb-purple-button float-right"
+                                                onClick="">
+                                            Calculate
+                                        </Button>
+                                    </Col>
+                                </Form.Group>
+                            </Form>
                         </Card.Body>
                     </Card>
                 </Col>
