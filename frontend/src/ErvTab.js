@@ -141,6 +141,19 @@ const ErvTab = React.memo(function (props) {
                                         </Button>
                                     </Col>
                                 </Form.Group>
+                                <Form.Group as={Row} className="mt-3">
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
+                                        <div className="font-weight-bold mr-2 erv-result">Tenure,</div>
+                                        <div className="font-size-85">years</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
                             </Form>
                         </Card.Body>
                     </Card>
