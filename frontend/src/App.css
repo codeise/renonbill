@@ -695,3 +695,7 @@ body {
 .erv-result{
     color: #de2836 !important;
 }
+.erv-sub-result{
+    color: rgba(222, 40, 54, 0.92) !important;
+    font-weight: 300;
+}
