@@ -17,6 +17,7 @@ import os.path
 
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
+from casecalc.erv_calcs import erv_first_case
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.prepare_report_file import create_workbook
@@ -199,8 +200,8 @@ def run_npv(request):
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
-    pub_rating, floor_area, cashflow = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
-                                 ui_output, vita)
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
 
     save_rating_data(project.id, pub_rating)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
@@ -331,3 +332,17 @@ def generate_report_excel(request):
     create_workbook(workbook, worksheet, data)
     workbook.close()
     return response
+
+
+@api_view(['POST'])
+def run_erv_first_case(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    erv_output = {}
+
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
+    erv_first_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], erv_output)

@@ -29,9 +29,12 @@ def fixed_costs(project, cases, constants):
 def npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita):
     floor_area = 0
     cashflow = None
+    costs = None
     for year in range(0, vitamax + 1):
-        floor_area, tmp = consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics, p, ui_output,
+        floor_area, tmp_cashflow, tmp_costs = consumi_van(cases, constants, 0, outflag, project, pub_rating, report, statics, p, ui_output,
                                  vita, year, matrices)
-        if tmp is not None:
-            cashflow = tmp
-    return pub_rating, floor_area, cashflow
+        if tmp_cashflow is not None:
+            cashflow = tmp_cashflow
+        if tmp_costs["cases"]:
+            costs = tmp_costs
+    return pub_rating, floor_area, cashflow, costs

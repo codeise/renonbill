@@ -266,7 +266,7 @@ def consumi_van(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, None, False,
                                                                           matrices_van)
-    return total_sel_variables["current_params"]["s_floor_area"], cashflow
+    return total_sel_variables["current_params"]["s_floor_area"], cashflow, total_costs
 
 
 def consumi_van_mc(cases, constants, irun, nrun, outflag, project,
