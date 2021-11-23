@@ -199,7 +199,7 @@ def run_npv(request):
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
-    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
+    pub_rating, floor_area, cashflow = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices,
                                  ui_output, vita)
 
     save_rating_data(project.id, pub_rating)
@@ -259,7 +259,7 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    pub_rating, floor_area = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
+    pub_rating, floor_area, cashflow = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
                                  matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area, report)
