@@ -5,12 +5,13 @@ import Card from "react-bootstrap/Card";
 import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./commonFunctions";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import CasesTable from "./CasesTable";
 
 
 function getVarsFromState(state, prefix) {
     return {
-        headerLabel: state[prefix + "headerLabel"],
-        subHeaderLabel: state[prefix + "subHeaderLabel"],
+        cases: state["Project_CasesTable_cases"],
+        cases_table_disabled: state["Project_CasesTable_disabled"]
     }
 }
 
@@ -19,10 +20,18 @@ function getPrefix(prefix = null) {
 }
 
 const ErvTab = React.memo(function (props) {
+    const prefix = getPrefix()
+    const state = getVarsFromState(props.state, prefix)
 
     return (
         <div>
             <Row>
+                {/*<Col sm="12">
+                    <Card className="mt-4">
+                        <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
+                                    prefix={prefix} project_id={project_id} disableUI={true}/>
+                    </Card>
+                </Col>*/}
                 <Col sm="6">
                     <Card className="h-100">
                         <Card.Body>
@@ -55,6 +64,18 @@ const ErvTab = React.memo(function (props) {
                                 <Form.Group as={Row} className="mb-2">
                                     <Form.Label column sm="6" className="pr-0 pt-0">
                                         <div className="font-weight-bold">Utility WACC</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row} className="mb-2" style={{visibility: 'hidden'}}>
+                                    <Form.Label column sm="6" className="pr-0 pt-0">
+                                        <div className="font-weight-bold"></div>
                                     </Form.Label>
                                     <Col sm="6">
                                         <Form.Control value="2"
@@ -215,19 +236,6 @@ const ErvTab = React.memo(function (props) {
                     <Card className="h-100">
                         <Card.Body>
                             <Form className="font-size-95">
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold">Bill Savings,</div>
-                                        <div className="font-size-85">12 Years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value="2"
-                                                      onChange={e => {
-                                                          console.log("changed")
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
                                 <Form.Group as={Row}>
                                     <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                                         <div className="font-weight-bold mr-2">Average Calculation Years</div>
@@ -268,6 +276,18 @@ const ErvTab = React.memo(function (props) {
                                 <Form.Group as={Row} className="mt-3 mb-2">
                                     <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                                         <div className="mr-2 font-weight-bold"> Bank Rate</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row} className="mb-2" style={{visibility: 'hidden'}}>
+                                    <Form.Label column sm="6" className="pr-0 pt-0">
+                                        <div className="font-weight-bold"></div>
                                     </Form.Label>
                                     <Col sm="6">
                                         <Form.Control value="2"
@@ -328,6 +348,19 @@ const ErvTab = React.memo(function (props) {
                                     <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                                         <div className="mr-2 font-weight-bold erv-result">OnBill Amount</div>
                                         <div className="font-size-85">€ / month</div>
+                                    </Form.Label>
+                                    <Col sm="6">
+                                        <Form.Control value="2"
+                                                      onChange={e => {
+                                                          console.log("changed")
+                                                      }}
+                                                      size="sm" type="number" min={0} placeholder=""/>
+                                    </Col>
+                                </Form.Group>
+                                <Form.Group as={Row} className="mt-3">
+                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
+                                        <div className="mr-2 font-weight-bold erv-result">Bill Savings,</div>
+                                        <div className="font-size-85">12 Years</div>
                                     </Form.Label>
                                     <Col sm="6">
                                         <Form.Control value="2"
