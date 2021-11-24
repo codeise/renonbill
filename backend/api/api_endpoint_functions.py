@@ -341,8 +341,8 @@ def run_erv_first_case(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    erv_output = {}
+    first_case_output = {}
 
     pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
                                                   statics, p, matrices, ui_output, vita)
-    erv_first_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], erv_output)
+    erv_first_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], first_case_output)
