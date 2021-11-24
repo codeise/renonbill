@@ -75,7 +75,8 @@ function Project(props) {
                             </Row>
                             <Row className="mt-3 ">
                                 <Col sm="5">
-                                    <CommercialRating state={state} dispatch={dispatch} inputsDisabled={inputsDisabled}/>
+                                    <CommercialRating state={state} dispatch={dispatch}
+                                                      inputsDisabled={inputsDisabled}/>
                                 </Col>
                                 <Col sm="7">
                                     <EditCaseFinancialAnalysis inputsDisabled={inputsDisabled} dispatch={dispatch}
@@ -94,17 +95,20 @@ function Project(props) {
                             <FinancialAnalysisTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating" disabled={tabs_disabled}>
-                            <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id} key="projectRatingTab1"/>
+                            <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id}
+                                              key="projectRatingTab1"/>
                         </Tab>
                         <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={tabs_disabled}>
-                            <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id} key="nonEnergyBenefitsTab1"/>
-                        </Tab>
-                        <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
-                            <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
+                            <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id}
+                                                  key="nonEnergyBenefitsTab1"/>
                         </Tab>
                         <Tab eventKey="ervTab" title="Erv" disabled={tabs_disabled}>
                             <ErvTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
+                        <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
+                            <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
+                        </Tab>
+
                     </Tabs>
                 </Card.Body>
             </Card>
