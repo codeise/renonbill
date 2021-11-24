@@ -254,6 +254,14 @@ const default_erv_params = {
     obr2_avg_calc_years: 2,
     obr2_golden_rule: 2,
     obr2_tenure: 2,
+    obr2_utility_margin: 2,
+    obr2_bank_rate: 2,
+    obr2_invest_repayment: 2,
+    obr2_amount_util: 2,
+    obr2_amount_bank: 2,
+    obr2_onBill_amount: 2,
+    obr2_bill_savings: 2,
+    obr2_max_onBill: 2,
 }
 
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"

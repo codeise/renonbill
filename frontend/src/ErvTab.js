@@ -10,6 +10,7 @@ import CasesTable from "./CasesTable";
 
 function getVarsFromState(state, prefix) {
     return {
+        params: state[prefix + "params"],
         cases: state["Project_CasesTable_cases"],
         cases_table_disabled: state["Project_CasesTable_disabled"]
     }
@@ -22,17 +23,20 @@ function getPrefix(prefix = null) {
 const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
+    const dispatch = props.dispatch
+    const {params} = state
+    const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     return (
         <div>
             <Row>
-                {/*<Col sm="12">
+                <Col sm="12">
                     <Card className="mt-4">
-                        <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
-                                    prefix={prefix} project_id={project_id} disableUI={true}/>
+                        <CasesTable state={props.state} dispatch={dispatch} project_id={props.project_id}
+                                    disableUI={true} prefix={"Project_"}/>
                     </Card>
-                </Col>*/}
-                <Col sm="6">
+                </Col>
+                <Col sm="6" className="mt-3">
                     <Card className="h-100">
                         <Card.Body>
                             <Form className="font-size-95">
@@ -125,7 +129,7 @@ const ErvTab = React.memo(function (props) {
                     </Card>
 
                 </Col>
-                <Col sm="6">
+                <Col sm="6" className="mt-3">
                     <Card>
                         <Card.Body>
                             <Form className="font-size-95">
