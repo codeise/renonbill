@@ -17,7 +17,7 @@ import os.path
 
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
-from casecalc.erv_calcs import erv_first_case
+from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.prepare_report_file import create_workbook
@@ -346,3 +346,53 @@ def run_erv_first_case(request):
     pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
                                                   statics, p, matrices, ui_output, vita)
     erv_first_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], first_case_output)
+
+    return Response(first_case_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_erv_second_case(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    second_case_output = {}
+
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
+    erv_second_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], second_case_output)
+
+    return Response(second_case_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_erv_third_case(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    third_case_output = {}
+
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
+    erv_third_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], third_case_output)
+
+    return Response(third_case_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def run_erv_fourth_case(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    fourth_case_output = {}
+
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
+    erv_fourth_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], fourth_case_output)
+
+    return Response(fourth_case_output, status=status.HTTP_200_OK)
