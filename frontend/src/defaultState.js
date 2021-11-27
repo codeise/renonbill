@@ -235,7 +235,7 @@ const default_erv_params = {
     obf1_utility_WACC: 10,
     obf1_bill_savings: 10,
     obf1_onBill_amount: 10,
-    obf2_abg_calc_years: 10,
+    obf2_avg_calc_years: 10,
     obf2_golden_rule: 10,
     obf2_utility_WACC: 10,
     obf2_onBill_amount: 10,
