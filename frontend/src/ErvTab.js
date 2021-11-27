@@ -394,9 +394,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-weight-bold mr-2">Average Calculation Years</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_avg_calc_years"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_avg_calc_years",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -406,9 +406,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-weight-bold">Golden rule</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_golden_rule"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_golden_rule",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -419,9 +419,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="mr-2 font-weight-bold"> Utility Margin</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_utility_margin"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_utility_margin",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -431,9 +431,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="mr-2 font-weight-bold"> Bank Rate</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_bank_rate"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_bank_rate",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -444,9 +444,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">€ / month</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_invest_repayment"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_invest_repayment",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -465,9 +465,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">years</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_tenure"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_tenure",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -478,9 +478,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">€ / month</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_amount_util"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_amount_util",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -491,9 +491,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">€ / month</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_amount_bank"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_amount_bank",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -504,9 +504,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">€ / month</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_onBill_amount"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_onBill_amount",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -517,9 +517,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">12 Years</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_bill_savings"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_bill_savings",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -530,9 +530,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">€ / month / dwill</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obr2_max_onBill"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obr2_max_onBill",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
