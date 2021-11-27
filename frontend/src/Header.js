@@ -104,8 +104,7 @@ const Header = React.memo(function (props) {
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">Tmed</h5>
                                                 <div className="climate-box-it-value">{t_med_val}</div>
-                                            </div>
-                                        </div>
+                                            </div></div>
                                         <div className="flex-grow-1">
                                             <div className="item-block">
                                                 <h5 className="climate-box-item">Tmin</h5>

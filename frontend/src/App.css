@@ -243,6 +243,8 @@ input[type=number] {
 
 .nav-tabs .nav-link {
     color: #3c4e98;
+    padding: .3rem 0.9rem;
+    margin-top: 10px;
 }
 
 .my-card-header {
@@ -285,6 +287,10 @@ body {
 
 .font-size-95 {
     font-size: 0.95em !important;
+}
+.font-size-85 {
+    font-size: 0.85em !important;
+    margin-top: 2px;
 }
 
 .modal-input {
@@ -337,7 +343,8 @@ body {
 }
 
 .rb-logo {
-    width: 70%;
+    width: 55%;
+    margin-left: 20px;
 }
 
 .rb-login-logo {
@@ -684,4 +691,11 @@ body {
 .table-sm-input{
     width: 88% !important;
     height: 60% !important;
+}
+.erv-result{
+    color: #de2836 !important;
+}
+.erv-sub-result{
+    color: rgba(222, 40, 54, 0.92) !important;
+    font-weight: 300;
 }
