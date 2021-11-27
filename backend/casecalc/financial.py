@@ -84,10 +84,12 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                                                                           matrices["matrices_van"][irun][0])
             report["financial_values"]["DPBP"] = one_digit.format(matrices["dpb"][0])
             report["vita"] = vita
+            return nvp["cashflow"]
         elif irun == project_params["number_of_monte_carlo_runs"]:
             nrun = project_params["number_of_monte_carlo_runs"]
             calculate_mc_van_output(project_params, case, ui_output, vita, nrun, tot_area,
                                     matrices, project, noisematrix, pub_rating, report)
+    return None
 
 
 # noinspection PyTypeChecker

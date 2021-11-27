@@ -16,7 +16,7 @@ def consumi(project, cases, constants, year, irun, statics, statics_per_case, vi
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
-    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+    total_costs, total_sel_variables, total_vc_variables, cashflow = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, None, False,
                                                                           matrices)
@@ -49,7 +49,7 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
                 consumi_year0_per_case(calc_dispersed_eff, case, constants, fixed_costs, report, schurn, schurn95,
                                        sdefau, sdefau95, total_costs, vc_variables, noisematrix)
         last_case = index == (len(cases))
-        new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
+        cashflow = new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, cases, project.params,
                 year, last_case, total_sel_variables["current_params"]["s_floor_area"], irun, ui_output, report,
                 pub_rating, outflag, noisematrix, mc_van, total_sel_variables["current_params"]["s_floor_area"],
                 matrices, project)
@@ -63,7 +63,7 @@ def consumi_common(cases, constants, irun, outflag, project, pub_rating, report,
         consumi_year0_year1(pub_rating, total_sel_variables)
     report["number_of_dwellings"] = total_number_of_dwellings
     report["floor_area"] = total_floor_area
-    return total_costs, total_sel_variables, total_vc_variables
+    return total_costs, total_sel_variables, total_vc_variables, cashflow
 
 
 def consumi_year0_year1(pub_rating, total_sel_variables):
@@ -219,7 +219,7 @@ def consumi_mc(cases, constants, irun, nrun, outflag, project, pub_rating, repor
                vita, year, vitamax, mc_values, matrices_van):
     noisematrix = generate_noise(cases, constants, project, vitamax, year)
 
-    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+    total_costs, total_sel_variables, total_vc_variables, cashflow = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           {}, vita, year, noisematrix, False,
                                                                           matrices_van)
@@ -262,17 +262,17 @@ def consumi_van(cases, constants, irun, outflag, project,
     for case in cases:
         validate_case_parameters(case.current_params)
         validate_case_parameters(case.planned_params)
-    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+    total_costs, total_sel_variables, total_vc_variables, cashflow = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, None, False,
                                                                           matrices_van)
-    return total_sel_variables["current_params"]["s_floor_area"]
+    return total_sel_variables["current_params"]["s_floor_area"], cashflow, total_costs
 
 
 def consumi_van_mc(cases, constants, irun, nrun, outflag, project,
                    pub_rating, report, statics, statics_per_case,
                    ui_output, vita, year, vitamax, npv_mc_values, noise_matrix, matrices_van):
-    total_costs, total_sel_variables, total_vc_variables = consumi_common(cases, constants, irun, outflag, project,
+    total_costs, total_sel_variables, total_vc_variables, cashflow = consumi_common(cases, constants, irun, outflag, project,
                                                                           pub_rating, report, statics, statics_per_case,
                                                                           ui_output, vita, year, noise_matrix, True,
                                                                           matrices_van)
