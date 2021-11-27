@@ -6,6 +6,7 @@ import {_parseInputFloat, dispatchSetField, getPropsAreEqualFunction} from "./co
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
+import {prefixUpdateAction} from "./actions";
 
 
 function getVarsFromState(state, prefix) {
@@ -20,13 +21,17 @@ function getPrefix(prefix = null) {
     return "Erv_"
 }
 
+
 const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const dispatch = props.dispatch
     const {params} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
+    const setParam = (key, value) => {
+        dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
 
+    }
     return (
         <div>
             <Row>
@@ -45,9 +50,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-weight-bold mr-2">Average Calculation Years</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obf1_avg_calc_years"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obf1_avg_calc_years", e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -58,9 +63,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-size-85">years</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obf1_tenure"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obf1_tenure", e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>
@@ -70,9 +75,9 @@ const ErvTab = React.memo(function (props) {
                                         <div className="font-weight-bold">Utility WACC</div>
                                     </Form.Label>
                                     <Col sm="6">
-                                        <Form.Control value="2"
+                                        <Form.Control value={params["obf1_utility_WACC"]}
                                                       onChange={e => {
-                                                          console.log("changed")
+                                                          setParam("obf1_utility_WACC",e.target.value)
                                                       }}
                                                       size="sm" type="number" min={0} placeholder=""/>
                                     </Col>

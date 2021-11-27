@@ -230,7 +230,7 @@ const default_project_params = {
     ...MonteCarlo_default,
 };
 const default_erv_params = {
-    obf1_avg_calc_years: 10,
+    obf1_avg_calc_years: 11,
     obf1_tenure: 10,
     obf1_utility_WACC: 10,
     obf1_bill_savings: 10,
