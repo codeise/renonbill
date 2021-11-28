@@ -357,7 +357,7 @@ def import_project(request):
     if project_serializer.is_valid():
         project_serializer.save()
     project_id = project_serializer.data['id']
-    dict_cases =     project_serializer.initial_data['cases']
+    dict_cases = project_serializer.initial_data['cases']
     for dict_case in dict_cases:
         dict_case['project_id'] = project_id
     case_serializer = CaseSerializer(data=dict_cases, many=True)

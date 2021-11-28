@@ -420,6 +420,14 @@ const defaultState = {
     Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
     Erv_params: default_erv_params,
+    Erv_CasesTable_cases: {
+        data: [],
+        isLoading: false,
+        isError: false,
+        selectedCount: 0,
+        selected: []
+    },
+    Erv_CasesTable_disabled: false,
     Report_data: {},
     Report_headerLabel: "Ren On Bill Feasibility Report",
     Report_subHeaderLabel: "AlterFlex Energy Ltd",
