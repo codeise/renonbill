@@ -230,7 +230,7 @@ const default_project_params = {
     ...MonteCarlo_default,
 };
 
-const default_erv_params = {
+const Erv_params_default = {
     obf1_avg_calc_years: null,
     obf2_avg_calc_years: null,
     obr1_avg_calc_years: null,
@@ -262,11 +262,25 @@ const default_erv_params = {
     obr2_invest_repayment: 250,
 }
 
+const Erv_outputData_default = {
+    obf1_bill_savings: "",
+    obf2_bill_savings: "",
+    obf2_max_onBill: "",
+    obr1_amount_util: "",
+    obr1_amount_bank: "",
+    obr1_bill_savings: "",
+    obr2_amount_util: "",
+    obr2_amount_bank: "",
+    obr2_bill_savings: "",
+    obr2_max_onBill: "",
+}
+
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"
 const FinancialAnalysis_npvLabel_default = "Run"
 const FinancialAnalysis_mcnpvLabel_default = "Run"
 const ProjectRating_updateLabel_default = "Update"
 const NonEnergyBenefits_updateLabel_default = "Update"
+const Erv_calculateLabel_default = "Calculate"
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -417,7 +431,9 @@ const defaultState = {
     },
     Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
-    Erv_params: default_erv_params,
+    Erv_params: Erv_params_default,
+    Erv_outputData: Erv_outputData_default,
+    Erv_calculateLabel: Erv_calculateLabel_default,
     Erv_CasesTable_cases: {
         data: [],
         isLoading: false,
@@ -467,5 +483,8 @@ export {
     default_project_rating_params,
     NonEnergyBenefits_params_default,
     NonEnergyBenefits_outputData_default,
-    NonEnergyBenefits_updateLabel_default
+    NonEnergyBenefits_updateLabel_default,
+    Erv_params_default,
+    Erv_outputData_default,
+    Erv_calculateLabel_default
 }

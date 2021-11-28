@@ -2,20 +2,28 @@ import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
-import {prefixUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import TextInputControl from "./TextInputControl";
+import {BASE_URL} from "./environment_vars";
+import {editCase, fetchCases, updateSelectedCases} from "./Services/Case";
+import {
+    Erv_calculateLabel_default, Erv_params_default,
+} from "./defaultState";
+import _ from 'lodash';
 
 function getVarsFromState(state, prefix) {
     return {
         params: state[prefix + "params"],
+        outputData: state[prefix + "outputData"],
         project_cases: state["Project_CasesTable_cases"],
         project_params: state["Project_params"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
+        calculateLabel: state[prefix + "calculateLabel"]
     }
 }
 
@@ -27,8 +35,20 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_cases, project_params} = state
+    const {params, project_cases, project_params, cases, outputData, calculateLabel} = state
     const {time_horizon_years} = project_params //vita
+
+    const {
+        obf1_bill_savings, obf1_onBill_amount, obf2_bill_savings, obf2_max_onBill, obf2_tenure,
+        obr1_bill_savings, obr1_invest_repayment, obr1_amount_util, obr1_amount_bank, obr1_onBill_amount,
+        obr2_bill_savings, obr2_max_onBill, obr2_tenure, obr2_amount_util, obr2_amount_bank, obr2_onBill_amount
+    } = outputData
+
+    let selectedCase = null
+    if (cases.selected.length === 1) {
+        selectedCase = cases.selected[0]
+    }
+
     const setParam = (key, value) => {
         dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
     }
@@ -37,6 +57,15 @@ const ErvTab = React.memo(function (props) {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases",
             {...project_cases, data: project_cases.data}))
     }, [project_cases])
+
+    useEffect(() => {
+        if (selectedCase) {
+            dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
+                Object.keys(Erv_params_default))))
+        } else if (cases.selectedCount === 0) {
+            dispatch(prefixUpdateAction(prefix + "params", Erv_params_default))
+        }
+    }, [dispatch, prefix, cases])
 
     function getField(label = null, alias = null, isInteger = null, min = null, max = null,
                       sub_label = null, className = null, style = null, label_className = null,
@@ -63,12 +92,34 @@ const ErvTab = React.memo(function (props) {
             className, style, "erv-result", true, value, "erv-sub-result")
     }
 
-    function getCalculateButton() {
+    function setCalculateLabel(value) {
+        dispatch(keyValueUpdateAction(prefix + "calculateLabel", value))
+    }
+
+    function calculate(e, url) {
+        setCalculateLabel("Calculating...")
+        const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
+        return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
+            newSelectedCase.planned_params)
+            .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
+                prefix + "CasesTable_cases"))
+            .then(() => fetch(BASE_URL + 'api/erv_first_case/', "POST", {
+                user_id: localStorage.getItem("user_id"),
+                project_id: project_id,
+            }))
+            .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
+            .then(() => setCalculateLabel(Erv_calculateLabel_default))
+
+    }
+
+    function getCalculateButton(onClick) {
+
         return <Form.Group as={Row}>
             <Col sm="12">
                 <Button className="fa-small-button rb-button rb-purple-button float-right"
-                        onClick="">
-                    Calculate
+                        onClick={e => calculate().then(r => {
+                        })}>
+                    {calculateLabel}
                 </Button>
             </Col>
         </Form.Group>
@@ -98,8 +149,8 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton()}
 
-                                {getOutputField("Bill Savings,", "12 Years", 2, "mt-3")}
-                                {getOutputField(" OnBill Amount,", "€ / month", 2, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years", obf1_bill_savings, "mt-3")}
+                                {getOutputField(" OnBill Amount,", "€ / month", obf1_onBill_amount, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -118,9 +169,9 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton()}
 
-                                {getOutputField("Bill Savings,", "12 Years / 5 dwill", 2, "mt-3")}
-                                {getOutputField("Max OnBill,", "€ / month / dwill", 2, "mt-3")}
-                                {getOutputField("Tenure,", "years", 2, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years / 5 dwill", obf2_bill_savings, "mt-3")}
+                                {getOutputField("Max OnBill,", "€ / month / dwill", obf2_max_onBill, "mt-3")}
+                                {getOutputField("Tenure,", "years", obf2_tenure, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -142,11 +193,11 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton()}
 
-                                {getOutputField("Invest. Repayment,", "€ / month", 2, "mt-3")}
-                                {getOutputField("OB Amount Util", "€ / month", 2, "mt-3")}
-                                {getOutputField("OB Amount Bank", "€ / month", 2, "mt-3")}
-                                {getOutputField("OnBill Amount", "€ / month", 2, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", 2, "mt-3")}
+                                {getOutputField("Invest. Repayment,", "€ / month", obr1_invest_repayment, "mt-3")}
+                                {getOutputField("OB Amount Util", "€ / month", obr1_amount_util, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month", obr1_amount_bank, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month", obr1_onBill_amount, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -167,12 +218,12 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton()}
 
-                                {getOutputField("Tenure,", "years", 2)}
-                                {getOutputField("OB Amount Util", "€ / month", 2, "mt-3")}
-                                {getOutputField("OB Amount Bank", "€ / month", 2, "mt-3")}
-                                {getOutputField("OnBill Amount", "€ / month", 2, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", 2, "mt-3")}
-                                {getOutputField("Max OnBill,", "€ / month / dwill", 2, "mt-3")}
+                                {getOutputField("Tenure,", "years", obr2_tenure)}
+                                {getOutputField("OB Amount Util", "€ / month", obr2_amount_util, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month", obr2_amount_bank, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month", obr2_onBill_amount, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years", obr2_bill_savings, "mt-3")}
+                                {getOutputField("Max OnBill,", "€ / month / dwill", obr2_max_onBill, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>

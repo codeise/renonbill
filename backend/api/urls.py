@@ -19,7 +19,8 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     upload_constants, get_constants_by_user_id, get_heating_types, download_constants, \
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
-    get_report_data, generate_report_excel, export_project, import_project
+    get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
+    run_erv_third_case, run_erv_fourth_case
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -59,4 +60,8 @@ urlpatterns = [
     path('generate_report_excel/', generate_report_excel, name='generate-report-excel'),
     path('export_project/<int:project_id>', export_project, name='export-project'),
     path('import_project/', import_project, name='import-project'),
+    path('erv_first_case/', run_erv_first_case, name='run-erv-first-case'),
+    path('erv_second_case/', run_erv_second_case, name='run-erv-second-case'),
+    path('erv_third_case/', run_erv_third_case, name='run-erv-third-case'),
+    path('erv_fourth_case/', run_erv_fourth_case, name='run-erv-fourth-case'),
 ]

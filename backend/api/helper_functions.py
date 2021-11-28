@@ -6,7 +6,7 @@ from api.serializers import CaseSerializer
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
-from casecalc.core_functions import fixed_costs
+from casecalc.core_functions import fixed_costs, npv
 
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.variable_costs import get_vita
@@ -80,3 +80,16 @@ def get_all_report_data(user_id, project_id):
     case_serializer = CaseSerializer(cases, many=True)
     data["dwellings"] = case_serializer.data
     return data
+
+
+def get_erv_endpoint_common_data(request):
+    common_data = get_calc_endpoint_common_data(request)
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    case_output = {}
+
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p, matrices, ui_output, vita)
+    return cases, cashflow, costs, case_output
