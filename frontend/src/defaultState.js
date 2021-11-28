@@ -229,39 +229,37 @@ const default_project_params = {
     ...default_project_rating_params,
     ...MonteCarlo_default,
 };
+
 const default_erv_params = {
-    obf1_avg_calc_years: 11,
+    obf1_avg_calc_years: null,
+    obf2_avg_calc_years: null,
+    obr1_avg_calc_years: null,
+    obr2_avg_calc_years: null,
+
     obf1_tenure: 10,
-    obf1_utility_WACC: 10,
-    obf1_bill_savings: 10,
-    obf1_onBill_amount: 10,
-    obf2_avg_calc_years: 10,
-    obf2_golden_rule: 10,
-    obf2_utility_WACC: 10,
-    obf2_onBill_amount: 10,
-    obf2_bill_savings: 10,
-    obf2_max_onBill: 10,
     obf2_tenure: 10,
-    obr1_avg_calc_years: 5,
-    obr1_tenure: 5,
-    obr1_utility_margin: 5,
-    obr1_bank_rate: 5,
-    obr1_invest_repayment: 5,
-    obr1_amount_util: 5,
-    obr1_amount_bank: 5,
-    obr1_onBill_amount: 5,
-    obr1_bill_savings: 5,
-    obr2_avg_calc_years: 2,
-    obr2_golden_rule: 2,
-    obr2_tenure: 2,
-    obr2_utility_margin: 2,
-    obr2_bank_rate: 2,
-    obr2_invest_repayment: 2,
-    obr2_amount_util: 2,
-    obr2_amount_bank: 2,
-    obr2_onBill_amount: 2,
-    obr2_bill_savings: 2,
-    obr2_max_onBill: 2,
+    obr1_tenure: 10,
+    obr2_tenure: 10,
+
+    obf1_utility_WACC: 7,
+    obf2_utility_WACC: 7,
+
+    obf2_golden_rule: 10,
+    obr2_golden_rule: 10,
+
+    obf1_onBill_amount: 50,
+    obf2_onBill_amount: 50,
+    obr1_onBill_amount: 50,
+    obr2_onBill_amount: 50,
+
+    obr1_utility_margin: 3,
+    obr2_utility_margin: 3,
+
+    obr2_bank_rate: 7,
+    obr1_bank_rate: 7,
+
+    obr1_invest_repayment: 250,
+    obr2_invest_repayment: 250,
 }
 
 const Project_EngineeringAnalysis_monteCarloLabel = "Run Monte Carlo Analysis"

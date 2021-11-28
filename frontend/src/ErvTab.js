@@ -40,7 +40,7 @@ const ErvTab = React.memo(function (props) {
 
     function getField(label = null, alias = null, isInteger = null, min = null, max = null,
                       sub_label = null, className = null, style = null, label_className = null,
-                      disabled = false, value = null) {
+                      disabled = false, value = null, sub_label_className) {
         let input_props = {min: min, max: max};
         if (isInteger !== null) input_props["isInteger"] = isInteger;
         if (value !== null) input_props["value"] = value;
@@ -48,7 +48,7 @@ const ErvTab = React.memo(function (props) {
         return <Form.Group as={Row} style={style ?? {}} className={className ?? ""}>
             <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
                 <div className={"font-weight-bold mr-2 " + (label_className ?? "")}>{label ?? ""}</div>
-                {sub_label ? <div className="font-size-85">{sub_label}</div> : null}
+                {sub_label ? <div className={"font-size-85 " + (sub_label_className ?? "")}>{sub_label}</div> : null}
             </Form.Label>
             <Col sm="6">
                 <TextInputControl value={alias ? params[alias] : ""} {...input_props} disabled={disabled}
@@ -60,7 +60,7 @@ const ErvTab = React.memo(function (props) {
 
     function getOutputField(label, sub_label, value, className = null, style = null) {
         return getField(label, null, null, null, null, sub_label,
-            className, style, "erv-result", true, value)
+            className, style, "erv-result", true, value, "erv-sub-result")
     }
 
     function getCalculateButton() {
