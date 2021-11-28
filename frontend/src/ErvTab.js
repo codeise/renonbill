@@ -131,290 +131,53 @@ const ErvTab = React.memo(function (props) {
                     <Card className="h-100">
                         <Card.Body>
                             <Form className="font-size-95">
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2">Average Calculation Years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_avg_calc_years"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_avg_calc_years", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2">Tenure,</div>
-                                        <div className="font-size-85">years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_tenure"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_tenure", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3 mb-2">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold"> Utility Margin</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_utility_margin"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_utility_margin", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3 mb-2">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold"> Bank Rate</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_bank_rate"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_bank_rate", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
+                                {getField("Average Calculation Years", "obr1_avg_calc_years", true,
+                                    1, time_horizon_years)}
+                                {getField("Tenure,", "obr1_tenure", true, 1, null,
+                                    "years")}
+                                {getField("Utility Margin", "obr1_utility_margin", false, 0, null)}
+                                {getField("Bank Rate", "obr1_bank_rate", false, 0, null)}
                                 {getField(null, null, null, null, null,
                                     null, "mb-2", {visibility: 'hidden'})}
 
                                 {getCalculateButton()}
 
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 erv-sub-result">Invest. Repayment,</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_invest_repayment"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_invest_repayment", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 erv-sub-result">OB Amount Util</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_amount_util"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_amount_util", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 erv-sub-result">OB Amount Bank</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_amount_bank"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_amount_bank", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold erv-result">OnBill Amount</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_onBill_amount"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_onBill_amount", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold erv-result">Bill Savings,</div>
-                                        <div className="font-size-85">12 Years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr1_bill_savings"]}
-                                                      onChange={e => {
-                                                          setParam("obr1_bill_savings", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
+                                {getOutputField("Invest. Repayment,", "€ / month", 2, "mt-3")}
+                                {getOutputField("OB Amount Util", "€ / month", 2, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month", 2, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month", 2, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years", 2, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
-
                 </Col>
                 <Col sm="6">
                     <Card>
                         <Card.Body>
                             <Form className="font-size-95">
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2">Average Calculation Years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_avg_calc_years"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_avg_calc_years", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold">Golden rule</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_golden_rule"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_golden_rule", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
+                                {getField("Average Calculation Years", "obr2_avg_calc_years", true,
+                                    1, time_horizon_years)}
+                                {getField("Golden rule", "obr2_golden_rule", false, 0, 100)}
+                                {getField("Utility Margin", "obr2_utility_margin", false, 0,
+                                    null, null, "mt-3 mb-2")}
+                                {getField("Bank Rate", "obr2_bank_rate", false, 0, null,
+                                    null, "mt-3 mb-2")}
+                                {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, null,
+                                    "€ / month", "mt-3")}
 
-                                <Form.Group as={Row} className="mt-3 mb-2">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold"> Utility Margin</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_utility_margin"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_utility_margin", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3 mb-2">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold"> Bank Rate</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_bank_rate"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_bank_rate", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold">Invest. Repayment,</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_invest_repayment"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_invest_repayment", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row}>
-                                    <Col sm="12">
-                                        <Button className="fa-small-button rb-button rb-purple-button float-right"
-                                                onClick="">
-                                            Calculate
-                                        </Button>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row}>
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2 erv-result">Tenure,</div>
-                                        <div className="font-size-85">years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_tenure"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_tenure", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2 erv-result">OB Amount Util</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_amount_util"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_amount_util", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="font-weight-bold mr-2 erv-result">OB Amount Bank</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_amount_bank"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_amount_bank", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold erv-result">OnBill Amount</div>
-                                        <div className="font-size-85">€ / month</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_onBill_amount"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_onBill_amount", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold erv-result">Bill Savings,</div>
-                                        <div className="font-size-85">12 Years</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_bill_savings"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_bill_savings", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
-                                <Form.Group as={Row} className="mt-3">
-                                    <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
-                                        <div className="mr-2 font-weight-bold erv-result">Max OnBill,</div>
-                                        <div className="font-size-85">€ / month / dwill</div>
-                                    </Form.Label>
-                                    <Col sm="6">
-                                        <Form.Control value={params["obr2_max_onBill"]}
-                                                      onChange={e => {
-                                                          setParam("obr2_max_onBill", e.target.value)
-                                                      }}
-                                                      size="sm" type="number" min={0} placeholder=""/>
-                                    </Col>
-                                </Form.Group>
+                                {getCalculateButton()}
 
+                                {getOutputField("Tenure,", "years", 2)}
+                                {getOutputField("OB Amount Util", "€ / month", 2, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month", 2, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month", 2, "mt-3")}
+                                {getOutputField("Bill Savings,", "12 Years", 2, "mt-3")}
+                                {getOutputField("Max OnBill,", "€ / month / dwill", 2, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
                 </Col>
             </Row>
-
-
         </div>
     )
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
