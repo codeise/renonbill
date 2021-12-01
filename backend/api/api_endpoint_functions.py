@@ -369,31 +369,31 @@ def import_project(request):
 
 @api_view(['POST'])
 def run_erv_first_case(request):
-    cases, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_first_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+    erv_first_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
 
     return Response(case_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_erv_second_case(request):
-    cases, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_second_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+    erv_second_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
 
     return Response(case_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_erv_third_case(request):
-    cases, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_third_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+    erv_third_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
 
     return Response(case_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_erv_fourth_case(request):
-    cases, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_fourth_case(cases, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+    erv_fourth_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
 
     return Response(case_output, status=status.HTTP_200_OK)

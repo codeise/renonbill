@@ -433,7 +433,10 @@ const defaultState = {
     Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
     Erv_params: Erv_params_default,
     Erv_outputData: Erv_outputData_default,
-    Erv_calculateLabel: Erv_calculateLabel_default,
+    Erv_calculateLabel1: Erv_calculateLabel_default,
+    Erv_calculateLabel2: Erv_calculateLabel_default,
+    Erv_calculateLabel3: Erv_calculateLabel_default,
+    Erv_calculateLabel4: Erv_calculateLabel_default,
     Erv_CasesTable_cases: {
         data: [],
         isLoading: false,

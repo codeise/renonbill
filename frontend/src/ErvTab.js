@@ -14,6 +14,7 @@ import {
     Erv_calculateLabel_default, Erv_params_default,
 } from "./defaultState";
 import _ from 'lodash';
+import {fetchErvData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -23,7 +24,10 @@ function getVarsFromState(state, prefix) {
         project_params: state["Project_params"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
-        calculateLabel: state[prefix + "calculateLabel"]
+        calculateLabel1: state[prefix + "calculateLabel1"],
+        calculateLabel2: state[prefix + "calculateLabel2"],
+        calculateLabel3: state[prefix + "calculateLabel3"],
+        calculateLabel4: state[prefix + "calculateLabel4"]
     }
 }
 
@@ -35,7 +39,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_cases, project_params, cases, outputData, calculateLabel} = state
+    const {params, project_cases, project_params, cases, outputData} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -48,6 +52,7 @@ const ErvTab = React.memo(function (props) {
     if (cases.selected.length === 1) {
         selectedCase = cases.selected[0]
     }
+    const inputsDisabled = !selectedCase
 
     const setParam = (key, value) => {
         dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
@@ -63,13 +68,19 @@ const ErvTab = React.memo(function (props) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
                 Object.keys(Erv_params_default))))
         } else if (cases.selectedCount === 0) {
-            dispatch(prefixUpdateAction(prefix + "params", Erv_params_default))
+            dispatch(prefixUpdateAction(prefix + "params", {
+                ...Erv_params_default,
+                obf1_avg_calc_years: time_horizon_years,
+                obf2_avg_calc_years: time_horizon_years,
+                obr1_avg_calc_years: time_horizon_years,
+                obr2_avg_calc_years: time_horizon_years,
+            }))
         }
     }, [dispatch, prefix, cases])
 
     function getField(label = null, alias = null, isInteger = null, min = null, max = null,
                       sub_label = null, className = null, style = null, label_className = null,
-                      disabled = false, value = null, sub_label_className) {
+                      disabled = inputsDisabled, value = null, sub_label_className) {
         let input_props = {min: min, max: max};
         if (isInteger !== null) input_props["isInteger"] = isInteger;
         if (value !== null) input_props["value"] = value;
@@ -92,34 +103,29 @@ const ErvTab = React.memo(function (props) {
             className, style, "erv-result", true, value, "erv-sub-result")
     }
 
-    function setCalculateLabel(value) {
-        dispatch(keyValueUpdateAction(prefix + "calculateLabel", value))
+    function setCalculateLabel(value, case_id) {
+        dispatch(keyValueUpdateAction(prefix + `calculateLabel${case_id}`, value))
     }
 
-    function calculate(e, url) {
-        setCalculateLabel("Calculating...")
+    function calculate(url, case_id) {
+        setCalculateLabel("Calculating...", case_id)
         const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
         return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))
-            .then(() => fetch(BASE_URL + 'api/erv_first_case/', "POST", {
-                user_id: localStorage.getItem("user_id"),
-                project_id: project_id,
-            }))
+            .then(() => fetchErvData(dispatch, url, project_id, case_id))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
-            .then(() => setCalculateLabel(Erv_calculateLabel_default))
+            .then(() => setCalculateLabel(Erv_calculateLabel_default, case_id))
 
     }
 
-    function getCalculateButton(onClick) {
-
+    function getCalculateButton(url, section_id) {
         return <Form.Group as={Row}>
             <Col sm="12">
                 <Button className="fa-small-button rb-button rb-purple-button float-right"
-                        onClick={e => calculate().then(r => {
-                        })}>
-                    {calculateLabel}
+                        onClick={() => calculate(url, selectedCase.id)} disabled={inputsDisabled}>
+                    {state[`calculateLabel${section_id}`]}
                 </Button>
             </Col>
         </Form.Group>
@@ -147,7 +153,7 @@ const ErvTab = React.memo(function (props) {
                                 {getField(null, null, null, null, null,
                                     null, "mb-2", {visibility: 'hidden'})}
 
-                                {getCalculateButton()}
+                                {getCalculateButton('erv_first_case/', 1)}
 
                                 {getOutputField("Bill Savings,", "12 Years", obf1_bill_savings, "mt-3")}
                                 {getOutputField(" OnBill Amount,", "€ / month", obf1_onBill_amount, "mt-3")}
@@ -167,7 +173,7 @@ const ErvTab = React.memo(function (props) {
                                 {getField("OnBill Amount,", "obf2_onBill_amount", false, 1, null,
                                     "€ / month / dwill", "mt-3 mb-2")}
 
-                                {getCalculateButton()}
+                                {getCalculateButton('erv_second_case/', 2)}
 
                                 {getOutputField("Bill Savings,", "12 Years / 5 dwill", obf2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / dwill", obf2_max_onBill, "mt-3")}
@@ -191,7 +197,7 @@ const ErvTab = React.memo(function (props) {
                                 {getField(null, null, null, null, null,
                                     null, "mb-2", {visibility: 'hidden'})}
 
-                                {getCalculateButton()}
+                                {getCalculateButton('erv_third_case/', 3)}
 
                                 {getOutputField("Invest. Repayment,", "€ / month", obr1_invest_repayment, "mt-3")}
                                 {getOutputField("OB Amount Util", "€ / month", obr1_amount_util, "mt-3")}
@@ -216,7 +222,7 @@ const ErvTab = React.memo(function (props) {
                                 {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, null,
                                     "€ / month", "mt-3")}
 
-                                {getCalculateButton()}
+                                {getCalculateButton('erv_fourth_case/', 4)}
 
                                 {getOutputField("Tenure,", "years", obr2_tenure)}
                                 {getOutputField("OB Amount Util", "€ / month", obr2_amount_util, "mt-3")}

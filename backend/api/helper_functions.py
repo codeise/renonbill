@@ -92,4 +92,5 @@ def get_erv_endpoint_common_data(request):
 
     pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
                                                   statics, p, matrices, ui_output, vita)
-    return cases, cashflow, costs, case_output
+
+    return cases[0], cashflow, costs, case_output

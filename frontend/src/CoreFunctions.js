@@ -39,6 +39,10 @@ function fetchNonEnergyData(dispatch, project_id) {
         "NonEnergyBenefits_outputData")
 }
 
+function fetchErvData(dispatch, url, project_id, case_id) {
+    return calcFetch(dispatch, url, project_id, [case_id], "Erv_outputData")
+}
+
 function fetchReportData(dispatch, project_id) {
     return fetch(BASE_URL + 'api/report_data/', "POST", {
         user_id: localStorage.getItem("user_id"),
@@ -78,5 +82,5 @@ function calculate_volume(floor_area, floor_count, wall_height) {
 
 export {
     fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel, exportProject
+    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel, exportProject, fetchErvData
 }
