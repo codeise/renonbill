@@ -2,8 +2,13 @@ import numpy_financial as npf
 import math
 
 
+def investment_validation(investment):
+    if investment <= 0:
+        raise ValueError("Investment must be > 0")
+
+
 def erv_first_case(case, cashflow, investment, erv_output):
-    # TODO: Throw an exception if investment == 0
+    investment_validation(investment)
     interest_period = 12
     avg_monthly_cashflow = 0
     for i in range(1, case.common_params["obf1_avg_calc_years"] + 1):
@@ -33,13 +38,15 @@ def erv_second_case(case, cashflow, investment, erv_output):
 
 def calculate_tenure(payment, interest_rate, investment):
     exp = payment / (payment - investment * interest_rate)
-    # TODO: throw an exception if exp <= 0
+    if exp <= 0:
+        raise ValueError("Minimum OnBill amount value must be greater than {}"
+                         .format(round(investment * interest_rate, 1)))
     base = 1 + interest_rate
     return math.log(exp, base)
 
 
 def erv_third_case(case, cashflow, investment, erv_output):
-    # TODO: Throw an exception if investment == 0
+    investment_validation(investment)
     interest_period = 12
     avg_monthly_cashflow = 0
     for i in range(1, case.common_params["obr1_avg_calc_years"] + 1):
@@ -61,7 +68,7 @@ def erv_third_case(case, cashflow, investment, erv_output):
 
 
 def erv_fourth_case(case, cashflow, investment, erv_output):
-    # TODO: Throw an exception if investment == 0
+    investment_validation(investment)
     interest_period = 12
     avg_monthly_cashflow = 0
     for i in range(1, case.common_params["obr2_avg_calc_years"] + 1):

@@ -370,15 +370,20 @@ def import_project(request):
 @api_view(['POST'])
 def run_erv_first_case(request):
     case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_first_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
-
+    try:
+        erv_first_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    except ValueError as e:
+        return Response(str(e), status=status.HTTP_400_BAD_REQUEST)
     return Response(case_output, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
 def run_erv_second_case(request):
     case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_second_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    try:
+        erv_second_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    except ValueError as e:
+        return Response(str(e), status=status.HTTP_400_BAD_REQUEST)
 
     return Response(case_output, status=status.HTTP_200_OK)
 
@@ -386,7 +391,10 @@ def run_erv_second_case(request):
 @api_view(['POST'])
 def run_erv_third_case(request):
     case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_third_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    try:
+        erv_third_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    except ValueError as e:
+        return Response(str(e), status=status.HTTP_400_BAD_REQUEST)
 
     return Response(case_output, status=status.HTTP_200_OK)
 
@@ -394,6 +402,9 @@ def run_erv_third_case(request):
 @api_view(['POST'])
 def run_erv_fourth_case(request):
     case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
-    erv_fourth_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    try:
+        erv_fourth_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+    except ValueError as e:
+        return Response(str(e), status=status.HTTP_400_BAD_REQUEST)
 
     return Response(case_output, status=status.HTTP_200_OK)

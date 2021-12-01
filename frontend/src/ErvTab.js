@@ -2,19 +2,20 @@ import React, {useEffect} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Card from "react-bootstrap/Card";
-import {fetch, getPropsAreEqualFunction} from "./commonFunctions";
+import {getPropsAreEqualFunction, isErrorStatusCode} from "./commonFunctions";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import CasesTable from "./CasesTable";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import TextInputControl from "./TextInputControl";
-import {BASE_URL} from "./environment_vars";
 import {editCase, fetchCases, updateSelectedCases} from "./Services/Case";
 import {
     Erv_calculateLabel_default, Erv_params_default,
 } from "./defaultState";
 import _ from 'lodash';
 import {fetchErvData} from "./CoreFunctions";
+import Swal from "sweetalert2";
+import withReactContent from "sweetalert2-react-content";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -36,6 +37,7 @@ function getPrefix(prefix = null) {
 }
 
 const ErvTab = React.memo(function (props) {
+    const MySwal = withReactContent(Swal)
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
@@ -114,9 +116,19 @@ const ErvTab = React.memo(function (props) {
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))
-            .then(() => fetchErvData(dispatch, url, project_id, case_id))
+            .then(() => fetchErvData(dispatch, url, project_id, case_id)
+                .then(r => {
+                    if (isErrorStatusCode(r.status)) {
+                        MySwal.fire({
+                            title: "An error occurred!",
+                            text: r.data,
+                            showConfirmButton: true,
+                        })
+                    }
+                }))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
             .then(() => setCalculateLabel(Erv_calculateLabel_default, case_id))
+
 
     }
 
