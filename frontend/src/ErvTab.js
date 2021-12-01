@@ -57,6 +57,7 @@ const ErvTab = React.memo(function (props) {
     const inputsDisabled = !selectedCase
 
     const setParam = (key, value) => {
+        console.log("setParam", key, value)
         dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
     }
 
@@ -80,11 +81,11 @@ const ErvTab = React.memo(function (props) {
         }
     }, [dispatch, prefix, cases])
 
-    function getField(label = null, alias = null, isInteger = null, min = null, max = null,
+    function getField(label = null, alias = null, isInteger = null, min = undefined, max = undefined,
                       sub_label = null, className = null, style = null, label_className = null,
                       disabled = inputsDisabled, value = null, sub_label_className) {
         let input_props = {min: min, max: max};
-        if (isInteger !== null) input_props["isInteger"] = isInteger;
+        if (isInteger !== null) input_props["is_integer_input"] = isInteger;
         if (value !== null) input_props["value"] = value;
 
         return <Form.Group as={Row} style={style ?? {}} className={className ?? ""}>
@@ -94,7 +95,9 @@ const ErvTab = React.memo(function (props) {
             </Form.Label>
             <Col sm="6">
                 <TextInputControl value={alias ? params[alias] : ""} {...input_props} disabled={disabled}
-                                  onValChange={(v, id) => alias ? setParam(alias, v) : () => {
+                                  onValChange={(v, id) => {
+                                      console.log("onValChange", v, alias)
+                                      if(alias) setParam(alias, v)
                                   }}/>
             </Col>
         </Form.Group>
@@ -158,11 +161,11 @@ const ErvTab = React.memo(function (props) {
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obf1_avg_calc_years", true,
                                     1, time_horizon_years)}
-                                {getField("Tenure,", "obf1_tenure", true, 1, null,
+                                {getField("Tenure,", "obf1_tenure", true, 1, undefined,
                                     "years")}
-                                {getField("Utility WACC", "obf1_utility_WACC", false, 0, null,
+                                {getField("Utility WACC", "obf1_utility_WACC", false, 0, undefined,
                                     null, "mb-2")}
-                                {getField(null, null, null, null, null,
+                                {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
                                 {getCalculateButton('erv_first_case/', 1)}
@@ -181,8 +184,8 @@ const ErvTab = React.memo(function (props) {
                                 {getField("Average Calculation Years", "obf2_avg_calc_years", true,
                                     1, time_horizon_years)}
                                 {getField("Golden rule", "obf2_golden_rule", false, 0, 100)}
-                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, null)}
-                                {getField("OnBill Amount,", "obf2_onBill_amount", false, 1, null,
+                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, undefined)}
+                                {getField("OnBill Amount,", "obf2_onBill_amount", false, 1, undefined,
                                     "€ / month / dwill", "mt-3 mb-2")}
 
                                 {getCalculateButton('erv_second_case/', 2)}
@@ -202,11 +205,11 @@ const ErvTab = React.memo(function (props) {
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obr1_avg_calc_years", true,
                                     1, time_horizon_years)}
-                                {getField("Tenure,", "obr1_tenure", true, 1, null,
+                                {getField("Tenure,", "obr1_tenure", true, 1, undefined,
                                     "years")}
-                                {getField("Utility Margin", "obr1_utility_margin", false, 0, null)}
-                                {getField("Bank Rate", "obr1_bank_rate", false, 0, null)}
-                                {getField(null, null, null, null, null,
+                                {getField("Utility Margin", "obr1_utility_margin", false, 0, undefined)}
+                                {getField("Bank Rate", "obr1_bank_rate", false, 0, undefined)}
+                                {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
                                 {getCalculateButton('erv_third_case/', 3)}
@@ -228,10 +231,10 @@ const ErvTab = React.memo(function (props) {
                                     1, time_horizon_years)}
                                 {getField("Golden rule", "obr2_golden_rule", false, 0, 100)}
                                 {getField("Utility Margin", "obr2_utility_margin", false, 0,
-                                    null, null, "mt-3 mb-2")}
-                                {getField("Bank Rate", "obr2_bank_rate", false, 0, null,
+                                    undefined, null, "mt-3 mb-2")}
+                                {getField("Bank Rate", "obr2_bank_rate", false, 0, undefined,
                                     null, "mt-3 mb-2")}
-                                {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, null,
+                                {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, undefined,
                                     "€ / month", "mt-3")}
 
                                 {getCalculateButton('erv_fourth_case/', 4)}
