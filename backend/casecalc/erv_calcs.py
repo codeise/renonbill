@@ -36,8 +36,8 @@ def erv_second_case(cases, cashflow, investment, erv_output):
 
 
 def calculate_tenure(payment, interest_rate, investment):
-    exp = 1 - (investment * interest_rate / payment)
-    base = 1 / (1 + interest_rate)
+    exp = payment / (payment - investment * interest_rate)
+    base = 1 + interest_rate
     return math.log(exp, base)
 
 
