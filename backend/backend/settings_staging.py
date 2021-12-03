@@ -25,7 +25,7 @@ SECRET_KEY = '&%!wueklfds-rz$i0#(jfwsds!u8(!@i*^9q7rxyp8$ypcw%c0'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '76.72.163.137']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '76.72.163.137', '*']
 
 # Application definition
 
@@ -149,10 +149,5 @@ SIMPLE_JWT = {
     'REFRESH_TOKEN_LIFETIME': timedelta(days=360),
     'ROTATE_REFRESH_TOKENS': True,
 }
-# todo: check why this didn't work
-CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:3000",
-    "http://76.72.163.137:3000",
-]
 CORS_ALLOW_ALL_ORIGINS = True
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
