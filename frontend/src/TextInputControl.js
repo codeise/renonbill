@@ -3,7 +3,7 @@ import Form from "react-bootstrap/Form";
 import {
     _parseInputFloat,
     _parseInputInt,
-    getPropsAreEqualFunction,
+    getPropsAreEqualFunction, maxValidation,
     minMaxValidation,
     minValidation
 } from "./commonFunctions";
@@ -45,7 +45,6 @@ const TextInputControl = React.memo(function (props) {
                 if (!onValChange || !isValidInput(e.target.value)) return false
                 let new_value = getNewValue(e.target.value)
                 const fn = () => onValChange(new_value, e.target.id)
-
                 if (new_value === null) {
                     return false
                 } else if (new_value === "") {
@@ -57,7 +56,7 @@ const TextInputControl = React.memo(function (props) {
                 } else if (min !== undefined) {
                     minValidation(fn, new_value, min)
                 } else if (max !== undefined) {
-                    minValidation(fn, new_value, max)
+                    maxValidation(fn, new_value, max)
                 } else {
                     fn()
                 }

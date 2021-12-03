@@ -126,7 +126,7 @@ function minMaxValidation(fn, val, min, max) {
 
 function minValidation(fn, val, min) {
     if (isString(val)) {
-        val = _parseInputFloat()
+        val = _parseInputFloat(val)
     }
     if (val < min) return false
     fn()
@@ -134,7 +134,7 @@ function minValidation(fn, val, min) {
 
 function maxValidation(fn, val, max) {
     if (isString(val)) {
-        val = _parseInputFloat()
+        val = _parseInputFloat(val)
     }
     if (val > max) return false
     fn()
