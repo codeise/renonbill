@@ -38,8 +38,8 @@ const TextInputControl = React.memo(function (props) {
     }
 
     const getValue = value => {
-        if (value > max) return max;
-        if (value < min) return min;
+        if (max && value > max) return max;
+        if (min && value < min) return min;
         return value;
     }
 
