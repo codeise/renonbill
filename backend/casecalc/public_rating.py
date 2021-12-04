@@ -47,15 +47,15 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     r[4] = pub_rating["neg_per_run"] * 100
     cb[4] = pub_rating["dex_2"] = 0
 
-    r[5] = pub_rating["schrun_billnew"] * 100
+    r[5] = pub_rating["schrun_billnew"]
     if pub_rating["schrun95_billnew"]:
-        cb[5] = pub_rating["schrun95_billnew"] * 100
+        cb[5] = pub_rating["schrun95_billnew"]
     else:
         cb[5] = na_value
 
-    r[6] = pub_rating["sdeafu_billnew"] * 100
+    r[6] = pub_rating["sdeafu_billnew"]
     if pub_rating["sdeafu95_billnew"] != 0:
-        cb[6] = pub_rating["sdeafu95_billnew"] * 100
+        cb[6] = pub_rating["sdeafu95_billnew"]
     else:
         cb[6] = na_value
 
