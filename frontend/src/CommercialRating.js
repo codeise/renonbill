@@ -9,10 +9,12 @@ import {
     setCaretPosition
 } from "./commonFunctions";
 import TextInputControl from "./TextInputControl";
+import _ from 'lodash'
 
 function getVarsFromState(state, prefix) {
     return {
-        temporaryCase: state["Project_EditCase_temporaryCase"],
+        temporaryCase: _.pick(state["Project_EditCase_temporaryCase"],
+            ['churn_rate', 'default_churn_rate', 'churn_rate_95', 'default_churn_rate_95']),
         project_params: state["Project_params"],
     }
 }
