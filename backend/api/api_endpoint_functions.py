@@ -230,7 +230,7 @@ def run_mc_npv(request):
         for year in range(0, vita + 1):
             consumi_van_mc(cases, constants, irun, nrun, outflag, project, pub_rating, report,
                            statics, p, ui_output, vita, year, vitamax, mc_values, noise_matrix, matrices)
-        constants = constants_memoization_init(constants)
+        constants.coefficients_memo = {}
     save_rating_data(project.id, pub_rating)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
     save_report_data(project.id, report)
