@@ -13,12 +13,12 @@ import {BASE_URL} from "./environment_vars";
 
 const heatingCurrentRadios = [
     {id: "heatingCurrentRadiosBurner", value: 1, label: "burner"},
-    {id: "heatingCurrentRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingCurrentRadiosPalletStove", value: 2, label: "pellet stove"},
     {id: "heatingCurrentRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 const heatingPlannedRadios = [
     {id: "heatingPlannedRadiosBurner", value: 1, label: "burner"},
-    {id: "heatingPlannedRadiosPalletStove", value: 2, label: "pallet stove"},
+    {id: "heatingPlannedRadiosPalletStove", value: 2, label: "pellet stove"},
     {id: "heatingPlannedRadiosHeatPump", value: 3, label: <>heat pump<br/>(splitter)</>}
 ]
 
