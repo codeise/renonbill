@@ -10,7 +10,6 @@ function Table(props) {
     })
 
     return (
-
         <Card style={{height: '100%'}} className={"MuiPaper-elevation1" + props.className || ""}>
             <DataTable
                 {...props}

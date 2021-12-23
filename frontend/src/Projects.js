@@ -98,9 +98,9 @@ function Projects(props) {
     };
 
     const actions = [
-        <Button variant="primary" size="sm" className="rb-button rb-green-button" onClick={handleShow}>Add
+        <Button variant="primary" size="sm" key="addButton" className="rb-button rb-green-button" onClick={handleShow}>Add
             Project</Button>,
-        <Button variant="info" size="sm" className="rb-button rb-blue-button" onClick={handleImport}>Import
+        <Button variant="info" size="sm" key="importButton" className="rb-button rb-blue-button" onClick={handleImport}>Import
             Project</Button>
     ];
 

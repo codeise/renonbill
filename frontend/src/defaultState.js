@@ -78,6 +78,8 @@ const NonEnergyBenefits_outputData_default = {
 }
 
 const MonteCarlo_default = {
+    uncertainty_advanced_flag: 0,
+
     //simplified
     geometry_noise_check: true,
     geometry_confidence: 10,
@@ -224,7 +226,6 @@ const default_project_params = {
     max_Epsav: "",
     number_of_monte_carlo_runs: 100,
     time_horizon_years: 20,
-    uncertainty_advanced_flag: 0,
     weight_Epsav: "",
     ...default_project_rating_params,
     ...MonteCarlo_default,

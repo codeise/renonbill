@@ -488,7 +488,10 @@ def assign_advanced_confidence_hdd_rad_values(noisematrix, project, vitamax):
         changed, conf = get_changed_conf_value(project, tmp)
         cb_95 = get_cb(changed, conf)
         for i in range(0, vitamax + 1):
-            assign_hdd_rad_values(cb_95, changed, i, noisematrix, tmp)
+            if tmp == "tday":
+                assign_hdd_rad_values(cb_95, changed, i, noisematrix, tmp)
+            else:
+                assign_advanced_hdd_rad_values(cb_95, changed, i, noisematrix, tmp)
 
 
 def get_changed_conf_value(project, name):
@@ -584,6 +587,11 @@ def assign_confidence_values_hdd_rad(conf_value, output, vitamax, changed):
 def assign_hdd_rad_values(cb_95, changed, i, output, name):
     output["confidence"][name][i] = 0 if i == 0 else cb_95
     output["changed"][name][i] = False if i == 0 else changed
+
+
+def assign_advanced_hdd_rad_values(cb_95, changed, i, output, name):
+    output["confidence"][name][i] = cb_95
+    output["changed"][name][i] = changed
 
 
 def init_hdd_rad_values(output):
