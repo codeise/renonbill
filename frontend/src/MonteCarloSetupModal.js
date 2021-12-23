@@ -43,8 +43,8 @@ const MonteCarloSetupModal = React.memo(function (props) {
         }
         handleMonteCarloClose()
     }
-    const uncertainty_advanced_flag = project_params["uncertainty_advanced_flag"]
-    const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, "Project_params",
+    const uncertainty_advanced_flag = current["uncertainty_advanced_flag"]
+    const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, prefix + "current",
         "uncertainty_advanced_flag", value)
 
     // useEffect(() => { TODO: Needs to be revised
