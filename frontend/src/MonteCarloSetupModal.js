@@ -47,13 +47,13 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, "Project_params",
         "uncertainty_advanced_flag", value)
 
-    useEffect(() => {
-        dispatch(prefixUpdateAction(prefix + "previous", _.pick(project_params, Object.keys(MonteCarlo_default))))
-        dispatch(prefixUpdateAction(prefix + "current", _.pick(project_params, Object.keys(MonteCarlo_default))))
-    }, [project_params])
+    // useEffect(() => { TODO: Needs to be revised
+    //     dispatch(prefixUpdateAction(prefix + "previous", _.pick(project_params, Object.keys(MonteCarlo_default))))
+    //     dispatch(prefixUpdateAction(prefix + "current", _.pick(project_params, Object.keys(MonteCarlo_default))))
+    // }, [project_params])
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
-        return <div className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
+        return <div key={alias} className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
             <TextInputControl className="input-style" min={0} value={current[alias]} is_integer_input={false}
                               onValChange={(v, id) => dispatchSetField(dispatch, prefix + "current", alias, v)}/>
             {label ? <div className="bt-title mt-1" style={label_width_60 ? {width: "60px"} : {}}>{label}</div> : null}
@@ -63,13 +63,14 @@ const MonteCarloSetupModal = React.memo(function (props) {
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
                            id={label}
+                           key={label + alias}
                            checked={!value ? current[alias] : current[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}
         />
     }
 
     function getSimplifiedCheckboxConfidencePair(checkbox_alias, checkbox_label, input_alias, mt3 = false) {
-        return <div className={!mt3 ? "d-flex mb-1" : "d-flex mb-1 mt-3"}>
+        return <div key={checkbox_alias} className={!mt3 ? "d-flex mb-1" : "d-flex mb-1 mt-3"}>
             <div className="flex-even">
                 {getCheckbox(checkbox_label, checkbox_alias)}
             </div>
@@ -83,7 +84,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
     }
 
     function getAdvancedCheckboxConfidencePair(checkbox_alias, checkbox_label, input_alias, flexb = false) {
-        return <div className="d-flex">
+        return <div key={checkbox_alias} className="d-flex">
             <div className={!flexb ? "flex-06" : "flex-b"}>
                 {getCheckbox(checkbox_label, checkbox_alias)}
             </div>
@@ -97,7 +98,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
     }
 
     function getAdvancedCheckboxConfidencePairDouble(checkbox_alias, checkbox_label, input_alias, input_alias_1) {
-        return <div className="d-flex">
+        return <div key={checkbox_alias} className="d-flex">
             <div className="flex-b">
                 {getCheckbox(checkbox_label, checkbox_alias)}
             </div>
