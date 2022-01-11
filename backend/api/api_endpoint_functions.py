@@ -411,7 +411,7 @@ def run_erv_fourth_case(request):
 
 
 @api_view(['POST'])
-def invalidate_mc_npv_report(request):
+def reset_report_data(request):
     project = Project.objects.filter(pk=request.data["project_id"]).get()
     default_report_data = get_default_report_data()
     report_data = project.report_data
@@ -423,7 +423,3 @@ def invalidate_mc_npv_report(request):
     report_data["monte_carlo_values"] = default_report_data["monte_carlo_values"]
     project.save()
     return Response({}, status=status.HTTP_200_OK)
-
-@api_view(['POST'])
-def invalidate_npv_report(request):
-    pass

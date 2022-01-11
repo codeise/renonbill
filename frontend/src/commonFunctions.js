@@ -199,6 +199,7 @@ function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     })
 }
 
+//TODO: needs to be revised, possibly redundant
 function financialSaveParamsToDB(project_id, project_params, params) {
     return editProjectParams(project_id, {
         ...project_params,

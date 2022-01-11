@@ -1,7 +1,12 @@
-import {calcFetch, dispatchSetField, downloadFile, fetch} from "./commonFunctions";
-import {prefixUpdateAction} from "./actions";
+import {calcFetch, dispatchSetField, downloadFile, fetch, financialSaveParamsToDB} from "./commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
-import {FinancialAnalysis_mcnpvData_default} from "./defaultState";
+import {
+    FinancialAnalysis_mcnpvData_default, FinancialAnalysis_npvLabel_default,
+    Project_EngineeringAnalysis_monteCarloData_default,
+    ProjectRating_updateLabel_default
+} from "./defaultState";
+import {editProjectParams} from "./Services/Project";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
@@ -31,8 +36,10 @@ function fetchMCNpvData(dispatch, project_id, case_ids = null) {
 }
 
 function fetchRatingData(dispatch, project_id, case_ids = null) {
+    const setUpdateLabel = l => dispatch(keyValueUpdateAction("ProjectRating_updateLabel", l))
+    setUpdateLabel("Updating...")
     return calcFetch(dispatch, "rating_data/", project_id, case_ids,
-        "ProjectRating_data")
+        "ProjectRating_data").then(() => setUpdateLabel(ProjectRating_updateLabel_default))
 }
 
 function fetchNonEnergyData(dispatch, project_id) {
@@ -73,11 +80,21 @@ function exportProject(project_id, project_name) {
         .then(r => downloadFile(r.data, project_name + project_id + ".json"))
 }
 
-function invalidateMCNPV(dispatch, project_id) {
-    return fetch(BASE_URL + 'api/invalidate_mc_npv_report/', "POST", {
+function resetReportData(dispatch, project_id) {
+    return fetch(BASE_URL + 'api/reset_report_data/', "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
-    }).then(() => dispatch(prefixUpdateAction("FinancialAnalysis_mcnpvData", FinancialAnalysis_mcnpvData_default)))
+    })
+}
+
+// EA: Engineering Analysis
+function resetEA(dispatch) {
+    dispatch(prefixUpdateAction("Project_EngineeringAnalysis_monteCarloData",
+        Project_EngineeringAnalysis_monteCarloData_default))
+}
+
+function resetMCNPV(dispatch) {
+    dispatch(prefixUpdateAction("FinancialAnalysis_mcnpvData", FinancialAnalysis_mcnpvData_default))
 }
 
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
@@ -101,5 +118,7 @@ export {
     generateReportExcel,
     exportProject,
     fetchErvData,
-    invalidateMCNPV
+    resetReportData,
+    resetEA,
+    resetMCNPV,
 }

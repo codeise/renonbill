@@ -318,6 +318,19 @@ const FinancialAnalysis_mcnpvData_default = {
     }
 }
 
+const Project_EngineeringAnalysis_monteCarloData_default = {
+    print_values: {
+        current: {},
+        planned: {},
+        savings: {},
+    },
+    graph_values: {
+        current: {},
+        planned: {},
+        savings: {},
+    },
+};
+
 const defaultState = {
     refreshTokensFailed: false,
     Home_Projects_projects: {
@@ -404,9 +417,7 @@ const defaultState = {
         dpb_zero: 0.0
     },
     FinancialAnalysis_mcnpvData: FinancialAnalysis_mcnpvData_default,
-    FinancialAnalysis_params: {
-        showMonteCarloSetup: false,
-    },
+    FinancialAnalysis_previous_params: {},
     FinancialAnalysis_npvLabel: FinancialAnalysis_npvLabel_default,
     FinancialAnalysis_mcnpvLabel: FinancialAnalysis_mcnpvLabel_default,
     Project_EditCase_temporaryCase: Project_EditCase_temporaryCase_default,
@@ -419,18 +430,7 @@ const defaultState = {
     Project_EquipmentSetup_envelope_current: Project_EquipmentSetup_envelope_default,
     Project_EquipmentSetup_envelope_planned: Project_EquipmentSetup_envelope_default,
     Project_Details_consumptionData: {},
-    Project_EngineeringAnalysis_monteCarloData: {
-        print_values: {
-            current: {},
-            planned: {},
-            savings: {},
-        },
-        graph_values: {
-            current: {},
-            planned: {},
-            savings: {},
-        },
-    },
+    Project_EngineeringAnalysis_monteCarloData: Project_EngineeringAnalysis_monteCarloData_default,
     Project_EngineeringAnalysis_type: "savings",
     Project_EngineeringAnalysis_monteCarloLabel: Project_EngineeringAnalysis_monteCarloLabel,
     Erv_params: Erv_params_default,
@@ -492,5 +492,6 @@ export {
     Erv_params_default,
     Erv_outputData_default,
     Erv_calculateLabel_default,
-    FinancialAnalysis_mcnpvData_default
+    FinancialAnalysis_mcnpvData_default,
+    Project_EngineeringAnalysis_monteCarloData_default
 }

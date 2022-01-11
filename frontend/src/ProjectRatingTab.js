@@ -116,7 +116,6 @@ const ProjectRatingTab = React.memo(function (props) {
     const {data, params, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
-    const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
     const {confidence_level} = project_params
 
     useEffect(() => {
@@ -128,9 +127,7 @@ const ProjectRatingTab = React.memo(function (props) {
     useEffect(() => {
         const errors = validateRatingParams(project_params)
         if (Object.keys(errors).length === 0) {
-            setUpdateLabel("Updating...")
             fetchRatingData(dispatch, project_id, selected_cases_ids)
-                .then(() => setUpdateLabel(ProjectRating_updateLabel_default))
         }
     }, [])
 
@@ -314,10 +311,8 @@ const ProjectRatingTab = React.memo(function (props) {
         const errors = validateRatingParams(params)
         if (Object.keys(errors).length === 0) {
             dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
-            setUpdateLabel("Updating...")
             editProjectParams(project_id, {...project_params, ...params})
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
-                .then(() => setUpdateLabel(ProjectRating_updateLabel_default))
         } else {
             MySwal.fire({
                 title: "Validation errors!",

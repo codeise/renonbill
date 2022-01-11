@@ -9,9 +9,8 @@ import {monte_carlo_desc_obj} from "./constants";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
-import {MonteCarlo_default} from "./defaultState";
 import TextInputControl from "./TextInputControl";
-import {fetchNpvData, invalidateMCNPV} from "./CoreFunctions";
+import {fetchNpvData, fetchRatingData, resetEA, resetMCNPV, resetReportData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -43,7 +42,10 @@ const MonteCarloSetupModal = React.memo(function (props) {
         if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
                 .then(() => fetchNpvData(dispatch, project_id, project_cases.selected))
-                .then(() => invalidateMCNPV(dispatch, project_id))
+                .then(() => fetchRatingData(dispatch, project_id, project_cases.selected))
+                .then(() => resetReportData(dispatch, project_id))
+                .then(() => resetEA(dispatch))
+                .then(() => resetMCNPV(dispatch))
         }
         handleMonteCarloClose()
     }
@@ -66,7 +68,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
 
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
-                           id={label}
+                           id={label + alias}
                            key={label + alias}
                            checked={!value ? current[alias] : current[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}
