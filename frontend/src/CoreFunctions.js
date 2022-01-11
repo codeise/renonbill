@@ -1,6 +1,7 @@
 import {calcFetch, dispatchSetField, downloadFile, fetch} from "./commonFunctions";
 import {prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
+import {FinancialAnalysis_mcnpvData_default} from "./defaultState";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
@@ -72,6 +73,13 @@ function exportProject(project_id, project_name) {
         .then(r => downloadFile(r.data, project_name + project_id + ".json"))
 }
 
+function invalidateMCNPV(dispatch, project_id) {
+    return fetch(BASE_URL + 'api/invalidate_mc_npv_report/', "POST", {
+        user_id: localStorage.getItem("user_id"),
+        project_id: project_id,
+    }).then(() => dispatch(prefixUpdateAction("FinancialAnalysis_mcnpvData", FinancialAnalysis_mcnpvData_default)))
+}
+
 function calculate_shape(s_v_ratio, wall_height, floor_count, floor_area) {
     return ((s_v_ratio / 2 - 1 / (wall_height * floor_count)) * Math.sqrt(floor_area)).toFixed(2)
 }
@@ -81,6 +89,17 @@ function calculate_volume(floor_area, floor_count, wall_height) {
 }
 
 export {
-    fetchConsumptionData, fetchMonteCarloData, calculate_shape, calculate_volume, fetchNpvData, fetchMCNpvData,
-    fetchRatingData, fetchNonEnergyData, fetchReportData, generateReportExcel, exportProject, fetchErvData
+    fetchConsumptionData,
+    fetchMonteCarloData,
+    calculate_shape,
+    calculate_volume,
+    fetchNpvData,
+    fetchMCNpvData,
+    fetchRatingData,
+    fetchNonEnergyData,
+    fetchReportData,
+    generateReportExcel,
+    exportProject,
+    fetchErvData,
+    invalidateMCNPV
 }

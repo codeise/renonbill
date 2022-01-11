@@ -282,6 +282,41 @@ const FinancialAnalysis_mcnpvLabel_default = "Run"
 const ProjectRating_updateLabel_default = "Update"
 const NonEnergyBenefits_updateLabel_default = "Update"
 const Erv_calculateLabel_default = "Calculate"
+const FinancialAnalysis_mcnpvData_default = {
+    green_graph: [],
+    blue_graph: [],
+    red_graph: [],
+    bar_graph: [],
+    print_values: {
+        y_max: "",
+        y_min: "",
+        nrun: "",
+        lab_mc_van: "",
+        lab_van_cb95: "",
+        lab_mc_irr: "",
+        lab_irr_cb95: "",
+        lab_mc_pi: "",
+        lab_pi_cb95: "",
+        lab_mc_pbp: "",
+        lab_pbp_cb05: "",
+        lab_mc_dpbp: "",
+        lab_dpbp_cb05: "",
+        lab_npv_var_bp: "",
+        lab_npv_var: "",
+        lab_npv_cvar_bp: "",
+        lab_npv_cvar: "",
+        lab_irr_var_bp: "",
+        lab_irr_var: "",
+        lab_irr_cvar_bp: "",
+        lab_irr_cvar: "",
+        lab_pbp_var_bp: "",
+        lab_pbp_var: "",
+        lab_pbp_cvar_bp: "",
+        lab_pbp_cvar: "",
+        lab_loss: "",
+        lab_cond_loss: ""
+    }
+}
 
 const defaultState = {
     refreshTokensFailed: false,
@@ -368,41 +403,7 @@ const defaultState = {
         pb_zero: 0.0,
         dpb_zero: 0.0
     },
-    FinancialAnalysis_mcnpvData: {
-        green_graph: [],
-        blue_graph: [],
-        red_graph: [],
-        bar_graph: [],
-        print_values: {
-            y_max: "",
-            y_min: "",
-            nrun: "",
-            lab_mc_van: "",
-            lab_van_cb95: "",
-            lab_mc_irr: "",
-            lab_irr_cb95: "",
-            lab_mc_pi: "",
-            lab_pi_cb95: "",
-            lab_mc_pbp: "",
-            lab_pbp_cb05: "",
-            lab_mc_dpbp: "",
-            lab_dpbp_cb05: "",
-            lab_npv_var_bp: "",
-            lab_npv_var: "",
-            lab_npv_cvar_bp: "",
-            lab_npv_cvar: "",
-            lab_irr_var_bp: "",
-            lab_irr_var: "",
-            lab_irr_cvar_bp: "",
-            lab_irr_cvar: "",
-            lab_pbp_var_bp: "",
-            lab_pbp_var: "",
-            lab_pbp_cvar_bp: "",
-            lab_pbp_cvar: "",
-            lab_loss: "",
-            lab_cond_loss: ""
-        },
-    },
+    FinancialAnalysis_mcnpvData: FinancialAnalysis_mcnpvData_default,
     FinancialAnalysis_params: {
         showMonteCarloSetup: false,
     },
@@ -490,5 +491,6 @@ export {
     NonEnergyBenefits_updateLabel_default,
     Erv_params_default,
     Erv_outputData_default,
-    Erv_calculateLabel_default
+    Erv_calculateLabel_default,
+    FinancialAnalysis_mcnpvData_default
 }

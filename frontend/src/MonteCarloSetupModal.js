@@ -11,12 +11,14 @@ import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
 import {MonteCarlo_default} from "./defaultState";
 import TextInputControl from "./TextInputControl";
+import {fetchNpvData, invalidateMCNPV} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
         current: state[prefix + "current"],
         previous: state[prefix + "previous"],
-        project_params: state["Project_params"]
+        project_params: state["Project_params"],
+        project_cases: state["Project_CasesTable_cases"]
     }
 }
 
@@ -28,7 +30,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const prefix = getPrefix()
     const {dispatch, project_id} = props
     const state = getVarsFromState(props.state, prefix)
-    const {current, previous, project_params} = state
+    const {current, previous, project_params, project_cases} = state
     const handleMonteCarloClose = () => dispatch(keyValueUpdateAction("Header_showMonteCarloSetup", false))
     const handleMonteCarloCancel = () => {
         dispatch(prefixUpdateAction(prefix + "current", previous))
@@ -40,6 +42,8 @@ const MonteCarloSetupModal = React.memo(function (props) {
         dispatch(prefixUpdateAction("Project_params", {...project_params, ...current}))
         if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
+                .then(() => fetchNpvData(dispatch, project_id, project_cases.selected))
+                .then(() => invalidateMCNPV(dispatch, project_id))
         }
         handleMonteCarloClose()
     }
