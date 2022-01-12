@@ -114,22 +114,22 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
         "min_values": {},
         "max_values": {},
         "exp_values": {
-            "1": ui_output["pub_rating_print_values"]["exp_esav"],
-            "2": ui_output["pub_rating_print_values"]["exp_npv"],
-            "3": ui_output["pub_rating_print_values"]["exp_irr"],
-            "4": ui_output["pub_rating_print_values"]["exp_d_payback"],
-            "5": ui_output["pub_rating_print_values"]["exp_loss_risk"],
-            "6": ui_output["pub_rating_print_values"]["exp_churn_rate"],
-            "7": ui_output["pub_rating_print_values"]["exp_default_rate"]
+            "1": pub_rating["erate"] or pub_rating["esaved"],
+            "2": pub_rating["exp_van"] or pub_rating["van_mc_zero"],
+            "3": pub_rating["irr_xi"] or pub_rating["irr"],
+            "4": pub_rating["exp_dpbp"] or pub_rating["dpb_zero"],
+            "5": pub_rating["neg_per_run"],
+            "6": pub_rating["schrun_billnew"],
+            "7": pub_rating["sdeafu_billnew"]
         },
         "cb_values": {
-            "1": ui_output["pub_rating_print_values"]["cb_esav"],
-            "2": ui_output["pub_rating_print_values"]["cb_npv"],
-            "3": ui_output["pub_rating_print_values"]["cb_irr"],
-            "4": ui_output["pub_rating_print_values"]["cb_d_payback"],
-            "5": ui_output["pub_rating_print_values"]["cb_loss_risk"],
-            "6": ui_output["pub_rating_print_values"]["cb_churn_rate"],
-            "7": ui_output["pub_rating_print_values"]["cb_default_rate"]
+            "1": pub_rating["erate_cb952"],
+            "2": pub_rating["dex_2"],
+            "3": pub_rating["irr_cb_95"],
+            "4": pub_rating["dev_dpbp_2"],
+            "5": 0,
+            "6": pub_rating["schrun95_billnew"],
+            "7": pub_rating["sdeafu95_billnew"]
         },
         "rating_values": {
             "1": ui_output["pub_rating_print_values"]["rating_esav"],

@@ -22,6 +22,8 @@ import {prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
 import ErvTab from "./ErvTab";
+import {MonteCarlo_default} from "./defaultState";
+import _ from 'lodash'
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -40,7 +42,11 @@ function Project(props) {
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
+                    console.log("Project_params", r.data.params)
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
+                    dispatch(prefixUpdateAction("FinancialAnalysis_previous_params", r.data.params))
+                    dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
+                    dispatch(prefixUpdateAction("MonteCarlo_current", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
                 }
             })
     }, [project_id, dispatch, prefix])

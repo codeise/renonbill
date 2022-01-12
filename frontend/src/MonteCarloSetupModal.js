@@ -37,13 +37,13 @@ const MonteCarloSetupModal = React.memo(function (props) {
     }
     const handleMonteCarloSave = () => {
         dispatch(prefixUpdateAction(prefix + "previous", current))
-        dispatch(prefixUpdateAction(prefix + "current", current))
+        console.log({...project_params, ...current})
         dispatch(prefixUpdateAction("Project_params", {...project_params, ...current}))
         if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
                 .then(() => fetchNpvData(dispatch, project_id, project_cases.selected))
                 .then(() => fetchRatingData(dispatch, project_id, project_cases.selected))
-                .then(() => resetReportData(dispatch, project_id))
+                .then(() => resetReportData(dispatch, project_id, true))
                 .then(() => resetEA(dispatch))
                 .then(() => resetMCNPV(dispatch))
         }
@@ -52,11 +52,6 @@ const MonteCarloSetupModal = React.memo(function (props) {
     const uncertainty_advanced_flag = current["uncertainty_advanced_flag"]
     const set_uncertainty_advanced_flag = value => dispatchSetField(dispatch, prefix + "current",
         "uncertainty_advanced_flag", value)
-
-    // useEffect(() => { TODO: Needs to be revised
-    //     dispatch(prefixUpdateAction(prefix + "previous", _.pick(project_params, Object.keys(MonteCarlo_default))))
-    //     dispatch(prefixUpdateAction(prefix + "current", _.pick(project_params, Object.keys(MonteCarlo_default))))
-    // }, [project_params])
 
     function getInput(alias, ml2 = false, label = null, label_width_60 = false) {
         return <div key={alias} className={!ml2 ? "extra-sm-input" : "extra-sm-input ml-2"}>
@@ -68,7 +63,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
 
     function getCheckbox(label, alias, value = null) {
         return <Form.Check label={label}
-                           id={label + alias}
+                           id={alias}
                            key={label + alias}
                            checked={!value ? current[alias] : current[alias] === value}
                            onChange={e => dispatchSetField(dispatch, prefix + "current", alias, value || e.target.checked)}

@@ -418,8 +418,8 @@ def reset_report_data(request):
     report_data["pub_rating"]["exp_values"] = default_report_data["pub_rating"]["exp_values"]
     report_data["pub_rating"]["rating_values"] = default_report_data["pub_rating"]["rating_values"]
     report_data["van_mc_values"] = default_report_data["van_mc_values"]
-    report_data["financial_values"] = default_report_data["financial_values"]
     report_data["investment_values"]["total_cost_loan"] = default_report_data["investment_values"]["total_cost_loan"]
-    report_data["monte_carlo_values"] = default_report_data["monte_carlo_values"]
+    if request.data["engineering_analysis"]:
+        report_data["monte_carlo_values"] = default_report_data["monte_carlo_values"]
     project.save()
     return Response({}, status=status.HTTP_200_OK)

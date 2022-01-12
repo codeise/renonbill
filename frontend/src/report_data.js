@@ -29,7 +29,7 @@ function extractReportData(data) {
     } = investment_values
     let loan_amount_p = _parseInputFloat(investment_values["loan_amount_%"], "")
     let bonus_amount_p = _parseInputFloat(investment_values["bonus_amount_%"], "")
-
+    console.log("pub_rating", pub_rating)
     //project rating values
     let [weight1, weight2, weight3, weight4, weight5, weight6, weight7] = (Object.values(pub_rating["weight_values"] ?? {}) ?? [])
     let [min1, min2, min3, min4, min5, min6, min7] = (Object.values(pub_rating["min_values"] ?? {}) ?? [])

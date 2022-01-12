@@ -66,17 +66,13 @@ const UpperGraphs = React.memo(function (props) {
     const loanRefundTime = project_params['loan_refund_years'] ?? 0;
     const timeHorizonYears = project_params['time_horizon_years'] ?? 0;
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
-    const setNpvLabel = l => dispatch(keyValueUpdateAction("FinancialAnalysis_npvLabel", l))
-
-    useEffect(() => {
-        dispatch(prefixUpdateAction(prefix + "previous_params", project_params))
-    }, [])
 
     function runNpv() {
+        console.log(project_params, previous_params, _.isEqual(project_params, previous_params))
         let pre_npv_promise = Promise.resolve()
         if (!_.isEqual(project_params, previous_params)) {
-            pre_npv_promise = fetchRatingData(dispatch, project_id, selected_cases_ids)
-                .then(() => resetReportData(dispatch, project_id))
+            pre_npv_promise = resetReportData(dispatch, project_id)
+                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
                 .then(() => resetMCNPV(dispatch))
         }
 
@@ -280,8 +276,8 @@ const LowerGraphs = React.memo(function (props) {
     function runMCNpv() {
         let pre_mc_npv_promise = Promise.resolve()
         if (!_.isEqual(project_params, previous_params)) {
-            pre_mc_npv_promise = fetchRatingData(dispatch, project_id, selected_cases_ids)
-                .then(() => resetReportData(dispatch, project_id))
+            pre_mc_npv_promise = resetReportData(dispatch, project_id)
+                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
         }
 
         pre_mc_npv_promise.then(() => editProjectParams(project_id, project_params))

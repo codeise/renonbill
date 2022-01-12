@@ -99,10 +99,11 @@ function exportProject(project_id, project_name) {
         .then(r => downloadFile(r.data, project_name + project_id + ".json"))
 }
 
-function resetReportData(dispatch, project_id) {
+function resetReportData(dispatch, project_id, engineering_analysis = false) {
     return fetch(BASE_URL + 'api/reset_report_data/', "POST", {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
+        engineering_analysis: engineering_analysis,
     })
 }
 
