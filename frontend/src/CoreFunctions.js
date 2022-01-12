@@ -2,7 +2,7 @@ import {calcFetch, dispatchSetField, downloadFile, fetch, financialSaveParamsToD
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 import {
-    FinancialAnalysis_mcnpvData_default, FinancialAnalysis_npvLabel_default,
+    FinancialAnalysis_mcnpvData_default, FinancialAnalysis_mcnpvLabel_default, FinancialAnalysis_npvLabel_default,
     Project_EngineeringAnalysis_monteCarloData_default,
     ProjectRating_updateLabel_default
 } from "./defaultState";
@@ -26,14 +26,33 @@ function fetchMonteCarloData(dispatch, project_id, case_ids = null) {
 }
 
 function fetchNpvData(dispatch, project_id, case_ids = null) {
+    const setNpvLabel = l => dispatch(keyValueUpdateAction("FinancialAnalysis_npvLabel", l))
+    setNpvLabel("Running...")
     return calcFetch(dispatch, "npv/", project_id, case_ids,
-        "FinancialAnalysis_npvData")
+        "FinancialAnalysis_npvData").then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
 }
 
 function fetchMCNpvData(dispatch, project_id, case_ids = null) {
+    const setMCNpvLabel = l => dispatch(keyValueUpdateAction("FinancialAnalysis_mcnpvLabel", l))
+    setMCNpvLabel("Running...")
+
     return calcFetch(dispatch, "mc_npv/", project_id, case_ids,
-        "FinancialAnalysis_mcnpvData")
+        "FinancialAnalysis_mcnpvData").then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
 }
+
+// function financialPreFetch(dispatch, project_id, project_params, previous_params, selected_cases_ids, reset_mc_npv) {
+//     let pre_npv_promise = Promise.resolve()
+//     if (!_.isEqual(project_params, previous_params)) {
+//         pre_npv_promise = fetchRatingData(dispatch, project_id, selected_cases_ids)
+//             .then(() => resetReportData(dispatch, project_id))
+//     }
+//
+//     if (reset_mc_npv) {
+//         pre_npv_promise = pre_npv_promise.then(() => resetMCNPV(dispatch))
+//     }
+//
+//     return pre_npv_promise.then(() => editProjectParams(project_id, project_params))
+// }
 
 function fetchRatingData(dispatch, project_id, case_ids = null) {
     const setUpdateLabel = l => dispatch(keyValueUpdateAction("ProjectRating_updateLabel", l))

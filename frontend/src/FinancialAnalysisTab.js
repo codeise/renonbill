@@ -19,7 +19,6 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {
-    financialSaveParamsToDB,
     getPropsAreEqualFunction,
 } from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
@@ -80,10 +79,9 @@ const UpperGraphs = React.memo(function (props) {
                 .then(() => resetReportData(dispatch, project_id))
                 .then(() => resetMCNPV(dispatch))
         }
-        setNpvLabel("Running...")
+
         pre_npv_promise.then(() => editProjectParams(project_id, project_params))
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
-            .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
 
         dispatch(prefixUpdateAction(prefix + "previous_params", project_params))
     }
@@ -241,7 +239,6 @@ const LowerGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, props.prefix)
     const dispatch = props.dispatch
     const project_id = props.project_id
-    const setMCNpvLabel = l => dispatch(keyValueUpdateAction(props.prefix + "mcnpvLabel", l))
     const {project_params, mcnpvLabel, mcnpvData, previous_params} = state
     const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
     const {
@@ -252,7 +249,6 @@ const LowerGraphs = React.memo(function (props) {
     } = print_values
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const {confidence_level} = project_params
-    const setNpvLabel = l => dispatch(keyValueUpdateAction("FinancialAnalysis_npvLabel", l))
 
     const mcValues = [
         {type: "NPV", exp_val: lab_mc_van, confidence: lab_van_cb95, symbol: "€"},
@@ -287,12 +283,10 @@ const LowerGraphs = React.memo(function (props) {
             pre_mc_npv_promise = fetchRatingData(dispatch, project_id, selected_cases_ids)
                 .then(() => resetReportData(dispatch, project_id))
         }
-        setMCNpvLabel("Running...")
-        setNpvLabel("Running...")
-        pre_mc_npv_promise.then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
-            .then(() => setNpvLabel(FinancialAnalysis_npvLabel_default))
+
+        pre_mc_npv_promise.then(() => editProjectParams(project_id, project_params))
+            .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
             .then(() => fetchMCNpvData(dispatch, project_id, selected_cases_ids))
-            .then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
 
         dispatch(prefixUpdateAction(props.prefix + "previous_params", project_params))
     }
