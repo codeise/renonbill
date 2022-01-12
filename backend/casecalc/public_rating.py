@@ -114,22 +114,22 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
         "min_values": {},
         "max_values": {},
         "exp_values": {
-            "1": pub_rating["erate"] or pub_rating["esaved"],
-            "2": pub_rating["exp_van"] or pub_rating["van_mc_zero"],
-            "3": pub_rating["irr_xi"] or pub_rating["irr"],
-            "4": pub_rating["exp_dpbp"] or pub_rating["dpb_zero"],
-            "5": pub_rating["neg_per_run"],
-            "6": pub_rating["schrun_billnew"],
-            "7": pub_rating["sdeafu_billnew"]
+            "1": "{:.1f}".format(pub_rating["erate"] or pub_rating["esaved"]),
+            "2": "{:.1f}".format(pub_rating["exp_van"] or pub_rating["van_mc_zero"]),
+            "3": "{:.1f}".format(pub_rating["irr_xi"] or pub_rating["irr"]),
+            "4": "{:.1f}".format(pub_rating["exp_dpbp"] or pub_rating["dpb_zero"]),
+            "5": "{:.1f}".format(pub_rating["neg_per_run"]),
+            "6": "{:.1f}".format(pub_rating["schrun_billnew"]),
+            "7": "{:.1f}".format(pub_rating["sdeafu_billnew"])
         },
         "cb_values": {
-            "1": pub_rating["erate_cb952"],
-            "2": pub_rating["dex_2"],
-            "3": pub_rating["irr_cb_95"],
-            "4": pub_rating["dev_dpbp_2"],
+            "1": "{:.1f}".format(pub_rating["erate_cb952"]),
+            "2": "{:.1f}".format(pub_rating["dex_2"]),
+            "3": "{:.1f}".format(pub_rating["irr_cb_95"]),
+            "4": "{:.1f}".format(pub_rating["dev_dpbp_2"]),
             "5": 0,
-            "6": pub_rating["schrun95_billnew"],
-            "7": pub_rating["sdeafu95_billnew"]
+            "6": "{:.1f}".format(pub_rating["schrun95_billnew"]),
+            "7": "{:.1f}".format(pub_rating["sdeafu95_billnew"])
         },
         "rating_values": {
             "1": ui_output["pub_rating_print_values"]["rating_esav"],
