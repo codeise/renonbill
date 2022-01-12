@@ -10,7 +10,7 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
     constants_memoization_init, get_erv_endpoint_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project, Case, get_default_report_data
+from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
@@ -421,5 +421,13 @@ def reset_report_data(request):
     report_data["investment_values"]["total_cost_loan"] = default_report_data["investment_values"]["total_cost_loan"]
     if request.data["engineering_analysis"]:
         report_data["monte_carlo_values"] = default_report_data["monte_carlo_values"]
+    project.save()
+    return Response({}, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def reset_rating_data(request):
+    project = Project.objects.filter(pk=request.data["project_id"]).get()
+    project.rating_data = get_default_rating_data()
     project.save()
     return Response({}, status=status.HTTP_200_OK)

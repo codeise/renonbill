@@ -23,7 +23,7 @@ import {
 } from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {
-    fetchMCNpvData, fetchNpvData, fetchRatingData, resetMCNPV, resetReportData
+    fetchMCNpvData, fetchNpvData, fetchRatingData, resetMCNPV, resetRatingData, resetReportData
 } from "./CoreFunctions";
 import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {getMCNPVColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
@@ -72,6 +72,7 @@ const UpperGraphs = React.memo(function (props) {
         let pre_npv_promise = Promise.resolve()
         if (!_.isEqual(project_params, previous_params)) {
             pre_npv_promise = resetReportData(dispatch, project_id)
+                .then(() => resetRatingData(dispatch, project_id))
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
                 .then(() => resetMCNPV(dispatch))
         }
@@ -277,6 +278,7 @@ const LowerGraphs = React.memo(function (props) {
         let pre_mc_npv_promise = Promise.resolve()
         if (!_.isEqual(project_params, previous_params)) {
             pre_mc_npv_promise = resetReportData(dispatch, project_id)
+                .then(() => resetRatingData(dispatch, project_id))
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
         }
 

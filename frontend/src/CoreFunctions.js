@@ -107,6 +107,13 @@ function resetReportData(dispatch, project_id, engineering_analysis = false) {
     })
 }
 
+function resetRatingData(dispatch, project_id) {
+    return fetch(BASE_URL + 'api/reset_rating_data/', "POST", {
+        user_id: localStorage.getItem("user_id"),
+        project_id: project_id,
+    })
+}
+
 // EA: Engineering Analysis
 function resetEA(dispatch) {
     dispatch(prefixUpdateAction("Project_EngineeringAnalysis_monteCarloData",
@@ -141,4 +148,5 @@ export {
     resetReportData,
     resetEA,
     resetMCNPV,
+    resetRatingData
 }

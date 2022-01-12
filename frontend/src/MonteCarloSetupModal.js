@@ -10,7 +10,7 @@ import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {editProjectParams} from "./Services/Project";
 import _ from "lodash";
 import TextInputControl from "./TextInputControl";
-import {fetchNpvData, fetchRatingData, resetEA, resetMCNPV, resetReportData} from "./CoreFunctions";
+import {fetchNpvData, fetchRatingData, resetEA, resetMCNPV, resetRatingData, resetReportData} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -41,11 +41,12 @@ const MonteCarloSetupModal = React.memo(function (props) {
         dispatch(prefixUpdateAction("Project_params", {...project_params, ...current}))
         if (!_.isEqual(current, previous)) {
             editProjectParams(project_id, {...project_params, ...current})
-                .then(() => fetchNpvData(dispatch, project_id, project_cases.selected))
-                .then(() => fetchRatingData(dispatch, project_id, project_cases.selected))
                 .then(() => resetReportData(dispatch, project_id, true))
+                .then(() => resetRatingData(dispatch, project_id))
                 .then(() => resetEA(dispatch))
                 .then(() => resetMCNPV(dispatch))
+                .then(() => fetchNpvData(dispatch, project_id, project_cases.selected))
+                .then(() => fetchRatingData(dispatch, project_id, project_cases.selected))
         }
         handleMonteCarloClose()
     }
