@@ -37,7 +37,7 @@ function Project(props) {
     const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
     const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
-    const project_params = state["Project_params"]
+    const fa_previous_project_params = state["FinancialAnalysis_previous_params"]
     const project_rating_params = state["ProjectRating_params"]
     const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
 
@@ -56,8 +56,8 @@ function Project(props) {
     }, [project_id, dispatch, prefix])
 
     function onTabChange(key) {
-        if(key === "projectRating") {
-            updateProjectRating(dispatch, project_id, project_params, project_rating_params, selected_cases_ids)
+        if (key === "projectRating") {
+            updateProjectRating(dispatch, project_id, fa_previous_project_params, project_rating_params, selected_cases_ids)
         }
     }
 
@@ -72,7 +72,8 @@ function Project(props) {
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
                     <Header show_back_to_home={true} dispatch={dispatch} state={state} project_id={project_id}
                             comboboxVisible={true} monteCarloVisible={true}/>
-                    <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
+                    <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1"
+                          className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
                             <Row className="mt-3">

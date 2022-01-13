@@ -8,12 +8,10 @@ import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {prefixUpdateAction} from "./actions";
 import {fetchRatingData, updateProjectRating} from "./CoreFunctions";
-import {editProjectParams, validateRatingParams} from "./Services/Project";
-import {default_project_rating_params, ProjectRating_updateLabel_default} from "./defaultState";
-import withReactContent from "sweetalert2-react-content";
-import Swal from "sweetalert2";
+import {validateRatingParams} from "./Services/Project";
+import {default_project_rating_params} from "./defaultState";
 import CasesTable from "./CasesTable";
 import _ from "lodash"
 import {Field} from "./commonComponents";
@@ -21,7 +19,7 @@ import {Field} from "./commonComponents";
 function getVarsFromState(state, prefix) {
     return {
         params: state[prefix + "params"],
-        project_params: state["Project_params"],
+        fa_previous_project_params: state["FinancialAnalysis_previous_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
         cases: state["Project_CasesTable_cases"],
@@ -112,10 +110,10 @@ const ProjectRatingTab = React.memo(function (props) {
     const [currentFocus, setCurrentFocus] = useState(null)
     const project_id = props.project_id
     const state = getVarsFromState(props.state, prefix)
-    const {data, params, project_params, updateLabel} = state
+    const {data, params, fa_previous_project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
-    const {confidence_level} = project_params
+    const {confidence_level} = fa_previous_project_params
 
     useEffect(() => {
         if (currentFocus) {
@@ -124,18 +122,18 @@ const ProjectRatingTab = React.memo(function (props) {
     })
 
     useEffect(() => {
-        const errors = validateRatingParams(project_params)
+        const errors = validateRatingParams(fa_previous_project_params)
         if (Object.keys(errors).length === 0) {
             fetchRatingData(dispatch, project_id, selected_cases_ids)
         }
     }, [])
 
     useEffect(() => {
-        if (project_params) {
-            dispatch(prefixUpdateAction(prefix + "params", _.pick(project_params,
+        if (fa_previous_project_params) {
+            dispatch(prefixUpdateAction(prefix + "params", _.pick(fa_previous_project_params,
                 Object.keys(default_project_rating_params))))
         }
-    }, [dispatch, prefix, project_params])
+    }, [dispatch, prefix, fa_previous_project_params])
 
     const ratingData = [
         {
@@ -311,7 +309,7 @@ const ProjectRatingTab = React.memo(function (props) {
             <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
             <Button className="mt-3 rb-button rb-purple-button"
-                    onClick={e => updateProjectRating(dispatch, project_id, project_params, params, selected_cases_ids)}
+                    onClick={e => updateProjectRating(dispatch, project_id, fa_previous_project_params, params, selected_cases_ids)}
             >{updateLabel}</Button>
             <Row>
                 <Col sm="12">
