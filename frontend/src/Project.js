@@ -37,9 +37,11 @@ function Project(props) {
     const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
     const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
-    const fa_previous_project_params = state["FinancialAnalysis_previous_params"]
+    const fa_params = state["FinancialAnalysis_params"]
     const project_rating_params = state["ProjectRating_params"]
+    const project_params = state["Project_params"]
     const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
+    const [prevTabKey, setPrevTabKey] = useState("caseDefinition");
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
@@ -48,7 +50,8 @@ function Project(props) {
                 if (Object.keys(r.data.params).length > 0) {
                     console.log("Project_params", r.data.params)
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
-                    dispatch(prefixUpdateAction("FinancialAnalysis_previous_params", r.data.params))
+                    dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
+                    dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
                     dispatch(prefixUpdateAction("MonteCarlo_current", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
                 }
@@ -56,9 +59,20 @@ function Project(props) {
     }, [project_id, dispatch, prefix])
 
     function onTabChange(key) {
-        if (key === "projectRating") {
-            updateProjectRating(dispatch, project_id, fa_previous_project_params, project_rating_params, selected_cases_ids)
+        let new_project_params = project_params;
+        if(prevTabKey === "financialAnalysis") {
+             dispatch(prefixUpdateAction("Project_params", fa_params))
+             new_project_params = fa_params
+        } else if (prevTabKey === "projectRating") {
+             dispatch(prefixUpdateAction("Project_params", project_rating_params))
+             new_project_params = project_rating_params
         }
+
+        if (key === "projectRating") {
+            updateProjectRating(dispatch, project_id, new_project_params, selected_cases_ids)
+        }
+
+        setPrevTabKey(key)
     }
 
     return (

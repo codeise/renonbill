@@ -8,18 +8,14 @@ import {Bar, CartesianGrid, ComposedChart, Tooltip, XAxis, YAxis} from "recharts
 import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
-import {prefixUpdateAction} from "./actions";
-import {fetchRatingData, updateProjectRating} from "./CoreFunctions";
-import {validateRatingParams} from "./Services/Project";
-import {default_project_rating_params} from "./defaultState";
+import {updateProjectRating} from "./CoreFunctions";
 import CasesTable from "./CasesTable";
-import _ from "lodash"
 import {Field} from "./commonComponents";
 
 function getVarsFromState(state, prefix) {
     return {
-        params: state[prefix + "params"],
-        fa_previous_project_params: state["FinancialAnalysis_previous_params"],
+        fa_params: state["FinancialAnalysis_params"],
+        project_params: state["Project_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
         cases: state["Project_CasesTable_cases"],
@@ -110,10 +106,10 @@ const ProjectRatingTab = React.memo(function (props) {
     const [currentFocus, setCurrentFocus] = useState(null)
     const project_id = props.project_id
     const state = getVarsFromState(props.state, prefix)
-    const {data, params, fa_previous_project_params, updateLabel} = state
+    const {data, params, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
-    const {confidence_level} = fa_previous_project_params
+    const {confidence_level} = project_params
 
     useEffect(() => {
         if (currentFocus) {
@@ -121,94 +117,80 @@ const ProjectRatingTab = React.memo(function (props) {
         }
     })
 
-    useEffect(() => {
-        const errors = validateRatingParams(fa_previous_project_params)
-        if (Object.keys(errors).length === 0) {
-            fetchRatingData(dispatch, project_id, selected_cases_ids)
-        }
-    }, [])
-
-    useEffect(() => {
-        if (fa_previous_project_params) {
-            dispatch(prefixUpdateAction(prefix + "params", _.pick(fa_previous_project_params,
-                Object.keys(default_project_rating_params))))
-        }
-    }, [dispatch, prefix, fa_previous_project_params])
-
     const ratingData = [
         {
             id: "Esav",
-            weight: params["weight_Esav"],
+            weight: project_params["weight_Esav"],
             dimension: "Engineering",
             parameter: "Energy Savings %",
-            min: params["min_Esav"],
-            max: params["max_Esav"],
+            min: project_params["min_Esav"],
+            max: project_params["max_Esav"],
             expVal: pub_rating_print_values["exp_esav"],
             cb95: pub_rating_print_values["cb_esav"],
             rating: pub_rating_print_values["rating_esav"]
         },
         {
             id: "NPV",
-            weight: params["weight_NPV"],
+            weight: project_params["weight_NPV"],
             dimension: "Financial",
             parameter: "NPV €",
-            min: params["min_NPV"],
-            max: params["max_NPV"],
+            min: project_params["min_NPV"],
+            max: project_params["max_NPV"],
             expVal: pub_rating_print_values["exp_npv"],
             cb95: pub_rating_print_values["cb_npv"],
             rating: pub_rating_print_values["rating_npv"]
         },
         {
             id: "IRR",
-            weight: params["weight_IRR"],
+            weight: project_params["weight_IRR"],
             dimension: "Financial",
             parameter: "IRR %",
-            min: params["min_IRR"],
-            max: params["max_IRR"],
+            min: project_params["min_IRR"],
+            max: project_params["max_IRR"],
             expVal: pub_rating_print_values["exp_irr"],
             cb95: pub_rating_print_values["cb_irr"],
             rating: pub_rating_print_values["rating_irr"]
         },
         {
             id: "Dpayback",
-            weight: params["weight_Dpayback"],
+            weight: project_params["weight_Dpayback"],
             dimension: "Financial",
             parameter: "Disc. Payback yrs.",
-            min: params["min_Dpayback"],
-            max: params["max_Dpayback"],
+            min: project_params["min_Dpayback"],
+            max: project_params["max_Dpayback"],
             expVal: pub_rating_print_values["exp_d_payback"],
             cb95: pub_rating_print_values["cb_d_payback"],
             rating: pub_rating_print_values["rating_d_payback"]
         },
         {
             id: "loss_risk",
-            weight: params["weight_loss_risk"],
+            weight: project_params["weight_loss_risk"],
             dimension: "Financial",
             parameter: "loss risk %",
-            min: params["min_loss_risk"],
-            max: params["max_loss_risk"],
+            min: project_params["min_loss_risk"],
+            max: project_params["max_loss_risk"],
             expVal: pub_rating_print_values["exp_loss_risk"],
             cb95: pub_rating_print_values["cb_loss_risk"],
             rating: pub_rating_print_values["rating_loss_risk"]
         },
         {
             id: "churn_rate",
-            weight: params["weight_churn_rate"],
+            weight: project_params["weight_churn_rate"],
             dimension: "Commercial",
             parameter: "Churn Rate %",
-            min: params["min_churn_rate"],
-            max: params["max_churn_rate"],
+            min: project_params["min_churn_rate"],
+            max: project_params["max_churn_rate"],
             expVal: pub_rating_print_values["exp_churn_rate"],
             cb95: pub_rating_print_values["cb_churn_rate"],
             rating: pub_rating_print_values["rating_churn_rate"]
         },
         {
             id: "default_rate",
-            weight: params["weight_default_rate"],
+            weight: project_params["weight_default_rate"],
             dimension: "Commercial",
             parameter: "Default Rate %",
-            min: params["min_default_rate"],
-            max: params["max_default_rate"],
+            min: project_params["min_default_rate"],
+            max: project_params["max_default_rate"],
             expVal: pub_rating_print_values["exp_default_rate"],
             cb95: pub_rating_print_values["cb_default_rate"],
             rating: pub_rating_print_values["rating_default_rate"]
@@ -309,7 +291,7 @@ const ProjectRatingTab = React.memo(function (props) {
             <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
             <Button className="mt-3 rb-button rb-purple-button"
-                    onClick={e => updateProjectRating(dispatch, project_id, fa_previous_project_params, params, selected_cases_ids)}
+                    onClick={e => updateProjectRating(dispatch, project_id, project_params, selected_cases_ids)}
             >{updateLabel}</Button>
             <Row>
                 <Col sm="12">

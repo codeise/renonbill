@@ -1,4 +1,4 @@
-import React, {useEffect} from "react"
+import React from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import {
@@ -21,11 +21,10 @@ import {conditionalRowStyles, tableStyles} from "./common_styles";
 import {
     getPropsAreEqualFunction,
 } from "./commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {prefixUpdateAction} from "./actions";
 import {
     fetchMCNpvData, fetchNpvData, fetchRatingData, resetMCNPV, resetRatingData, resetReportData
 } from "./CoreFunctions";
-import {FinancialAnalysis_npvLabel_default, FinancialAnalysis_mcnpvLabel_default} from "./defaultState";
 import {getMCNPVColumns, mcNpvRiskColumns, npvColumns} from "./tables_columns";
 import TextInputControl from "./TextInputControl";
 import CasesTable from "./CasesTable";
@@ -38,7 +37,7 @@ function getVarsFromState(state, prefix) {
         npvData: state[prefix + "npvData"],
         mcnpvData: state[prefix + "mcnpvData"],
         project_params: state["Project_params"],
-        previous_params: state[prefix + "previous_params"],
+        params: state[prefix + "params"],
         npvLabel: state[prefix + "npvLabel"],
         mcnpvLabel: state[prefix + "mcnpvLabel"],
         consumptionData: state["Project_Details_consumptionData"],
@@ -56,7 +55,7 @@ const UpperGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, prefix)
     const dispatch = props.dispatch
     const project_id = props.project_id
-    const {project_params, npvData, npvLabel, previous_params} = state
+    const {project_params, npvData, npvLabel, params} = state
     const taxCheck = project_params["incentives_check"] ?? false;
     const taxAmount = project_params["incentives_amount_%"] ?? 0;
     const taxRefundTime = project_params['incentives_refund_years'] ?? 0;
@@ -68,9 +67,9 @@ const UpperGraphs = React.memo(function (props) {
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     function runNpv() {
-        console.log(project_params, previous_params, _.isEqual(project_params, previous_params))
+        console.log(project_params, params, _.isEqual(project_params, params))
         let pre_npv_promise = Promise.resolve()
-        if (!_.isEqual(project_params, previous_params)) {
+        if (!_.isEqual(project_params, params)) {
             pre_npv_promise = resetReportData(dispatch, project_id)
                 .then(() => resetRatingData(dispatch, project_id))
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
@@ -80,7 +79,7 @@ const UpperGraphs = React.memo(function (props) {
         pre_npv_promise.then(() => editProjectParams(project_id, project_params))
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
 
-        dispatch(prefixUpdateAction(prefix + "previous_params", project_params))
+        dispatch(prefixUpdateAction(prefix + "params", project_params))
     }
 
     const setParam = (key, value) => {
@@ -236,7 +235,7 @@ const LowerGraphs = React.memo(function (props) {
     const state = getVarsFromState(props.state, props.prefix)
     const dispatch = props.dispatch
     const project_id = props.project_id
-    const {project_params, mcnpvLabel, mcnpvData, previous_params} = state
+    const {project_params, mcnpvLabel, mcnpvData, params} = state
     const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
     const {
         lab_cond_loss, lab_dpbp_cb05, lab_irr_cb95, lab_irr_cvar, lab_irr_cvar_bp, lab_irr_var, lab_irr_var_bp,
@@ -276,7 +275,7 @@ const LowerGraphs = React.memo(function (props) {
 
     function runMCNpv() {
         let pre_mc_npv_promise = Promise.resolve()
-        if (!_.isEqual(project_params, previous_params)) {
+        if (!_.isEqual(project_params, params)) {
             pre_mc_npv_promise = resetReportData(dispatch, project_id)
                 .then(() => resetRatingData(dispatch, project_id))
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
@@ -286,7 +285,7 @@ const LowerGraphs = React.memo(function (props) {
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
             .then(() => fetchMCNpvData(dispatch, project_id, selected_cases_ids))
 
-        dispatch(prefixUpdateAction(props.prefix + "previous_params", project_params))
+        dispatch(prefixUpdateAction(props.prefix + "params", project_params))
     }
 
     return <React.Fragment>

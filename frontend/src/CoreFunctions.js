@@ -135,12 +135,14 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-function updateProjectRating(dispatch, project_id, project_params, project_rating_params, selected_cases_ids) {
+function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
     const MySwal = withReactContent(Swal)
-    const errors = validateRatingParams(project_rating_params)
+    const errors = validateRatingParams(params)
     if (Object.keys(errors).length === 0) {
         dispatch(keyValueUpdateAction("ProjectRating_validationErrors", {}))
-        editProjectParams(project_id, {...project_params, ...project_rating_params})
+        dispatch(prefixUpdateAction("ProjectRating_params", params))
+        dispatch(prefixUpdateAction("FinancialAnalysis_params", params))
+        editProjectParams(project_id, params)
             .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
     } else {
         MySwal.fire({
