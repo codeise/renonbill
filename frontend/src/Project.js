@@ -24,6 +24,7 @@ import CommercialRating from "./CommercialRating";
 import ErvTab from "./ErvTab";
 import {MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
+import {updateProjectRating} from "./CoreFunctions";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -36,6 +37,9 @@ function Project(props) {
     const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
     const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
+    const project_params = state["Project_params"]
+    const project_rating_params = state["ProjectRating_params"]
+    const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
@@ -51,6 +55,12 @@ function Project(props) {
             })
     }, [project_id, dispatch, prefix])
 
+    function onTabChange(key) {
+        if(key === "projectRating") {
+            updateProjectRating(dispatch, project_id, project_params, project_rating_params, selected_cases_ids)
+        }
+    }
+
     return (
         <Container className="pt-3">
             <Card>
@@ -62,7 +72,7 @@ function Project(props) {
                            style={{backgroundColor: 'transparent', zIndex: 999}}>
                     <Header show_back_to_home={true} dispatch={dispatch} state={state} project_id={project_id}
                             comboboxVisible={true} monteCarloVisible={true}/>
-                    <Tabs defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
+                    <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1" className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
                             <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
                             <Row className="mt-3">
@@ -114,7 +124,6 @@ function Project(props) {
                         <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
                             <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
-
                     </Tabs>
                 </Card.Body>
             </Card>

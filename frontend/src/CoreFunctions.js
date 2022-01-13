@@ -6,7 +6,10 @@ import {
     Project_EngineeringAnalysis_monteCarloData_default,
     ProjectRating_updateLabel_default
 } from "./defaultState";
-import {editProjectParams} from "./Services/Project";
+import {editProjectParams, validateRatingParams} from "./Services/Project";
+import React from "react";
+import withReactContent from "sweetalert2-react-content";
+import Swal from "sweetalert2";
 
 // if case_ids is null it is implied all cases of the project are taken
 function fetchConsumptionData(dispatch, project_id, case_ids = null) {
@@ -132,6 +135,27 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
+function updateProjectRating(dispatch, project_id, project_params, project_rating_params, selected_cases_ids) {
+    const MySwal = withReactContent(Swal)
+    const errors = validateRatingParams(project_rating_params)
+    if (Object.keys(errors).length === 0) {
+        dispatch(keyValueUpdateAction("ProjectRating_validationErrors", {}))
+        editProjectParams(project_id, {...project_params, ...project_rating_params})
+            .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
+    } else {
+        MySwal.fire({
+            title: "Validation errors!",
+            html: <div>
+                {
+                    Object.keys(errors).map((key, index) => <p
+                        key={index}>{key}: {errors[key]}</p>)
+                }
+            </div>
+        })
+        dispatch(keyValueUpdateAction("ProjectRating_validationErrors", errors))
+    }
+}
+
 export {
     fetchConsumptionData,
     fetchMonteCarloData,
@@ -148,5 +172,6 @@ export {
     resetReportData,
     resetEA,
     resetMCNPV,
-    resetRatingData
+    resetRatingData,
+    updateProjectRating
 }

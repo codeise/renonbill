@@ -9,7 +9,7 @@ import Button from "react-bootstrap/Button";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {fetchRatingData} from "./CoreFunctions";
+import {fetchRatingData, updateProjectRating} from "./CoreFunctions";
 import {editProjectParams, validateRatingParams} from "./Services/Project";
 import {default_project_rating_params, ProjectRating_updateLabel_default} from "./defaultState";
 import withReactContent from "sweetalert2-react-content";
@@ -107,7 +107,6 @@ const Graphs = React.memo(function (props) {
 }, getPrefix))
 
 const ProjectRatingTab = React.memo(function (props) {
-    const MySwal = withReactContent(Swal)
     const prefix = getPrefix()
     const dispatch = props.dispatch
     const [currentFocus, setCurrentFocus] = useState(null)
@@ -307,31 +306,13 @@ const ProjectRatingTab = React.memo(function (props) {
         },
     ];
 
-    function update(params) {
-        const errors = validateRatingParams(params)
-        if (Object.keys(errors).length === 0) {
-            dispatch(keyValueUpdateAction(prefix + "validationErrors", {}))
-            editProjectParams(project_id, {...project_params, ...params})
-                .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
-        } else {
-            MySwal.fire({
-                title: "Validation errors!",
-                html: <div>
-                    {
-                        Object.keys(errors).map((key, index) => <p
-                            key={index}>{key}: {errors[key]}</p>)
-                    }
-                </div>
-            })
-            dispatch(keyValueUpdateAction(prefix + "validationErrors", errors))
-        }
-    }
-
     return (
         <div>
             <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
-            <Button className="mt-3 rb-button rb-purple-button" onClick={e => update(params)}>{updateLabel}</Button>
+            <Button className="mt-3 rb-button rb-purple-button"
+                    onClick={e => updateProjectRating(dispatch, project_id, project_params, params, selected_cases_ids)}
+            >{updateLabel}</Button>
             <Row>
                 <Col sm="12">
                     <Card className="mt-4">

@@ -1,5 +1,8 @@
 import {fetch} from "../commonFunctions";
 import {BASE_URL} from "../environment_vars";
+import {keyValueUpdateAction} from "../actions";
+import {fetchRatingData} from "../CoreFunctions";
+import React from "react";
 
 function editProjectParams(project_id, params) {
     return fetch(BASE_URL + 'api/project_params/' + project_id, "PUT", {params: params})
