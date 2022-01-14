@@ -67,7 +67,6 @@ const UpperGraphs = React.memo(function (props) {
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
 
     function runNpv() {
-        console.log(project_params, params, _.isEqual(project_params, params))
         let pre_npv_promise = Promise.resolve()
         if (!_.isEqual(project_params, params)) {
             pre_npv_promise = resetReportData(dispatch, project_id)
@@ -80,6 +79,7 @@ const UpperGraphs = React.memo(function (props) {
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
 
         dispatch(prefixUpdateAction(prefix + "params", project_params))
+        dispatch(prefixUpdateAction("ProjectRating_params", params))
     }
 
     const setParam = (key, value) => {
@@ -286,6 +286,7 @@ const LowerGraphs = React.memo(function (props) {
             .then(() => fetchMCNpvData(dispatch, project_id, selected_cases_ids))
 
         dispatch(prefixUpdateAction(props.prefix + "params", project_params))
+        dispatch(prefixUpdateAction("ProjectRating_params", params))
     }
 
     return <React.Fragment>

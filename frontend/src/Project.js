@@ -60,12 +60,12 @@ function Project(props) {
 
     function onTabChange(key) {
         let new_project_params = project_params;
-        if(prevTabKey === "financialAnalysis") {
-             dispatch(prefixUpdateAction("Project_params", fa_params))
-             new_project_params = fa_params
+        if (prevTabKey === "financialAnalysis") {
+            dispatch(prefixUpdateAction("Project_params", fa_params))
+            new_project_params = fa_params
         } else if (prevTabKey === "projectRating") {
-             dispatch(prefixUpdateAction("Project_params", project_rating_params))
-             new_project_params = project_rating_params
+            dispatch(prefixUpdateAction("Project_params", project_rating_params))
+            new_project_params = project_rating_params
         }
 
         if (key === "projectRating") {

@@ -14,7 +14,6 @@ import {Field} from "./commonComponents";
 
 function getVarsFromState(state, prefix) {
     return {
-        fa_params: state["FinancialAnalysis_params"],
         project_params: state["Project_params"],
         data: state[prefix + "data"],
         updateLabel: state[prefix + "updateLabel"],
@@ -215,7 +214,7 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Min (0)',
             selector: 'min',
             cell: row => {
-                let field_props = {type: "min", row: row, prefix: prefix, dispatch: dispatch, setFocus: setCurrentFocus}
+                let field_props = {type: "min", row: row, prefix: "Project_", dispatch: dispatch, setFocus: setCurrentFocus}
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;
@@ -235,7 +234,7 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Max (100)',
             selector: 'max',
             cell: row => {
-                let field_props = {type: "max", row: row, prefix: prefix, dispatch: dispatch, setFocus: setCurrentFocus}
+                let field_props = {type: "max", row: row, prefix: "Project_", dispatch: dispatch, setFocus: setCurrentFocus}
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;
