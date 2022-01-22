@@ -7,10 +7,11 @@ import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
 import {isErrorStatusCode, login} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
-import {home_route} from "./constants";
+import {home_route, register_route} from "./constants";
 import {Image} from "react-bootstrap";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
+import {BASE_URL} from "./environment_vars";
 
 function Login(props) {
     const MySwal = withReactContent(Swal)
@@ -68,6 +69,7 @@ function Login(props) {
                                         <Form.Control type="password" name="password" placeholder="Enter password"
                                                       onChange={e => setPassword(e.target.value)} value={password}/>
                                     </Form.Group>
+                                    <a href={register_route}>Not registered yet?</a>
                                     <Button variant="primary"
                                             className="rb-button rb-purple-button w-100 mt-3 login-button"
                                             type="submit">

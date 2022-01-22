@@ -10,6 +10,7 @@ import {AuthenticatedRoute, OnlyGuestRoute} from "./AuthRoutes";
 import Home from "./Home";
 import Logout from "./Logout";
 import Report from "./Report";
+import Register from "./Register";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
@@ -20,6 +21,8 @@ function App() {
                 <Switch>
                     <OnlyGuestRoute exact path="/login"
                                     component={Login} dispatch={dispatch} state={state}/>
+                    <OnlyGuestRoute exact path="/register"
+                                    component={Register} dispatch={dispatch} state={state}/>
                     <AuthenticatedRoute exact path="/logout"
                                         component={Logout} dispatch={dispatch} state={state}/>
                     <AuthenticatedRoute exact path={["/", "/home"]}

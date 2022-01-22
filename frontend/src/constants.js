@@ -1,4 +1,5 @@
 const login_route = "/login"
+const register_route = "/register"
 const home_route = "/home"
 
 const monte_carlo_desc_obj = {
@@ -283,5 +284,5 @@ const monte_carlo_desc_obj = {
 }
 
 export {
-    login_route, home_route, monte_carlo_desc_obj
+    login_route, register_route, home_route, monte_carlo_desc_obj
 }
