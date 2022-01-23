@@ -25,6 +25,7 @@ import ErvTab from "./ErvTab";
 import {MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
+import BusinessPlanTab from "./BusinessPlanTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -138,6 +139,9 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
                             <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
+                        </Tab>
+                        <Tab eventKey="businessPlanTab" title="B.Plan" disabled={tabs_disabled}>
+                            <BusinessPlanTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                     </Tabs>
                 </Card.Body>

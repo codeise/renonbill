@@ -428,6 +428,15 @@ const defaultState = {
     Report_data: {},
     Report_headerLabel: "Ren On Bill Feasibility Report",
     Report_subHeaderLabel: "AlterFlex Energy Ltd",
+    BusinessPlan_CasesTable_cases: {
+        data: [],
+        isLoading: false,
+        isError: false,
+        selectedCount: 0,
+        selected: []
+    },
+    BusinessPlan_years: 1
+
 }
 
 const default_case_current_params = {
