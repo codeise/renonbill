@@ -221,24 +221,36 @@ class Constants(models.Model):
 
 
 class BpCase(models.Model):
-    case_id = models.ForeignKey(Case, related_name='bp_cases', on_delete=models.CASCADE)
+    case = models.ForeignKey(Case, related_name='bp_cases', on_delete=models.CASCADE)
     year = models.IntegerField()
     renovation_count = models.IntegerField()
     government_subsidy = models.IntegerField()
+
+    class Meta:
+        db_table = "bp_cases"
 
 
 class BpInvestment(models.Model):
     name = models.CharField(max_length=50)
 
+    class Meta:
+        db_table = "bp_investments"
+
 
 class BpProject(models.Model):
-    project_id = models.ForeignKey(Project, related_name='bp_projects', on_delete=models.CASCADE)
+    project = models.ForeignKey(Project, related_name='bp_projects', on_delete=models.CASCADE)
     year = models.IntegerField()
-    investment_id = models.ForeignKey(BpInvestment, related_name='bp_projects', on_delete=models.CASCADE)
+    investment = models.ForeignKey(BpInvestment, related_name='bp_projects', on_delete=models.CASCADE)
     value = models.TextField()
+
+    class Meta:
+        db_table = "bp_projects"
 
 
 class OcProject(models.Model):
-    project_id = models.ForeignKey(Project, related_name='oc_projects', on_delete=models.CASCADE)
-    investment_id = models.ForeignKey(BpInvestment, related_name='oc_projects', on_delete=models.CASCADE)
+    project = models.ForeignKey(Project, related_name='oc_projects', on_delete=models.CASCADE)
+    investment = models.ForeignKey(BpInvestment, related_name='oc_projects', on_delete=models.CASCADE)
     value = models.TextField()
+
+    class Meta:
+        db_table = "oc_projects"
