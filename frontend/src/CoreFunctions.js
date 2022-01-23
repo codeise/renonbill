@@ -43,20 +43,6 @@ function fetchMCNpvData(dispatch, project_id, case_ids = null) {
         "FinancialAnalysis_mcnpvData").then(() => setMCNpvLabel(FinancialAnalysis_mcnpvLabel_default))
 }
 
-// function financialPreFetch(dispatch, project_id, project_params, previous_params, selected_cases_ids, reset_mc_npv) {
-//     let pre_npv_promise = Promise.resolve()
-//     if (!_.isEqual(project_params, previous_params)) {
-//         pre_npv_promise = fetchRatingData(dispatch, project_id, selected_cases_ids)
-//             .then(() => resetReportData(dispatch, project_id))
-//     }
-//
-//     if (reset_mc_npv) {
-//         pre_npv_promise = pre_npv_promise.then(() => resetMCNPV(dispatch))
-//     }
-//
-//     return pre_npv_promise.then(() => editProjectParams(project_id, project_params))
-// }
-
 function fetchRatingData(dispatch, project_id, case_ids = null) {
     const setUpdateLabel = l => dispatch(keyValueUpdateAction("ProjectRating_updateLabel", l))
     setUpdateLabel("Updating...")
@@ -175,5 +161,5 @@ export {
     resetEA,
     resetMCNPV,
     resetRatingData,
-    updateProjectRating
+    updateProjectRating,
 }

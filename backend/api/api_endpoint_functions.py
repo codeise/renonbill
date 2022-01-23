@@ -1,17 +1,18 @@
+from django.contrib.auth.models import User
 from django.http import HttpResponse
-from rest_framework import status
+from rest_framework import status, permissions
 from rest_framework.decorators import api_view
-from rest_framework.parsers import JSONParser
 from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
-from tablib import Dataset
+from rest_framework.views import APIView
+from operator import itemgetter
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init, get_erv_endpoint_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
-from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, RegisterSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
@@ -265,8 +266,9 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
-                                 matrices, ui_output, vita)
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p,
+                                                  matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area, report)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
@@ -431,3 +433,14 @@ def reset_rating_data(request):
     project.rating_data = get_default_rating_data()
     project.save()
     return Response({}, status=status.HTTP_200_OK)
+
+
+class RegisterView(APIView):
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        user_serializer = RegisterSerializer(data=request.data, many=False)
+        if user_serializer.is_valid():
+            user_serializer.save()
+        return Response({}, status=status.HTTP_200_OK)

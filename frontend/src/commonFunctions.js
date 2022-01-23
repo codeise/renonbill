@@ -27,6 +27,10 @@ function login(name, password) {
     })
 }
 
+function register_user(username, email, password, confirm_password) {
+    return axios.post(BASE_URL + 'api/register_user/', {username, email, password, confirm_password})
+}
+
 function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null, blob = false) {
     let access_token = localStorage.getItem("access_token");
     if (!access_token) {
@@ -60,7 +64,7 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
                             return fetchHelper(r.data["access"])
                         }).catch(error => {
                             if (error.response.status === 401 || error.response.status === 400) {
-                                dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                                if (dispatch) dispatch(keyValueUpdateAction("refreshTokensFailed", true))
                             }
                         })
                     } else if (dispatch && prefix) {
@@ -183,11 +187,6 @@ function isErrorStatusCode(status_code) {
     return Math.floor(status_code / 100) === 4
 }
 
-function safeN(n) {
-    n = parseInt(n)
-    return !isNaN(n) ? n : ""
-}
-
 function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
     return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
         user_id: localStorage.getItem("user_id"),
@@ -257,8 +256,29 @@ function downloadFile(data, filename) {
 }
 
 export {
-    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
-    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
-    setCaretPosition, getCaretPosition, downloadFile
+    fetch,
+    login,
+    register_user,
+    getRefreshedTokens,
+    getErrorsHTML,
+    isString,
+    digitValidation,
+    _parseInputFloat,
+    _parseInputInt,
+    dispatchSetField,
+    getPropsAreEqualFunction,
+    minMaxValidation,
+    getKeyValues,
+    getKeys,
+    getValues,
+    getKeyByValue,
+    isSuccessStatusCode,
+    isErrorStatusCode,
+    calcFetch,
+    financialSaveParamsToDB,
+    minValidation,
+    maxValidation,
+    setCaretPosition,
+    getCaretPosition,
+    downloadFile
 }
