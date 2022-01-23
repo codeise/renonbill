@@ -256,9 +256,17 @@ function downloadFile(data, filename) {
     link.click();
 }
 
+function createObjectByYears(years, val) {
+    let obj = {}
+    for (let i = 1; i <= years; i++) {
+        obj['year' + i] = val(i);
+    }
+    return obj
+}
+
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
     isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
-    setCaretPosition, getCaretPosition, downloadFile
+    setCaretPosition, getCaretPosition, downloadFile, createObjectByYears
 }

@@ -1,4 +1,5 @@
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
+import {createObjectByYears} from "./commonFunctions";
 
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
@@ -230,6 +231,7 @@ const default_project_params = {
     ...default_project_rating_params,
     ...MonteCarlo_default,
 };
+const BusinessPlan_years_default = 10;
 
 const Erv_params_default = {
     obf1_avg_calc_years: null,
@@ -435,7 +437,8 @@ const defaultState = {
         selectedCount: 0,
         selected: []
     },
-    BusinessPlan_years: 1
+    BusinessPlan_years: BusinessPlan_years_default,
+    BusinessPlan_rnValues: createObjectByYears(BusinessPlan_years_default, () => "")
 
 }
 
