@@ -27,7 +27,11 @@ function getVarsFromState(state, prefix) {
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
         params: state[prefix + "params"],
-        rnValues: state[prefix + "rnValues"],
+        nrValues: state[prefix + "nrValues"],
+        gsValues: state[prefix + "gsValues"],
+        ocValue: state[prefix + "oc"],
+        osValue: state[prefix + "os"],
+        esValue: state[prefix + "es"],
         years: state[prefix + "years"],
     }
 }
@@ -42,68 +46,52 @@ const theme = createTheme({direction: 'rtl'});
 const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
-        const {params, years, rnValues} = state
+        const {years, nrValues, gsValues, ocValue, osValue, esValue} = state
         const {dispatch, project_id} = props
-        const [currentFocus, setCurrentFocus] = useState(null)
-        const {project_cases, cases, outputData, updateLabel} = state
-        let selectedOutputData = {}
-        let selectedCase = null
-        if (cases.selected.length === 1) {
-            selectedCase = cases.selected[0]
-            selectedOutputData = outputData[selectedCase.id] ?? {}
-        }
+        const {project_cases, cases} = state
+
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
         const yearArr = Array(years).fill(2)
-
-        const setUpdateLabel = l => dispatch(keyValueUpdateAction(prefix + "updateLabel", l))
-        const inputsDisabled = !selectedCase
-
-        useEffect(() => {
-            if (currentFocus) {
-                setCaretPosition(currentFocus.id, currentFocus.pos)
-            }
-        })
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
         }, [project_cases])
 
-        useEffect(() => {
-            if (selectedCase) {
-                dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
-                    Object.keys(NonEnergyBenefits_params_default))))
-            } else if (cases.selectedCount === 0) {
-                dispatch(prefixUpdateAction(prefix + "params", NonEnergyBenefits_params_default))
-            }
-        }, [dispatch, prefix, cases])
 
-        let BusinessPlanColumn = [{name: 'name', selector: 'name'}].concat(yearArr.map((c, i) => {
+        let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                maxWidth: "150px",
             }
         }))
 
         const BusinessPlanData = [
             {
                 id: 1,
-                name: "RN",
-                ...createObjectByYears(years, i => <TextInputControl value={rnValues["year" + i]}
-                                                                     onValChange={(v, id) => dispatch(prefixUpdateAction(prefix + "rnValues", {["year" + i]: v}))}/>)
+                name: "Number of Renovations",
+                ...createObjectByYears(years, i => <TextInputControl value={nrValues["year" + i]} key={i}
+                                                                     onValChange={(v, id) => dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + i]: v}))}/>),
+
+            },
+            {
+                id: 2,
+                name: "Government Subsidy",
+                ...createObjectByYears(years, i => <TextInputControl value={gsValues["year" + i]} key={i}
+                                                                     onValChange={(v, id) => dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + i]: v}))}/>)
 
             },
 
         ]
-
-        function update() {
-        }
 
         return (
             <div>
                 <Row>
                     <Col sm="2">
                         <Button className="equipment-modal-button rb-button rb-purple-button"
-                                onClick="">Add years
+                                onClick={() => {
+                                }}>Add years
                         </Button>
                     </Col>
                     <Col sm="3">
@@ -129,6 +117,37 @@ const BusinessPlanTab = React.memo(function (props) {
                                 conditionalRowStyles={conditionalRowStyles}
                                 className="sliderTable"
                             />
+                        </Card>
+                    </Col>
+                    <Col sm="12">
+                        <Card className="mt-4 pl-3 pt-2 pb-2">
+                            <Row>
+                                <Col sm="4">
+                                    <label className={'bp-textbox-label'}>
+                                        Onbill Component:
+                                        <TextInputControl value={ocValue} onValChange={(v, id) => {
+                                            dispatch(keyValueUpdateAction(prefix + "oc", v))
+                                        }}/>
+                                    </label>
+
+                                </Col>
+                                <Col sm="4">
+                                    <label className={'bp-textbox-label'}>
+                                        Onbill Scheme:
+                                        <TextInputControl value={osValue} onValChange={(v, id) => {
+                                            dispatch(keyValueUpdateAction(prefix + "os", v))
+                                        }}/>
+                                    </label>
+                                </Col>
+                                <Col sm="4">
+                                    <label className={'bp-textbox-label'}>
+                                        Energy Savings:
+                                        <TextInputControl value={esValue} onValChange={(v, id) => {
+                                            dispatch(keyValueUpdateAction(prefix + "es", v))
+                                        }}/>
+                                    </label>
+                                </Col>
+                            </Row>
                         </Card>
                     </Col>
 

@@ -438,7 +438,11 @@ const defaultState = {
         selected: []
     },
     BusinessPlan_years: BusinessPlan_years_default,
-    BusinessPlan_rnValues: createObjectByYears(BusinessPlan_years_default, () => "")
+    BusinessPlan_nrValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_oc: 0,
+    BusinessPlan_os: 0,
+    BusinessPlan_es: 0,
 
 }
 

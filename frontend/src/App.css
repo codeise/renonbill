@@ -699,3 +699,7 @@ body {
     color: rgba(222, 40, 54, 0.92) !important;
     font-weight: 300;
 }
+.bp-textbox-label{
+    font-size: 13px;
+    font-weight: 500;
+}
