@@ -3,8 +3,8 @@ version: '2'
 networks:
   default:
     external:
-      name: renonbill_frontend-renonbill
-      
+      name: renonbill_renon_net
+
 services:
   proxy:
     container_name: proxy_proxy_1
@@ -22,6 +22,7 @@ services:
     ports:
       - "80:80"
       - "443:443"
+
   letsencrypt:
     container_name: letsencrypt_1
     image: jrcs/letsencrypt-nginx-proxy-companion

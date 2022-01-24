@@ -1,7 +1,7 @@
 location /api {
-  proxy_pass http://backend:3000;
+  proxy_pass http://backend:8000;
 }
 
 location / {
-  proxy_pass http://frontend:8000;
+  proxy_pass http://frontend:3000;
 }

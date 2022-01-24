@@ -1,8 +1,7 @@
 version: "3.8"
 
 networks:
-  backend-renonbill:
-  frontend-renonbill:
+  renon_net:
 
 volumes:
   db-data:
@@ -17,8 +16,6 @@ services:
     tty: true
     volumes:
       - db-data:/var/lib/mysql
-    networks:
-      - backend-renonbill
     secrets:
       - db-password
     ports:
@@ -27,25 +24,24 @@ services:
       - POSTGRES_DATABASE=renonbill
       - POSTGRES_USER=renonbill
       - POSTGRES_PASSWORD_FILE=/run/secrets/db-password
+    networks:
+      - renon_net
 
   backend:
     build: backend_entrypoint
     tty: true
     secrets:
       - db-password
-    networks:
-      - backend-renonbill
-      - frontend-renonbill
     volumes:
       - ../backend/:/code
-    ports:
-      - "8000:8000"
+    expose:
+      - 8000
+    networks:
+      - renon_net
 
   frontend:
     build: frontend
     tty: true
-    networks:
-      - frontend-renonbill
     volumes:
       - ../frontend/:/code
     expose:
@@ -55,3 +51,5 @@ services:
       - LETSENCRYPT_HOST=renonbill.ikimio.com
       - LETSENCRYPT_EMAIL=borg@lappasoft.com
       - LETSENCRYPT_TEST=true
+    networks:
+      - renon_net
