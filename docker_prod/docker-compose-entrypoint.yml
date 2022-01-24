@@ -48,8 +48,8 @@ services:
       - frontend-renonbill
     volumes:
       - ../frontend/:/code
-    ports:
-      - "8031:3000"
+    expose:
+      - 3000
     environment:
       - VIRTUAL_HOST=renonbill.ikimio.com
       - LETSENCRYPT_HOST=renonbill.ikimio.com
