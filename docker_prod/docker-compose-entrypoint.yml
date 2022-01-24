@@ -50,6 +50,5 @@ services:
       - VIRTUAL_HOST=renonbill.ikimio.com
       - LETSENCRYPT_HOST=renonbill.ikimio.com
       - LETSENCRYPT_EMAIL=borg@lappasoft.com
-      - LETSENCRYPT_TEST=true
     networks:
       - renon_net
