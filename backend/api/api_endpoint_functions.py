@@ -18,6 +18,7 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
+from casecalc.bp_helper_functions import get_data_from_bp_cases, get_data_from_bp_projects, get_data_from_oc_projects
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
@@ -430,4 +431,10 @@ def reset_rating_data(request):
     project = Project.objects.filter(pk=request.data["project_id"]).get()
     project.rating_data = get_default_rating_data()
     project.save()
+    return Response({}, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def test_bp_helpers(request):
+    data = get_data_from_bp_cases(35, 1)
     return Response({}, status=status.HTTP_200_OK)
