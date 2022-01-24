@@ -3,7 +3,7 @@ version: '2'
 networks:
   default:
     external:
-      name: frontend-renonbill
+      name: renonbill_frontend-renonbill
       
 services:
   proxy:
