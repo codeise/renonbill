@@ -15,7 +15,9 @@ def initialize_ui_output(year, cases):
         'on_bill_component': {},
         'energy_savings': {},
         'total_renovations': dict.fromkeys(range(1, year), 0),
-        'total_costs': {},
+        'total_intervention_cost': {},
+        'yearly_total_investment': {},
+        'cumulated_investments': dict.fromkeys(range(1, year), 0),
     }
 
     for case in cases:
@@ -25,7 +27,7 @@ def initialize_ui_output(year, cases):
     return ui_output
 
 
-def calculate_first_page(project, cases, unitary_costs, bill_savings, energy_savings):
+def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     ui_output = initialize_ui_output(project.params['bp_year'] + 1, cases)
     for i in range(1, project.params['bp_year'] + 1):
         for case in cases:
@@ -59,8 +61,21 @@ def calculate_first_page(project, cases, unitary_costs, bill_savings, energy_sav
 
     project_investments = get_investments_by_project(project.id)
     for i in range(1, project.params['bp_year'] + 1):
-        ui_output['total_costs']['Intervention costs of all dwellings'][i] = \
+        ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] = \
             ui_output['results']['bank_financed_investment'][i]
-        for investment in project_investments:
-            ui_output['total_costs'][investment.name][i] = get_data_from_bp_projects(project.id, investment.name, i).value
+        total_investments = 0
 
+        for investment in project_investments:
+            ui_output['total_intervention_cost'][investment.name][i] = \
+                get_data_from_bp_projects(project.id, investment.name, i).value
+            total_investments += ui_output['total_intervention_cost'][investment.name][i]
+
+        ui_output['yearly_total_investment'][i] = \
+            ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] + total_investments
+
+        if i == 0:
+            ui_output['cumulated_investments'][i] = ui_output['yearly_total_investment'][i]
+        else:
+            ui_output['cumulated_investments'][i] = \
+                ui_output['cumulated_investments'][i - 1] + ui_output['yearly_total_investment'][i]
+    return ui_output

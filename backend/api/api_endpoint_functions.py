@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from tablib import Dataset
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
-    constants_memoization_init, get_erv_endpoint_common_data
+    constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
@@ -18,6 +18,7 @@ from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
+from casecalc.bp_calcs import calculate
 from casecalc.bp_helper_functions import get_investments_by_project
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
@@ -436,5 +437,6 @@ def reset_rating_data(request):
 
 @api_view(['GET'])
 def test_bp_helpers(request):
-    serializer = BpInvestmentSerializer(get_investments_by_project(16), many=True)
-    return Response(serializer.data, status=status.HTTP_200_OK)
+    project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
+    ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
+    return Response({}, status=status.HTTP_200_OK)

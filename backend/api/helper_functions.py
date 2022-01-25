@@ -6,7 +6,9 @@ from api.serializers import CaseSerializer
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
+from casecalc.consumi import consumi
 from casecalc.core_functions import fixed_costs, npv
+from casecalc.erv_calcs import erv_first_case
 
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.variable_costs import get_vita
@@ -94,3 +96,29 @@ def get_erv_endpoint_common_data(request):
                                                   statics, p, matrices, ui_output, vita)
 
     return cases[0], cashflow, costs, case_output
+
+
+def get_bp_common_data(request):
+    unitary_costs, bill_savings, energy_savings = {}, {}, {}
+    common_data = get_calc_endpoint_common_data(request, {"t_min": {}, "t_med": {}, "hdd": {}, "rad": {}, "tday": {}})
+    if type(common_data) is not tuple:
+        return common_data
+    else:
+        vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+
+    for case in cases:
+        consumi(project, case, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+        unitary_costs[case.id] = ui_output['intervention_cost']
+        energy_savings[case.id] = \
+            ui_output['saved_heating_en_losses'] + ui_output['saved_heating_fuel_en_consumption'] + \
+            ui_output['saved_heating_electric_en_consumption'] + ui_output['saved_heating_solar_en_exploitation'] + \
+            ui_output['saved_dhw_en_losses'] + ui_output['saved_dhw_fuel_en_consumption'] + \
+            ui_output['saved_dhw_electric_en_consumption'] + ui_output['saved_dhw_solar_en_exploitation']
+
+        unnecessary_case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+        try:
+            erv_first_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+        except ValueError as e:
+            return None
+        bill_savings[case.id] = case_output['obf1_bill_savings'] * 12
+    return project, cases, unitary_costs, bill_savings, energy_savings
