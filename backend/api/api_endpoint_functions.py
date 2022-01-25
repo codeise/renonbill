@@ -11,14 +11,14 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
 from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
-from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
 import os.path
 
-from casecalc.bp_helper_functions import get_data_from_bp_cases, get_data_from_bp_projects, get_data_from_oc_projects
+from casecalc.bp_helper_functions import get_investments_by_project
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
@@ -436,5 +436,5 @@ def reset_rating_data(request):
 
 @api_view(['GET'])
 def test_bp_helpers(request):
-    data = get_data_from_bp_cases(35, 1)
-    return Response({}, status=status.HTTP_200_OK)
+    serializer = BpInvestmentSerializer(get_investments_by_project(16), many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
