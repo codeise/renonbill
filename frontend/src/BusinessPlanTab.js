@@ -9,7 +9,7 @@ import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {createTheme, ThemeProvider} from '@material-ui/core/styles'
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Field} from "./commonComponents";
 import Button from "react-bootstrap/Button";
 import {fetchNonEnergyData} from "./CoreFunctions";
@@ -32,6 +32,8 @@ function getVarsFromState(state, prefix) {
         ocValue: state[prefix + "oc"],
         osValue: state[prefix + "os"],
         esValue: state[prefix + "es"],
+        customValues: state[prefix + "customValues"],
+        customValues2: state[prefix + "customValues2"],
         years: state[prefix + "years"],
     }
 }
@@ -46,9 +48,11 @@ const theme = createTheme({direction: 'rtl'});
 const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
-        const {years, nrValues, gsValues, ocValue, osValue, esValue} = state
+        const {years, nrValues, gsValues, ocValue, osValue, esValue, customValues, customValues2} = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
+        const [index, setIndex] = useState(1);
+
 
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
         const yearArr = Array(years).fill(2)
@@ -84,6 +88,14 @@ const BusinessPlanTab = React.memo(function (props) {
             },
 
         ]
+        const customColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                maxWidth: "150px",
+            }
+        }))
 
         return (
             <div>
@@ -123,7 +135,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
-                                    <label className={'bp-textbox-label'}>
+                                    <label className="bp-textbox-label">
                                         Onbill Component:
                                         <TextInputControl value={ocValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "oc", v))
@@ -132,7 +144,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
                                 </Col>
                                 <Col sm="4">
-                                    <label className={'bp-textbox-label'}>
+                                    <label className="bp-textbox-label">
                                         Onbill Scheme:
                                         <TextInputControl value={osValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "os", v))
@@ -140,7 +152,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                     </label>
                                 </Col>
                                 <Col sm="4">
-                                    <label className={'bp-textbox-label'}>
+                                    <label className="bp-textbox-label">
                                         Energy Savings:
                                         <TextInputControl value={esValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "es", v))
@@ -148,6 +160,48 @@ const BusinessPlanTab = React.memo(function (props) {
                                     </label>
                                 </Col>
                             </Row>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-3 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={() => {
+                                    dispatch(arrayUpdateAction(prefix + "customValues2",
+                                        {
+                                            id: index,
+                                            name: "",
+                                            ...createObjectByYears(years, i => "")
+                                        }
+                                    ))
+                                    dispatch(arrayUpdateAction(prefix + "customValues",
+                                        {
+                                            id: index,
+                                            name: <Form.Control
+                                                type={"text"}
+                                                size={"sm"}
+                                                value={customValues2.filter(item => item.id === index).name}
+                                                onChange={e => {
+                                                    dispatch(arrayUpdateAction(prefix + "customValues2", {
+                                                        ...customValues2.filter(item => item.id === index),
+                                                        name: e.target.value
+                                                    }))
+                                                }}
+                                            />,
+                                            ...createObjectByYears(years, i => <TextInputControl value="" key={i}/>)
+                                        }
+                                    ))
+                                    setIndex(index + 1);
+                                }}>Add new field
+                        </Button>
+                    </Col>
+                    <Col sm="12">
+                        <Card>
+                            <DataTable
+                                columns={customColumn}
+                                data={customValues}
+                                customStyles={project_styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                                className="sliderTable"/>
                         </Card>
                     </Col>
 

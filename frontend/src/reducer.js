@@ -14,6 +14,8 @@ function reducer(state, action) {
             return {...state, [action.prefix]: {...state[action.prefix], ...action.payload}};
         case 'keyValueUpdate':
             return {...state, [action.key]: action.value};
+        case 'arrayUpdate':
+            return {...state, [action.prefix]: state[action.prefix].concat([action.payload])}
         default:
             throw new Error();
     }

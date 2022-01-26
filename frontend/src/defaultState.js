@@ -231,7 +231,7 @@ const default_project_params = {
     ...default_project_rating_params,
     ...MonteCarlo_default,
 };
-const BusinessPlan_years_default = 10;
+const BusinessPlan_years_default = 6;
 
 const Erv_params_default = {
     obf1_avg_calc_years: null,
@@ -440,6 +440,8 @@ const defaultState = {
     BusinessPlan_years: BusinessPlan_years_default,
     BusinessPlan_nrValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_customValues: [],
+    BusinessPlan_customValues2: [],
     BusinessPlan_oc: 0,
     BusinessPlan_os: 0,
     BusinessPlan_es: 0,

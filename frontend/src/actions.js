@@ -5,5 +5,7 @@ const prefixUpdateAction = (prefix, payload) => {
 const keyValueUpdateAction = (key, value) => {
     return {type: 'keyValueUpdate', key: key, value: value};
 }
-
-export {prefixUpdateAction, keyValueUpdateAction}
+const arrayUpdateAction = (prefix, payload) => {
+    return {type: 'arrayUpdate', prefix: prefix, payload: payload};
+}
+export {prefixUpdateAction, keyValueUpdateAction,arrayUpdateAction}
