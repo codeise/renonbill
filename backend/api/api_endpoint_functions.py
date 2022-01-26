@@ -1,10 +1,8 @@
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
-from rest_framework.parsers import JSONParser
 from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
-from tablib import Dataset
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
@@ -19,7 +17,7 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.bp_calcs import calculate
-from casecalc.bp_helper_functions import get_investments_by_project
+from casecalc.bp_helper_functions import get_investments_by_oc_project, get_investments_by_bp_project
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
@@ -28,7 +26,6 @@ from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
-from django.core import serializers
 import json
 
 
@@ -437,6 +434,12 @@ def reset_rating_data(request):
 
 @api_view(['GET'])
 def test_bp_helpers(request):
-    project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
-    ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
-    return Response({}, status=status.HTTP_200_OK)
+    # project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
+    # ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
+
+    # data = get_investments_by_bp_project(16)
+    # serializer = BpInvestmentSerializer(data, many=True)
+    # serializer.data to response
+    data = get_investments_by_oc_project(22)
+    serializer = BpInvestmentSerializer(data, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)

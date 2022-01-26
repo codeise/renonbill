@@ -15,8 +15,16 @@ def get_data_from_oc_projects(project_id, investment_name):
     return OcProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name)).get()
 
 
-def get_investments_by_project(project_id):
+def get_investments_by_bp_project(project_id):
     list_result = [entry for entry in BpProject.objects.filter(project_id=project_id).values()]
+    investments = set()
+    for element in list_result:
+        investments.add(BpInvestment.objects.filter(pk=element['investment_id']).get())
+    return investments
+
+
+def get_investments_by_oc_project(project_id):
+    list_result = [entry for entry in OcProject.objects.filter(project_id=project_id).values()]
     investments = set()
     for element in list_result:
         investments.add(BpInvestment.objects.filter(pk=element['investment_id']).get())
