@@ -69,7 +69,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const yearArr = Array(years).fill(2)
 
         useEffect(() => {
-            console.log(currentFocus)
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
             }
@@ -84,9 +83,16 @@ const BusinessPlanTab = React.memo(function (props) {
                 id: id,
                 name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
                                  setFocus={setCurrentFocus}/>,
-                ...createObjectByYears(years, i => <TextField dispatch={dispatch} prefix={prefix} id={id} key={"year" + i}
-                                                              _key={"year" + i}
-                                                              item={item} setFocus={setCurrentFocus}/>)
+                ...createObjectByYears(years, i =>
+                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i}
+                                      onValChange={(v, elem_id) => {
+                                          dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+                                              "year" + i, v))
+                                          setCurrentFocus({
+                                              id: elem_id,
+                                              pos: getCaretPosition(document.getElementById(elem_id))
+                                          })
+                                      }}/>)
             }
         }
 
@@ -105,23 +111,29 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }))
 
+        function getBPDataElem(id, name, state_name) {
+            return {
+                id: id,
+                name: name,
+                ...createObjectByYears(years, i => <TextInputControl value={state[state_name]["year" + i]} key={i}
+                                                                     id={name + i}
+                                                                     onValChange={(v, id) => {
+                                                                         console.log("id", id)
+                                                                         setCurrentFocus({
+                                                                             id: id,
+                                                                             pos: getCaretPosition(document.getElementById(id))
+                                                                         })
+                                                                         dispatch(prefixUpdateAction(prefix + state_name, {["year" + i]: v}))
+                                                                     }}/>),
+
+            }
+        }
+
         const BusinessPlanData = [
-            {
-                id: 1,
-                name: "Number of Renovations",
-                ...createObjectByYears(years, i => <TextInputControl value={nrValues["year" + i]} key={i}
-                                                                     onValChange={(v, id) => dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + i]: v}))}/>),
-
-            },
-            {
-                id: 2,
-                name: "Government Subsidy",
-                ...createObjectByYears(years, i => <TextInputControl value={gsValues["year" + i]} key={i}
-                                                                     onValChange={(v, id) => dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + i]: v}))}/>)
-
-            },
-
+            getBPDataElem(1, "Number of Renovations", "nrValues"),
+            getBPDataElem(2, "Government Subsidy", "gsValues")
         ]
+
         const customColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
