@@ -9,7 +9,7 @@ import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {createTheme, ThemeProvider} from '@material-ui/core/styles'
-import {arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {Field} from "./commonComponents";
 import Button from "react-bootstrap/Button";
 import {fetchNonEnergyData} from "./CoreFunctions";
@@ -61,6 +61,36 @@ const BusinessPlanTab = React.memo(function (props) {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
         }, [project_cases])
 
+        function getCustomValue2ToCustomValue(id, item) {
+            return {
+                id: id,
+                name: <Form.Control
+                    type={"text"}
+                    size={"sm"}
+                    key={"name"}
+                    value={item ? item.name : ""}
+                    onChange={e => {
+                        dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+                            "name", e.target.value))
+                    }}
+                />,
+                ...createObjectByYears(years, i => <Form.Control
+                    type={"text"}
+                    size={"sm"}
+                    key={"year" + i}
+                    value={item ? item["year" + i] : ""}
+                    onChange={e => dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+                        "year" + i, e.target.value))}
+                />)
+            }
+        }
+
+        useEffect(() => {
+            console.log("customValues2", customValues2)
+            dispatch(keyValueUpdateAction(prefix + "customValues", customValues2.map((item, i) =>
+                getCustomValue2ToCustomValue(i + 1, item)
+            )))
+        }, [customValues2])
 
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
@@ -165,30 +195,12 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    dispatch(arrayUpdateAction(prefix + "customValues2",
-                                        {
-                                            id: index,
-                                            name: "",
-                                            ...createObjectByYears(years, i => "")
-                                        }
-                                    ))
-                                    dispatch(arrayUpdateAction(prefix + "customValues",
-                                        {
-                                            id: index,
-                                            name: <Form.Control
-                                                type={"text"}
-                                                size={"sm"}
-                                                value={customValues2.filter(item => item.id === index).name}
-                                                onChange={e => {
-                                                    dispatch(arrayUpdateAction(prefix + "customValues2", {
-                                                        ...customValues2.filter(item => item.id === index),
-                                                        name: e.target.value
-                                                    }))
-                                                }}
-                                            />,
-                                            ...createObjectByYears(years, i => <TextInputControl value="" key={i}/>)
-                                        }
-                                    ))
+                                    const newItem = {
+                                        id: index,
+                                        name: "",
+                                        ...createObjectByYears(years, i => "")
+                                    }
+                                    dispatch(arrayUpdateAction(prefix + "customValues2", newItem))
                                     setIndex(index + 1);
                                 }}>Add new field
                         </Button>

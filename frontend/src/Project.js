@@ -49,7 +49,6 @@ function Project(props) {
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
-                    console.log("Project_params", r.data.params)
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
