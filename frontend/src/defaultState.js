@@ -442,6 +442,8 @@ const defaultState = {
     BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_customValues: [],
     BusinessPlan_customValues2: [],
+    BusinessPlan_customEYearValues:[],
+    BusinessPlan_customEYearRows:[],
     BusinessPlan_oc: 0,
     BusinessPlan_os: 0,
     BusinessPlan_es: 0,

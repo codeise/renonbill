@@ -5,21 +5,12 @@ import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import {createObjectByYears, getCaretPosition, getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
 import {conditionalRowStyles, project_styles} from "./common_styles";
-import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
-import {createTheme, ThemeProvider} from '@material-ui/core/styles'
 import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
-import {Field} from "./commonComponents";
 import Button from "react-bootstrap/Button";
-import {fetchNonEnergyData} from "./CoreFunctions";
-import {
-    NonEnergyBenefits_params_default,
-    NonEnergyBenefits_updateLabel_default
-} from "./defaultState";
-import _ from 'lodash'
-import {editCase, fetchCases, updateSelectedCases} from "./Services/Case";
 import TextInputControl from "./TextInputControl";
+import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -34,6 +25,8 @@ function getVarsFromState(state, prefix) {
         esValue: state[prefix + "es"],
         customValues: state[prefix + "customValues"],
         customValues2: state[prefix + "customValues2"],
+        customEYearRows: state[prefix + "customEYearRows"],
+        customEYearValues: state[prefix + "customEYearValues"],
         years: state[prefix + "years"],
     }
 }
@@ -60,10 +53,12 @@ const TextField = ({prefix, dispatch, id, _key, item, setFocus}) => {
 const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
-        const {years, nrValues, gsValues, ocValue, osValue, esValue, customValues, customValues2} = state
+        const {years, ocValue, osValue, esValue, customValues, customValues2, customEYearRows, customEYearValues} = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
+        const [show, setShow] = useState(false);
         const [index, setIndex] = useState(1);
+        const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
         const yearArr = Array(years).fill(2)
@@ -77,6 +72,13 @@ const BusinessPlanTab = React.memo(function (props) {
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
         }, [project_cases])
+
+        const handleShow = () => {
+            setShow(true)
+        }
+        const handleClose = () => {
+            setShow(false)
+        }
 
         function getCustomValue2ToCustomValue(id, item) {
             return {
@@ -101,6 +103,26 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [customValues2])
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "customEYearRows", customEYearRows.map((item, id) => {
+                    return {
+                        id: id,
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                         setFocus={setCurrentFocus}/>,
+                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear"}
+                                                 onValChange={(v, elem_id) => {
+                                                     dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+                                                         "eYear" , v))
+                                                     setCurrentFocus({
+                                                         id: elem_id,
+                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                     })
+                                                 }}/>
+
+                    }
+                }
+            )))
+        })
 
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
@@ -141,6 +163,16 @@ const BusinessPlanTab = React.memo(function (props) {
                 maxWidth: "150px",
             }
         }))
+        const customEYearColumn = [
+            {
+                name: '',
+                selector: 'name'
+            },
+            {
+                name: 'E/Year',
+                selector: 'eYear'
+            }
+        ]
 
         return (
             <div>
@@ -242,6 +274,38 @@ const BusinessPlanTab = React.memo(function (props) {
                                 conditionalRowStyles={conditionalRowStyles}
                                 className="sliderTable"/>
                         </Card>
+                    </Col>
+                    <Col sm="12" className="mt-3 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={() => {
+                                    const newItem = {
+                                        id: indexEYear,
+                                        name: "",
+                                        eYear: ""
+                                    }
+                                    dispatch(arrayUpdateAction(prefix + "customEYearValues", newItem))
+                                    setIndexEYear(indexEYear + 1);
+                                }}>Add new field
+                        </Button>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        <Card>
+                            <DataTable
+                                columns={customEYearColumn}
+                                data={customEYearValues}
+                                customStyles={project_styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                                className="sliderTable"/>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-2 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={handleShow}>Calculate
+                        </Button>
+                    </Col>
+                    <Col sm="12">
+                        {show ? <BusinessPlanOutputModal handleClose={handleClose}/> : ""}
                     </Col>
 
                 </Row>
