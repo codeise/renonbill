@@ -3,7 +3,7 @@ import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
-import {createObjectByYears, getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
+import {createObjectByYears, getCaretPosition, getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import Slider from "@material-ui/core/Slider";
 import Form from "react-bootstrap/Form";
@@ -42,8 +42,20 @@ function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
 
-const theme = createTheme({direction: 'rtl'});
-
+const TextField = ({prefix, dispatch, id, _key, item, setFocus}) => {
+    return <Form.Control
+        type={"text"}
+        size={"sm"}
+        id={id + _key}
+        key={_key}
+        value={item ? item[_key] : ""}
+        onChange={e => {
+            dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+                _key, e.target.value))
+            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
+        }}
+    />
+};
 
 const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
@@ -52,10 +64,16 @@ const BusinessPlanTab = React.memo(function (props) {
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
         const [index, setIndex] = useState(1);
-
-
+        const [currentFocus, setCurrentFocus] = useState(null)
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
         const yearArr = Array(years).fill(2)
+
+        useEffect(() => {
+            console.log(currentFocus)
+            if (currentFocus) {
+                setCaretPosition(currentFocus.id, currentFocus.pos)
+            }
+        })
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
@@ -64,29 +82,15 @@ const BusinessPlanTab = React.memo(function (props) {
         function getCustomValue2ToCustomValue(id, item) {
             return {
                 id: id,
-                name: <Form.Control
-                    type={"text"}
-                    size={"sm"}
-                    key={"name"}
-                    value={item ? item.name : ""}
-                    onChange={e => {
-                        dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
-                            "name", e.target.value))
-                    }}
-                />,
-                ...createObjectByYears(years, i => <Form.Control
-                    type={"text"}
-                    size={"sm"}
-                    key={"year" + i}
-                    value={item ? item["year" + i] : ""}
-                    onChange={e => dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
-                        "year" + i, e.target.value))}
-                />)
+                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                 setFocus={setCurrentFocus}/>,
+                ...createObjectByYears(years, i => <TextField dispatch={dispatch} prefix={prefix} id={id} key={"year" + i}
+                                                              _key={"year" + i}
+                                                              item={item} setFocus={setCurrentFocus}/>)
             }
         }
 
         useEffect(() => {
-            console.log("customValues2", customValues2)
             dispatch(keyValueUpdateAction(prefix + "customValues", customValues2.map((item, i) =>
                 getCustomValue2ToCustomValue(i + 1, item)
             )))

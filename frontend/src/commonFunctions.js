@@ -216,6 +216,7 @@ function financialSaveParamsToDB(project_id, project_params, params) {
 
 function setCaretPosition(elemId, caretPos) {
     var elem = document.getElementById(elemId);
+    console.log("setCaretPosition", elemId, elem, caretPos)
 
     if (elem != null) {
         if (elem.createTextRange) {
@@ -234,6 +235,7 @@ function setCaretPosition(elemId, caretPos) {
 
 function getCaretPosition(ctrl) {
     var CaretPos = 0;
+    console.log("getCaretPosition", ctrl)
 
     if (ctrl.selectionStart || ctrl.selectionStart == 0) {// Standard.
         CaretPos = ctrl.selectionStart;
