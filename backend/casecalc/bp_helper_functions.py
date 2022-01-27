@@ -12,7 +12,7 @@ def get_data_from_bp_projects(project_id, investment_name, year):
 
 
 def get_data_from_oc_projects(project_id, investment_name):
-    return OcProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name)).get()
+    return OcProject.objects.filter(Q(project_id=project_id) & Q(investment__name=investment_name)).get()
 
 
 def get_investments_by_bp_project(project_id):

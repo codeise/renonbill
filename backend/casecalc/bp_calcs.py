@@ -31,7 +31,7 @@ def initialize_ui_output(year, cases, bp_list, oc_list):
     for bp_inv in bp_list:
         ui_output['total_intervention_cost'][bp_inv.name] = dict.fromkeys(range(1, year), 0)
     for oc_inv in oc_list:
-        ui_output['operational_costs'][oc_inv] = dict.fromkeys(range(1, year), 0)
+        ui_output['operational_costs'][oc_inv.name] = dict.fromkeys(range(1, year), 0)
     ui_output['operational_costs']['yearly_total_operational_costs'] = dict.fromkeys(range(1, year), 0)
     return ui_output
 
@@ -63,12 +63,12 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 
             ui_output['total_renovation_count'][i] += get_data_from_bp_cases(case.id, i).renovation_count
 
-        ui_output['bank_financed_investment'][i] = \
+        ui_output['results']['bank_financed_investment'][i] = \
             ui_output['results']['government_subventions'][i] * \
-            get_data_from_oc_projects(project.id, "% of investment financed by FI")
+            float(get_data_from_oc_projects(project.id, "% of investment financed by FI").value) / 100
 
-        ui_output['utility_financed_investment'][i] = \
-            ui_output['government_subventions'][i] - ui_output['bank_financed_investment'][i]
+        ui_output['results']['utility_financed_investment'][i] = \
+            ui_output['results']['government_subventions'][i] - ui_output['results']['bank_financed_investment'][i]
 
     for i in range(1, project.params['bp_year'] + 1):
         ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] = \
@@ -78,12 +78,12 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
         for bp_investment in bp_project_investments:
             ui_output['total_intervention_cost'][bp_investment.name][i] = \
                 get_data_from_bp_projects(project.id, bp_investment.name, i).value
-            total_bp_investments += ui_output['total_intervention_cost'][bp_investment.name][i]
+            total_bp_investments += float(ui_output['total_intervention_cost'][bp_investment.name][i])
 
         ui_output['yearly_total_investment'][i] = \
-            ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] + total_bp_investments
+            float(ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i]) + total_bp_investments
 
-        if i == 0:
+        if i == 1:
             ui_output['cumulated_investments'][i] = ui_output['yearly_total_investment'][i]
         else:
             ui_output['cumulated_investments'][i] = \
@@ -93,7 +93,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 
         for oc_investment in oc_project_investments:
             ui_output['operational_costs'][oc_investment.name][i] = \
-                get_data_from_oc_projects(project.id, oc_investment.name) * ui_output['total_renovation_count'][i]
+                float(get_data_from_oc_projects(project.id, oc_investment.name).value) * ui_output['total_renovation_count'][i]
             ui_output['operational_costs']['yearly_total_operational_costs'][i] -= \
                 ui_output['operational_costs'][oc_investment.name][i]
     return ui_output

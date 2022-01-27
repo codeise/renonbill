@@ -107,13 +107,15 @@ def get_bp_common_data(request):
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
 
     for case in cases:
-        consumi(project, case, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
-        unitary_costs[case.id] = ui_output['intervention_cost']
+        tmp = cases.filter(pk=case.id)
+        consumi(project, tmp, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
+        unitary_costs[case.id] = float(ui_output['intervention_cost'])
         energy_savings[case.id] = \
-            ui_output['saved_heating_en_losses'] + ui_output['saved_heating_fuel_en_consumption'] + \
-            ui_output['saved_heating_electric_en_consumption'] + ui_output['saved_heating_solar_en_exploitation'] + \
-            ui_output['saved_dhw_en_losses'] + ui_output['saved_dhw_fuel_en_consumption'] + \
-            ui_output['saved_dhw_electric_en_consumption'] + ui_output['saved_dhw_solar_en_exploitation']
+            int(ui_output['saved_heating_en_losses']) + int(ui_output['saved_heating_fuel_en_consumption']) + \
+            int(ui_output['saved_heating_electric_en_consumption']) + \
+            int(ui_output['saved_heating_solar_en_exploitation']) + \
+            int(ui_output['saved_dhw_en_losses']) + int(ui_output['saved_dhw_fuel_en_consumption']) + \
+            int(ui_output['saved_dhw_electric_en_consumption']) + int(ui_output['saved_dhw_solar_en_exploitation'])
 
         unnecessary_case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
         try:

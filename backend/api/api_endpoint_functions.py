@@ -432,14 +432,12 @@ def reset_rating_data(request):
     return Response({}, status=status.HTTP_200_OK)
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 def test_bp_helpers(request):
-    # project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
-    # ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
+    project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
+    ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
 
     # data = get_investments_by_bp_project(16)
     # serializer = BpInvestmentSerializer(data, many=True)
     # serializer.data to response
-    data = get_investments_by_oc_project(22)
-    serializer = BpInvestmentSerializer(data, many=True)
-    return Response(serializer.data, status=status.HTTP_200_OK)
+    return Response({}, status=status.HTTP_200_OK)
