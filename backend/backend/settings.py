@@ -25,7 +25,7 @@ SECRET_KEY = '&%!wueklfds-rz$i0#(jfwsds!u8(!@i*^9q7rxyp8$ypcw%c0'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '76.72.163.137', '*']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
 
 # Application definition
 
@@ -81,10 +81,10 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'renonbill',
         'USER': 'renonbill',
-        # 'HOST': 'localhost',
-        # 'PORT': '54321',
-        'HOST': 'renonbill_db_1',
-        'PORT': '5432',
+        'HOST': 'localhost',
+        'PORT': '54321',
+        # 'HOST': 'renonbill_db_1',
+        # 'PORT': '5432',
         'PASSWORD': 'Renonbill303@',
         'CHARSET': 'utf8',
         'TEST': {
@@ -145,9 +145,13 @@ REST_FRAMEWORK = {
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(days=180),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=360),
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=1),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=14),
     'ROTATE_REFRESH_TOKENS': True,
 }
+# todo: check why this didn't work
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:3000"
+]
 CORS_ALLOW_ALL_ORIGINS = True
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'

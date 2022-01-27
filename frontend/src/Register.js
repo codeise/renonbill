@@ -29,8 +29,23 @@ function Register(props) {
                 showConfirmButton: true,
             })
         } else {
-            register_user(username, email, password, confirmPassword)
-                .then(() => login(username, password).then(() => setAuthRedirect(true)))
+            register_user(username, email, password, confirmPassword).catch(error => {
+                if (error.response && error.response.status === 400) {
+                    const errors = error.response.data;
+                    let error_msg = "";
+                    Object.keys(errors).forEach((k, i) => {
+                        error_msg += '\<p\>' + errors[k][0] + '\<\/p\>'
+                        if(i + 1 < errors.length) {
+                            error_msg += '\<br\/\>'
+                        }
+                    })
+                    console.log(error_msg)
+                    Swal.fire({
+                        title: "Error occurred!",
+                        html: error_msg
+                    })
+                }
+            }).then(() => login(username, password).then(() => setAuthRedirect(true)))
         }
     }
 

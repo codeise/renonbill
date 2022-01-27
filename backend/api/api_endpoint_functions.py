@@ -443,4 +443,6 @@ class RegisterView(APIView):
         user_serializer = RegisterSerializer(data=request.data, many=False)
         if user_serializer.is_valid():
             user_serializer.save()
+        else:
+            return Response(user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         return Response({}, status=status.HTTP_200_OK)
