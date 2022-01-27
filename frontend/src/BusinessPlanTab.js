@@ -118,7 +118,6 @@ const BusinessPlanTab = React.memo(function (props) {
                 ...createObjectByYears(years, i => <TextInputControl value={state[state_name]["year" + i]} key={i}
                                                                      id={name + i}
                                                                      onValChange={(v, id) => {
-                                                                         console.log("id", id)
                                                                          setCurrentFocus({
                                                                              id: id,
                                                                              pos: getCaretPosition(document.getElementById(id))
@@ -183,8 +182,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Onbill Component:
-                                        <TextInputControl value={ocValue} onValChange={(v, id) => {
+                                        <TextInputControl id={prefix + "oc"} value={ocValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "oc", v))
+                                            setCurrentFocus({
+                                                id: prefix + "oc",
+                                                pos: getCaretPosition(document.getElementById(prefix + "oc"))
+                                            })
                                         }}/>
                                     </label>
 
@@ -192,16 +195,24 @@ const BusinessPlanTab = React.memo(function (props) {
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Onbill Scheme:
-                                        <TextInputControl value={osValue} onValChange={(v, id) => {
+                                        <TextInputControl id={prefix + "os"} value={osValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "os", v))
+                                            setCurrentFocus({
+                                                id: prefix + "os",
+                                                pos: getCaretPosition(document.getElementById(prefix + "os"))
+                                            })
                                         }}/>
                                     </label>
                                 </Col>
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Energy Savings:
-                                        <TextInputControl value={esValue} onValChange={(v, id) => {
+                                        <TextInputControl id={prefix + "es"} value={esValue} onValChange={(v, id) => {
                                             dispatch(keyValueUpdateAction(prefix + "es", v))
+                                            setCurrentFocus({
+                                                id: prefix + "es",
+                                                pos: getCaretPosition(document.getElementById(prefix + "es"))
+                                            })
                                         }}/>
                                     </label>
                                 </Col>
