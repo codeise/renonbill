@@ -89,7 +89,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ('username', 'password', 'confirm_password', 'email')
+        fields = ('id', 'username', 'password', 'confirm_password', 'email')
         extra_kwargs = {
             'first_name': {'required': True},
             'last_name': {'required': True}

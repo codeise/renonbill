@@ -45,7 +45,10 @@ function Register(props) {
                         html: error_msg
                     })
                 }
-            }).then(() => login(username, password).then(() => setAuthRedirect(true)))
+            }).then(() => login(username, password).then(r => {
+                localStorage.setItem("user_id", r.user_id)
+                setAuthRedirect(true)
+            }))
         }
     }
 
