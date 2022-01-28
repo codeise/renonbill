@@ -1,4 +1,5 @@
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
+import {createObjectByYears} from "./commonFunctions";
 
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
@@ -230,6 +231,7 @@ const default_project_params = {
     ...default_project_rating_params,
     ...MonteCarlo_default,
 };
+const BusinessPlan_years_default = 6;
 
 const Erv_params_default = {
     obf1_avg_calc_years: null,
@@ -428,6 +430,27 @@ const defaultState = {
     Report_data: {},
     Report_headerLabel: "Ren On Bill Feasibility Report",
     Report_subHeaderLabel: "AlterFlex Energy Ltd",
+    BusinessPlan_CasesTable_cases: {
+        data: [],
+        isLoading: false,
+        isError: false,
+        selectedCount: 0,
+        selected: []
+    },
+    BusinessPlan_years: BusinessPlan_years_default,
+    BusinessPlan_nrValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_investmentsRows: [],
+    BusinessPlan_investmentsValues: [],
+    BusinessPlan_operationalCostsValues:[],
+    BusinessPlan_operationalCostsRows:[],
+    BusinessPlan_percentageFinanced: 0,
+    BusinessPlan_financingRate: 0,
+    BusinessPlan_financingDuration: 0,
+    BusinessPlan_oc: 0,
+    BusinessPlan_os: 0,
+    BusinessPlan_es: 0,
+
 }
 
 const default_case_current_params = {

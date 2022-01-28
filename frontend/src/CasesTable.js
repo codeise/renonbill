@@ -172,7 +172,6 @@ const CasesTable = React.memo(function (props) {
         if (o.selectedCount === 0) {
             loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
         } else if (props.singular_selection && o.selectedCount > 1) {
-            console.log("NOPE", o, cases.selected)
             forceRender()
             return
         }

@@ -1,0 +1,411 @@
+import React, {useEffect, useState} from "react"
+import {Col} from "react-bootstrap";
+import Row from "react-bootstrap/Row";
+import DataTable from "react-data-table-component";
+import Card from "react-bootstrap/Card";
+import {createObjectByYears, getCaretPosition, getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
+import {conditionalRowStyles, project_styles} from "./common_styles";
+import Form from "react-bootstrap/Form";
+import CasesTable from "./CasesTable";
+import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import Button from "react-bootstrap/Button";
+import TextInputControl from "./TextInputControl";
+import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
+
+function getVarsFromState(state, prefix) {
+    return {
+        project_cases: state["Project_CasesTable_cases"],
+        cases: state[prefix + "CasesTable_cases"],
+        cases_table_disabled: state[prefix + "CasesTable_disabled"],
+        params: state[prefix + "params"],
+        nrValues: state[prefix + "nrValues"],
+        gsValues: state[prefix + "gsValues"],
+        ocValue: state[prefix + "oc"],
+        osValue: state[prefix + "os"],
+        esValue: state[prefix + "es"],
+        investmentsRows: state[prefix + "investmentsRows"],
+        investmentsValues: state[prefix + "investmentsValues"],
+        operationalCostsRows: state[prefix + "operationalCostsRows"],
+        operationalCostsValues: state[prefix + "operationalCostsValues"],
+        percentageFinanced: state[prefix + "percentageFinanced"],
+        financingRate: state[prefix + "financingRate"],
+        financingDuration: state[prefix + "financingDuration"],
+        years: state[prefix + "years"],
+    }
+}
+
+function getPrefix(prefix = null) {
+    return "BusinessPlan_"
+}
+
+const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate}) => {
+    return <Form.Control
+        type={"text"}
+        size={"sm"}
+        id={id + _key}
+        key={_key}
+        value={item ? item[_key] : ""}
+        onChange={e => {
+            dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
+                _key, e.target.value))
+            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
+        }}
+    />
+};
+
+const BusinessPlanTab = React.memo(function (props) {
+        const prefix = getPrefix()
+        const state = getVarsFromState(props.state, prefix)
+        const {
+            years,
+            ocValue,
+            osValue,
+            esValue,
+            investmentsRows,
+            investmentsValues,
+            operationalCostsRows,
+            operationalCostsValues,
+            percentageFinanced,
+            financingRate,
+            financingDuration
+        } = state
+        const {dispatch, project_id} = props
+        const {project_cases, cases} = state
+        const [show, setShow] = useState(false);
+        const [index, setIndex] = useState(1);
+        const [indexEYear, setIndexEYear] = useState(1);
+        const [currentFocus, setCurrentFocus] = useState(null)
+        const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
+        const yearArr = Array(years).fill(2)
+
+        useEffect(() => {
+            if (currentFocus) {
+                setCaretPosition(currentFocus.id, currentFocus.pos)
+            }
+        })
+
+        useEffect(() => {
+            dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
+        }, [project_cases])
+
+        const handleShow = () => {
+            setShow(true)
+        }
+        const handleClose = () => {
+            setShow(false)
+        }
+
+        function getCustomValue2ToCustomValue(id, item) {
+            return {
+                id: id,
+                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                 toUpdate={"investmentsValues"}
+                                 setFocus={setCurrentFocus}/>,
+                ...createObjectByYears(years, i =>
+                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0}
+                                      onValChange={(v, elem_id) => {
+                                          dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
+                                              "year" + i, v))
+                                          setCurrentFocus({
+                                              id: elem_id,
+                                              pos: getCaretPosition(document.getElementById(elem_id))
+                                          })
+                                      }}/>)
+            }
+        }
+
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
+                getCustomValue2ToCustomValue(i + 1, item)
+            )))
+        }, [investmentsValues])
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
+                    return {
+                        id: 'eYear' + (id + 1),
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"}
+                                         item={item} toUpdate={"operationalCostsValues"}
+                                         setFocus={setCurrentFocus}/>,
+                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)} min={0}
+                                                 onValChange={(v, elem_id) => {
+                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
+                                                         "eYear", v))
+                                                     setCurrentFocus({
+                                                         id: elem_id,
+                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                     })
+                                                 }}/>
+
+                    }
+                }
+            )))
+        }, [operationalCostsValues])
+
+        let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                maxWidth: "150px",
+            }
+        }))
+
+        function getBPDataElem(id, name, state_name) {
+            return {
+                id: id,
+                name: name,
+                ...createObjectByYears(years, i => <TextInputControl value={state[state_name]["year" + i]} key={i}
+                                                                     id={name + i}
+                                                                     min={0}
+                                                                     onValChange={(v, id) => {
+                                                                         setCurrentFocus({
+                                                                             id: id,
+                                                                             pos: getCaretPosition(document.getElementById(id))
+                                                                         })
+                                                                         dispatch(prefixUpdateAction(prefix + state_name, {["year" + i]: v}))
+                                                                     }}/>),
+
+            }
+        }
+
+        const BusinessPlanData = [
+            getBPDataElem(1, "Number of Renovations", "nrValues"),
+            getBPDataElem(2, "Government Subsidy", "gsValues")
+        ]
+
+        const customColumn = [{name: 'investment name', selector: 'name',minWidth:"150px"}].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                maxWidth: "150px",
+            }
+        }))
+        const operationalCostsColumn = [
+            {
+                name: '',
+                selector: 'name',
+                style: {marginBottom: '7px', marginTop: '7px'},
+            },
+            {
+                name: 'E/Year',
+                selector: 'eYear',
+                style: {marginBottom: '7px', marginTop: '7px'},
+            }
+        ]
+        const considerationsOBRColumn = [
+            {
+                name: 'Considerations for OBR schemes',
+                selector: 'consideration',
+                style: {marginBottom: '7px', marginTop: '7px'}
+            },
+            {
+                name: '',
+                selector: 'value',
+                style: {marginBottom: '7px', marginTop: '7px'}
+            }
+        ]
+        const considerationsOBRData = [
+            {
+                consideration: '% of investment financed by FI',
+                value: <div className="d-flex"><TextInputControl min={0} value={percentageFinanced} is_integer_input={true}
+                                                                 id={"percentageFinanced"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> %</div>
+                </div>
+
+            },
+            {
+                consideration: 'FI Financing rate',
+                value: <div className="d-flex"><TextInputControl min={0} value={financingRate} is_integer_input={true}
+                                                                 id={"financingRate"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "financingRate", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> %</div>
+                </div>
+            },
+            {
+                consideration: 'FI Financing duration',
+                value: <div className="d-flex"><TextInputControl min={0} value={financingDuration} is_integer_input={true}
+                                                                 id={"financingDuration"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "financingDuration", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> years</div>
+                </div>
+            }
+        ]
+
+        return (
+            <div>
+                <Row>
+                    <Col sm="2">
+                        <Button className="equipment-modal-button rb-button rb-purple-button"
+                                onClick={() => {
+                                }}>Add years
+                        </Button>
+                    </Col>
+                    <Col sm="3">
+                        <TextInputControl min={1} value={state['years']} is_integer_input={true}
+                                          onValChange={(v, id) => setYears(v)}
+                                          placeholder="number of years"/>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col sm="12">
+                        <Card className="mt-4">
+                            <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
+                                        prefix={prefix} project_id={project_id} disableUI={true}/>
+                        </Card>
+                    </Col>
+                    <Col sm="12">
+                        <Card className="mt-4">
+                            <DataTable
+                                data={BusinessPlanData}
+                                columns={BusinessPlanColumn}
+                                customStyles={project_styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                                className="sliderTable"
+                            />
+                        </Card>
+                    </Col>
+                    <Col sm="12">
+                        <Card className="mt-4 pl-3 pt-2 pb-2">
+                            <Row>
+                                <Col sm="4">
+                                    <label className="bp-textbox-label">
+                                        Onbill Component:
+                                        <TextInputControl id={prefix + "oc"} value={ocValue} min={0}
+                                                          onValChange={(v, id) => {
+                                                              dispatch(keyValueUpdateAction(prefix + "oc", v))
+                                                              setCurrentFocus({
+                                                                  id: prefix + "oc",
+                                                                  pos: getCaretPosition(document.getElementById(prefix + "oc"))
+                                                              })
+                                                          }}/>
+                                    </label>
+
+                                </Col>
+                                <Col sm="4">
+                                    <label className="bp-textbox-label">
+                                        Onbill Scheme:
+                                        <TextInputControl id={prefix + "os"} value={osValue} min={0}
+                                                          onValChange={(v, id) => {
+                                                              dispatch(keyValueUpdateAction(prefix + "os", v))
+                                                              setCurrentFocus({
+                                                                  id: prefix + "os",
+                                                                  pos: getCaretPosition(document.getElementById(prefix + "os"))
+                                                              })
+                                                          }}/>
+                                    </label>
+                                </Col>
+                                <Col sm="4">
+                                    <label className="bp-textbox-label">
+                                        Energy Savings:
+                                        <TextInputControl id={prefix + "es"} value={esValue} min={0}
+                                                          onValChange={(v, id) => {
+                                                              dispatch(keyValueUpdateAction(prefix + "es", v))
+                                                              setCurrentFocus({
+                                                                  id: prefix + "es",
+                                                                  pos: getCaretPosition(document.getElementById(prefix + "es"))
+                                                              })
+                                                          }}/>
+                                    </label>
+                                </Col>
+                            </Row>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-3 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={() => {
+                                    const newItem = {
+                                        id: index,
+                                        name: "",
+                                        ...createObjectByYears(years, i => "")
+                                    }
+                                    dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
+                                    setIndex(index + 1);
+                                }}>Add new field
+                        </Button>
+                    </Col>
+                    <Col sm="12">
+                        <Card>
+                            <DataTable
+                                columns={customColumn}
+                                data={investmentsRows}
+                                customStyles={project_styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                                className="sliderTable"/>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-3 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={() => {
+                                    const newItem = {
+                                        id: indexEYear,
+                                        name: "",
+                                        eYear: ""
+                                    }
+                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
+                                    setIndexEYear(indexEYear + 1);
+                                }}>Add new field
+                        </Button>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        <Card>
+                            <DataTable
+                                columns={operationalCostsColumn}
+                                data={operationalCostsRows}
+                                customStyles={project_styles}
+                                noHeader={true}
+                                conditionalRowStyles={conditionalRowStyles}
+                                className="sliderTable"/>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        <Card>
+                            <DataTable columns={considerationsOBRColumn}
+                                       data={considerationsOBRData}
+                                       customStyles={project_styles}
+                                       noHeader={true}
+                                       conditionalRowStyles={conditionalRowStyles}
+                                       className="sliderTable"/>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-2 mb-1">
+                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                                onClick={handleShow}>Calculate
+                        </Button>
+                    </Col>
+                    <Col sm="12">
+                        {show ? <BusinessPlanOutputModal handleClose={handleClose}/> : ""}
+                    </Col>
+
+                </Row>
+            </div>
+        )
+    },
+    getPropsAreEqualFunction(getVarsFromState, getPrefix)
+)
+
+export default BusinessPlanTab

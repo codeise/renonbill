@@ -86,7 +86,6 @@ function deleteCase(id) {
 }
 
 function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
-    console.log("updateSelectedCases", selectedCount, selectedRows, prefix)
     dispatch(prefixUpdateAction(prefix, {
         selectedCount: selectedCount,
         selected: selectedRows

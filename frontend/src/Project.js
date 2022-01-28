@@ -25,6 +25,7 @@ import ErvTab from "./ErvTab";
 import {MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
+import BusinessPlanTab from "./BusinessPlanTab";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -48,7 +49,6 @@ function Project(props) {
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
-                    console.log("Project_params", r.data.params)
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
@@ -138,6 +138,9 @@ function Project(props) {
                         </Tab>
                         <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
                             <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
+                        </Tab>
+                        <Tab eventKey="businessPlanTab" title="B.Plan" disabled={tabs_disabled}>
+                            <BusinessPlanTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                     </Tabs>
                 </Card.Body>
