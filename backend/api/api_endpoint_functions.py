@@ -10,6 +10,7 @@ from operator import itemgetter
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init, get_erv_endpoint_common_data
 from api.services.project import save_rating_data, save_report_data
+from backend.serializers import UserSerializer
 from backend.settings import MEDIA_ROOT
 from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, RegisterSerializer
@@ -433,6 +434,17 @@ def reset_rating_data(request):
     project.rating_data = get_default_rating_data()
     project.save()
     return Response({}, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def get_users_by_user_permissions(request, user_id):
+    user = User.objects.filter(pk=user_id).get()
+    if not user.is_superuser:
+        users = User.objects.filter(is_superuser=False)
+    else:
+        users = User.objects.all()
+    serializer = UserSerializer(users, many=True)
+    return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 class RegisterView(APIView):

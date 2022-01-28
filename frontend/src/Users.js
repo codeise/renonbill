@@ -129,17 +129,16 @@ function Users(props) {
             width: '56px',
         }];
 
-    const fetchUsers = useCallback(() => {
-        return fetch(BASE_URL + 'api/users/', "GET", {}, dispatch,
+    const fetchUsers = useCallback((u = null) => {
+        let user_id = u.id;
+        if (!user_id) user_id = localStorage.getItem('user_id')
+        return fetch(BASE_URL + 'api/users_by_user_permissions/' + user_id, "GET", {}, dispatch,
             prefix + "users")
     }, [dispatch, prefix])
 
     useEffect(() => {
         fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "current_user").then(u => {
-                console.log(u.data)
-                return fetchUsers()
-        })
+            dispatch, prefix + "current_user").then(u => fetchUsers(u))
     }, [dispatch, prefix, fetchUsers])
 
     return (
