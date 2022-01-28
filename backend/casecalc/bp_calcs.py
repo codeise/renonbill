@@ -1,6 +1,7 @@
 from casecalc.bp_helper_functions import get_data_from_bp_cases, get_data_from_oc_projects, \
     get_investments_by_bp_project, \
     get_data_from_bp_projects, get_investments_by_oc_project
+import numpy_financial as npf
 
 
 def initialize_ui_output(year, cases, bp_list, oc_list):
@@ -36,6 +37,31 @@ def initialize_ui_output(year, cases, bp_list, oc_list):
     return ui_output
 
 
+def calc_revenue_values(project, cases, ui_output):
+    case = cases.first()
+    revenue_values = {
+        'yearly_on_bill':
+            dict.fromkeys(range(1, project.params['bp_year'] + case.common_params['on_bill_component']), 0),
+        'yearly_loan_fee_payment':
+            dict.fromkeys(range(1, project.params['bp_year'] + case.common_params['on_bill_component']), 0),
+    }
+
+    for i in range(1, project.params['bp_year'] + 1):
+        for j in range(i, i + case.common_params['on_bill_component']):
+            revenue_values['yearly_on_bill'][j] += ui_output['on_bill_component'][case.id][i]
+
+    pmt_values = {}
+    for i in range(1, project.params['bp_year'] + 1):
+        pmt_values[i] = npf.pmt(float(get_data_from_oc_projects(project.id, "FI Finacing rate").value) / 100,
+                                int(get_data_from_oc_projects(project.id, "FI Finacing duration").value),
+                                ui_output['results']['bank_financed_investment'][i], 0, 1)
+
+    for i in range(1, project.params['bp_year'] + 1):
+        for j in range(i, i + int(get_data_from_oc_projects(project.id, "FI Finacing duration").value)):
+            revenue_values['yearly_loan_fee_payment'][j] += pmt_values[i]
+    return revenue_values
+
+
 def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     bp_project_investments = get_investments_by_bp_project(project.id)
     oc_project_investments = get_investments_by_oc_project(project.id)
@@ -69,6 +95,8 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 
         ui_output['results']['utility_financed_investment'][i] = \
             ui_output['results']['government_subventions'][i] - ui_output['results']['bank_financed_investment'][i]
+
+    revenue_values = calc_revenue_values(project, cases, ui_output)
 
     for i in range(1, project.params['bp_year'] + 1):
         ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] = \
