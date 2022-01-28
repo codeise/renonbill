@@ -18,11 +18,13 @@ def initialize_ui_output(year, cases, bp_list, oc_list):
         'energy_savings': {},
         'total_renovation_count': dict.fromkeys(range(1, year), 0),
         'total_intervention_cost': {
-            'Intervention costs of all dwellings': dict.fromkeys(range(1, year), 0),
+            'all_intervention_costs': dict.fromkeys(range(1, year), 0),
         },
         'yearly_total_investment': dict.fromkeys(range(1, year), 0),
         'cumulated_investments': dict.fromkeys(range(1, year), 0),
-        'operational_costs': {}
+        'operational_costs': {
+            'financial_repayment': dict.fromkeys(range(1, year), 0)
+        }
     }
 
     for case in cases:
@@ -99,7 +101,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     revenue_values = calc_revenue_values(project, cases, ui_output)
 
     for i in range(1, project.params['bp_year'] + 1):
-        ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i] = \
+        ui_output['total_intervention_cost']['all_intervention_costs'][i] = \
             ui_output['results']['bank_financed_investment'][i]
         total_bp_investments = 0
 
@@ -109,7 +111,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
             total_bp_investments += float(ui_output['total_intervention_cost'][bp_investment.name][i])
 
         ui_output['yearly_total_investment'][i] = \
-            float(ui_output['total_intervention_cost']['Intervention costs of all dwellings'][i]) + total_bp_investments
+            float(ui_output['total_intervention_cost']['all_intervention_costs'][i]) + total_bp_investments
 
         if i == 1:
             ui_output['cumulated_investments'][i] = ui_output['yearly_total_investment'][i]
@@ -117,7 +119,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
             ui_output['cumulated_investments'][i] = \
                 ui_output['cumulated_investments'][i - 1] + ui_output['yearly_total_investment'][i]
 
-        # TODO financial repayment will be added here
+        ui_output['operational_costs']['financial_repayment'] = revenue_values['yearly_on_bill']
 
         for oc_investment in oc_project_investments:
             ui_output['operational_costs'][oc_investment.name][i] = \
