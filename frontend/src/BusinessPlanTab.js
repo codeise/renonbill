@@ -35,7 +35,7 @@ function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
 
-const TextField = ({prefix, dispatch, id, _key, item, setFocus}) => {
+const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate}) => {
     return <Form.Control
         type={"text"}
         size={"sm"}
@@ -43,7 +43,7 @@ const TextField = ({prefix, dispatch, id, _key, item, setFocus}) => {
         key={_key}
         value={item ? item[_key] : ""}
         onChange={e => {
-            dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
+            dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
             setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
         }}
@@ -83,7 +83,7 @@ const BusinessPlanTab = React.memo(function (props) {
         function getCustomValue2ToCustomValue(id, item) {
             return {
                 id: id,
-                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item} toUpdate={"customValues2"}
                                  setFocus={setCurrentFocus}/>,
                 ...createObjectByYears(years, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i}
@@ -104,15 +104,16 @@ const BusinessPlanTab = React.memo(function (props) {
             )))
         }, [customValues2])
         useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "customEYearRows", customEYearRows.map((item, id) => {
+            dispatch(keyValueUpdateAction(prefix + "customEYearRows", customEYearValues.map((item, id) => {
                     return {
-                        id: id,
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                        id: 'eYear' + (id + 1),
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"} item={item} toUpdate={"customEYearValues"}
                                          setFocus={setCurrentFocus}/>,
-                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear"}
+                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)}
                                                  onValChange={(v, elem_id) => {
-                                                     dispatch(arrayItemUpdateAction(prefix + "customValues2", id,
-                                                         "eYear" , v))
+                                                     console.log(v, elem_id)
+                                                     dispatch(arrayItemUpdateAction(prefix + "customEYearValues", id + 1,
+                                                         "eYear", v))
                                                      setCurrentFocus({
                                                          id: elem_id,
                                                          pos: getCaretPosition(document.getElementById(elem_id))
@@ -122,7 +123,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     }
                 }
             )))
-        })
+        }, [customEYearValues])
 
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
@@ -166,11 +167,13 @@ const BusinessPlanTab = React.memo(function (props) {
         const customEYearColumn = [
             {
                 name: '',
-                selector: 'name'
+                selector: 'name',
+                style: {marginBottom: '7px', marginTop: '7px'},
             },
             {
                 name: 'E/Year',
-                selector: 'eYear'
+                selector: 'eYear',
+                style: {marginBottom: '7px', marginTop: '7px'},
             }
         ]
 
@@ -292,7 +295,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card>
                             <DataTable
                                 columns={customEYearColumn}
-                                data={customEYearValues}
+                                data={customEYearRows}
                                 customStyles={project_styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
