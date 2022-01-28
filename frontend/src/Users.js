@@ -136,7 +136,10 @@ function Users(props) {
 
     useEffect(() => {
         fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "current_user").then(() => fetchUsers())
+            dispatch, prefix + "current_user").then(u => {
+                console.log(u.data)
+                return fetchUsers()
+        })
     }, [dispatch, prefix, fetchUsers])
 
     return (

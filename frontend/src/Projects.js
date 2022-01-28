@@ -22,6 +22,7 @@ function Projects(props) {
     const [redirectProjectID, setRedirectProjectID] = useState(null)
     const constants = props.state["Home_Users_constants"]
     const browseFileRef = useRef(null);
+    const [currentUser, setCurrentUser] = useState(null)
 
     const columns = [
         {
@@ -104,10 +105,21 @@ function Projects(props) {
             Project</Button>
     ];
 
+    useEffect(() => {
+        fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
+            dispatch, prefix + "current_user").then(u => {
+            setCurrentUser(u.data)
+        })
+    }, [])
+
     const fetchProjects = useCallback(() => {
-        return fetch(BASE_URL + 'api/user_projects/' + localStorage.getItem("user_id"),
-            "GET", {}, dispatch, prefix + "projects")
-    }, [dispatch, prefix])
+        if (currentUser && currentUser.is_superuser) {
+            return fetch(BASE_URL + 'api/projects/', "GET", {}, dispatch, prefix + "projects")
+        } else {
+            return fetch(BASE_URL + 'api/user_projects/' + localStorage.getItem("user_id"),
+                "GET", {}, dispatch, prefix + "projects")
+        }
+    }, [dispatch, prefix, currentUser])
 
     useEffect(() => {
         if (dispatch) fetchProjects()
