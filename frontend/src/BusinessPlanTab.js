@@ -25,8 +25,11 @@ function getVarsFromState(state, prefix) {
         esValue: state[prefix + "es"],
         customValues: state[prefix + "customValues"],
         customValues2: state[prefix + "customValues2"],
-        customEYearRows: state[prefix + "customEYearRows"],
-        customEYearValues: state[prefix + "customEYearValues"],
+        operationalCostsRows: state[prefix + "operationalCostsRows"],
+        operationalCostsValues: state[prefix + "operationalCostsValues"],
+        percentageFinanced: state[prefix + "percentageFinanced"],
+        financingRate: state[prefix + "financingRate"],
+        financingDuration: state[prefix + "financingDuration"],
         years: state[prefix + "years"],
     }
 }
@@ -53,7 +56,19 @@ const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate}) => {
 const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
-        const {years, ocValue, osValue, esValue, customValues, customValues2, customEYearRows, customEYearValues} = state
+        const {
+            years,
+            ocValue,
+            osValue,
+            esValue,
+            customValues,
+            customValues2,
+            operationalCostsRows,
+            operationalCostsValues,
+            percentageFinanced,
+            financingRate,
+            financingDuration
+        } = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
         const [show, setShow] = useState(false);
@@ -83,7 +98,8 @@ const BusinessPlanTab = React.memo(function (props) {
         function getCustomValue2ToCustomValue(id, item) {
             return {
                 id: id,
-                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item} toUpdate={"customValues2"}
+                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                 toUpdate={"customValues2"}
                                  setFocus={setCurrentFocus}/>,
                 ...createObjectByYears(years, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i}
@@ -104,15 +120,16 @@ const BusinessPlanTab = React.memo(function (props) {
             )))
         }, [customValues2])
         useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "customEYearRows", customEYearValues.map((item, id) => {
+            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
                     return {
                         id: 'eYear' + (id + 1),
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"} item={item} toUpdate={"customEYearValues"}
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"}
+                                         item={item} toUpdate={"operationalCostsValues"}
                                          setFocus={setCurrentFocus}/>,
                         eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)}
                                                  onValChange={(v, elem_id) => {
                                                      console.log(v, elem_id)
-                                                     dispatch(arrayItemUpdateAction(prefix + "customEYearValues", id + 1,
+                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
                                                          "eYear", v))
                                                      setCurrentFocus({
                                                          id: elem_id,
@@ -123,7 +140,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     }
                 }
             )))
-        }, [customEYearValues])
+        }, [operationalCostsValues])
 
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
@@ -164,7 +181,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 maxWidth: "150px",
             }
         }))
-        const customEYearColumn = [
+        const operationalCostsColumn = [
             {
                 name: '',
                 selector: 'name',
@@ -174,6 +191,66 @@ const BusinessPlanTab = React.memo(function (props) {
                 name: 'E/Year',
                 selector: 'eYear',
                 style: {marginBottom: '7px', marginTop: '7px'},
+            }
+        ]
+        const considerationsOBRColumn = [
+            {
+                name: 'Considerations for OBR schemes',
+                selector: 'consideration',
+                style: {marginBottom: '7px', marginTop: '7px'}
+            },
+            {
+                name: '',
+                selector: 'value',
+                style: {marginBottom: '7px', marginTop: '7px'}
+            }
+        ]
+        const considerationsOBRData = [
+            {
+                consideration: '% of investment financed by FI',
+                value: <div className="d-flex"><TextInputControl min={1} value={percentageFinanced} is_integer_input={true}
+                                                                 id={"percentageFinanced"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> %</div>
+                </div>
+
+            },
+            {
+                consideration: 'FI Financing rate',
+                value: <div className="d-flex"><TextInputControl min={1} value={financingRate} is_integer_input={true}
+                                                                 id={"financingRate"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "financingRate", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> %</div>
+                </div>
+            },
+            {
+                consideration: 'FI Financing duration',
+                value: <div className="d-flex"><TextInputControl min={1} value={financingDuration} is_integer_input={true}
+                                                                 id={"financingDuration"}
+                                                                 onValChange={(v, elem_id) => {
+                                                                     dispatch(keyValueUpdateAction(prefix + "financingDuration", v))
+                                                                     setCurrentFocus({
+                                                                         id: elem_id,
+                                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                                     })
+                                                                 }}
+                                                                 placeholder="number of years"/>
+                    <div className="mt-2 ml-2"> years</div>
+                </div>
             }
         ]
 
@@ -286,7 +363,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                         name: "",
                                         eYear: ""
                                     }
-                                    dispatch(arrayUpdateAction(prefix + "customEYearValues", newItem))
+                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
                                     setIndexEYear(indexEYear + 1);
                                 }}>Add new field
                         </Button>
@@ -294,12 +371,22 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-2">
                         <Card>
                             <DataTable
-                                columns={customEYearColumn}
-                                data={customEYearRows}
+                                columns={operationalCostsColumn}
+                                data={operationalCostsRows}
                                 customStyles={project_styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
                                 className="sliderTable"/>
+                        </Card>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        <Card>
+                            <DataTable columns={considerationsOBRColumn}
+                                       data={considerationsOBRData}
+                                       customStyles={project_styles}
+                                       noHeader={true}
+                                       conditionalRowStyles={conditionalRowStyles}
+                                       className="sliderTable"/>
                         </Card>
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
