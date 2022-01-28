@@ -17,7 +17,7 @@ services:
     tty: true
     volumes:
       - db-data:/var/lib/postgresql/data
-      - ~/renonbill/docker_dev/db/dumps:/dumps
+      - ./db/dumps:/dumps
     networks:
       - backend-network
     secrets:
