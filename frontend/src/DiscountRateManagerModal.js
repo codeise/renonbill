@@ -96,7 +96,6 @@ function DiscountRateManagerModal(props) {
                         selectableRowsHighlight
                         selectableRowsSingle
                         onSelectedRowsChange={() => {
-                            console.log("hellodajdhs")
                         }}
                     />
                 </Card>

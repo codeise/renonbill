@@ -39,7 +39,6 @@ function Register(props) {
                             error_msg += '\<br\/\>'
                         }
                     })
-                    console.log(error_msg)
                     Swal.fire({
                         title: "Error occurred!",
                         html: error_msg

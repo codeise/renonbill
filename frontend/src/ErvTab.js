@@ -21,7 +21,6 @@ function getVarsFromState(state, prefix) {
     return {
         params: state[prefix + "params"],
         outputData: state[prefix + "outputData"],
-        project_cases: state["Project_CasesTable_cases"],
         project_params: state["Project_params"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
@@ -41,7 +40,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_cases, project_params, cases, outputData} = state
+    const {params, project_params, cases, outputData} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -60,12 +59,7 @@ const ErvTab = React.memo(function (props) {
         console.log("setParam", key, value)
         dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
     }
-
-    useEffect(() => {
-        dispatch(prefixUpdateAction(prefix + "CasesTable_cases",
-            {...project_cases, data: project_cases.data}))
-    }, [project_cases])
-
+    
     useEffect(() => {
         if (selectedCase) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,

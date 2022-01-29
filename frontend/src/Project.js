@@ -48,7 +48,6 @@ function Project(props) {
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
-                    console.log("Project_params", r.data.params)
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
@@ -89,7 +88,7 @@ function Project(props) {
                     <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1"
                           className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
-                            <CasesTable state={state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
+                            <CasesTable state={props.state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
                             <Row className="mt-3">
                                 <Col sm="5">
                                     {casesFetched ?
