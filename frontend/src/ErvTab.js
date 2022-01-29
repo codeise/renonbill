@@ -19,6 +19,7 @@ import withReactContent from "sweetalert2-react-content";
 
 function getVarsFromState(state, prefix) {
     return {
+        project_cases: state["Project_CasesTable_cases"],
         params: state[prefix + "params"],
         outputData: state[prefix + "outputData"],
         project_params: state["Project_params"],
@@ -40,7 +41,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_params, cases, outputData} = state
+    const {params, project_params, project_cases, cases, outputData} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -57,6 +58,9 @@ const ErvTab = React.memo(function (props) {
 
     const setParam = (key, value) => dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
 
+    useEffect(() => {
+        dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
+    }, [project_cases])
 
     useEffect(() => {
         if (selectedCase) {
@@ -88,7 +92,7 @@ const ErvTab = React.memo(function (props) {
             <Col sm="6">
                 <TextInputControl value={alias ? params[alias] : ""} {...input_props} disabled={disabled}
                                   onValChange={(v, id) => {
-                                      if(alias) setParam(alias, v)
+                                      if (alias) setParam(alias, v)
                                   }}/>
             </Col>
         </Form.Group>
