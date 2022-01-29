@@ -47,7 +47,8 @@ function Project(props) {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
-                if (Object.keys(r.data.params).length > 0) {
+                const data = r.data
+                if (data && Object.keys(data.params).length > 0) {
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
