@@ -55,11 +55,9 @@ const ErvTab = React.memo(function (props) {
     }
     const inputsDisabled = !selectedCase
 
-    const setParam = (key, value) => {
-        console.log("setParam", key, value)
-        dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
-    }
-    
+    const setParam = (key, value) => dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
+
+
     useEffect(() => {
         if (selectedCase) {
             dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
@@ -90,7 +88,6 @@ const ErvTab = React.memo(function (props) {
             <Col sm="6">
                 <TextInputControl value={alias ? params[alias] : ""} {...input_props} disabled={disabled}
                                   onValChange={(v, id) => {
-                                      console.log("onValChange", v, alias)
                                       if(alias) setParam(alias, v)
                                   }}/>
             </Col>
