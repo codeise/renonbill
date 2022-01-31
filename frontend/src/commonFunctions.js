@@ -4,6 +4,8 @@ import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
 import {editProjectParams} from "./Services/Project";
 
+const UNAUTHORIZED_STATUS_CODE = 302
+
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
         {headers: {'Accept': 'application/json; indent=4'}})
@@ -11,12 +13,14 @@ function getNewTokens(username, password) {
 
 function getRefreshedTokens() {
     let refresh_token = localStorage.getItem("refresh_token")
-    if (!refresh_token) {
-        refresh_token = ""
+    if (refresh_token) {
+        return axios.post(BASE_URL + 'api/token/refresh/', {"refresh": refresh_token},
+            {headers: {'Accept': 'application/json; indent=4'}})
+    } else {
+        return Promise.resolve({
+            failed: true
+        })
     }
-
-    return axios.post(BASE_URL + 'api/token/refresh/', {"refresh": refresh_token},
-        {headers: {'Accept': 'application/json; indent=4'}})
 }
 
 function login(name, password) {
@@ -57,13 +61,16 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             return result
         })
             .catch(error => {
-                    if (error.response.status === 401) {
+                    if (error.response.status === UNAUTHORIZED_STATUS_CODE) {
                         return getRefreshedTokens().then(r => {
-                            localStorage.setItem("access_token", r.data["access"])
-                            localStorage.setItem("refresh_token", r.data["refresh"])
-                            return fetchHelper(r.data["access"])
+                            if (!r.failed) {
+                                localStorage.setItem("access_token", r.data["access"])
+                                localStorage.setItem("refresh_token", r.data["refresh"])
+                                return fetchHelper(r.data["access"])
+                            }
+                            return Promise.resolve()
                         }).catch(error => {
-                            if (error.response.status === 401 || error.response.status === 400) {
+                            if (error.response.status === UNAUTHORIZED_STATUS_CODE || error.response.status === 400) {
                                 if (dispatch) dispatch(keyValueUpdateAction("refreshTokensFailed", true))
                             }
                         })
@@ -280,5 +287,6 @@ export {
     maxValidation,
     setCaretPosition,
     getCaretPosition,
-    downloadFile
+    downloadFile,
+    UNAUTHORIZED_STATUS_CODE
 }

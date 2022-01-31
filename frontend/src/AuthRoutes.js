@@ -21,7 +21,12 @@ const OnlyGuestRoute = ({component: Component, state, ...rest}) => {
     const [authRedirect, setAuthRedirect] = useState(false)
 
     useEffect(() => {
-        getRefreshedTokens().then(r => setAuthRedirect(true)).catch(error => {})
+        getRefreshedTokens().then(r => {
+            if (!r.failed) {
+                setAuthRedirect(true)
+            }
+        }).catch(error => {
+        })
     }, [])
 
     return (

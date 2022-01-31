@@ -1,18 +1,40 @@
+from django.contrib.auth.models import User
 from django.http import Http404
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework_simplejwt.exceptions import InvalidToken
-from rest_framework_simplejwt.serializers import TokenRefreshSerializer
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework_simplejwt.exceptions import InvalidToken, TokenError, AuthenticationFailed
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer, TokenObtainPairSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenViewBase
 
 from .models import Project, Case, Constants
 from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer, CustomTokenObtainPairSerializer
+from django.utils.translation import gettext_lazy as _
 
 
-# Create your views here.
-class CustomTokenObtainPairView(TokenObtainPairView):
-    serializer_class = CustomTokenObtainPairSerializer
+class CustomInvalidToken(AuthenticationFailed):
+    status_code = status.HTTP_302_FOUND
+    default_detail = _('Token is invalid or expired')
+    default_code = 'token_not_valid'
+
+
+class CustomTokenObtainPairView(TokenViewBase):
+    """
+    Takes a set of user credentials and returns an access and refresh JSON web
+    token pair to prove the authentication of those credentials.
+    """
+    serializer_class = TokenObtainPairSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        try:
+            serializer.is_valid(raise_exception=True)
+            user_id = User.objects.filter(username=request.data["username"]).first().id
+            response_data = {**serializer.validated_data, "user_id": user_id}
+        except TokenError as e:
+            raise CustomInvalidToken(e.args[0])
+
+        return Response(response_data, status=status.HTTP_200_OK)
 
 
 class CustomTokenRefreshView(TokenRefreshView):

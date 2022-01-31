@@ -5,7 +5,7 @@ import Card from 'react-bootstrap/Card';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import {Redirect} from "react-router-dom";
-import {isErrorStatusCode, login} from "./commonFunctions";
+import {isErrorStatusCode, login, UNAUTHORIZED_STATUS_CODE} from "./commonFunctions";
 import {keyValueUpdateAction} from "./actions";
 import {home_route, register_route} from "./constants";
 import {Image} from "react-bootstrap";
@@ -29,7 +29,7 @@ function Login(props) {
         }).catch(error => {
             if (error.response) {
                 let error_msg = ""
-                if (error.response.status === 401) {
+                if (error.response.status === UNAUTHORIZED_STATUS_CODE) {
                     error_msg = error.response.data.detail
                 } else if (isErrorStatusCode(error.response.status)) {
                     for (let [key, value] of Object.entries(error.response.data)) {
