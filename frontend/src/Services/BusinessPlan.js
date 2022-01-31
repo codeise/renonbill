@@ -1,0 +1,21 @@
+import {dispatchSetField, fetch} from "../commonFunctions";
+import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
+import _ from "lodash"
+import {BASE_URL} from "../environment_vars";
+
+function addInvestment(name) {
+    return fetch(BASE_URL + 'api/add_investment/', "POST", {name: name})
+}
+
+function addInvestmentValue(year, value, name, project_id) {
+    return fetch(BASE_URL + 'api/add_investment_value/', 'POST', {
+        year: year,
+        value: value,
+        name: name,
+        project_id: project_id
+    })
+}
+
+export {
+    addInvestment, addInvestmentValue
+}

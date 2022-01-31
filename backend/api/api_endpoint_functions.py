@@ -8,8 +8,9 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
-from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer
+from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer, \
+    BpProjectsSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
@@ -264,8 +265,9 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
-                                 matrices, ui_output, vita)
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p,
+                                                  matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area, report)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
@@ -441,3 +443,29 @@ def calculate_bp_data(request):
     # serializer = BpInvestmentSerializer(data, many=True)
     # serializer.data to response
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def add_investment(request):
+    serializer = BpInvestmentSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+def add_investment_value(request):
+    investment = BpInvestment.objects.filter(name=request.data['name']).first()
+    request_data = {'year': request.data['year'],
+                    'value': request.data['value'],
+                    'investment_id': investment.id,
+                    'project_id': request.data['project_id']}
+    serializer = BpProjectsSerializer(data=request_data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+# @api_view(['POST'])
+# def insert_business_plan_data(request):

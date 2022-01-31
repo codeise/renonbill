@@ -11,6 +11,7 @@ import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUp
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
+import {addInvestment, addInvestmentValue} from "./Services/BusinessPlan";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -173,7 +174,7 @@ const BusinessPlanTab = React.memo(function (props) {
             getBPDataElem(2, "Government Subsidy", "gsValues")
         ]
 
-        const customColumn = [{name: 'investment name', selector: 'name',minWidth:"150px"}].concat(yearArr.map((c, i) => {
+        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -253,6 +254,41 @@ const BusinessPlanTab = React.memo(function (props) {
                 </div>
             }
         ]
+
+        function addInvestments() {
+            return investmentsValues.reduce((p, item) => {
+                return p.then(() => addInvestment(item.name))
+            }, Promise.resolve())
+        }
+
+        function addInvestmentValues() {
+            return investmentsValues.reduce((a1, item) => {
+                let i = 0;
+                return a1.then(() => {
+                    return Object.keys(item).reduce((a2, c) => {
+                        let return_val = a2.then(() => {
+                            let return_promise = Promise.resolve()
+                            if (!(c === 'id' ||  c === 'name')) {
+                                return_promise = addInvestmentValue(parseInt(c.slice(4)), item[c], item.name, project_id)
+                            }
+                            return return_promise
+                        })
+                        i++;
+                        return return_val
+                    }, Promise.resolve())
+                })
+            }, Promise.resolve())
+        }
+
+        function calculate() {
+            handleShow()
+            addInvestments().then(() => {
+                if (project_id) {
+                    return addInvestmentValues()
+                }
+                return Promise.resolve()
+            })
+        }
 
         return (
             <div>
@@ -394,7 +430,11 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
-                                onClick={handleShow}>Calculate
+                                onClick={() => {
+                                    handleShow()
+                                    calculate()
+                                }}
+                        > Calculate
                         </Button>
                     </Col>
                     <Col sm="12">
