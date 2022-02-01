@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
@@ -8,7 +9,7 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data
+from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data, BpProject
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer, \
     BpProjectsSerializer
 from api.services.constants import get_case_data, import_constants
@@ -28,6 +29,7 @@ from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
 import json
+
 
 
 @api_view(['POST'])
@@ -461,6 +463,9 @@ def add_investment_value(request):
                     'value': request.data['value'],
                     'investment_id': investment.id,
                     'project_id': request.data['project_id']}
+    bp_project_investment = BpProject.objects.filter(Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
+    if bp_project_investment.exists():
+        x = 1
     serializer = BpProjectsSerializer(data=request_data)
     if serializer.is_valid():
         serializer.save()

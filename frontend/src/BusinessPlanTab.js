@@ -119,7 +119,8 @@ const BusinessPlanTab = React.memo(function (props) {
             dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
-        }, [investmentsValues])
+        }, [years, investmentsValues])
+
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
                     return {
@@ -264,11 +265,12 @@ const BusinessPlanTab = React.memo(function (props) {
         function addInvestmentValues() {
             return investmentsValues.reduce((a1, item) => {
                 let i = 0;
+                console.log("itemmmmmm", item)
                 return a1.then(() => {
                     return Object.keys(item).reduce((a2, c) => {
                         let return_val = a2.then(() => {
                             let return_promise = Promise.resolve()
-                            if (!(c === 'id' ||  c === 'name')) {
+                            if (!(c === 'id' || c === 'name')) {
                                 return_promise = addInvestmentValue(parseInt(c.slice(4)), item[c], item.name, project_id)
                             }
                             return return_promise
