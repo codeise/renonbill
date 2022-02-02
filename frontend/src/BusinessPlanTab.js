@@ -3,7 +3,13 @@ import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
-import {createObjectByYears, getCaretPosition, getPropsAreEqualFunction, setCaretPosition} from "./commonFunctions";
+import {
+    createObjectByYears,
+    dispatchSetField,
+    getCaretPosition,
+    getPropsAreEqualFunction,
+    setCaretPosition
+} from "./commonFunctions";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
@@ -31,7 +37,7 @@ function getVarsFromState(state, prefix) {
         percentageFinanced: state[prefix + "percentageFinanced"],
         financingRate: state[prefix + "financingRate"],
         financingDuration: state[prefix + "financingDuration"],
-        years: state[prefix + "years"],
+        years: state["Project_params"]['bp_year'],
     }
 }
 
@@ -76,7 +82,9 @@ const BusinessPlanTab = React.memo(function (props) {
         const [index, setIndex] = useState(1);
         const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
-        const setYears = v => dispatch(keyValueUpdateAction(prefix + "years", v))
+        const setYears = v => {
+            dispatchSetField(dispatch, "Project_params", "bp_year", v)
+        }
         const yearArr = Array(years).fill(2)
 
         useEffect(() => {
@@ -120,6 +128,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [years, investmentsValues])
+
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
@@ -302,7 +311,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="3">
-                        <TextInputControl min={1} value={state['years']} is_integer_input={true}
+                        <TextInputControl min={1} value={years} is_integer_input={true}
                                           onValChange={(v, id) => setYears(v)}
                                           placeholder="number of years"/>
                     </Col>

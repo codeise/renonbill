@@ -230,6 +230,7 @@ const default_project_params = {
     weight_Epsav: "",
     ...default_project_rating_params,
     ...MonteCarlo_default,
+    bp_year: 6
 };
 const BusinessPlan_years_default = 6;
 

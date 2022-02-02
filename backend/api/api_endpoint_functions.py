@@ -463,14 +463,25 @@ def add_investment_value(request):
                     'value': request.data['value'],
                     'investment_id': investment.id,
                     'project_id': request.data['project_id']}
+    serializer = BpProjectsSerializer(data=request_data)
     bp_project_investment = BpProject.objects.filter(Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
     if bp_project_investment.exists():
-        x = 1
-    serializer = BpProjectsSerializer(data=request_data)
+        year = bp_project_investment.filter(year=request_data['year'])
+        if year.exists():
+            tmp = year.first()
+            tmp.value = request_data['value']
+            tmp.save(force_update=True)
+        else:
+            return create_bp_project(serializer)
+    else:
+        return create_bp_project(serializer)
+    return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+def create_bp_project(serializer):
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 # @api_view(['POST'])
 # def insert_business_plan_data(request):
