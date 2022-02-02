@@ -85,15 +85,22 @@ const BusinessPlanTab = React.memo(function (props) {
         const [currentFocus, setCurrentFocus] = useState(null)
         const setYears = v => {
             dispatchSetField(dispatch, "Project_params", "bp_year", v)
-            return editProjectParams(project_id, {
+            editProjectParams(project_id, {
                 ...projectParams,
                 bp_year: v
             })
-
+            if(v) {
+                dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
+                    return {
+                        id: item.id,
+                        name: item.name,
+                        ...createObjectByYears(v, i => item["year" + i] ?? "")
+                    }
+                })))
+            }
         }
         const years = projectParams.bp_year
-        const yearArr = Array(years).fill(2)
-
+        const yearArr = Array(years).fill("")
 
         useEffect(() => {
             if (currentFocus) {
@@ -104,6 +111,34 @@ const BusinessPlanTab = React.memo(function (props) {
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
         }, [project_cases])
+
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
+                getCustomValue2ToCustomValue(i + 1, item)
+            )))
+        }, [years, investmentsValues])
+
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
+                    return {
+                        id: 'eYear' + (id + 1),
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"}
+                                         item={item} toUpdate={"operationalCostsValues"}
+                                         setFocus={setCurrentFocus}/>,
+                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)} min={0}
+                                                 onValChange={(v, elem_id) => {
+                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
+                                                         "eYear", v))
+                                                     setCurrentFocus({
+                                                         id: elem_id,
+                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                     })
+                                                 }}/>
+
+                    }
+                }
+            )))
+        }, [operationalCostsValues])
 
         const handleShow = () => {
             setShow(true)
@@ -130,43 +165,6 @@ const BusinessPlanTab = React.memo(function (props) {
                                       }}/>)
             }
         }
-
-        useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
-                getCustomValue2ToCustomValue(i + 1, item)
-            )))
-        }, [years, investmentsValues])
-
-        useEffect(() => {
-         /*   dispatch(arrayUpdateAction(prefix + "investmentsValues", {
-                id: investmentsValues.id,
-                name: investmentsValues.name,
-                ...createObjectByYears(years, i => "")
-            }))*/
-        }, [years])
-
-
-        useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
-                    return {
-                        id: 'eYear' + (id + 1),
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"}
-                                         item={item} toUpdate={"operationalCostsValues"}
-                                         setFocus={setCurrentFocus}/>,
-                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)} min={0}
-                                                 onValChange={(v, elem_id) => {
-                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
-                                                         "eYear", v))
-                                                     setCurrentFocus({
-                                                         id: elem_id,
-                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                     })
-                                                 }}/>
-
-                    }
-                }
-            )))
-        }, [operationalCostsValues])
 
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
