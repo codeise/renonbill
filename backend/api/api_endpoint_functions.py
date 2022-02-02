@@ -475,7 +475,7 @@ def add_investment_value(request):
             return create_bp_project(serializer)
     else:
         return create_bp_project(serializer)
-    return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.initial_data, status=status.HTTP_201_CREATED)
 
 
 def create_bp_project(serializer):
@@ -483,5 +483,17 @@ def create_bp_project(serializer):
         serializer.save()
         return Response(serializer.data, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+def delete_unused_investment_years(request):
+    project = Project.objects.filter(pk=request.data["project_id"]).get()
+    try:
+        BpProject.objects.filter(
+            Q(project_id=request.data['project_id']) & Q(year__gt=project.params['bp_year'])).delete()
+    except BpProject.DoesNotExist:
+        return Response({}, status=status.HTTP_201_CREATED)
+    return Response({}, status=status.HTTP_201_CREATED)
+
 # @api_view(['POST'])
 # def insert_business_plan_data(request):

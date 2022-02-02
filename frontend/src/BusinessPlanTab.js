@@ -17,7 +17,8 @@ import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUp
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
-import {addInvestment, addInvestmentValue} from "./Services/BusinessPlan";
+import {addInvestment, addInvestmentValue, deleteUnusedYears} from "./Services/BusinessPlan";
+import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -37,7 +38,7 @@ function getVarsFromState(state, prefix) {
         percentageFinanced: state[prefix + "percentageFinanced"],
         financingRate: state[prefix + "financingRate"],
         financingDuration: state[prefix + "financingDuration"],
-        years: state["Project_params"]['bp_year'],
+        projectParams: state["Project_params"],
     }
 }
 
@@ -64,7 +65,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
         const {
-            years,
+            projectParams,
             ocValue,
             osValue,
             esValue,
@@ -84,8 +85,15 @@ const BusinessPlanTab = React.memo(function (props) {
         const [currentFocus, setCurrentFocus] = useState(null)
         const setYears = v => {
             dispatchSetField(dispatch, "Project_params", "bp_year", v)
+            return editProjectParams(project_id, {
+                ...projectParams,
+                bp_year: v
+            })
+
         }
+        const years = projectParams.bp_year
         const yearArr = Array(years).fill(2)
+
 
         useEffect(() => {
             if (currentFocus) {
@@ -128,6 +136,14 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [years, investmentsValues])
+
+        useEffect(() => {
+         /*   dispatch(arrayUpdateAction(prefix + "investmentsValues", {
+                id: investmentsValues.id,
+                name: investmentsValues.name,
+                ...createObjectByYears(years, i => "")
+            }))*/
+        }, [years])
 
 
         useEffect(() => {
@@ -274,7 +290,6 @@ const BusinessPlanTab = React.memo(function (props) {
         function addInvestmentValues() {
             return investmentsValues.reduce((a1, item) => {
                 let i = 0;
-                console.log("itemmmmmm", item)
                 return a1.then(() => {
                     return Object.keys(item).reduce((a2, c) => {
                         let return_val = a2.then(() => {
@@ -299,6 +314,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
                 return Promise.resolve()
             })
+            deleteUnusedYears(project_id)
         }
 
         return (
