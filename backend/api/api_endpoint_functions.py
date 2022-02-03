@@ -502,7 +502,8 @@ def delete_unused_investments(request):
     investment_ids = []
     for values in request.data['investment_values']:
         investment = BpInvestment.objects.filter(name=values['name']).first()
-        investment_ids.append(investment.id)
+        if investment:
+            investment_ids.append(investment.id)
     BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=request.data['project_id'])).delete()
     return Response({}, status=status.HTTP_201_CREATED)
 
@@ -515,7 +516,7 @@ def add_bp_case(request):
         tmp.renovation_count = request.data['renovation_count']
         tmp.government_subsidy = request.data['government_subsidy']
         tmp.save(force_update=True)
-        return Response({}, status=status.HTTP_400_BAD_REQUEST)
+        return Response({}, status=status.HTTP_201_CREATED)
     else:
         if serializer.is_valid():
             serializer.save()

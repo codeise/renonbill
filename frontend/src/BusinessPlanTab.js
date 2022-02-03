@@ -309,7 +309,6 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function addBpCaseValues() {
             for (let year = 1; year <= usedYear; year++) {
-                console.log(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
                 addBpCase(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
             }
         }
