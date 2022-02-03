@@ -443,14 +443,15 @@ const defaultState = {
     BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
-    BusinessPlan_operationalCostsValues:[],
-    BusinessPlan_operationalCostsRows:[],
+    BusinessPlan_operationalCostsValues: [],
+    BusinessPlan_operationalCostsRows: [],
     BusinessPlan_percentageFinanced: 0,
     BusinessPlan_financingRate: 0,
     BusinessPlan_financingDuration: 0,
     BusinessPlan_oc: 0,
     BusinessPlan_os: 0,
     BusinessPlan_es: 0,
+    BusinessPlan_usedYear: 0
 
 }
 
