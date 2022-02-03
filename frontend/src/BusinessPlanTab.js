@@ -17,7 +17,13 @@ import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUp
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
-import {addInvestment, addInvestmentValue, deleteUnusedInvestments, deleteUnusedYears} from "./Services/BusinessPlan";
+import {
+    addBpCase,
+    addInvestment,
+    addInvestmentValue, deleteUnusedCaseYears,
+    deleteUnusedInvestments, deleteUnusedInvestmentYears,
+    deleteUnusedYears
+} from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase} from "./Services/Case";
 
@@ -71,6 +77,8 @@ const BusinessPlanTab = React.memo(function (props) {
             ocValue,
             osValue,
             esValue,
+            nrValues,
+            gsValues,
             investmentsRows,
             investmentsValues,
             operationalCostsRows,
@@ -106,6 +114,12 @@ const BusinessPlanTab = React.memo(function (props) {
                     ...createObjectByYears(years_count, i => item["year" + i] ?? "")
                 }
             })))
+            dispatch(keyValueUpdateAction(prefix + "nrValues", {
+                ...createObjectByYears(years_count, i => nrValues["year" + i] ?? "")
+            }))
+            dispatch(keyValueUpdateAction(prefix + "gsValues", {
+                ...createObjectByYears(years_count, i => gsValues["year" + i] ?? "")
+            }))
         }
 
         const years_count = projectParams.bp_year
@@ -293,6 +307,13 @@ const BusinessPlanTab = React.memo(function (props) {
             }, Promise.resolve())
         }
 
+        function addBpCaseValues() {
+            for (let year = 1; year <= usedYear; year++) {
+                console.log(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
+                addBpCase(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
+            }
+        }
+
         function addInvestmentValues() {
             return investmentsValues.reduce((a1, item) => {
                 let i = 0;
@@ -321,7 +342,10 @@ const BusinessPlanTab = React.memo(function (props) {
                 return Promise.resolve()
             })
             deleteUnusedInvestments(investmentsValues, project_id)
-            deleteUnusedYears(project_id)
+            deleteUnusedInvestmentYears(project_id)
+            addBpCaseValues()
+            deleteUnusedCaseYears(selected_case.id,usedYear)
+
             editCase(selected_case.id, project_id, {
                 ...selected_case.common_params,
                 on_bill_component: ocValue,

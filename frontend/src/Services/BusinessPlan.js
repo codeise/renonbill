@@ -16,7 +16,7 @@ function addInvestmentValue(year, value, name, project_id) {
     })
 }
 
-function deleteUnusedYears(project_id) {
+function deleteUnusedInvestmentYears(project_id) {
     return fetch(BASE_URL + 'api/delete_unused_investment_years/', 'POST', {
         project_id: project_id
     })
@@ -29,6 +29,27 @@ function deleteUnusedInvestments(investmentValues, project_id) {
     })
 }
 
+function addBpCase(year, nrValue, gsValue, case_id) {
+    return fetch(BASE_URL + 'api/add_bp_case/', 'POST', {
+        year: year,
+        renovation_count: nrValue,
+        government_subsidy: gsValue,
+        case_id: case_id
+    })
+}
+
+function deleteUnusedCaseYears(case_id, year) {
+    return fetch(BASE_URL + 'api/delete_unused_case_years/', 'POST', {
+        case_id: case_id,
+        year: year
+    })
+}
+
 export {
-    addInvestment, addInvestmentValue, deleteUnusedYears, deleteUnusedInvestments
+    addInvestment,
+    addInvestmentValue,
+    deleteUnusedInvestmentYears,
+    deleteUnusedInvestments,
+    addBpCase,
+    deleteUnusedCaseYears
 }

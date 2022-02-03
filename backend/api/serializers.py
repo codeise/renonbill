@@ -4,7 +4,7 @@ from rest_framework.fields import JSONField
 from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
-from .models import Project, Case, Constants, BpInvestment, BpProject
+from .models import Project, Case, Constants, BpInvestment, BpProject, BpCase
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -91,3 +91,11 @@ class BpProjectsSerializer(serializers.ModelSerializer):
     class Meta:
         model = BpProject
         fields = ['id', 'year', 'value', 'investment_id', 'project_id']
+
+
+class BpCasesSerializer(serializers.ModelSerializer):
+    case_id = PrimaryKeyRelatedField(source='case', queryset=Case.objects.all())
+
+    class Meta:
+        model = BpCase
+        fields = ['id', 'year', 'renovation_count', 'government_subsidy', 'case_id']
