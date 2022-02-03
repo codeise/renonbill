@@ -474,6 +474,7 @@ def add_investment_value(request):
         else:
             return create_bp_project(serializer)
     else:
+
         return create_bp_project(serializer)
     return Response(serializer.initial_data, status=status.HTTP_201_CREATED)
 
@@ -493,6 +494,16 @@ def delete_unused_investment_years(request):
             Q(project_id=request.data['project_id']) & Q(year__gt=project.params['bp_year'])).delete()
     except BpProject.DoesNotExist:
         return Response({}, status=status.HTTP_201_CREATED)
+    return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def delete_unused_investments(request):
+    investment_ids = []
+    for values in request.data['investment_values']:
+        investment = BpInvestment.objects.filter(name=values['name']).first()
+        investment_ids.append(investment.id)
+    BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=request.data['project_id'])).delete()
     return Response({}, status=status.HTTP_201_CREATED)
 
 # @api_view(['POST'])

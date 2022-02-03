@@ -17,7 +17,7 @@ import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUp
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
-import {addInvestment, addInvestmentValue, deleteUnusedYears} from "./Services/BusinessPlan";
+import {addInvestment, addInvestmentValue, deleteUnusedInvestments, deleteUnusedYears} from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 
 function getVarsFromState(state, prefix) {
@@ -317,6 +317,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
                 return Promise.resolve()
             })
+            deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedYears(project_id)
         }
 

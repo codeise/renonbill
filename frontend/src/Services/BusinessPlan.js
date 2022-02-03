@@ -22,6 +22,13 @@ function deleteUnusedYears(project_id) {
     })
 }
 
+function deleteUnusedInvestments(investmentValues, project_id) {
+    return fetch(BASE_URL + 'api/delete_unused_investments/', 'POST', {
+        investment_values: investmentValues,
+        project_id: project_id
+    })
+}
+
 export {
-    addInvestment, addInvestmentValue, deleteUnusedYears
+    addInvestment, addInvestmentValue, deleteUnusedYears, deleteUnusedInvestments
 }

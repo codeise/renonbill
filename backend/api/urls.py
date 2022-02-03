@@ -21,7 +21,7 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
     run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
-    add_investment_value, delete_unused_investment_years
+    add_investment_value, delete_unused_investment_years, delete_unused_investments
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -69,5 +69,6 @@ urlpatterns = [
     path('bp_outputs/', calculate_bp_data, name='bp-outputs'),
     path('add_investment/', add_investment, name='add-investment'),
     path('add_investment_value/', add_investment_value, name='add-investment-value'),
-    path('delete_unused_investment_years/', delete_unused_investment_years, name='delete-unused-investment-years')
+    path('delete_unused_investment_years/', delete_unused_investment_years, name='delete-unused-investment-years'),
+    path('delete_unused_investments/', delete_unused_investments, name='delete-unused-investments'),
 ]
