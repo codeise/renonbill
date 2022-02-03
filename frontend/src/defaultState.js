@@ -39,6 +39,12 @@ const default_case_common_params = {
     default_churn_rate_95: 0,
 }
 
+const business_renovation_data = {
+    on_bill_component: 4,
+    on_bill_scheme: 0,
+    energy_savings: 0,
+}
+
 const Project_EditCase_temporaryCase_default = {
     country: "",
     city: "",
@@ -53,6 +59,7 @@ const Project_EditCase_temporaryCase_default = {
     shape: null,
     volume: null,
     ...default_case_common_params,
+    ...business_renovation_data,
 }
 
 const NonEnergyBenefits_params_default = {

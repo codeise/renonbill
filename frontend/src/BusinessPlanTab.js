@@ -19,6 +19,7 @@ import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {addInvestment, addInvestmentValue, deleteUnusedInvestments, deleteUnusedYears} from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
+import {editCase} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -28,9 +29,9 @@ function getVarsFromState(state, prefix) {
         params: state[prefix + "params"],
         nrValues: state[prefix + "nrValues"],
         gsValues: state[prefix + "gsValues"],
-        ocValue: state[prefix + "oc"],
-        osValue: state[prefix + "os"],
-        esValue: state[prefix + "es"],
+        ocValue: state["Project_EditCase_temporaryCase"].on_bill_component,
+        osValue: state["Project_EditCase_temporaryCase"].on_bill_scheme,
+        esValue: state["Project_EditCase_temporaryCase"].energy_savings,
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
         operationalCostsRows: state[prefix + "operationalCostsRows"],
@@ -85,14 +86,14 @@ const BusinessPlanTab = React.memo(function (props) {
         const [index, setIndex] = useState(1);
         const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
-        const setYears = v => {
-            console.log('v', v)
-            dispatchSetField(dispatch, "Project_params", "bp_year", v)
+        const project_editCase = "Project_EditCase_temporaryCase"
 
+        const selected_case = state["cases"].selected[0]
+        const setYears = v => {
+            dispatchSetField(dispatch, "Project_params", "bp_year", v)
         }
 
         function updateTableColumns() {
-            console.log('years count ', years_count)
             dispatch(keyValueUpdateAction(prefix + "usedYear", years_count))
             editProjectParams(project_id, {
                 ...projectParams,
@@ -125,6 +126,8 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [usedYear, investmentsValues])
+        useEffect(() => {
+        }, [osValue])
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
@@ -319,6 +322,12 @@ const BusinessPlanTab = React.memo(function (props) {
             })
             deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedYears(project_id)
+            editCase(selected_case.id, project_id, {
+                ...selected_case.common_params,
+                on_bill_component: ocValue,
+                on_bill_scheme: osValue,
+                energy_savings: esValue
+            }, selected_case.current_params, selected_case.planned_params)
         }
 
         return (
@@ -362,9 +371,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Onbill Component:
-                                        <TextInputControl id={prefix + "oc"} value={ocValue} min={0}
-                                                          onValChange={(v, id) => {
-                                                              dispatch(keyValueUpdateAction(prefix + "oc", v))
+                                        <TextInputControl id={prefix + "oc"}
+                                                          value={ocValue} min={0}
+                                                          onValChange={v => {
+                                                              dispatch(prefixUpdateAction(project_editCase, {
+                                                                  on_bill_component: v
+                                                              }))
                                                               setCurrentFocus({
                                                                   id: prefix + "oc",
                                                                   pos: getCaretPosition(document.getElementById(prefix + "oc"))
@@ -376,9 +388,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Onbill Scheme:
-                                        <TextInputControl id={prefix + "os"} value={osValue} min={0}
-                                                          onValChange={(v, id) => {
-                                                              dispatch(keyValueUpdateAction(prefix + "os", v))
+                                        <TextInputControl id={prefix + "os"}
+                                                          value={osValue} min={0}
+                                                          onValChange={v => {
+                                                              dispatch(prefixUpdateAction(project_editCase, {
+                                                                  on_bill_scheme: v
+                                                              }))
                                                               setCurrentFocus({
                                                                   id: prefix + "os",
                                                                   pos: getCaretPosition(document.getElementById(prefix + "os"))
@@ -390,8 +405,10 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Energy Savings:
                                         <TextInputControl id={prefix + "es"} value={esValue} min={0}
-                                                          onValChange={(v, id) => {
-                                                              dispatch(keyValueUpdateAction(prefix + "es", v))
+                                                          onValChange={v => {
+                                                              dispatch(prefixUpdateAction(project_editCase, {
+                                                                  energy_savings: v
+                                                              }))
                                                               setCurrentFocus({
                                                                   id: prefix + "es",
                                                                   pos: getCaretPosition(document.getElementById(prefix + "es"))
