@@ -20,9 +20,8 @@ import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
     addBpCase,
     addInvestment,
-    addInvestmentValue, addOBRItem, deleteUnusedCaseYears,
+    addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears,
-    deleteUnusedYears
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase} from "./Services/Case";
@@ -145,14 +144,14 @@ const BusinessPlanTab = React.memo(function (props) {
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
                     return {
-                        id: 'eYear' + (id + 1),
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"eName"} _key={"eName"}
+                        id: 'operationalCost' + (id + 1),
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"name"} _key={"name"}
                                          item={item} toUpdate={"operationalCostsValues"}
                                          setFocus={setCurrentFocus}/>,
-                        eYear: <TextInputControl key={id} value={item["eYear"]} id={"eYear" + (id + 1)} min={0}
+                        value: <TextInputControl key={id} value={item["value"]} id={"value" + (id + 1)} min={0}
                                                  onValChange={(v, elem_id) => {
                                                      dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
-                                                         "eYear", v))
+                                                         "value", v))
                                                      setCurrentFocus({
                                                          id: elem_id,
                                                          pos: getCaretPosition(document.getElementById(elem_id))
@@ -238,7 +237,7 @@ const BusinessPlanTab = React.memo(function (props) {
             },
             {
                 name: '€/Year',
-                selector: 'eYear',
+                selector: 'value',
                 style: {marginBottom: '7px', marginTop: '7px'},
             }
         ]
@@ -300,16 +299,23 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         ]
 
-        function addInvestments() {
-            return investmentsValues.reduce((p, item) => {
+        function addInvestments(arr) {
+            return arr.reduce((p, item) => {
                 return p.then(() => addInvestment(item.name))
             }, Promise.resolve())
         }
 
+
         function addOBRData() {
-             addOBRItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
-             addOBRItem(project_id, considerationsOBRData[1].consideration, financingRate)
-             addOBRItem(project_id, considerationsOBRData[2].consideration, financingDuration)
+            addOperationalCostItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
+            addOperationalCostItem(project_id, considerationsOBRData[1].consideration, financingRate)
+            addOperationalCostItem(project_id, considerationsOBRData[2].consideration, financingDuration)
+        }
+
+        function addOperationalCostData() {
+            operationalCostsValues.map(item => {
+                addOperationalCostItem(project_id, item.name, item.value)
+            })
         }
 
         function addBpCaseValues() {
@@ -339,7 +345,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function calculate() {
             handleShow()
-            addInvestments().then(() => {
+            addInvestments(investmentsValues).then(() => {
                 if (project_id) {
                     return addInvestmentValues()
                 }
@@ -349,6 +355,12 @@ const BusinessPlanTab = React.memo(function (props) {
             deleteUnusedInvestmentYears(project_id)
             addBpCaseValues()
             deleteUnusedCaseYears(selected_case.id, usedYear)
+            addInvestments(operationalCostsValues).then(() => {
+                if (project_id) {
+                    addOperationalCostData()
+                }
+                return Promise.resolve()
+            })
             addOBRData()
             editCase(selected_case.id, project_id, {
                 ...selected_case.common_params,
@@ -477,7 +489,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                     const newItem = {
                                         id: indexEYear,
                                         name: "",
-                                        eYear: ""
+                                        value: ""
                                     }
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
                                     setIndexEYear(indexEYear + 1);
