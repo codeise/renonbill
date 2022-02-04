@@ -9,9 +9,10 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data, BpProject, BpCase
+from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data, \
+    BpProject, BpCase, OcProject
 from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer, \
-    BpProjectsSerializer, BpCasesSerializer
+    BpProjectsSerializer, BpCasesSerializer, OcProjectSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
@@ -29,7 +30,6 @@ from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
 import json
-
 
 
 @api_view(['POST'])
@@ -530,6 +530,26 @@ def delete_unused_case_years(request):
     except BpProject.DoesNotExist:
         return Response({}, status=status.HTTP_201_CREATED)
     return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def add_obr_item(request):
+    investment = BpInvestment.objects.filter(name=request.data['investment_name']).first()
+    entry = OcProject.objects.filter(Q(project_id=request.data['project_id']) & Q(investment_id=investment.id))
+    if entry.exists():
+        tmp = entry.first()
+        tmp.value = request.data['value']
+        tmp.save(force_update=True)
+        return Response({}, status=status.HTTP_201_CREATED)
+    else:
+        request_data = {'value': request.data['value'],
+                        'investment_id': investment.id,
+                        'project_id': request.data['project_id']}
+        serializer = OcProjectSerializer(data=request_data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 # @api_view(['POST'])

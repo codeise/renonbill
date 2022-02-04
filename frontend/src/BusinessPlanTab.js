@@ -20,7 +20,7 @@ import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
     addBpCase,
     addInvestment,
-    addInvestmentValue, deleteUnusedCaseYears,
+    addInvestmentValue, addOBRItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears,
     deleteUnusedYears
 } from "./Services/BusinessPlan";
@@ -140,8 +140,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [usedYear, investmentsValues])
-        useEffect(() => {
-        }, [osValue])
+
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
@@ -238,7 +237,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 style: {marginBottom: '7px', marginTop: '7px'},
             },
             {
-                name: 'E/Year',
+                name: '€/Year',
                 selector: 'eYear',
                 style: {marginBottom: '7px', marginTop: '7px'},
             }
@@ -307,6 +306,12 @@ const BusinessPlanTab = React.memo(function (props) {
             }, Promise.resolve())
         }
 
+        function addOBRData() {
+             addOBRItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
+             addOBRItem(project_id, considerationsOBRData[1].consideration, financingRate)
+             addOBRItem(project_id, considerationsOBRData[2].consideration, financingDuration)
+        }
+
         function addBpCaseValues() {
             for (let year = 1; year <= usedYear; year++) {
                 addBpCase(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
@@ -343,8 +348,8 @@ const BusinessPlanTab = React.memo(function (props) {
             deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedInvestmentYears(project_id)
             addBpCaseValues()
-            deleteUnusedCaseYears(selected_case.id,usedYear)
-
+            deleteUnusedCaseYears(selected_case.id, usedYear)
+            addOBRData()
             editCase(selected_case.id, project_id, {
                 ...selected_case.common_params,
                 on_bill_component: ocValue,

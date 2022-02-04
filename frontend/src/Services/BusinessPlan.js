@@ -45,11 +45,20 @@ function deleteUnusedCaseYears(case_id, year) {
     })
 }
 
+function addOBRItem(project_id, investment_name, value) {
+    return fetch(BASE_URL + 'api/add_obr_item/', 'POST', {
+        project_id: project_id,
+        investment_name: investment_name,
+        value: value
+    })
+}
+
 export {
     addInvestment,
     addInvestmentValue,
     deleteUnusedInvestmentYears,
     deleteUnusedInvestments,
     addBpCase,
-    deleteUnusedCaseYears
+    deleteUnusedCaseYears,
+    addOBRItem
 }
