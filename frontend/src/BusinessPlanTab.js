@@ -53,11 +53,11 @@ function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
 
-const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate}) => {
+const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null}) => {
     return <Form.Control
         type={"text"}
         size={"sm"}
-        id={id + _key}
+        id={elemID ? elemID : id + _key}
         key={_key}
         value={item ? item[_key] : ""}
         onChange={e => {
@@ -142,15 +142,16 @@ const BusinessPlanTab = React.memo(function (props) {
 
 
         useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, id) => {
+            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, i) => {
+                    const id = i + 1;
                     return {
-                        id: 'operationalCost' + (id + 1),
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id + 1} key={"name"} _key={"name"}
-                                         item={item} toUpdate={"operationalCostsValues"}
+                        id: id,
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
+                                         item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
                                          setFocus={setCurrentFocus}/>,
-                        value: <TextInputControl key={id} value={item["value"]} id={"value" + (id + 1)} min={0}
+                        value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
                                                  onValChange={(v, elem_id) => {
-                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id + 1,
+                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
                                                          "value", v))
                                                      setCurrentFocus({
                                                          id: elem_id,
