@@ -1,3 +1,4 @@
+from django.db.models import Q
 from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.decorators import api_view
@@ -8,8 +9,10 @@ from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_com
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
 from api.services.project import save_rating_data, save_report_data
 from backend.settings import MEDIA_ROOT
-from api.models import Constants, Project, Case, get_default_report_data, get_default_rating_data
-from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer
+from api.models import Constants, Project, Case, BpInvestment, get_default_report_data, get_default_rating_data, \
+    BpProject, BpCase, OcProject
+from api.serializers import CaseSerializer, ProjectSerializer, ConstantsSerializer, BpInvestmentSerializer, \
+    BpProjectsSerializer, BpCasesSerializer, OcProjectSerializer
 from api.services.constants import get_case_data, import_constants
 from api.services import case as case_service
 from api.services import project as project_service
@@ -264,8 +267,9 @@ def get_rating_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
-    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report, statics, p,
-                                 matrices, ui_output, vita)
+    pub_rating, floor_area, cashflow, costs = npv(vitamax, cases, constants, outflag, project, pub_rating, report,
+                                                  statics, p,
+                                                  matrices, ui_output, vita)
     save_rating_data(project.id, pub_rating)
     project_rating_update(project, project.rating_data, ui_output, floor_area, report)
     fixed_costs_main(project, cases, constants, report, None, 0, vitamax)
@@ -441,3 +445,112 @@ def calculate_bp_data(request):
     # serializer = BpInvestmentSerializer(data, many=True)
     # serializer.data to response
     return Response(ui_output, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def add_investment(request):
+    serializer = BpInvestmentSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+def add_investment_value(request):
+    investment = BpInvestment.objects.filter(name=request.data['name']).first()
+    request_data = {'year': request.data['year'],
+                    'value': request.data['value'],
+                    'investment_id': investment.id,
+                    'project_id': request.data['project_id']}
+    serializer = BpProjectsSerializer(data=request_data)
+    bp_project_investment = BpProject.objects.filter(Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
+    if bp_project_investment.exists():
+        year = bp_project_investment.filter(year=request_data['year'])
+        if year.exists():
+            tmp = year.first()
+            tmp.value = request_data['value']
+            tmp.save(force_update=True)
+        else:
+            return create_bp_project(serializer)
+    else:
+
+        return create_bp_project(serializer)
+    return Response(serializer.initial_data, status=status.HTTP_201_CREATED)
+
+
+def create_bp_project(serializer):
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['POST'])
+def delete_unused_investment_years(request):
+    project = Project.objects.filter(pk=request.data["project_id"]).get()
+    try:
+        BpProject.objects.filter(
+            Q(project_id=request.data['project_id']) & Q(year__gt=project.params['bp_year'])).delete()
+    except BpProject.DoesNotExist:
+        return Response({}, status=status.HTTP_201_CREATED)
+    return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def delete_unused_investments(request):
+    investment_ids = []
+    for values in request.data['investment_values']:
+        investment = BpInvestment.objects.filter(name=values['name']).first()
+        if investment:
+            investment_ids.append(investment.id)
+    BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=request.data['project_id'])).delete()
+    return Response({}, status=status.HTTP_201_CREATED)
+
+@api_view(['POST'])
+def add_bp_case(request):
+    bp_case = BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year=request.data['year']))
+    serializer = BpCasesSerializer(data=request.data)
+    if bp_case.exists():
+        tmp = bp_case.first()
+        tmp.renovation_count = request.data['renovation_count']
+        tmp.government_subsidy = request.data['government_subsidy']
+        tmp.save(force_update=True)
+        return Response({}, status=status.HTTP_201_CREATED)
+    else:
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['POST'])
+def delete_unused_case_years(request):
+    try:
+        BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year__gt = request.data['year'])).delete()
+    except BpProject.DoesNotExist:
+        return Response({}, status=status.HTTP_201_CREATED)
+    return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def add_obr_item(request):
+    investment = BpInvestment.objects.filter(name=request.data['investment_name']).first()
+    entry = OcProject.objects.filter(Q(project_id=request.data['project_id']) & Q(investment_id=investment.id))
+    if entry.exists():
+        tmp = entry.first()
+        tmp.value = request.data['value']
+        tmp.save(force_update=True)
+        return Response({}, status=status.HTTP_201_CREATED)
+    else:
+        request_data = {'value': request.data['value'],
+                        'investment_id': investment.id,
+                        'project_id': request.data['project_id']}
+        serializer = OcProjectSerializer(data=request_data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+# @api_view(['POST'])
+# def insert_business_plan_data(request):

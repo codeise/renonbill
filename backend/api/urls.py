@@ -20,10 +20,11 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
-    run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data
+    run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
+    add_investment_value, delete_unused_investment_years, delete_unused_investments, add_bp_case, \
+    delete_unused_case_years, add_obr_item
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
-
 
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),
@@ -66,5 +67,12 @@ urlpatterns = [
     path('erv_fourth_case/', run_erv_fourth_case, name='run-erv-fourth-case'),
     path('reset_report_data/', reset_report_data, name='reset-report-data'),
     path('reset_rating_data/', reset_rating_data, name='reset-rating-data'),
-    path('bp_outputs/', calculate_bp_data, name='bp_outputs')
+    path('bp_outputs/', calculate_bp_data, name='bp-outputs'),
+    path('add_investment/', add_investment, name='add-investment'),
+    path('add_investment_value/', add_investment_value, name='add-investment-value'),
+    path('delete_unused_investment_years/', delete_unused_investment_years, name='delete-unused-investment-years'),
+    path('delete_unused_investments/', delete_unused_investments, name='delete-unused-investments'),
+    path('add_bp_case/', add_bp_case, name='add-bp-case'),
+    path('delete_unused_case_years/', delete_unused_case_years, name='delete-unused-case-years'),
+    path('add_obr_item/', add_obr_item, name='add-obr-item')
 ]
