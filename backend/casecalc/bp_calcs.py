@@ -71,8 +71,32 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     calculate_investment_values(bp_project_investments, project, ui_output)
     calculate_operational_costs(oc_project_investments, project, revenue_values, ui_output, max_on_bill_scheme)
     calculate_revenues(max_on_bill_scheme, project, revenue_values, ui_output)
+    calculate_cash_position_values(max_on_bill_scheme, project, ui_output)
 
-    x = 1
+
+def calculate_cash_position_values(max_on_bill_scheme, project, ui_output):
+    for i in range(1, max_on_bill_scheme + 1):
+        if i == 1:
+            ui_output['cash_values']['cumulated_investments_and_costs'][i] = \
+                ui_output['operational_costs']['total_operational_costs'][i] - \
+                ui_output['investments']['yearly_total_investment'][i]
+            ui_output['cash_values']['cumulated_revenues'][i] = ui_output['revenues']['total_revenues'][i]
+        elif i <= project.params['bp_year']:
+            ui_output['cash_values']['cumulated_investments_and_costs'][i] = \
+                ui_output['operational_costs']['total_operational_costs'][i] - \
+                ui_output['investments']['yearly_total_investment'][i] + \
+                ui_output['cash_values']['cumulated_investments_and_costs'][i - 1]
+            ui_output['cash_values']['cumulated_revenues'][i] = \
+                ui_output['cash_values']['cumulated_revenues'][i - 1] + ui_output['revenues']['total_revenues'][i]
+        else:
+            ui_output['cash_values']['cumulated_investments_and_costs'][i] = \
+                ui_output['operational_costs']['total_operational_costs'][i] + \
+                ui_output['cash_values']['cumulated_investments_and_costs'][i - 1]
+            ui_output['cash_values']['cumulated_revenues'][i] = \
+                ui_output['cash_values']['cumulated_revenues'][i - 1] + ui_output['revenues']['total_revenues'][i]
+        ui_output['cash_values']['cash_position'][i] = \
+            ui_output['cash_values']['cumulated_investments_and_costs'][i] + \
+            ui_output['cash_values']['cumulated_revenues'][i]
 
 
 def calculate_revenues(max_on_bill_scheme, project, revenue_values, ui_output):
