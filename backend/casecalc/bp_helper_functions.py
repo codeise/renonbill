@@ -8,7 +8,8 @@ def get_data_from_bp_cases(case_id, year):
 
 
 def get_data_from_bp_projects(project_id, investment_name, year):
-    return BpProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name) & Q(year=year)).get()
+    tmp = BpProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name) & Q(year=year)).get()
+    return tmp
 
 
 def get_data_from_oc_projects(project_id, investment_name):
