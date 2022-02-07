@@ -3,17 +3,33 @@ from django.db.models import Q
 from api.models import BpCase, BpProject, OcProject, BpInvestment
 
 
-def get_data_from_bp_cases(case_id, year):
-    return BpCase.objects.filter(Q(case_id=case_id) & Q(year=year)).get()
+def get_renovation_count_from_bp_cases(case_id, year):
+    tmp = BpCase.objects.filter(Q(case_id=case_id) & Q(year=year))
+    if tmp.exists():
+        return tmp.get().renovation_count
+    return 0
 
 
-def get_data_from_bp_projects(project_id, investment_name, year):
-    tmp = BpProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name) & Q(year=year)).get()
-    return tmp
+def get_government_subsidy_from_bp_cases(case_id, year):
+    tmp = BpCase.objects.filter(Q(case_id=case_id) & Q(year=year))
+    if tmp.exists():
+        return tmp.get().government_subsidy
+    return 0
 
 
-def get_data_from_oc_projects(project_id, investment_name):
-    return OcProject.objects.filter(Q(project_id=project_id) & Q(investment__name=investment_name)).get()
+def get_value_from_bp_projects(project_id, investment_name, year):
+    tmp = \
+        BpProject.objects.filter(Q(project_id=project_id) & Q(investment_id__name=investment_name) & Q(year=year))
+    if tmp.exists():
+        return tmp.get().value
+    return 0
+
+
+def get_value_from_oc_projects(project_id, investment_name):
+    tmp = OcProject.objects.filter(Q(project_id=project_id) & Q(investment__name=investment_name))
+    if tmp.exists():
+        return tmp.get().value
+    return 0
 
 
 def get_investments_by_bp_project(project_id):
