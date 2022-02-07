@@ -23,7 +23,7 @@ import {
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears
 } from "./Services/BusinessPlan";
-import {editProjectParams} from "./Services/Project";
+import {editProjectParams, getBpYear} from "./Services/Project";
 import {editCase, fetchBpCaseData} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
@@ -87,7 +87,6 @@ const BusinessPlanTab = React.memo(function (props) {
             financingRate,
             financingDuration,
             usedYear,
-            caseData
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
@@ -104,10 +103,15 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function updateTableColumns() {
+            console.log("years_count", years_count)
+            console.log("used_year", usedYear)
             dispatch(keyValueUpdateAction(prefix + "usedYear", years_count))
             editProjectParams(project_id, {
                 ...projectParams,
                 bp_year: years_count
+            }).then((data) => {
+                console.log("heyyyyyyy")
+                console.log(data)
             })
             dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
                 return {
@@ -152,6 +156,13 @@ const BusinessPlanTab = React.memo(function (props) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
             }
         })
+        useEffect(() => {
+                getBpYear(project_id, dispatch, "Project_params").then((data) => {
+                console.log("years from db", data)
+                /* dispatch(keyValueUpdateAction(prefix + "usedYear", data))
+                  dispatchSetField(dispatch, "Project_params", "bp_year", data)*/
+            })
+        }, [])
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
