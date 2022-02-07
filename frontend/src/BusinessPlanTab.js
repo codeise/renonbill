@@ -21,10 +21,10 @@ import {
     addBpCase,
     addInvestment,
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
-    deleteUnusedInvestments, deleteUnusedInvestmentYears,
+    deleteUnusedInvestments, deleteUnusedInvestmentYears
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
-import {editCase} from "./Services/Case";
+import {editCase, fetchBpCaseData} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -45,7 +45,8 @@ function getVarsFromState(state, prefix) {
         financingRate: state[prefix + "financingRate"],
         financingDuration: state[prefix + "financingDuration"],
         projectParams: state["Project_params"],
-        usedYear: state[prefix + "usedYear"]
+        usedYear: state[prefix + "usedYear"],
+        caseData: state[prefix + "caseData"]
     }
 }
 
@@ -85,7 +86,8 @@ const BusinessPlanTab = React.memo(function (props) {
             percentageFinanced,
             financingRate,
             financingDuration,
-            usedYear
+            usedYear,
+            caseData
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
@@ -95,7 +97,8 @@ const BusinessPlanTab = React.memo(function (props) {
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
 
-        const selected_case = state["cases"].selected[0]
+        const selected_case = cases.selected[0]
+        const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => {
             dispatchSetField(dispatch, "Project_params", "bp_year", v)
         }
@@ -119,7 +122,27 @@ const BusinessPlanTab = React.memo(function (props) {
             dispatch(keyValueUpdateAction(prefix + "gsValues", {
                 ...createObjectByYears(years_count, i => gsValues["year" + i] ?? "")
             }))
+            return Promise.resolve()
+
         }
+
+        function updateNrValues(caseData) {
+            caseData.data.map(item => {
+                dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + item.year]: item.renovation_count}))
+                dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + item.year]: item.government_subsidy}))
+            })
+        }
+
+        useEffect(() => {
+            updateTableColumns().then(() => {
+                if (selected_case) {
+                    fetchCaseRelatedData().then((data) => {
+                        updateNrValues(data)
+                    })
+                }
+
+            })
+        }, [selected_case]);
 
         const years_count = projectParams.bp_year
         const yearArr = Array(usedYear).fill("")
@@ -171,6 +194,10 @@ const BusinessPlanTab = React.memo(function (props) {
             setShow(false)
         }
 
+        function fetchCaseRelatedData() {
+            return fetchBpCaseData(selected_case.id, dispatch, "BusinessPlan_caseData")
+        }
+
         function getCustomValue2ToCustomValue(id, item) {
             return {
                 id: id,
@@ -206,6 +233,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 ...createObjectByYears(usedYear, i => <TextInputControl value={state[state_name]["year" + i]} key={i}
                                                                         id={name + i}
                                                                         min={0}
+                                                                        disabled={inputsDisabled}
                                                                         onValChange={(v, id) => {
                                                                             setCurrentFocus({
                                                                                 id: id,
@@ -347,9 +375,7 @@ const BusinessPlanTab = React.memo(function (props) {
         function calculate() {
             handleShow()
             addInvestments(investmentsValues).then(() => {
-                if (project_id) {
-                    return addInvestmentValues()
-                }
+                return addInvestmentValues()
                 return Promise.resolve()
             })
             deleteUnusedInvestments(investmentsValues, project_id)
@@ -357,9 +383,7 @@ const BusinessPlanTab = React.memo(function (props) {
             addBpCaseValues()
             deleteUnusedCaseYears(selected_case.id, usedYear)
             addInvestments(operationalCostsValues).then(() => {
-                if (project_id) {
-                    addOperationalCostData()
-                }
+                addOperationalCostData()
                 return Promise.resolve()
             })
             addOBRData()
@@ -413,7 +437,9 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Onbill Component:
                                         <TextInputControl id={prefix + "oc"}
-                                                          value={ocValue} min={0}
+                                                          value={ocValue}
+                                                          min={0}
+                                                          disabled={inputsDisabled}
                                                           onValChange={v => {
                                                               dispatch(prefixUpdateAction(project_editCase, {
                                                                   on_bill_component: v
@@ -430,7 +456,9 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Onbill Scheme:
                                         <TextInputControl id={prefix + "os"}
-                                                          value={osValue} min={0}
+                                                          value={osValue}
+                                                          min={0}
+                                                          disabled={inputsDisabled}
                                                           onValChange={v => {
                                                               dispatch(prefixUpdateAction(project_editCase, {
                                                                   on_bill_scheme: v
@@ -445,7 +473,10 @@ const BusinessPlanTab = React.memo(function (props) {
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
                                         Energy Savings:
-                                        <TextInputControl id={prefix + "es"} value={esValue} min={0}
+                                        <TextInputControl id={prefix + "es"}
+                                                          value={esValue}
+                                                          min={0}
+                                                          disabled={inputsDisabled}
                                                           onValChange={v => {
                                                               dispatch(prefixUpdateAction(project_editCase, {
                                                                   energy_savings: v

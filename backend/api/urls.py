@@ -22,7 +22,7 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
     run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
     add_investment_value, delete_unused_investment_years, delete_unused_investments, add_bp_case, \
-    delete_unused_case_years, add_obr_item
+    delete_unused_case_years, add_obr_item, get_bp_case_data
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -74,5 +74,6 @@ urlpatterns = [
     path('delete_unused_investments/', delete_unused_investments, name='delete-unused-investments'),
     path('add_bp_case/', add_bp_case, name='add-bp-case'),
     path('delete_unused_case_years/', delete_unused_case_years, name='delete-unused-case-years'),
-    path('add_obr_item/', add_obr_item, name='add-obr-item')
+    path('add_obr_item/', add_obr_item, name='add-obr-item'),
+    path('bp_case_data/<int:case_id>', get_bp_case_data, name='bp_case_data')
 ]

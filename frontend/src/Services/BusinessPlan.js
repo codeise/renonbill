@@ -53,6 +53,7 @@ function addOperationalCostItem(project_id, investment_name, value) {
     })
 }
 
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -60,5 +61,5 @@ export {
     deleteUnusedInvestments,
     addBpCase,
     deleteUnusedCaseYears,
-    addOperationalCostItem
+    addOperationalCostItem,
 }

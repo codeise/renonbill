@@ -458,8 +458,12 @@ const defaultState = {
     BusinessPlan_oc: 0,
     BusinessPlan_os: 0,
     BusinessPlan_es: 0,
-    BusinessPlan_usedYear: 0
-
+    BusinessPlan_usedYear: 0,
+    BusinessPlan_caseData: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
 }
 
 const default_case_current_params = {

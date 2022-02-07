@@ -464,7 +464,8 @@ def add_investment_value(request):
                     'investment_id': investment.id,
                     'project_id': request.data['project_id']}
     serializer = BpProjectsSerializer(data=request_data)
-    bp_project_investment = BpProject.objects.filter(Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
+    bp_project_investment = BpProject.objects.filter(
+        Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
     if bp_project_investment.exists():
         year = bp_project_investment.filter(year=request_data['year'])
         if year.exists():
@@ -507,6 +508,7 @@ def delete_unused_investments(request):
     BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=request.data['project_id'])).delete()
     return Response({}, status=status.HTTP_201_CREATED)
 
+
 @api_view(['POST'])
 def add_bp_case(request):
     bp_case = BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year=request.data['year']))
@@ -523,10 +525,11 @@ def add_bp_case(request):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
+
 @api_view(['POST'])
 def delete_unused_case_years(request):
     try:
-        BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year__gt = request.data['year'])).delete()
+        BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year__gt=request.data['year'])).delete()
     except BpProject.DoesNotExist:
         return Response({}, status=status.HTTP_201_CREATED)
     return Response({}, status=status.HTTP_201_CREATED)
@@ -552,5 +555,10 @@ def add_obr_item(request):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
+@api_view(['GET'])
+def get_bp_case_data(request, case_id):
+    bp_cases = BpCase.objects.filter(case_id=case_id)
+    bp_cases_serializer = BpCasesSerializer(bp_cases, many=True)
+    return Response(bp_cases_serializer.data, status=status.HTTP_200_OK)
 # @api_view(['POST'])
 # def insert_business_plan_data(request):
