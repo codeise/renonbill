@@ -220,7 +220,7 @@ const default_project_rating_params = {
     weight_churn_rate: 1,
     weight_default_rate: 1
 }
-
+const BusinessPlan_years_default = 6;
 const default_project_params = {
     loan_rate: 3,
     loan_check: false,
@@ -237,9 +237,9 @@ const default_project_params = {
     weight_Epsav: "",
     ...default_project_rating_params,
     ...MonteCarlo_default,
-    bp_year: 6
+    bp_year: BusinessPlan_years_default
 };
-const BusinessPlan_years_default = 6;
+
 
 const Erv_params_default = {
     obf1_avg_calc_years: null,
@@ -445,7 +445,6 @@ const defaultState = {
         selectedCount: 0,
         selected: []
     },
-    BusinessPlan_years: BusinessPlan_years_default,
     BusinessPlan_nrValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_investmentsRows: [],
@@ -455,10 +454,7 @@ const defaultState = {
     BusinessPlan_percentageFinanced: 0,
     BusinessPlan_financingRate: 0,
     BusinessPlan_financingDuration: 0,
-    BusinessPlan_oc: 0,
-    BusinessPlan_os: 0,
-    BusinessPlan_es: 0,
-    BusinessPlan_usedYear: 0,
+    BusinessPlan_bp_year: 0,
     BusinessPlan_caseData: {
         data: [],
         isLoading: false,

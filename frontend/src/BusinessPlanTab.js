@@ -45,7 +45,8 @@ function getVarsFromState(state, prefix) {
         financingRate: state[prefix + "financingRate"],
         financingDuration: state[prefix + "financingDuration"],
         projectParams: state["Project_params"],
-        usedYear: state[prefix + "usedYear"],
+        projectParamsBpYear: state["Project_params"].bp_year,
+        bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"]
     }
 }
@@ -86,7 +87,8 @@ const BusinessPlanTab = React.memo(function (props) {
             percentageFinanced,
             financingRate,
             financingDuration,
-            usedYear,
+            projectParamsBpYear,
+            bpYear
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases} = state
@@ -99,32 +101,29 @@ const BusinessPlanTab = React.memo(function (props) {
         const selected_case = cases.selected[0]
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => {
-            dispatchSetField(dispatch, "Project_params", "bp_year", v)
+            /* dispatchSetField(dispatch, "Project_params", "bp_year", v)*/
+            dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         }
 
         function updateTableColumns() {
-            console.log("years_count", years_count)
-            console.log("used_year", usedYear)
-            dispatch(keyValueUpdateAction(prefix + "usedYear", years_count))
+            console.log("updateTableCOlumns and save bp year to db")
             editProjectParams(project_id, {
                 ...projectParams,
-                bp_year: years_count
-            }).then((data) => {
-                console.log("heyyyyyyy")
-                console.log(data)
+                bp_year: bpYear
             })
+            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
             dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
                 return {
                     id: item.id,
                     name: item.name,
-                    ...createObjectByYears(years_count, i => item["year" + i] ?? "")
+                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
                 }
             })))
             dispatch(keyValueUpdateAction(prefix + "nrValues", {
-                ...createObjectByYears(years_count, i => nrValues["year" + i] ?? "")
+                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
             }))
             dispatch(keyValueUpdateAction(prefix + "gsValues", {
-                ...createObjectByYears(years_count, i => gsValues["year" + i] ?? "")
+                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
             }))
             return Promise.resolve()
 
@@ -138,31 +137,27 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         useEffect(() => {
-            updateTableColumns().then(() => {
-                if (selected_case) {
-                    fetchCaseRelatedData().then((data) => {
-                        updateNrValues(data)
-                    })
-                }
-
+            getBpYear(project_id, dispatch, "Project_params").then((data) => {
+                dispatchSetField(dispatch, "Project_params", "bp_year", data.data)
             })
+        }, [])
+
+        useEffect(() => {
+            if (selected_case) {
+                fetchCaseRelatedData().then((data) => {
+                    updateNrValues(data)
+                })
+            }
         }, [selected_case]);
 
-        const years_count = projectParams.bp_year
-        const yearArr = Array(usedYear).fill("")
+        const yearArr = Array(projectParamsBpYear).fill("")
 
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
             }
         })
-        useEffect(() => {
-                getBpYear(project_id, dispatch, "Project_params").then((data) => {
-                console.log("years from db", data)
-                /* dispatch(keyValueUpdateAction(prefix + "usedYear", data))
-                  dispatchSetField(dispatch, "Project_params", "bp_year", data)*/
-            })
-        }, [])
+
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
@@ -172,7 +167,7 @@ const BusinessPlanTab = React.memo(function (props) {
             dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
-        }, [usedYear, investmentsValues])
+        }, [projectParamsBpYear, investmentsValues])
 
 
         useEffect(() => {
@@ -215,7 +210,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
                                  toUpdate={"investmentsValues"}
                                  setFocus={setCurrentFocus}/>,
-                ...createObjectByYears(usedYear, i =>
+                ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0}
                                       onValChange={(v, elem_id) => {
                                           dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
@@ -241,17 +236,18 @@ const BusinessPlanTab = React.memo(function (props) {
             return {
                 id: id,
                 name: name,
-                ...createObjectByYears(usedYear, i => <TextInputControl value={state[state_name]["year" + i]} key={i}
-                                                                        id={name + i}
-                                                                        min={0}
-                                                                        disabled={inputsDisabled}
-                                                                        onValChange={(v, id) => {
-                                                                            setCurrentFocus({
-                                                                                id: id,
-                                                                                pos: getCaretPosition(document.getElementById(id))
-                                                                            })
-                                                                            dispatch(prefixUpdateAction(prefix + state_name, {["year" + i]: v}))
-                                                                        }}/>),
+                ...createObjectByYears(projectParamsBpYear, i => <TextInputControl value={state[state_name]["year" + i]}
+                                                                                   key={i}
+                                                                                   id={name + i}
+                                                                                   min={0}
+                                                                                   disabled={inputsDisabled}
+                                                                                   onValChange={(v, id) => {
+                                                                                       setCurrentFocus({
+                                                                                           id: id,
+                                                                                           pos: getCaretPosition(document.getElementById(id))
+                                                                                       })
+                                                                                       dispatch(prefixUpdateAction(prefix + state_name, {["year" + i]: v}))
+                                                                                   }}/>),
 
             }
         }
@@ -261,7 +257,7 @@ const BusinessPlanTab = React.memo(function (props) {
             getBPDataElem(2, "Government Subsidy", "gsValues")
         ]
 
-        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
+        const  customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -359,7 +355,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addBpCaseValues() {
-            for (let year = 1; year <= usedYear; year++) {
+            for (let year = 1; year <= bpYear; year++) {
                 addBpCase(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
             }
         }
@@ -392,7 +388,7 @@ const BusinessPlanTab = React.memo(function (props) {
             deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedInvestmentYears(project_id)
             addBpCaseValues()
-            deleteUnusedCaseYears(selected_case.id, usedYear)
+            deleteUnusedCaseYears(selected_case.id, bpYear)
             addInvestments(operationalCostsValues).then(() => {
                 addOperationalCostData()
                 return Promise.resolve()
@@ -410,14 +406,14 @@ const BusinessPlanTab = React.memo(function (props) {
             <div>
                 <Row>
                     <Col sm="2">
-                        <Button className="equipment-modal-button rb-button rb-purple-button"
+                        <Button className="bp-button-w rb-button rb-purple-button"
                                 onClick={() => {
                                     updateTableColumns()
-                                }}>Add years
+                                }}>Set number of years
                         </Button>
                     </Col>
-                    <Col sm="3">
-                        <TextInputControl min={1} value={years_count} is_integer_input={true}
+                    <Col sm="2">
+                        <TextInputControl min={1} value={bpYear} is_integer_input={true}
                                           onValChange={(v, id) => setYears(v)}
                                           placeholder="number of years"/>
                     </Col>
@@ -503,16 +499,16 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Card>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
-                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                        <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     const newItem = {
                                         id: index,
                                         name: "",
-                                        ...createObjectByYears(usedYear, i => "")
+                                        ...createObjectByYears(projectParamsBpYear, i => "")
                                     }
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
                                     setIndex(index + 1);
-                                }}>Add new field
+                                }}>Add investment
                         </Button>
                     </Col>
                     <Col sm="12">
@@ -527,7 +523,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Card>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
-                        <Button className="equipment-modal-button rb-button rb-purple-button float-right"
+                        <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     const newItem = {
                                         id: indexEYear,
@@ -536,7 +532,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                     }
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
                                     setIndexEYear(indexEYear + 1);
-                                }}>Add new field
+                                }}>Add operational cost
                         </Button>
                     </Col>
                     <Col sm="12" className="mt-2">
