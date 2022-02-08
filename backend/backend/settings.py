@@ -25,7 +25,7 @@ SECRET_KEY = '&%!wueklfds-rz$i0#(jfwsds!u8(!@i*^9q7rxyp8$ypcw%c0'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', 'renonbill.ikimio.com']
 
 # Application definition
 
@@ -81,10 +81,10 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'renonbill',
         'USER': 'renonbill',
-        'HOST': 'localhost',
-        'PORT': '54321',
-        # 'HOST': 'renonbill_db_1',
-        # 'PORT': '5432',
+        #'HOST': 'localhost',
+        #'PORT': '54321',
+         'HOST': 'renonbill_db_1',
+         'PORT': '5432',
         'PASSWORD': 'Renonbill303@',
         'CHARSET': 'utf8',
         'TEST': {
