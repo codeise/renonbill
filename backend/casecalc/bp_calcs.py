@@ -58,7 +58,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     for case in cases:
         if case.common_params['on_bill_scheme'] > max_year:
             max_year = case.common_params['on_bill_scheme']
-        max_year += project.params['bp_year']
+    max_year += project.params['bp_year']
     bp_project_investments = get_investments_by_bp_project(project.id)
     oc_project_investments = get_investments_by_oc_project(project.id)
     ui_output = \
@@ -78,6 +78,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     calculate_revenues(max_year, project, revenue_values, ui_output)
     calculate_cash_position_values(max_year, project, ui_output)
     calculate_energy_savings_generated(cases, max_year, project, ui_output)
+    return ui_output
 
 
 def calculate_energy_savings_generated(cases, max_year, project, ui_output):
@@ -186,9 +187,9 @@ def calculate_investment_values(bp_project_investments, project, ui_output):
 def calc_revenue_values(project, cases, ui_output, max_year):
     revenue_values = {
         'yearly_on_bill':
-            dict.fromkeys(range(1, project.params['bp_year'] + max_year), 0),
+            dict.fromkeys(range(1, max_year), 0),
         'yearly_loan_fee_payment':
-            dict.fromkeys(range(1, project.params['bp_year'] + max_year), 0),
+            dict.fromkeys(range(1, max_year), 0),
     }
     for case in cases:
         revenue_values[case.id] = dict.fromkeys(range(1, max_year), 0)
@@ -220,7 +221,7 @@ def calculate_on_bill_components(cases, project, ui_output):
     for i in range(1, project.params['bp_year'] + 1):
         for case in cases:
             ui_output['on_bill_components'][case.id][i] = \
-                get_renovation_count_from_bp_cases(case.id, i) * case.common_params['on_bill_scheme']
+                get_renovation_count_from_bp_cases(case.id, i) * case.common_params['on_bill_component']
 
 
 def calculate_output_results(bill_savings, cases, energy_savings, project, ui_output, unitary_costs):

@@ -1,3 +1,4 @@
+from django.http import HttpRequest
 from rest_framework import status
 from rest_framework.response import Response
 
@@ -105,8 +106,14 @@ def get_bp_common_data(request):
         return common_data
     else:
         vitamax, cases, constants, outflag, project, pub_rating, report, statics, p, matrices, ui_output, vita = common_data
+    single_case_request = HttpRequest()
+    single_case_request.data = {
+            'user_id': request.data['user_id'],
+            'project_id': request.data['project_id'],
+        }
 
     for case in cases:
+        single_case_request.data['case_ids'] = [case.id]
         tmp = cases.filter(pk=case.id)
         consumi(project, tmp, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
         unitary_costs[case.id] = float(ui_output['intervention_cost'])
@@ -117,10 +124,13 @@ def get_bp_common_data(request):
             int(ui_output['saved_dhw_en_losses']) + int(ui_output['saved_dhw_fuel_en_consumption']) + \
             int(ui_output['saved_dhw_electric_en_consumption']) + int(ui_output['saved_dhw_solar_en_exploitation'])
 
-        unnecessary_case, cashflow, costs, case_output = get_erv_endpoint_common_data(request)
+        unnecessary_case, cashflow, costs, case_output = get_erv_endpoint_common_data(single_case_request)
         try:
-            erv_first_case(case, cashflow, costs["total_heating_cost"] + costs["total_dhw_cost"], case_output)
+            for cost in costs["cases"]:
+                if cost["case_id"] == case.id:
+                    erv_first_case(case, cashflow, cost["total_case_cost"], case_output)
+                    break
         except ValueError as e:
-            return None
+            return e
         bill_savings[case.id] = case_output['obf1_bill_savings'] * 12
     return project, cases, unitary_costs, bill_savings, energy_savings
