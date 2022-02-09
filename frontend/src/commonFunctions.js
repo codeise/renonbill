@@ -263,9 +263,28 @@ function createObjectByYears(years, val) {
     return obj
 }
 
+function createObjectByCaseCount(val) {
+    let obj = {}
+    obj['case_id'] = val().case_id
+    obj['nrValues'] = val().nrValues
+    obj['gsValues'] = val().gsValues
+    return obj
+}
+/*function createObjectByCaseCount(case_count,val) {
+    let arr = []
+    for (let i = 0; i <case_count; i++) {
+        let obj = {}
+        obj['case_id'] = val(i).case_id
+        obj['nrValues'] = val(i).nrValues
+        obj['gsValues'] = val(i).gsValues
+        arr.push(obj)
+    }
+    return arr
+}*/
+
 export {
     fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
     dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
     isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
-    setCaretPosition, getCaretPosition, downloadFile, createObjectByYears
+    setCaretPosition, getCaretPosition, downloadFile, createObjectByYears, createObjectByCaseCount
 }

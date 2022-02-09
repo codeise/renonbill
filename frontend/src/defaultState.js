@@ -1,5 +1,5 @@
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
-import {createObjectByYears} from "./commonFunctions";
+import {createObjectByCaseCount, createObjectByYears} from "./commonFunctions";
 
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
@@ -447,6 +447,7 @@ const defaultState = {
     },
     BusinessPlan_nrValues: createObjectByYears(BusinessPlan_years_default, () => ""),
     BusinessPlan_gsValues: createObjectByYears(BusinessPlan_years_default, () => ""),
+    BusinessPlan_nrGsValues: [],
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
     BusinessPlan_operationalCostsValues: [],
@@ -460,9 +461,9 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    BusinessPlan_renovationData:{
-        data:[],
-        isLoading:false,
+    BusinessPlan_renovationData: {
+        data: [],
+        isLoading: false,
         isError: false
     }
 }

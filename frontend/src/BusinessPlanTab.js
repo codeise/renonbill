@@ -4,6 +4,7 @@ import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import {
+    createObjectByCaseCount,
     createObjectByYears,
     dispatchSetField,
     getCaretPosition,
@@ -34,6 +35,7 @@ function getVarsFromState(state, prefix) {
         params: state[prefix + "params"],
         nrValues: state[prefix + "nrValues"],
         gsValues: state[prefix + "gsValues"],
+        nrGsValues: state[prefix + "nrGsValues"],
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
         operationalCostsRows: state[prefix + "operationalCostsRows"],
@@ -74,6 +76,7 @@ const BusinessPlanTab = React.memo(function (props) {
             projectParams,
             nrValues,
             gsValues,
+            nrGsValues,
             investmentsRows,
             investmentsValues,
             operationalCostsRows,
@@ -104,16 +107,40 @@ const BusinessPlanTab = React.memo(function (props) {
                 fetchBpCaseData(selected_case.id, dispatch, prefix + "caseData").then((data) => {
                     updateNrGsValues(data)
                 })
+
+
+                if (nrGsValues.length) {
+                    dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
+                        if (item.case_id === selected_case.id) {
+                            return {
+                                case_id: item.case_id,
+                                nrValues: nrValues,
+                                gsValues: gsValues
+                            }
+                        }
+                        return item
+                    })))
+                }
             }
+
         }, [selected_case]);
+
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
             }
         })
 
+
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
+            dispatch(keyValueUpdateAction(prefix + "nrGsValues", cases.data.map(item => {
+                return {
+                    ...createObjectByCaseCount(() => {
+                        return {case_id: item.id, nrValues: "", gsValues: ""}
+                    })
+                }
+            })))
         }, [project_cases])
 
         useEffect(() => {
