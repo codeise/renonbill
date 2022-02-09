@@ -18,11 +18,11 @@ import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
 import {fetch} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
-import {prefixUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
 import ErvTab from "./ErvTab";
-import {MonteCarlo_default} from "./defaultState";
+import {BusinessPlan_years_default, MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
@@ -50,6 +50,7 @@ function Project(props) {
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
+                    dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))

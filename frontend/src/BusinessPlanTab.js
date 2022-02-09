@@ -24,7 +24,7 @@ import {
     deleteUnusedInvestments, deleteUnusedInvestmentYears
 } from "./Services/BusinessPlan";
 import {editProjectParams, getBpYear} from "./Services/Project";
-import {editCase, fetchBpCaseData} from "./Services/Case";
+import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -34,9 +34,6 @@ function getVarsFromState(state, prefix) {
         params: state[prefix + "params"],
         nrValues: state[prefix + "nrValues"],
         gsValues: state[prefix + "gsValues"],
-        ocValue: state["Project_EditCase_temporaryCase"].on_bill_component,
-        osValue: state["Project_EditCase_temporaryCase"].on_bill_scheme,
-        esValue: state["Project_EditCase_temporaryCase"].energy_savings,
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
         operationalCostsRows: state[prefix + "operationalCostsRows"],
@@ -75,9 +72,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const state = getVarsFromState(props.state, prefix)
         const {
             projectParams,
-            ocValue,
-            osValue,
-            esValue,
             nrValues,
             gsValues,
             investmentsRows,
@@ -99,65 +93,24 @@ const BusinessPlanTab = React.memo(function (props) {
         const project_editCase = "Project_EditCase_temporaryCase"
 
         const selected_case = cases.selected[0]
+
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => {
-            /* dispatchSetField(dispatch, "Project_params", "bp_year", v)*/
             dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         }
 
-        function updateTableColumns() {
-            console.log("updateTableCOlumns and save bp year to db")
-            editProjectParams(project_id, {
-                ...projectParams,
-                bp_year: bpYear
-            })
-            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
-            dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
-                return {
-                    id: item.id,
-                    name: item.name,
-                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
-                }
-            })))
-            dispatch(keyValueUpdateAction(prefix + "nrValues", {
-                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
-            }))
-            dispatch(keyValueUpdateAction(prefix + "gsValues", {
-                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
-            }))
-            return Promise.resolve()
-
-        }
-
-        function updateNrValues(caseData) {
-            caseData.data.map(item => {
-                dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + item.year]: item.renovation_count}))
-                dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + item.year]: item.government_subsidy}))
-            })
-        }
-
-        useEffect(() => {
-            getBpYear(project_id, dispatch, "Project_params").then((data) => {
-                dispatchSetField(dispatch, "Project_params", "bp_year", data.data)
-            })
-        }, [])
-
         useEffect(() => {
             if (selected_case) {
-                fetchCaseRelatedData().then((data) => {
-                    updateNrValues(data)
+                fetchBpCaseData(selected_case.id, dispatch, prefix + "caseData").then((data) => {
+                    updateNrGsValues(data)
                 })
             }
         }, [selected_case]);
-
-        const yearArr = Array(projectParamsBpYear).fill("")
-
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
             }
         })
-
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
@@ -168,7 +121,6 @@ const BusinessPlanTab = React.memo(function (props) {
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
         }, [projectParamsBpYear, investmentsValues])
-
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, i) => {
@@ -193,15 +145,44 @@ const BusinessPlanTab = React.memo(function (props) {
             )))
         }, [operationalCostsValues])
 
+        function updateTableColumns() {
+            console.log("updateTableColumns and save bp year to db")
+            editProjectParams(project_id, {
+                ...projectParams,
+                bp_year: bpYear
+            })
+            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
+            dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
+                return {
+                    id: item.id,
+                    name: item.name,
+                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
+                }
+            })))
+            dispatch(keyValueUpdateAction(prefix + "nrValues", {
+                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
+            }))
+            dispatch(keyValueUpdateAction(prefix + "gsValues", {
+                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
+            }))
+            return Promise.resolve()
+
+        }
+
+        function updateNrGsValues(caseData) {
+            caseData.data.map(item => {
+                dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + item.year]: item.renovation_count}))
+                dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + item.year]: item.government_subsidy}))
+            })
+        }
+
+        const yearArr = Array(projectParamsBpYear).fill("")
+
         const handleShow = () => {
             setShow(true)
         }
         const handleClose = () => {
             setShow(false)
-        }
-
-        function fetchCaseRelatedData() {
-            return fetchBpCaseData(selected_case.id, dispatch, "BusinessPlan_caseData")
         }
 
         function getCustomValue2ToCustomValue(id, item) {
@@ -257,7 +238,7 @@ const BusinessPlanTab = React.memo(function (props) {
             getBPDataElem(2, "Government Subsidy", "gsValues")
         ]
 
-        const  customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
+        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -379,6 +360,16 @@ const BusinessPlanTab = React.memo(function (props) {
             }, Promise.resolve())
         }
 
+        function updateRenovationDataParam(param_name, value) {
+            const newSelectedCase = {
+                ...selected_case,
+                common_params: {...selected_case.common_params, [param_name]: value}
+            }
+            updateSelectedCases(dispatch, 1, [newSelectedCase],
+                prefix + "CasesTable_cases")
+            updateCaseData(dispatch, cases.data, newSelectedCase, prefix + "CasesTable_cases")
+        }
+
         function calculate() {
             handleShow()
             addInvestments(investmentsValues).then(() => {
@@ -388,7 +379,9 @@ const BusinessPlanTab = React.memo(function (props) {
             deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedInvestmentYears(project_id)
             addBpCaseValues()
-            deleteUnusedCaseYears(selected_case.id, bpYear)
+            cases.data.map(item => {
+                deleteUnusedCaseYears(item.id, projectParamsBpYear)
+            })
             addInvestments(operationalCostsValues).then(() => {
                 addOperationalCostData()
                 return Promise.resolve()
@@ -396,9 +389,9 @@ const BusinessPlanTab = React.memo(function (props) {
             addOBRData()
             editCase(selected_case.id, project_id, {
                 ...selected_case.common_params,
-                on_bill_component: ocValue,
-                on_bill_scheme: osValue,
-                energy_savings: esValue
+                on_bill_component: selected_case.common_params.on_bill_component,
+                on_bill_scheme: selected_case.common_params.on_bill_scheme,
+                energy_savings: selected_case.common_params.energy_savings
             }, selected_case.current_params, selected_case.planned_params)
         }
 
@@ -444,13 +437,11 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Onbill Component:
                                         <TextInputControl id={prefix + "oc"}
-                                                          value={ocValue}
+                                                          value={selected_case ? selected_case.common_params.on_bill_component : ""}
                                                           min={0}
                                                           disabled={inputsDisabled}
                                                           onValChange={v => {
-                                                              dispatch(prefixUpdateAction(project_editCase, {
-                                                                  on_bill_component: v
-                                                              }))
+                                                              updateRenovationDataParam("on_bill_component", v)
                                                               setCurrentFocus({
                                                                   id: prefix + "oc",
                                                                   pos: getCaretPosition(document.getElementById(prefix + "oc"))
@@ -463,10 +454,11 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Onbill Scheme:
                                         <TextInputControl id={prefix + "os"}
-                                                          value={osValue}
+                                                          value={selected_case ? selected_case.common_params.on_bill_scheme : ""}
                                                           min={0}
                                                           disabled={inputsDisabled}
                                                           onValChange={v => {
+                                                              updateRenovationDataParam("on_bill_scheme", v)
                                                               dispatch(prefixUpdateAction(project_editCase, {
                                                                   on_bill_scheme: v
                                                               }))
@@ -481,10 +473,11 @@ const BusinessPlanTab = React.memo(function (props) {
                                     <label className="bp-textbox-label">
                                         Energy Savings:
                                         <TextInputControl id={prefix + "es"}
-                                                          value={esValue}
+                                                          value={selected_case ? selected_case.common_params.energy_savings : ""}
                                                           min={0}
                                                           disabled={inputsDisabled}
                                                           onValChange={v => {
+                                                              updateRenovationDataParam("energy_savings", v)
                                                               dispatch(prefixUpdateAction(project_editCase, {
                                                                   energy_savings: v
                                                               }))

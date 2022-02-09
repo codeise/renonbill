@@ -33,11 +33,6 @@ function validateRatingParams(params) {
     return errors
 }
 
-function getBpYear(project_id, dispatch, prefix) {
-    return fetch(BASE_URL + 'api/project_bp_year/' + project_id, "GET",
-        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
-}
-
 export {
-    editProjectParams, deleteProject, validateRatingParams, getBpYear
+    editProjectParams, deleteProject, validateRatingParams
 }

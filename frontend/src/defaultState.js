@@ -40,9 +40,9 @@ const default_case_common_params = {
 }
 
 const business_renovation_data = {
-    on_bill_component: 4,
-    on_bill_scheme: 0,
-    energy_savings: 0,
+    on_bill_component: "",
+    on_bill_scheme: "",
+    energy_savings: "",
 }
 
 const Project_EditCase_temporaryCase_default = {
@@ -460,6 +460,11 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    BusinessPlan_renovationData:{
+        data:[],
+        isLoading:false,
+        isError: false
+    }
 }
 
 const default_case_current_params = {
@@ -503,5 +508,6 @@ export {
     Erv_outputData_default,
     Erv_calculateLabel_default,
     FinancialAnalysis_mcnpvData_default,
-    Project_EngineeringAnalysis_monteCarloData_default
+    Project_EngineeringAnalysis_monteCarloData_default,
+    BusinessPlan_years_default
 }

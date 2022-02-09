@@ -92,6 +92,19 @@ function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
     }));
 }
 
+function updateCaseData(dispatch, data, selectedCase, prefix) {
+    const newData = data.map(item => {
+        if (item.id === selectedCase.id) {
+            item.common_params = selectedCase.common_params
+            return item
+        }
+        return item
+    })
+    dispatch(prefixUpdateAction(prefix, {
+        data: newData
+    }))
+}
+
 function deselectAllCases(dispatch, prefix) {
     updateSelectedCases(dispatch, 0, [], prefix)
 }
@@ -280,6 +293,11 @@ function fetchBpCaseData(case_id, dispatch, prefix) {
         {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
 }
 
+function fetchRenovationData(case_id, dispatch, prefix) {
+    return fetch(BASE_URL + 'api/bp_renovation_data/' + case_id, "GET",
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+}
+
 export {
     validateCase,
     addCase,
@@ -294,5 +312,7 @@ export {
     setTTDefaults,
     setEnvelopeDefaults,
     onBuildingTypeChange,
-    fetchBpCaseData
+    fetchBpCaseData,
+    fetchRenovationData,
+    updateCaseData
 }
