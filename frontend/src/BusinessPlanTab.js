@@ -103,36 +103,6 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         useEffect(() => {
-            if (selected_case) {
-                fetchBpCaseData(selected_case.id, dispatch, prefix + "caseData").then((data) => {
-                    updateNrGsValues(data)
-                })
-
-
-                if (nrGsValues.length) {
-                    dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
-                        if (item.case_id === selected_case.id) {
-                            return {
-                                case_id: item.case_id,
-                                nrValues: nrValues,
-                                gsValues: gsValues
-                            }
-                        }
-                        return item
-                    })))
-                }
-            }
-
-        }, [selected_case]);
-
-        useEffect(() => {
-            if (currentFocus) {
-                setCaretPosition(currentFocus.id, currentFocus.pos)
-            }
-        })
-
-
-        useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
             dispatch(keyValueUpdateAction(prefix + "nrGsValues", cases.data.map(item => {
                 return {
@@ -142,6 +112,36 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
             })))
         }, [project_cases])
+
+        useEffect(() => {
+            if (selected_case) {
+                fetchBpCaseData(selected_case.id, dispatch, prefix + "caseData").then((data) => {
+                    updateNrGsValues(data)
+                })
+            }
+
+        }, [selected_case]);
+
+        useEffect(() => {
+            if (nrGsValues.length) {
+                dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
+                    if (item.case_id === selected_case.id) {
+                        return {
+                            case_id: item.case_id,
+                            nrValues: nrValues,
+                            gsValues: gsValues
+                        }
+                    }
+                    return item
+                })))
+            }
+        }, [nrValues, gsValues])
+
+        useEffect(() => {
+            if (currentFocus) {
+                setCaretPosition(currentFocus.id, currentFocus.pos)
+            }
+        })
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
