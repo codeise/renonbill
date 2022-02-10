@@ -26,6 +26,7 @@ import {
 } from "./Services/BusinessPlan";
 import {editProjectParams, getBpYear} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
+import {BusinessPlan_years_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -107,34 +108,51 @@ const BusinessPlanTab = React.memo(function (props) {
             dispatch(keyValueUpdateAction(prefix + "nrGsValues", cases.data.map(item => {
                 return {
                     ...createObjectByCaseCount(() => {
-                        return {case_id: item.id, nrValues: "", gsValues: ""}
+                        return {case_id: item.id, nrValues: createObjectByYears(projectParamsBpYear, () => ""), gsValues: createObjectByYears(projectParamsBpYear, () => "")}
                     })
                 }
             })))
         }, [project_cases])
 
         useEffect(() => {
-            if (selected_case) {
-                fetchBpCaseData(selected_case.id, dispatch, prefix + "caseData").then((data) => {
-                    updateNrGsValues(data)
+            cases.data.map(caseRenovationData => {
+                fetchBpCaseData(caseRenovationData.id, dispatch, prefix + "caseData").then((data) => {
+                    data.data.map(renovationItem=>{
+                        console.log("renovationItem",renovationItem)
+                    })
+                    /*updateNrGsValues(data)*/
+                   /* if (nrValues && gsValues) {
+                        console.log(nrValues, gsValues)
+                        dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
+                            if (item.case_id === item.id) {
+                                return {
+                                    case_id: item.case_id,
+                                    nrValues: nrValues,
+                                    gsValues: gsValues
+                                }
+                            }
+                            return item
+                        })))
+                    }*/
                 })
-            }
+            })
+
 
         }, [selected_case]);
 
         useEffect(() => {
-            if (nrGsValues.length) {
-                dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
-                    if (item.case_id === selected_case.id) {
-                        return {
-                            case_id: item.case_id,
-                            nrValues: nrValues,
-                            gsValues: gsValues
-                        }
-                    }
-                    return item
-                })))
-            }
+            /* if (nrGsValues.length) {
+                 dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
+                     if (item.case_id === selected_case.id) {
+                         return {
+                             case_id: item.case_id,
+                             nrValues: nrValues,
+                             gsValues: gsValues
+                         }
+                     }
+                     return item
+                 })))
+             }*/
         }, [nrValues, gsValues])
 
         useEffect(() => {
