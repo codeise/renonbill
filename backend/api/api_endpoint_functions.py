@@ -567,5 +567,14 @@ def get_project_bp_year(request, project_id):
     year = project_service.get_bp_year(project_id)
     return Response(year, status=status.HTTP_200_OK)
 
+
+@api_view(['GET'])
+def get_bp_project_data(request, project_id):
+    bp_project_data = BpProject.objects.all().filter(project_id=project_id)
+    bp_project_serializer = BpProjectsSerializer(bp_project_data, many=True)
+    for data in bp_project_serializer.data:
+        data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
+    return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
+
 # @api_view(['POST'])
 # def insert_business_plan_data(request):

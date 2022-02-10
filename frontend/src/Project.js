@@ -27,6 +27,7 @@ import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
 import {updateNrGsValues} from "./Services/BusinessPlan";
+import {fetchDbInvestmentValues} from "./Services/Project";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -52,6 +53,17 @@ function Project(props) {
                 if (Object.keys(r.data.params).length > 0) {
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
+                    fetchDbInvestmentValues(dispatch, "BusinessPlan_dbInvestmentValues", project_id)
+                        .then(data => {
+                            console.log(data)
+                            let obj = {}
+                            data.data.map(item => {
+                                obj["name"] = item.name
+                                obj["year" + item.year] = item.value
+                            })
+                            console.log("obj",obj)
+                            /* dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", data.data))*/
+                        })
                     // console.log("cases_data", cases_data)
                     // updateNrGsValues()
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))

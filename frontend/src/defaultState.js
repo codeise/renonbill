@@ -450,6 +450,11 @@ const defaultState = {
     BusinessPlan_nrGsValues: [],
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
+    BusinessPlan_dbInvestmentValues: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
     BusinessPlan_operationalCostsValues: [],
     BusinessPlan_operationalCostsRows: [],
     BusinessPlan_percentageFinanced: 0,

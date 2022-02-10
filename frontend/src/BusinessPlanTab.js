@@ -23,7 +23,7 @@ import {
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
 } from "./Services/BusinessPlan";
-import {editProjectParams} from "./Services/Project";
+import {editProjectParams, fetchDbInvestmentValues} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
@@ -37,6 +37,7 @@ function getVarsFromState(state, prefix) {
         nrGsValues: state[prefix + "nrGsValues"],
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
+        dbInvestmentValues: state[prefix + "dbInvestmentValues"].data,
         operationalCostsRows: state[prefix + "operationalCostsRows"],
         operationalCostsValues: state[prefix + "operationalCostsValues"],
         percentageFinanced: state[prefix + "percentageFinanced"],
@@ -243,12 +244,6 @@ const BusinessPlanTab = React.memo(function (props) {
                     ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
                 }
             })))
-            dispatch(keyValueUpdateAction(prefix + "nrValues", {
-                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
-            }))
-            dispatch(keyValueUpdateAction(prefix + "gsValues", {
-                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
-            }))
             return Promise.resolve()
 
         }
@@ -273,7 +268,6 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getBPDataElem(id, name, state_name) {
-            console.log("nrGsValues", caseNrGsValues)
             return {
                 id: id,
                 name: name,
