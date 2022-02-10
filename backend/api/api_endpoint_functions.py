@@ -556,8 +556,8 @@ def add_obr_item(request):
 
 
 @api_view(['GET'])
-def get_bp_case_data(request, case_id):
-    bp_cases = BpCase.objects.filter(case_id=case_id)
+def get_bp_case_data(request):
+    bp_cases = BpCase.objects.all()
     bp_cases_serializer = BpCasesSerializer(bp_cases, many=True)
     return Response(bp_cases_serializer.data, status=status.HTTP_200_OK)
 

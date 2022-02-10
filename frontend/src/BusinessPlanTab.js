@@ -22,7 +22,7 @@ import {
     addBpCase,
     addInvestment,
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
-    deleteUnusedInvestments, deleteUnusedInvestmentYears
+    deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
 } from "./Services/BusinessPlan";
 import {editProjectParams, getBpYear} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
@@ -89,7 +89,7 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases} = state
+        const {project_cases, cases, caseData} = state
         const [show, setShow] = useState(false);
         const [index, setIndex] = useState(1);
         const [indexEYear, setIndexEYear] = useState(1);
@@ -105,40 +105,8 @@ const BusinessPlanTab = React.memo(function (props) {
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
-            dispatch(keyValueUpdateAction(prefix + "nrGsValues", cases.data.map(item => {
-                return {
-                    ...createObjectByCaseCount(() => {
-                        return {case_id: item.id, nrValues: createObjectByYears(projectParamsBpYear, () => ""), gsValues: createObjectByYears(projectParamsBpYear, () => "")}
-                    })
-                }
-            })))
+            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data))
         }, [project_cases])
-
-        useEffect(() => {
-            cases.data.map(caseRenovationData => {
-                fetchBpCaseData(caseRenovationData.id, dispatch, prefix + "caseData").then((data) => {
-                    data.data.map(renovationItem=>{
-                        console.log("renovationItem",renovationItem)
-                    })
-                    /*updateNrGsValues(data)*/
-                   /* if (nrValues && gsValues) {
-                        console.log(nrValues, gsValues)
-                        dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
-                            if (item.case_id === item.id) {
-                                return {
-                                    case_id: item.case_id,
-                                    nrValues: nrValues,
-                                    gsValues: gsValues
-                                }
-                            }
-                            return item
-                        })))
-                    }*/
-                })
-            })
-
-
-        }, [selected_case]);
 
         useEffect(() => {
             /* if (nrGsValues.length) {
@@ -191,7 +159,6 @@ const BusinessPlanTab = React.memo(function (props) {
         }, [operationalCostsValues])
 
         function updateTableColumns() {
-            console.log("updateTableColumns and save bp year to db")
             editProjectParams(project_id, {
                 ...projectParams,
                 bp_year: bpYear
@@ -212,13 +179,6 @@ const BusinessPlanTab = React.memo(function (props) {
             }))
             return Promise.resolve()
 
-        }
-
-        function updateNrGsValues(caseData) {
-            caseData.data.map(item => {
-                dispatch(prefixUpdateAction(prefix + "nrValues", {["year" + item.year]: item.renovation_count}))
-                dispatch(prefixUpdateAction(prefix + "gsValues", {["year" + item.year]: item.government_subsidy}))
-            })
         }
 
         const yearArr = Array(projectParamsBpYear).fill("")

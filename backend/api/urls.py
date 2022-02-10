@@ -75,6 +75,6 @@ urlpatterns = [
     path('add_bp_case/', add_bp_case, name='add-bp-case'),
     path('delete_unused_case_years/', delete_unused_case_years, name='delete-unused-case-years'),
     path('add_obr_item/', add_obr_item, name='add-obr-item'),
-    path('bp_case_data/<int:case_id>', get_bp_case_data, name='bp_case_data'),
+    path('bp_case_data/', get_bp_case_data, name='bp_case_data'),
     path('project_bp_year/<int:project_id>', get_project_bp_year, name='project_bp_year'),
 ]

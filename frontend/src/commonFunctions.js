@@ -270,6 +270,7 @@ function createObjectByCaseCount(val) {
     obj['gsValues'] = val().gsValues
     return obj
 }
+
 /*function createObjectByCaseCount(case_count,val) {
     let arr = []
     for (let i = 0; i <case_count; i++) {

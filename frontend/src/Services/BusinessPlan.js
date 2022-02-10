@@ -53,6 +53,34 @@ function addOperationalCostItem(project_id, investment_name, value) {
     })
 }
 
+function updateNrAndGsValues(dispatch, cases) {
+    cases.data.map(item => {
+        dispatch(prefixUpdateAction("BusinessPlan_nrValues",))
+        dispatch(prefixUpdateAction("BusinessPlan_gsValues",))
+    })
+}
+
+function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data) {
+    dispatch(keyValueUpdateAction("BusinessPlan_nrGsValues", cases.map(item => {
+        const bp_data = cases_bp_data.filter(elem => elem.case_id === item.id)
+        return {
+            ...nrGsValues.find(elem => {
+                return elem.id === item.id
+            }),
+            case_id: item.id,
+            nrValues: {
+                ...bp_data.map(elem => {
+                    return {["year" + elem.year]: elem.renovation_count}
+                }),
+            },
+            gsValues: {
+                ...bp_data.map(elem => {
+                    return {["year" + elem.year]: elem.government_subsidy}
+                }),
+            }
+        }
+    })))
+}
 
 export {
     addInvestment,
@@ -62,4 +90,6 @@ export {
     addBpCase,
     deleteUnusedCaseYears,
     addOperationalCostItem,
+    updateNrAndGsValues,
+    updateNrGsValues,
 }

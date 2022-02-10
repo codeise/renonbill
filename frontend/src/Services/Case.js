@@ -288,9 +288,9 @@ function setHeating(dispatch, current, planned, set_envelope = true) {
     }
 }
 
-function fetchBpCaseData(case_id, dispatch, prefix) {
-    return fetch(BASE_URL + 'api/bp_case_data/' + case_id, "GET",
-        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+function fetchBpCaseData() {
+    return fetch(BASE_URL + 'api/bp_case_data/', "GET",
+        {user_id: localStorage.getItem('user_id')})
 }
 
 function fetchRenovationData(case_id, dispatch, prefix) {

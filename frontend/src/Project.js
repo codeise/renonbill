@@ -12,7 +12,7 @@ import Details from "./Details";
 import CasesTable from "./CasesTable";
 import FinancialAnalysisTab from "./FinancialAnalysisTab";
 import ProjectRatingTab from "./ProjectRatingTab";
-import {fetchCases} from "./Services/Case";
+import {fetchBpCaseData, fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
@@ -26,6 +26,7 @@ import {BusinessPlan_years_default, MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
+import {updateNrGsValues} from "./Services/BusinessPlan";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -45,12 +46,14 @@ function Project(props) {
     const [prevTabKey, setPrevTabKey] = useState("caseDefinition");
 
     useEffect(() => {
-        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
+        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => setCasesFetched(true))
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
+                    // console.log("cases_data", cases_data)
+                    // updateNrGsValues()
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
