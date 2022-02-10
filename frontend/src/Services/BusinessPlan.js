@@ -63,21 +63,19 @@ function updateNrAndGsValues(dispatch, cases) {
 function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data) {
     dispatch(keyValueUpdateAction("BusinessPlan_nrGsValues", cases.map(item => {
         const bp_data = cases_bp_data.filter(elem => elem.case_id === item.id)
+        let nr_values = {}
+        let gs_values = {}
+        bp_data.forEach(elem => {
+            nr_values["year" + elem.year] = elem.renovation_count
+            gs_values["year" + elem.year] = elem.government_subsidy
+        })
         return {
             ...nrGsValues.find(elem => {
                 return elem.id === item.id
             }),
             case_id: item.id,
-            nrValues: {
-                ...bp_data.map(elem => {
-                    return {["year" + elem.year]: elem.renovation_count}
-                }),
-            },
-            gsValues: {
-                ...bp_data.map(elem => {
-                    return {["year" + elem.year]: elem.government_subsidy}
-                }),
-            }
+            nrValues: nr_values,
+            gsValues: gs_values,
         }
     })))
 }

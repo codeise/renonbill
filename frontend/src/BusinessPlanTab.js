@@ -4,7 +4,6 @@ import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import {
-    createObjectByCaseCount,
     createObjectByYears,
     dispatchSetField,
     getCaretPosition,
@@ -24,9 +23,8 @@ import {
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
 } from "./Services/BusinessPlan";
-import {editProjectParams, getBpYear} from "./Services/Project";
+import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
-import {BusinessPlan_years_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -89,126 +87,19 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases, caseData} = state
+        const {project_cases, cases} = state
         const [show, setShow] = useState(false);
         const [index, setIndex] = useState(1);
         const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
-
         const selected_case = cases.selected[0]
-
+        const caseNrGsValues = selected_case ? nrGsValues.find(elem => elem.case_id === selected_case.id) : [];
         const inputsDisabled = cases.selected.length !== 1;
-        const setYears = v => {
-            dispatch(keyValueUpdateAction(prefix + "bp_year", v))
-        }
-
-        useEffect(() => {
-            dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
-            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data))
-        }, [project_cases])
-
-        useEffect(() => {
-            /* if (nrGsValues.length) {
-                 dispatch(keyValueUpdateAction(prefix + "nrGsValues", nrGsValues.map(item => {
-                     if (item.case_id === selected_case.id) {
-                         return {
-                             case_id: item.case_id,
-                             nrValues: nrValues,
-                             gsValues: gsValues
-                         }
-                     }
-                     return item
-                 })))
-             }*/
-        }, [nrValues, gsValues])
-
-        useEffect(() => {
-            if (currentFocus) {
-                setCaretPosition(currentFocus.id, currentFocus.pos)
-            }
-        })
-
-        useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
-                getCustomValue2ToCustomValue(i + 1, item)
-            )))
-        }, [projectParamsBpYear, investmentsValues])
-
-        useEffect(() => {
-            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, i) => {
-                    const id = i + 1;
-                    return {
-                        id: id,
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
-                                         item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
-                                         setFocus={setCurrentFocus}/>,
-                        value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
-                                                 onValChange={(v, elem_id) => {
-                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
-                                                         "value", v))
-                                                     setCurrentFocus({
-                                                         id: elem_id,
-                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                     })
-                                                 }}/>
-
-                    }
-                }
-            )))
-        }, [operationalCostsValues])
-
-        function updateTableColumns() {
-            editProjectParams(project_id, {
-                ...projectParams,
-                bp_year: bpYear
-            })
-            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
-            dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
-                return {
-                    id: item.id,
-                    name: item.name,
-                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
-                }
-            })))
-            dispatch(keyValueUpdateAction(prefix + "nrValues", {
-                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
-            }))
-            dispatch(keyValueUpdateAction(prefix + "gsValues", {
-                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
-            }))
-            return Promise.resolve()
-
-        }
-
+        const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const yearArr = Array(projectParamsBpYear).fill("")
-
-        const handleShow = () => {
-            setShow(true)
-        }
-        const handleClose = () => {
-            setShow(false)
-        }
-
-        function getCustomValue2ToCustomValue(id, item) {
-            return {
-                id: id,
-                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
-                                 toUpdate={"investmentsValues"}
-                                 setFocus={setCurrentFocus}/>,
-                ...createObjectByYears(projectParamsBpYear, i =>
-                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0}
-                                      onValChange={(v, elem_id) => {
-                                          dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
-                                              "year" + i, v))
-                                          setCurrentFocus({
-                                              id: elem_id,
-                                              pos: getCaretPosition(document.getElementById(elem_id))
-                                          })
-                                      }}/>)
-            }
-        }
-
+        const handleShow = () => setShow(true)
+        const handleClose = () => setShow(false)
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
@@ -217,32 +108,10 @@ const BusinessPlanTab = React.memo(function (props) {
                 maxWidth: "150px",
             }
         }))
-
-        function getBPDataElem(id, name, state_name) {
-            return {
-                id: id,
-                name: name,
-                ...createObjectByYears(projectParamsBpYear, i => <TextInputControl value={state[state_name]["year" + i]}
-                                                                                   key={i}
-                                                                                   id={name + i}
-                                                                                   min={0}
-                                                                                   disabled={inputsDisabled}
-                                                                                   onValChange={(v, id) => {
-                                                                                       setCurrentFocus({
-                                                                                           id: id,
-                                                                                           pos: getCaretPosition(document.getElementById(id))
-                                                                                       })
-                                                                                       dispatch(prefixUpdateAction(prefix + state_name, {["year" + i]: v}))
-                                                                                   }}/>),
-
-            }
-        }
-
         const BusinessPlanData = [
             getBPDataElem(1, "Number of Renovations", "nrValues"),
             getBPDataElem(2, "Government Subsidy", "gsValues")
         ]
-
         const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
@@ -321,12 +190,120 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         ]
 
+        useEffect(() => {
+            if (currentFocus) {
+                setCaretPosition(currentFocus.id, currentFocus.pos)
+            }
+        })
+
+        useEffect(() => {
+            dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
+            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data))
+        }, [project_cases])
+
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
+                getCustomValue2ToCustomValue(i + 1, item)
+            )))
+        }, [projectParamsBpYear, investmentsValues])
+
+        useEffect(() => {
+            dispatch(keyValueUpdateAction(prefix + "operationalCostsRows", operationalCostsValues.map((item, i) => {
+                    const id = i + 1;
+                    return {
+                        id: id,
+                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
+                                         item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
+                                         setFocus={setCurrentFocus}/>,
+                        value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
+                                                 onValChange={(v, elem_id) => {
+                                                     dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
+                                                         "value", v))
+                                                     setCurrentFocus({
+                                                         id: elem_id,
+                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                     })
+                                                 }}/>
+
+                    }
+                }
+            )))
+        }, [operationalCostsValues])
+
+        function updateTableColumns() {
+            editProjectParams(project_id, {
+                ...projectParams,
+                bp_year: bpYear
+            })
+            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
+            dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
+                return {
+                    id: item.id,
+                    name: item.name,
+                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
+                }
+            })))
+            dispatch(keyValueUpdateAction(prefix + "nrValues", {
+                ...createObjectByYears(bpYear, i => nrValues["year" + i] ?? "")
+            }))
+            dispatch(keyValueUpdateAction(prefix + "gsValues", {
+                ...createObjectByYears(bpYear, i => gsValues["year" + i] ?? "")
+            }))
+            return Promise.resolve()
+
+        }
+
+        function getCustomValue2ToCustomValue(id, item) {
+            return {
+                id: id,
+                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                 toUpdate={"investmentsValues"}
+                                 setFocus={setCurrentFocus}/>,
+                ...createObjectByYears(projectParamsBpYear, i =>
+                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0}
+                                      onValChange={(v, elem_id) => {
+                                          dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
+                                              "year" + i, v))
+                                          setCurrentFocus({
+                                              id: elem_id,
+                                              pos: getCaretPosition(document.getElementById(elem_id))
+                                          })
+                                      }}/>)
+            }
+        }
+
+        function getBPDataElem(id, name, state_name) {
+            console.log("nrGsValues", caseNrGsValues)
+            return {
+                id: id,
+                name: name,
+                ...createObjectByYears(projectParamsBpYear, i => <TextInputControl
+                    value={caseNrGsValues[state_name] ? caseNrGsValues[state_name]["year" + i] : ""}
+                    key={i}
+                    id={name + i}
+                    min={0}
+                    disabled={inputsDisabled}
+                    onValChange={(v, id) => {
+                        setCurrentFocus({
+                            id: id,
+                            pos: getCaretPosition(document.getElementById(id))
+                        })
+                        dispatch(prefixUpdateAction(prefix + "nrGsValues", {
+                            [state_name]: {
+                                ...nrGsValues[state_name],
+                                ["year" + i]: v
+                            }
+                        }))
+                    }}/>),
+
+            }
+        }
+
         function addInvestments(arr) {
             return arr.reduce((p, item) => {
                 return p.then(() => addInvestment(item.name))
             }, Promise.resolve())
         }
-
 
         function addOBRData() {
             addOperationalCostItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
