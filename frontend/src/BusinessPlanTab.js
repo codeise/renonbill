@@ -13,12 +13,18 @@ import {
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
-import {arrayItemUpdateAction, arrayUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {
+    arrayItem2UpdateAction,
+    arrayItemUpdateAction,
+    arrayUpdateAction,
+    keyValueUpdateAction,
+    prefixUpdateAction
+} from "./actions";
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
-    addBpCase,
+    addBpCase, addBpCases,
     addInvestment,
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
@@ -32,8 +38,6 @@ function getVarsFromState(state, prefix) {
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
         params: state[prefix + "params"],
-        nrValues: state[prefix + "nrValues"],
-        gsValues: state[prefix + "gsValues"],
         nrGsValues: state[prefix + "nrGsValues"],
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
@@ -75,8 +79,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const state = getVarsFromState(props.state, prefix)
         const {
             projectParams,
-            nrValues,
-            gsValues,
             nrGsValues,
             investmentsRows,
             investmentsValues,
@@ -283,12 +285,10 @@ const BusinessPlanTab = React.memo(function (props) {
                             id: id,
                             pos: getCaretPosition(document.getElementById(id))
                         })
-                        dispatch(arrayUpdateAction(prefix + "nrGsValues", {
-                            [state_name]: {
-                                ...nrGsValues[state_name],
-                                ["year" + i]: v
-                            }
-                        }))
+                        dispatch(arrayItemUpdateAction(prefix + "nrGsValues", caseNrGsValues["case_id"], state_name, {
+                            ...caseNrGsValues[state_name],
+                            ["year" + i]: v
+                        }, "case_id"))
                     }}/>),
 
             }
@@ -313,8 +313,9 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addBpCaseValues() {
-            for (let year = 1; year <= bpYear; year++) {
-                addBpCase(year, nrValues["year" + year], gsValues["year" + year], selected_case.id)
+            if (selected_case) {
+                console.log(nrGsValues)
+                addBpCases(bpYear,nrGsValues,cases)
             }
         }
 
@@ -364,12 +365,14 @@ const BusinessPlanTab = React.memo(function (props) {
                 return Promise.resolve()
             })
             addOBRData()
-            editCase(selected_case.id, project_id, {
-                ...selected_case.common_params,
-                on_bill_component: selected_case.common_params.on_bill_component,
-                on_bill_scheme: selected_case.common_params.on_bill_scheme,
-                energy_savings: selected_case.common_params.energy_savings
-            }, selected_case.current_params, selected_case.planned_params)
+            if (selected_case) {
+                editCase(selected_case.id, project_id, {
+                    ...selected_case.common_params,
+                    on_bill_component: selected_case.common_params.on_bill_component,
+                    on_bill_scheme: selected_case.common_params.on_bill_scheme,
+                    energy_savings: selected_case.common_params.energy_savings
+                }, selected_case.current_params, selected_case.planned_params)
+            }
         }
 
         return (

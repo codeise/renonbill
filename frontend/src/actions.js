@@ -8,7 +8,8 @@ const keyValueUpdateAction = (key, value) => {
 const arrayUpdateAction = (prefix, payload) => {
     return {type: 'arrayUpdate', prefix: prefix, payload: payload};
 }
-const arrayItemUpdateAction = (prefix, id, key, payload) => {
-    return {type: 'arrayItemUpdate', prefix: prefix, id: id, key: key, payload: payload}
+const arrayItemUpdateAction = (prefix, id, key, payload, lookupKey = 'id') => {
+    return {type: 'arrayItemUpdate', prefix: prefix, id: id, key: key, payload: payload, lookupKey: lookupKey}
 }
+
 export {prefixUpdateAction, keyValueUpdateAction, arrayUpdateAction, arrayItemUpdateAction}

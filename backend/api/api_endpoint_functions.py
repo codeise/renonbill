@@ -510,20 +510,31 @@ def delete_unused_investments(request):
 
 
 @api_view(['POST'])
-def add_bp_case(request):
-    bp_case = BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year=request.data['year']))
-    serializer = BpCasesSerializer(data=request.data)
-    if bp_case.exists():
-        tmp = bp_case.first()
-        tmp.renovation_count = request.data['renovation_count']
-        tmp.government_subsidy = request.data['government_subsidy']
-        tmp.save(force_update=True)
-        return Response({}, status=status.HTTP_201_CREATED)
-    else:
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+def add_bp_cases(request):
+    for caseNrgsValues in request.data["nrGsValues"]:
+        cases = BpCase.objects.filter(case_id=caseNrgsValues['case_id']).order_by('year')
+        bp_cases_serializer = BpCasesSerializer(cases, many=True)
+        bp_cases_data = bp_cases_serializer.data
+        if (bp_cases_data):
+            for i in range(1, request.data["year_count"] + 1):
+                if i <= len(bp_cases_data):
+                    if bp_cases_data[i - 1]["year"] == i:
+                        db_case = BpCase.objects.filter(Q(case_id=caseNrgsValues['case_id']) & Q(year=i)).get()
+                        db_case.renovation_count = caseNrgsValues['nrValues']["year" + str(i)]
+                        db_case.government_subsidy = caseNrgsValues['gsValues']["year" + str(i)]
+                        db_case.save(force_update=True)
+                else:
+                   data = {
+                        "year": i,
+                        "renovation_count": caseNrgsValues['nrValues']["year" + str(i)],
+                        "government_subsidy": caseNrgsValues['gsValues']["year" + str(i)],
+                        "case_id": caseNrgsValues['case_id']
+                    }
+                   serializer = BpCasesSerializer(data=data)
+                   if serializer.is_valid():
+                       serializer.save()
+
+    return Response("", status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])
