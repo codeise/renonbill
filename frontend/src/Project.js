@@ -16,7 +16,7 @@ import {fetchBpCaseData, fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
-import {fetch} from "./commonFunctions";
+import {addInvestment, addYearToInvestments, fetch} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
@@ -55,17 +55,19 @@ function Project(props) {
                     dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
                     fetchDbInvestmentValues(dispatch, "BusinessPlan_dbInvestmentValues", project_id)
                         .then(data => {
-                            console.log(data)
-                            let obj = {}
-                            data.data.map(item => {
-                                obj["name"] = item.name
-                                obj["year" + item.year] = item.value
+                            let investments = []
+                            let id = state["BusinessPlan_investmentsID"]
+                            data.data.forEach(item => {
+                                if (investments.find(investment => investment.name === item.name)) {
+                                    investments = addYearToInvestments(item, investments)
+                                } else {
+                                    addInvestment(id, item, investments)
+                                    id++;
+                                }
                             })
-                            console.log("obj",obj)
-                            /* dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", data.data))*/
+                            dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
+                            dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
                         })
-                    // console.log("cases_data", cases_data)
-                    // updateNrGsValues()
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))

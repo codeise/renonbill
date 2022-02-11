@@ -23,7 +23,7 @@ import {
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
 } from "./Services/BusinessPlan";
-import {editProjectParams, fetchDbInvestmentValues} from "./Services/Project";
+import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
@@ -46,7 +46,8 @@ function getVarsFromState(state, prefix) {
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
         bpYear: state[prefix + "bp_year"],
-        caseData: state[prefix + "caseData"]
+        caseData: state[prefix + "caseData"],
+        investmentsID: state[prefix + "investmentsID"]
     }
 }
 
@@ -88,9 +89,8 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases} = state
+        const {project_cases, cases, investmentsID} = state
         const [show, setShow] = useState(false);
-        const [index, setIndex] = useState(1);
         const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
@@ -101,6 +101,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const yearArr = Array(projectParamsBpYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
+        const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
@@ -282,7 +283,7 @@ const BusinessPlanTab = React.memo(function (props) {
                             id: id,
                             pos: getCaretPosition(document.getElementById(id))
                         })
-                        dispatch(prefixUpdateAction(prefix + "nrGsValues", {
+                        dispatch(arrayUpdateAction(prefix + "nrGsValues", {
                             [state_name]: {
                                 ...nrGsValues[state_name],
                                 ["year" + i]: v
@@ -471,12 +472,12 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     const newItem = {
-                                        id: index,
+                                        id: investmentsID,
                                         name: "",
                                         ...createObjectByYears(projectParamsBpYear, i => "")
                                     }
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
-                                    setIndex(index + 1);
+                                    setInvestmentsID(investmentsID + 1);
                                 }}>Add investment
                         </Button>
                     </Col>

@@ -271,21 +271,52 @@ function createObjectByCaseCount(val) {
     return obj
 }
 
-/*function createObjectByCaseCount(case_count,val) {
-    let arr = []
-    for (let i = 0; i <case_count; i++) {
-        let obj = {}
-        obj['case_id'] = val(i).case_id
-        obj['nrValues'] = val(i).nrValues
-        obj['gsValues'] = val(i).gsValues
-        arr.push(obj)
-    }
-    return arr
-}*/
+function addYearToInvestments(investment, investments) {
+    return investments.map(item => {
+        if (item.name === investment.name) {
+            item["year" + investment.year] = investment.value
+        }
+        return item
+    })
+}
+
+function addInvestment(id, investment, investments) {
+    let year = 'year' + investment["year"]
+    investments.push({
+        'id': id,
+        'name': investment["name"],
+        [year]: investment['value']
+    })
+}
 
 export {
-    fetch, login, getRefreshedTokens, getErrorsHTML, isString, digitValidation, _parseInputFloat, _parseInputInt,
-    dispatchSetField, getPropsAreEqualFunction, minMaxValidation, getKeyValues, getKeys, getValues, getKeyByValue,
-    isSuccessStatusCode, isErrorStatusCode, calcFetch, financialSaveParamsToDB, minValidation, maxValidation, safeN,
-    setCaretPosition, getCaretPosition, downloadFile, createObjectByYears, createObjectByCaseCount
+    fetch,
+    login,
+    getRefreshedTokens,
+    getErrorsHTML,
+    isString,
+    digitValidation,
+    _parseInputFloat,
+    _parseInputInt,
+    dispatchSetField,
+    getPropsAreEqualFunction,
+    minMaxValidation,
+    getKeyValues,
+    getKeys,
+    getValues,
+    getKeyByValue,
+    isSuccessStatusCode,
+    isErrorStatusCode,
+    calcFetch,
+    financialSaveParamsToDB,
+    minValidation,
+    maxValidation,
+    safeN,
+    setCaretPosition,
+    getCaretPosition,
+    downloadFile,
+    createObjectByYears,
+    createObjectByCaseCount,
+    addYearToInvestments,
+    addInvestment
 }

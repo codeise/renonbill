@@ -461,6 +461,7 @@ const defaultState = {
     BusinessPlan_financingRate: 0,
     BusinessPlan_financingDuration: 0,
     BusinessPlan_bp_year: 0,
+    BusinessPlan_investmentsID: 1,
     BusinessPlan_caseData: {
         data: [],
         isLoading: false,
