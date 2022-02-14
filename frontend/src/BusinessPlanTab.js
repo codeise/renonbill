@@ -24,7 +24,7 @@ import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
-    addBpCase, addBpCases,
+    addBpCases,
     addInvestment,
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
     deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
@@ -247,8 +247,20 @@ const BusinessPlanTab = React.memo(function (props) {
                     ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
                 }
             })))
+            console.log("bpyear", bpYear)
+            console.log("ppyear", projectParamsBpYear)
+            nrGsValues.map(item =>{
+                addNrGsYears("nrValues", item)
+                addNrGsYears("gsValues", item)
+            })
             return Promise.resolve()
 
+        }
+
+        function addNrGsYears(state_name, item) {
+            dispatch(arrayItemUpdateAction(prefix + "nrGsValues", item.case_id, state_name, {
+                ...createObjectByYears(bpYear, i => item[state_name]["year"+i] ?? 0)
+            }, "case_id"))
         }
 
         function getCustomValue2ToCustomValue(id, item) {
@@ -314,7 +326,6 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function addBpCaseValues() {
             if (selected_case) {
-                console.log(nrGsValues)
                 addBpCases(bpYear,nrGsValues,cases)
             }
         }
@@ -352,7 +363,6 @@ const BusinessPlanTab = React.memo(function (props) {
             handleShow()
             addInvestments(investmentsValues).then(() => {
                 return addInvestmentValues()
-                return Promise.resolve()
             })
             deleteUnusedInvestments(investmentsValues, project_id)
             deleteUnusedInvestmentYears(project_id)

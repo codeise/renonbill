@@ -524,17 +524,24 @@ def add_bp_cases(request):
                         db_case.government_subsidy = caseNrgsValues['gsValues']["year" + str(i)]
                         db_case.save(force_update=True)
                 else:
-                   data = {
-                        "year": i,
-                        "renovation_count": caseNrgsValues['nrValues']["year" + str(i)],
-                        "government_subsidy": caseNrgsValues['gsValues']["year" + str(i)],
-                        "case_id": caseNrgsValues['case_id']
-                    }
-                   serializer = BpCasesSerializer(data=data)
-                   if serializer.is_valid():
-                       serializer.save()
+                   addBpCase(caseNrgsValues, i)
+        else:
+            for i in range(1, request.data["year_count"] + 1):
+                addBpCase(caseNrgsValues, i)
 
     return Response("", status=status.HTTP_200_OK)
+
+
+def addBpCase(caseNrgsValues, i):
+    data = {
+        "year": i,
+        "renovation_count": caseNrgsValues['nrValues']["year" + str(i)],
+        "government_subsidy": caseNrgsValues['gsValues']["year" + str(i)],
+        "case_id": caseNrgsValues['case_id']
+    }
+    serializer = BpCasesSerializer(data=data)
+    if serializer.is_valid():
+        serializer.save()
 
 
 @api_view(['POST'])
