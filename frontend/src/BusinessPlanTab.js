@@ -244,7 +244,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 return {
                     id: item.id,
                     name: item.name,
-                    ...createObjectByYears(bpYear, i => item["year" + i] ?? "")
+                    ...createObjectByYears(bpYear, i => item["year" + i] ?? 0)
                 }
             })))
             console.log("bpyear", bpYear)
@@ -325,9 +325,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addBpCaseValues() {
-            if (selected_case) {
-                addBpCases(bpYear,nrGsValues,cases)
-            }
+            addBpCases(bpYear,nrGsValues,cases)
         }
 
         function addInvestmentValues() {
@@ -375,14 +373,14 @@ const BusinessPlanTab = React.memo(function (props) {
                 return Promise.resolve()
             })
             addOBRData()
-            if (selected_case) {
-                editCase(selected_case.id, project_id, {
-                    ...selected_case.common_params,
-                    on_bill_component: selected_case.common_params.on_bill_component,
-                    on_bill_scheme: selected_case.common_params.on_bill_scheme,
-                    energy_savings: selected_case.common_params.energy_savings
-                }, selected_case.current_params, selected_case.planned_params)
-            }
+            cases.data.map(case_data => {
+                editCase(case_data.id, project_id, {
+                    ...case_data.common_params,
+                    on_bill_component: case_data.common_params.on_bill_component,
+                    on_bill_scheme: case_data.common_params.on_bill_scheme,
+                    energy_savings: case_data.common_params.energy_savings
+                }, case_data.current_params, case_data.planned_params)
+            })
         }
 
         return (
