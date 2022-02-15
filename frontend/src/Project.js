@@ -26,7 +26,7 @@ import {BusinessPlan_years_default, MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
-import {fetchDbInvestmentValues, fetchOcValues} from "./Services/Project";
+import {fetchDbInvestmentValues, fetchOcValues, fetchDefaultOcValues} from "./Services/Project";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -81,6 +81,16 @@ function Project(props) {
                         })
                         dispatch(keyValueUpdateAction("BusinessPlan_ocID", id))
                         dispatch(keyValueUpdateAction("BusinessPlan_operationalCostsValues", oc_values))
+                    })
+                    fetchDefaultOcValues(dispatch, "BusinessPlan_dbDefaultOperationalCosts", project_id).then(data => {
+                        data.data.map(item => {
+                            if (item.name === "% of investment financed by FI")
+                                dispatch(keyValueUpdateAction("BusinessPlan_percentageFinanced", item.value))
+                            else if (item.name === "FI Financing rate")
+                                dispatch(keyValueUpdateAction("BusinessPlan_financingRate", item.value))
+                            else
+                                dispatch(keyValueUpdateAction("BusinessPlan_financingDuration", item.value))
+                        })
                     })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))

@@ -22,7 +22,8 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
     run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
     add_investment_value, delete_unused_investment_years, delete_unused_investments, add_bp_cases, \
-    delete_unused_case_years, add_obr_item, get_bp_case_data, get_project_bp_year,get_bp_project_data,get_oc_values
+    delete_unused_case_years, add_obr_item, get_bp_case_data, get_project_bp_year, get_bp_project_data, get_oc_values, \
+    get_oc_default_values
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -79,4 +80,5 @@ urlpatterns = [
     path('project_bp_year/<int:project_id>', get_project_bp_year, name='project_bp_year'),
     path('bp_project_data/<int:project_id>', get_bp_project_data, name='bp_project_data'),
     path('oc_values/<int:project_id>', get_oc_values, name='oc_values'),
+    path('oc_default_values/<int:project_id>', get_oc_default_values, name='get_oc_default_values')
 ]

@@ -471,7 +471,12 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    BusinessPlan_dbOperationalCosts : {
+    BusinessPlan_dbOperationalCosts: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_dbDefaultOperationalCosts: {
         data: [],
         isLoading: false,
         isError: false

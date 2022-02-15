@@ -229,7 +229,6 @@ const BusinessPlanTab = React.memo(function (props) {
                                                          pos: getCaretPosition(document.getElementById(elem_id))
                                                      })
                                                  }}/>
-
                     }
                 }
             )))
@@ -248,8 +247,6 @@ const BusinessPlanTab = React.memo(function (props) {
                     ...createObjectByYears(bpYear, i => item["year" + i] ?? 0)
                 }
             })))
-            console.log("bpyear", bpYear)
-            console.log("ppyear", projectParamsBpYear)
             nrGsValues.map(item => {
                 addNrGsYears("nrValues", item)
                 addNrGsYears("gsValues", item)

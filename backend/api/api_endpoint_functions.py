@@ -608,5 +608,15 @@ def get_oc_values(request, project_id):
             oc_response.append(data)
     return Response(oc_response, status=status.HTTP_200_OK)
 
-# @api_view(['POST'])
-# def insert_business_plan_data(request):
+@api_view(['GET'])
+def get_oc_default_values(request, project_id):
+    oc_response = []
+    default_investment_names = ["% of investment financed by FI", "FI Financing rate", "FI Financing duration"]
+    oc_data = OcProject.objects.all().filter(project_id=project_id)
+    oc_serializer = OcProjectSerializer(oc_data, many=True)
+    for data in oc_serializer.data:
+        investment_name = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
+        if investment_name in default_investment_names:
+            data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
+            oc_response.append(data)
+    return Response(oc_response, status=status.HTTP_200_OK)
