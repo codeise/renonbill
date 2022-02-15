@@ -440,10 +440,6 @@ def reset_rating_data(request):
 def calculate_bp_data(request):
     project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
     ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
-
-    # data = get_investments_by_bp_project(16)
-    # serializer = BpInvestmentSerializer(data, many=True)
-    # serializer.data to response
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
