@@ -94,8 +94,9 @@ function Project(props) {
                                 dispatch(keyValueUpdateAction("BusinessPlan_financingDuration", item.value))
                         })
                     })
-
-                     getOutputData(dispatch,"BusinessPlan_outputData",project_id,all_cases_ids).then(data=>{console.log(data)})
+                    getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
+                        console.log(data)
+                    })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))

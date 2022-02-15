@@ -89,9 +89,10 @@ function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     })))
 }
 
-function getOutputData(dispatch, prefix, project_id) {
+function getOutputData(dispatch, prefix, project_id, cases_ids) {
+    console.log(dispatch, prefix, project_id, cases_ids)
     return fetch(BASE_URL + 'api/bp_outputs/', "POST",
-        {user_id: localStorage.getItem('user_id'), project_id: project_id}, dispatch, prefix)
+        {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, dispatch, prefix)
 }
 
 export {
