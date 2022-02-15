@@ -480,6 +480,11 @@ const defaultState = {
         data: [],
         isLoading: false,
         isError: false
+    },
+    BusinessPlan_outputData: {
+        data: [],
+        isLoading: false,
+        isError: false
     }
 }
 

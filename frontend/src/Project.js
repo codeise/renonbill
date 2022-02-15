@@ -27,6 +27,7 @@ import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
 import {fetchDbInvestmentValues, fetchOcValues, fetchDefaultOcValues} from "./Services/Project";
+import {getOutputData} from "./Services/BusinessPlan";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -43,8 +44,9 @@ function Project(props) {
     const project_rating_params = state["ProjectRating_params"]
     const project_params = state["Project_params"]
     const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
+    const all_cases_ids = cases.data.map(c => c.id)
     const [prevTabKey, setPrevTabKey] = useState("caseDefinition");
-    const bpYear= state["BusinessPlan_bp_year"]
+    const bpYear = state["BusinessPlan_bp_year"]
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => setCasesFetched(true))
@@ -92,6 +94,8 @@ function Project(props) {
                                 dispatch(keyValueUpdateAction("BusinessPlan_financingDuration", item.value))
                         })
                     })
+
+                     getOutputData(dispatch,"BusinessPlan_outputData",project_id,all_cases_ids).then(data=>{console.log(data)})
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))

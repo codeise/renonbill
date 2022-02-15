@@ -89,6 +89,11 @@ function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     })))
 }
 
+function getOutputData(dispatch, prefix, project_id) {
+    return fetch(BASE_URL + 'api/bp_outputs/', "POST",
+        {user_id: localStorage.getItem('user_id'), project_id: project_id}, dispatch, prefix)
+}
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -99,4 +104,5 @@ export {
     addOperationalCostItem,
     updateNrAndGsValues,
     updateNrGsValues,
+    getOutputData,
 }
