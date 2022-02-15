@@ -44,6 +44,7 @@ function Project(props) {
     const project_params = state["Project_params"]
     const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
     const [prevTabKey, setPrevTabKey] = useState("caseDefinition");
+    const bpYear= state["BusinessPlan_bp_year"]
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => setCasesFetched(true))
@@ -57,13 +58,9 @@ function Project(props) {
                             let investments = []
                             let id = state["BusinessPlan_investmentsID"]
                             data.data.forEach(item => {
-                                console.log("item.name",item.name)
-                                console.log("investments",investments)
                                 if (investments.find(investment => investment.name === item.name)) {
-                                    console.log("inv_exists", item)
-                                    investments = addYearToInvestments(item, investments)
+                                    investments = addYearToInvestments(item, investments, r.data.params.bp_year)
                                 } else {
-                                    console.log("inv_new", item)
                                     addInvestment(id, item, investments)
                                     id++;
                                 }
