@@ -51,7 +51,8 @@ function getVarsFromState(state, prefix) {
         projectParamsBpYear: state["Project_params"].bp_year,
         bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"],
-        investmentsID: state[prefix + "investmentsID"]
+        investmentsID: state[prefix + "investmentsID"],
+        ocID: state[prefix + "ocID"]
     }
 }
 
@@ -91,9 +92,8 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases, investmentsID} = state
+        const {project_cases, cases, investmentsID, ocID} = state
         const [show, setShow] = useState(false);
-        const [indexEYear, setIndexEYear] = useState(1);
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
         const selected_case = cases.selected[0]
@@ -104,6 +104,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
+        const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
         let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
@@ -202,7 +203,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
-            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data))
+            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data, projectParamsBpYear))
         }, [project_cases])
 
         useEffect(() => {
@@ -249,7 +250,7 @@ const BusinessPlanTab = React.memo(function (props) {
             })))
             console.log("bpyear", bpYear)
             console.log("ppyear", projectParamsBpYear)
-            nrGsValues.map(item =>{
+            nrGsValues.map(item => {
                 addNrGsYears("nrValues", item)
                 addNrGsYears("gsValues", item)
             })
@@ -259,7 +260,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function addNrGsYears(state_name, item) {
             dispatch(arrayItemUpdateAction(prefix + "nrGsValues", item.case_id, state_name, {
-                ...createObjectByYears(bpYear, i => item[state_name]["year"+i] ?? 0)
+                ...createObjectByYears(bpYear, i => item[state_name]["year" + i] ?? 0)
             }, "case_id"))
         }
 
@@ -325,7 +326,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addBpCaseValues() {
-            addBpCases(bpYear,nrGsValues,cases)
+            addBpCases(bpYear, nrGsValues, cases)
         }
 
         function addInvestmentValues() {
@@ -395,7 +396,9 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="2">
                         <TextInputControl min={1} value={bpYear} is_integer_input={true}
-                                          onValChange={(v, id) => setYears(v)}
+                                          onValChange={(v, id) => {
+                                              setYears(v)
+                                          }}
                                           placeholder="number of years"/>
                     </Col>
                 </Row>
@@ -507,12 +510,12 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     const newItem = {
-                                        id: indexEYear,
+                                        id: ocID,
                                         name: "",
-                                        value: ""
+                                        value: 0
                                     }
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
-                                    setIndexEYear(indexEYear + 1);
+                                    setOcID(ocID + 1);
                                 }}>Add operational cost
                         </Button>
                     </Col>

@@ -60,15 +60,24 @@ function updateNrAndGsValues(dispatch, cases) {
     })
 }
 
-function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data) {
+function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     dispatch(keyValueUpdateAction("BusinessPlan_nrGsValues", cases.map(item => {
         const bp_data = cases_bp_data.filter(elem => elem.case_id === item.id)
         let nr_values = {}
         let gs_values = {}
+        let data_db_year
         bp_data.forEach(elem => {
             nr_values["year" + elem.year] = elem.renovation_count
             gs_values["year" + elem.year] = elem.government_subsidy
+            data_db_year = elem.year
+
         })
+        if (data_db_year - dbYear < 0) {
+            [...Array(dbYear - data_db_year).keys()].map(i => {
+                nr_values["year" + (data_db_year + (i + 1))] = 0
+                gs_values["year" + (data_db_year + (i + 1))] = 0
+            })
+        }
         return {
             ...nrGsValues.find(elem => {
                 return elem.id === item.id

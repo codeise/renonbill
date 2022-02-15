@@ -12,7 +12,7 @@ import Details from "./Details";
 import CasesTable from "./CasesTable";
 import FinancialAnalysisTab from "./FinancialAnalysisTab";
 import ProjectRatingTab from "./ProjectRatingTab";
-import {fetchBpCaseData, fetchCases} from "./Services/Case";
+import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
@@ -26,8 +26,7 @@ import {BusinessPlan_years_default, MonteCarlo_default} from "./defaultState";
 import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
-import {updateNrGsValues} from "./Services/BusinessPlan";
-import {fetchDbInvestmentValues} from "./Services/Project";
+import {fetchDbInvestmentValues, fetchOcValues} from "./Services/Project";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -58,9 +57,13 @@ function Project(props) {
                             let investments = []
                             let id = state["BusinessPlan_investmentsID"]
                             data.data.forEach(item => {
+                                console.log("item.name",item.name)
+                                console.log("investments",investments)
                                 if (investments.find(investment => investment.name === item.name)) {
+                                    console.log("inv_exists", item)
                                     investments = addYearToInvestments(item, investments)
                                 } else {
+                                    console.log("inv_new", item)
                                     addInvestment(id, item, investments)
                                     id++;
                                 }
@@ -68,6 +71,20 @@ function Project(props) {
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
                         })
+                    fetchOcValues(dispatch, "BusinessPlan_dbOperationalCosts", project_id).then(data => {
+                        let id = state["BusinessPlan_ocID"]
+                        let oc_values = []
+                        data.data.forEach(item => {
+                            oc_values.push({
+                                'id': id,
+                                'name': item["name"],
+                                'value': item["value"],
+                            })
+                            id++;
+                        })
+                        dispatch(keyValueUpdateAction("BusinessPlan_ocID", id))
+                        dispatch(keyValueUpdateAction("BusinessPlan_operationalCostsValues", oc_values))
+                    })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))

@@ -460,12 +460,18 @@ const defaultState = {
     BusinessPlan_financingDuration: 0,
     BusinessPlan_bp_year: 0,
     BusinessPlan_investmentsID: 1,
+    BusinessPlan_ocID: 1,
     BusinessPlan_caseData: {
         data: [],
         isLoading: false,
         isError: false
     },
     BusinessPlan_renovationData: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_dbOperationalCosts : {
         data: [],
         isLoading: false,
         isError: false

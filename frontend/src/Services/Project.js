@@ -38,6 +38,11 @@ function fetchDbInvestmentValues(dispatch, prefix, project_id) {
         {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
 }
 
+function fetchOcValues(dispatch, prefix, project_id) {
+    return fetch(BASE_URL + 'api/oc_values/' + project_id, "GET",
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+}
+
 export {
-    editProjectParams, deleteProject, validateRatingParams, fetchDbInvestmentValues
+    editProjectParams, deleteProject, validateRatingParams, fetchDbInvestmentValues,fetchOcValues
 }
