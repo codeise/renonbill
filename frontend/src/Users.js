@@ -25,7 +25,7 @@ function Users(props) {
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
     const users = state[prefix + "users"];
-    const current_user = state[prefix + "current_user"]
+    const current_user = state["current_user"]
     const constantsFileName = state[prefix + "constants_file_name"];
     const setConstantsFileName = useCallback(name =>
         dispatch(keyValueUpdateAction(prefix + "constants_file_name", name)), [dispatch, prefix])
@@ -98,7 +98,7 @@ function Users(props) {
     }
 
     const actions = [];
-    if (current_user && current_user.data && current_user.data.is_superuser) {
+    if (current_user && !current_user.isLoading && current_user.data && current_user.data.is_superuser) {
         actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm"
                              onClick={handleAddShow}>Add
             User</Button>);
@@ -129,17 +129,16 @@ function Users(props) {
             width: '56px',
         }];
 
-    const fetchUsers = useCallback((u = null) => {
-        let user_id = u.id;
-        if (!user_id) user_id = localStorage.getItem('user_id')
-        return fetch(BASE_URL + 'api/users_by_user_permissions/' + user_id, "GET", {}, dispatch,
+    const fetchUsers = () => {
+        return fetch(BASE_URL + 'api/users_by_user_permissions/' + current_user.data.id, "GET", {}, dispatch,
             prefix + "users")
-    }, [dispatch, prefix])
+    }
 
     useEffect(() => {
-        fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "current_user").then(u => fetchUsers(u))
-    }, [dispatch, prefix, fetchUsers])
+        if (current_user && !current_user.isLoading && current_user.data) {
+            fetchUsers()
+        }
+    }, [current_user])
 
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading &&
