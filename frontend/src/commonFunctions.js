@@ -35,7 +35,7 @@ function register_user(username, email, password, confirm_password) {
     return axios.post(BASE_URL + 'api/register_user/', {username, email, password, confirm_password})
 }
 
-function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null, blob = false) {
+function fetch(url, method, dispatch, data = null, prefix = null, preReducerCallback = null, blob = false) {
     let access_token = localStorage.getItem("access_token");
     if (!access_token) {
         access_token = ""
@@ -61,17 +61,16 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             return result
         })
             .catch(error => {
-                    if (error.response.status === 401 || error.response.status === UNAUTHORIZED_STATUS_CODE) {
+                    if (error.response.status === 401 || error.response.status === 400 ||
+                        error.response.status === UNAUTHORIZED_STATUS_CODE) {
                         return getRefreshedTokens().then(r => {
                             if (!r.failed) {
                                 localStorage.setItem("access_token", r.data["access"])
                                 localStorage.setItem("refresh_token", r.data["refresh"])
                                 return fetchHelper(r.data["access"])
-                            } 
-                            return Promise.resolve()
-                        }).catch(error => {
-                            if (error.response.status === UNAUTHORIZED_STATUS_CODE || error.response.status === 400) {
-                                if (dispatch) dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                            } else {
+                                dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                                return Promise.resolve()
                             }
                         })
                     } else if (dispatch && prefix) {

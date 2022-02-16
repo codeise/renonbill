@@ -60,7 +60,7 @@ function fetchErvData(dispatch, url, project_id, case_id) {
 }
 
 function fetchReportData(dispatch, project_id) {
-    return fetch(BASE_URL + 'api/report_data/', "POST", {
+    return fetch(BASE_URL + 'api/report_data/', "POST", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
     }).then(r => {
