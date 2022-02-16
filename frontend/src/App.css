@@ -154,6 +154,10 @@ body {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 85vw;
 }
+.output-modal-w {
+    min-width: 60vw; /* Occupy the 90% of the screen width */
+    max-width: 100vw;
+}
 
 .modal-80w {
     min-width: 60vw; /* Occupy the 90% of the screen width */

@@ -10,7 +10,7 @@ import Card from "react-bootstrap/Card";
 const BusinessPlanOutputModal = React.memo(function (props) {
 
     return (
-        <Modal show={true} animation={false} size="lg" dialogClassName="modal-80w" onHide={props.handleClose}
+        <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={props.handleClose}
                id="bpOutputModal">
             <Modal.Header className="rb-modal-header">
                 <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>

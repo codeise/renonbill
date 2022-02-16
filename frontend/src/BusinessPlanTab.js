@@ -49,10 +49,12 @@ function getVarsFromState(state, prefix) {
         financingDuration: state[prefix + "financingDuration"],
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
+        outputMaxYear: state[prefix + "outputMaxYear"],
         bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
-        ocID: state[prefix + "ocID"]
+        ocID: state[prefix + "ocID"],
+        cashValuesData: state[prefix + "cashDataRows"],
     }
 }
 
@@ -89,7 +91,9 @@ const BusinessPlanTab = React.memo(function (props) {
             financingRate,
             financingDuration,
             projectParamsBpYear,
-            bpYear
+            outputMaxYear,
+            bpYear,
+            cashValuesData
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -101,6 +105,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const yearArr = Array(projectParamsBpYear).fill("")
+        const cashTableYear = Array(outputMaxYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
@@ -194,27 +199,20 @@ const BusinessPlanTab = React.memo(function (props) {
                 </div>
             }
         ]
-        const cashValuesColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
+        const cashValuesColumn = [{
+            name: '',
+            selector: 'name',
+            minWidth: "200px",
+            maxWidth: "200px"
+        }].concat(cashTableYear.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
                 style: {marginBottom: '7px', marginTop: '7px'},
+                minWidth: "150px",
                 maxWidth: "150px",
             }
         }))
-
-        const cashValuesData = [
-            {
-                position: 4,
-                investmentsCosts: 20,
-                revenues: 10
-            },
-            {
-                position: 3,
-                investmentsCosts: 5,
-                revenues: 9
-            }
-        ]
 
         useEffect(() => {
             if (currentFocus) {

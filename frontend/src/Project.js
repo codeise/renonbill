@@ -16,9 +16,16 @@ import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
-import {addAdditionYears, addInvestment, addYearToInvestments, fetch} from "./commonFunctions";
+import {
+    addAdditionYears,
+    addInvestment,
+    addYearToInvestments,
+    createObjectByYears,
+    fetch,
+    getCaretPosition
+} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
-import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
 import ErvTab from "./ErvTab";
@@ -28,6 +35,8 @@ import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
 import {fetchDbInvestmentValues, fetchOcValues, fetchDefaultOcValues} from "./Services/Project";
 import {getOutputData} from "./Services/BusinessPlan";
+import TextInputControl from "./TextInputControl";
+import Form from "react-bootstrap/Form";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -102,6 +111,17 @@ function Project(props) {
 
                     getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
                         if (data.data) {
+                            let cashData = Object.values(data.data.cash_values).map((item, id) => {
+                                id++
+                                return {
+                                    id: id,
+                                    name: item.name,
+                                    ...createObjectByYears(data.data.max_year, i =>
+                                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                                          disabled={true}/>)
+                                }
+                            })
+                            dispatch(keyValueUpdateAction("BusinessPlan_cashDataRows", cashData))
                             dispatch(keyValueUpdateAction("BusinessPlan_outputMaxYear", data.data.max_year))
                         }
                     })
