@@ -202,8 +202,9 @@ const BusinessPlanTab = React.memo(function (props) {
         const cashValuesColumn = [{
             name: '',
             selector: 'name',
-            minWidth: "200px",
-            maxWidth: "200px"
+            minWidth: "150px",
+            maxWidth: "150px",
+            wrap: 'yes'
         }].concat(cashTableYear.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
@@ -211,6 +212,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 style: {marginBottom: '7px', marginTop: '7px'},
                 minWidth: "150px",
                 maxWidth: "150px",
+                wrap: 'yes'
             }
         }))
 
