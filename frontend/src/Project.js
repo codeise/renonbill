@@ -57,7 +57,6 @@ function Project(props) {
                     dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
                     fetchDbInvestmentValues(dispatch, "BusinessPlan_dbInvestmentValues", project_id)
                         .then(data => {
-                            console.log('data', data.data)
                             let investments = []
                             let id = state["BusinessPlan_investmentsID"]
                             data.data.forEach(item => {
@@ -99,7 +98,7 @@ function Project(props) {
                         })
                     })
                     getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
-                        /* console.log(data)*/
+                         console.log(data)
                     })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))

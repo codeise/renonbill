@@ -280,9 +280,7 @@ function addYearToInvestments(investment, investments) {
     return investments
 }
 
-function addAdditionYears(last_year, dbYear,investments) {
-    console.log("dbYear",dbYear)
-    console.log("last_year",last_year)
+function addAdditionYears(last_year, dbYear, investments) {
     while (dbYear > last_year) {
         investments.map(item => {
             Object.assign(item, {["year" + (last_year + 1)]: 0})
