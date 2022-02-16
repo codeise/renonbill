@@ -194,6 +194,27 @@ const BusinessPlanTab = React.memo(function (props) {
                 </div>
             }
         ]
+        const cashValuesColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                maxWidth: "150px",
+            }
+        }))
+
+        const cashValuesData = [
+            {
+                position: 4,
+                investmentsCosts: 20,
+                revenues: 10
+            },
+            {
+                position: 3,
+                investmentsCosts: 5,
+                revenues: 9
+            }
+        ]
 
         useEffect(() => {
             if (currentFocus) {
@@ -547,7 +568,8 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="12">
-                        {show ? <BusinessPlanOutputModal handleClose={handleClose}/> : ""}
+                        {show ? <BusinessPlanOutputModal handleClose={handleClose} cashValuesColumn={cashValuesColumn}
+                                                         cashValuesData={cashValuesData}/> : ""}
                     </Col>
 
                 </Row>

@@ -2,11 +2,16 @@ import React from "react";
 import {Modal, Tab, Tabs} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import {getPropsAreEqualFunction} from "./commonFunctions";
+import DataTable from "react-data-table-component";
+import {conditionalRowStyles, project_styles} from "./common_styles";
+import {Col} from "antd";
+import Card from "react-bootstrap/Card";
 
 const BusinessPlanOutputModal = React.memo(function (props) {
 
     return (
-        <Modal show={true} animation={false} size="lg" dialogClassName="modal-80w" onHide={props.handleClose} id="bpOutputModal">
+        <Modal show={true} animation={false} size="lg" dialogClassName="modal-80w" onHide={props.handleClose}
+               id="bpOutputModal">
             <Modal.Header className="rb-modal-header">
                 <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>
             </Modal.Header>
@@ -16,10 +21,16 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                       className="border-bottom mb-3 ml-0 mr-0"
                       activeKey={0}>
                     <Tab eventKey={0} title="simplified">
-                        <div className="group-border pl-4 pt-4">
-                            <div className="d-flex">
-                            </div>
-                        </div>
+                        <Col sm="12" className="mt-2">
+                            <Card>
+                                <DataTable columns={props.cashValuesColumn}
+                                           data={props.cashValuesData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
                     </Tab>
                 </Tabs>
             </Modal.Body>
