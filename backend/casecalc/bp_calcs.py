@@ -7,38 +7,39 @@ import numpy_financial as npf
 def initialize_ui_output(cases, year, bp_list, oc_list, max_year):
     ui_output = {
         'results': {
-            'total_investment_cost': dict.fromkeys(range(1, year + 1), 0),
-            'government_subventions': dict.fromkeys(range(1, year + 1), 0),
-            'bank_financed_investment': dict.fromkeys(range(1, year + 1), 0),
-            'utility_financed_investment': dict.fromkeys(range(1, year + 1), 0),
-            'additional_bill_savings': dict.fromkeys(range(1, year + 1), 0),
-            'additional_energy_savings': dict.fromkeys(range(1, year + 1), 0)
+            'total_investment_cost': {'name': 'Total Investment Costs'} | dict.fromkeys(range(1, year + 1), 0),
+            'government_subventions': {'name': 'Government Subventions'} | dict.fromkeys(range(1, year + 1), 0),
+            'bank_financed_investment': {'name': 'Bank Financed Investment'} | dict.fromkeys(range(1, year + 1), 0),
+            'utility_financed_investment': {'name': 'Utility Financed Investment'} | dict.fromkeys(range(1, year + 1), 0),
+            'additional_bill_savings': {'name': 'Additional Bill Savings'} | dict.fromkeys(range(1, year + 1), 0),
+            'additional_energy_savings': {'name': 'Additional Energy Savings'} | dict.fromkeys(range(1, year + 1), 0)
         },
         'on_bill_components': {},
         'energy_savings': {},
-        'total_renovation_counts': dict.fromkeys(range(1, year + 1), 0),
+        'total_renovation_counts': {'name': 'Total Renovation Counts'} | dict.fromkeys(range(1, year + 1), 0),
         'investments': {
-            'all_intervention_costs': dict.fromkeys(range(1, year + 1), 0),
-            'yearly_total_investment': dict.fromkeys(range(1, year + 1), 0),
-            'cumulated_investments': dict.fromkeys(range(1, year + 1), 0),
+            'all_intervention_costs': {'name': 'All Intervention Costs'} | dict.fromkeys(range(1, year + 1), 0),
+            'yearly_total_investment': {'name': 'Yearly Total Investments'} | dict.fromkeys(range(1, year + 1), 0),
+            'cumulated_investments': {'name': 'Cumulated Investments'} | dict.fromkeys(range(1, year + 1), 0),
         },
         'operational_costs': {
-            'financial_repayment': dict.fromkeys(range(1, max_year), 0),
-            'total_operational_costs': dict.fromkeys(range(1, max_year), 0)
+            'financial_repayment': {'name': 'Financial Repayments'} | dict.fromkeys(range(1, max_year), 0),
+            'total_operational_costs': {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, max_year), 0)
         },
         'revenues': {
-            'total_net_profits': dict.fromkeys(range(1, max_year), 0),
-            'cumulated_net_profits': dict.fromkeys(range(1, max_year), 0),
-            'rate_of_interest': dict.fromkeys(range(1, max_year), 0),
+            'total_net_profits': {'name': 'Total Net Profits'} | dict.fromkeys(range(1, max_year), 0),
+            'cumulated_net_profits': {'name': 'Cumulated Net Profits'} | dict.fromkeys(range(1, max_year), 0),
+            'rate_of_interest': {'name': 'Rate of Interests'} | dict.fromkeys(range(1, max_year), 0),
         },
         'cash_values': {
-            'cumulated_investments_and_costs': dict.fromkeys(range(1, max_year), 0),
-            'cumulated_revenues': dict.fromkeys(range(1, max_year), 0),
-            'cash_position': dict.fromkeys(range(1, max_year), 0),
+            'cumulated_investments_and_costs':
+                {'name': 'Cumulated Investments and Costs'} | dict.fromkeys(range(1, max_year), 0),
+            'cumulated_revenues': {'name': 'Cumulated Revenues'} | dict.fromkeys(range(1, max_year), 0),
+            'cash_position': {'name': 'Cash Positions'} | dict.fromkeys(range(1, max_year), 0),
         },
         'energy_savings_generated': {
-            'total_energy_savings': dict.fromkeys(range(1, max_year), 0),
-            'cumulated_energy_savings': dict.fromkeys(range(1, max_year), 0),
+            'total_energy_savings': {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, max_year), 0),
+            'cumulated_energy_savings': {'name': 'Cumulated Energy Savings'} | dict.fromkeys(range(1, max_year), 0),
         }
     }
 
@@ -47,9 +48,9 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_year):
         ui_output['energy_savings'][case.id] = dict.fromkeys(range(1, year + 1), 0)
         ui_output['energy_savings_generated'][case.id] = dict.fromkeys(range(1, max_year), 0)
     for bp_inv in bp_list:
-        ui_output['investments'][bp_inv.name] = dict.fromkeys(range(1, year + 1), 0)
+        ui_output['investments'][bp_inv.name] = {'name': bp_inv.name} | dict.fromkeys(range(1, year + 1), 0)
     for oc_inv in oc_list:
-        ui_output['operational_costs'][oc_inv.name] = dict.fromkeys(range(1, year + 1), 0)
+        ui_output['operational_costs'][oc_inv.name] = {'name': oc_inv.name} | dict.fromkeys(range(1, year + 1), 0)
     return ui_output
 
 
