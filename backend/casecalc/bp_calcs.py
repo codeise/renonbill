@@ -6,6 +6,7 @@ import numpy_financial as npf
 
 def initialize_ui_output(cases, year, bp_list, oc_list, max_year):
     ui_output = {
+        'max_year': max_year - 1,
         'results': {
             'total_investment_cost': {'name': 'Total Investment Costs'} | dict.fromkeys(range(1, year + 1), 0),
             'government_subventions': {'name': 'Government Subventions'} | dict.fromkeys(range(1, year + 1), 0),

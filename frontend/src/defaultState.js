@@ -485,7 +485,8 @@ const defaultState = {
         data: [],
         isLoading: false,
         isError: false
-    }
+    },
+    BusinessPlan_outputMaxYear: 0
 }
 
 const default_case_current_params = {

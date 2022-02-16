@@ -59,17 +59,19 @@ function Project(props) {
                         .then(data => {
                             let investments = []
                             let id = state["BusinessPlan_investmentsID"]
-                            data.data.forEach(item => {
-                                if (investments.find(investment => investment.name === item.name)) {
-                                    investments = addYearToInvestments(item, investments)
-                                } else {
-                                    addInvestment(id, item, investments)
-                                    id++;
-                                }
-                            })
+                            if (data.data.length) {
+                                data.data.forEach(item => {
+                                    if (investments.find(investment => investment.name === item.name)) {
+                                        investments = addYearToInvestments(item, investments)
+                                    } else {
+                                        addInvestment(id, item, investments)
+                                        id++;
+                                    }
+                                })
 
-                            let investments_year_count= Object.keys(investments[0]).length - 2
-                            investments = addAdditionYears(investments_year_count, r.data.params.bp_year, investments)
+                                let investments_year_count = Object.keys(investments[0]).length - 2
+                                investments = addAdditionYears(investments_year_count, r.data.params.bp_year, investments)
+                            }
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
                         })
@@ -97,8 +99,11 @@ function Project(props) {
                                 dispatch(keyValueUpdateAction("BusinessPlan_financingDuration", item.value))
                         })
                     })
+
                     getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
-                         console.log(data)
+                        if (data.data) {
+                            dispatch(keyValueUpdateAction("BusinessPlan_outputMaxYear", data.data.max_year))
+                        }
                     })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
