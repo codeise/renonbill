@@ -271,14 +271,18 @@ function createObjectByCaseCount(val) {
     return obj
 }
 
-function addYearToInvestments(investment, investments, dbYear) {
-    let last_year = 0
+function addYearToInvestments(investment, investments) {
     investments.map(item => {
         if (item.name === investment.name) {
             item["year" + investment.year] = investment.value
         }
-        last_year = investment.year
     })
+    return investments
+}
+
+function addAdditionYears(last_year, dbYear,investments) {
+    console.log("dbYear",dbYear)
+    console.log("last_year",last_year)
     while (dbYear > last_year) {
         investments.map(item => {
             Object.assign(item, {["year" + (last_year + 1)]: 0})
@@ -326,5 +330,6 @@ export {
     createObjectByYears,
     createObjectByCaseCount,
     addYearToInvestments,
-    addInvestment
+    addInvestment,
+    addAdditionYears
 }

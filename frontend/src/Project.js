@@ -16,7 +16,7 @@ import {fetchCases} from "./Services/Case";
 import EngineeringAnalysis from "./EngineeringAnalysis";
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
-import {addInvestment, addYearToInvestments, fetch} from "./commonFunctions";
+import {addAdditionYears, addInvestment, addYearToInvestments, fetch} from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
@@ -62,12 +62,15 @@ function Project(props) {
                             let id = state["BusinessPlan_investmentsID"]
                             data.data.forEach(item => {
                                 if (investments.find(investment => investment.name === item.name)) {
-                                    investments = addYearToInvestments(item, investments, r.data.params.bp_year)
+                                    investments = addYearToInvestments(item, investments)
                                 } else {
                                     addInvestment(id, item, investments)
                                     id++;
                                 }
                             })
+
+                            let investments_year_count= Object.keys(investments[0]).length - 2
+                            investments = addAdditionYears(investments_year_count, r.data.params.bp_year, investments)
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
                         })
@@ -96,7 +99,7 @@ function Project(props) {
                         })
                     })
                     getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
-                       /* console.log(data)*/
+                        /* console.log(data)*/
                     })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
