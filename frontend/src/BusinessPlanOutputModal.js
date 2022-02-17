@@ -22,6 +22,19 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                       activeKey={0}>
                     <Tab eventKey={0} title="simplified">
                         <Col sm="12" className="mt-2">
+                            <div className="mb-2">Results</div>
+                            <Card>
+                                <DataTable columns={props.resultsColumn}
+                                           data={props.resultsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Cash Values</div>
                             <Card>
                                 <DataTable columns={props.cashValuesColumn}
                                            data={props.cashValuesData}
@@ -31,16 +44,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
-                        <Col sm="12" className="mt-2">
-                            <Card>
-                                <DataTable columns={props.resultsColumn}
-                                           data={props.resultsData}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
+
                     </Tab>
                 </Tabs>
             </Modal.Body>

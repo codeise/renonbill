@@ -487,8 +487,9 @@ const defaultState = {
         isError: false
     },
     BusinessPlan_outputMaxYear: 0,
-    BusinessPlan_cashDataRows:[],
-    BusinessPlan_resultsDataRows:[]
+    BusinessPlan_cashDataRows: [],
+    BusinessPlan_resultsDataRows: [],
+    BusinessPlan_onBillComponentsDataRows: []
 }
 
 const default_case_current_params = {

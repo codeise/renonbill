@@ -54,7 +54,8 @@ function getVarsFromState(state, prefix) {
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
         cashValuesData: state[prefix + "cashDataRows"],
-        resultsData: state[prefix + "resultsDataRows"]
+        resultsData: state[prefix + "resultsDataRows"],
+        onBillComponentsData: state[prefix + "onBillComponentsDataRows"]
     }
 }
 
@@ -95,6 +96,7 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear,
             cashValuesData,
             resultsData,
+            onBillComponentsData
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -220,6 +222,22 @@ const BusinessPlanTab = React.memo(function (props) {
         const resultsColumn = [{
             name: '',
             selector: 'name',
+            minWidth: "150px",
+            maxWidth: "150px",
+            wrap: 'yes'
+        }].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                minWidth: "150px",
+                maxWidth: "150px",
+                wrap: 'yes'
+            }
+        }))
+        const onBillComponents = [{
+            name: 'N',
+            selector: 'case_order',
             minWidth: "150px",
             maxWidth: "150px",
             wrap: 'yes'
@@ -428,15 +446,17 @@ const BusinessPlanTab = React.memo(function (props) {
 
                     let resultsData = getResultsData(r.data)
                     dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
+
+                    let onBillComponentsData = getOnBillComponentsData(r.data)
+                    console.log(onBillComponentsData)
+                    dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
                 }
             })
         }
 
         function getCashData(data) {
             return Object.values(data.cash_values).map((item, id) => {
-                id++
                 return {
-                    id: id,
                     name: item.name,
                     ...createObjectByYears(data.max_year, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
@@ -447,10 +467,19 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function getResultsData(data) {
             return Object.values(data.results).map((item, id) => {
-                id++
                 return {
-                    id: id,
                     name: item.name,
+                    ...createObjectByYears(bpYear, i =>
+                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                          disabled={true}/>)
+                }
+            })
+        }
+
+        function getOnBillComponentsData(data) {
+            return Object.values(data.on_bill_components).map((item, id) => {
+                return {
+                    case_order: id + 1,
                     ...createObjectByYears(bpYear, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                           disabled={true}/>)
