@@ -235,7 +235,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 wrap: 'yes'
             }
         }))
-        const onBillComponents = [{
+        const onBillComponentsColumn = [{
             name: 'N',
             selector: 'case_order',
             minWidth: "150px",
@@ -656,7 +656,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal handleClose={handleClose} cashValuesColumn={cashValuesColumn}
                                                          cashValuesData={cashValuesData} resultsColumn={resultsColumn}
-                                                         resultsData={resultsData}/> : ""}
+                                                         resultsData={resultsData} onbillColumn={onBillComponentsColumn} onbillData={onBillComponentsData}/> : ""}
                     </Col>
 
                 </Row>

@@ -34,6 +34,18 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             </Card>
                         </Col>
                         <Col sm="12" className="mt-2">
+                            <div className="mb-2">Onbill Components</div>
+                            <Card>
+                                <DataTable columns={props.onbillColumn}
+                                           data={props.onbillData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
                             <div className="mb-2">Cash Values</div>
                             <Card>
                                 <DataTable columns={props.cashValuesColumn}
