@@ -31,6 +31,16 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
+                        <Col sm="12" className="mt-2">
+                            <Card>
+                                <DataTable columns={props.resultsColumn}
+                                           data={props.resultsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
                     </Tab>
                 </Tabs>
             </Modal.Body>
@@ -43,6 +53,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
         </Modal>
     );
 
-}, getPropsAreEqualFunction())
+}, getPropsAreEqualFunction(() => {
+}, () => null))
 
 export default BusinessPlanOutputModal

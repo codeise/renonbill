@@ -14,7 +14,6 @@ import {conditionalRowStyles, project_styles} from "./common_styles";
 import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {
-    arrayItem2UpdateAction,
     arrayItemUpdateAction,
     arrayUpdateAction,
     keyValueUpdateAction,
@@ -27,7 +26,7 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
-    deleteUnusedInvestments, deleteUnusedInvestmentYears, updateNrGsValues
+    deleteUnusedInvestments, deleteUnusedInvestmentYears, getOutputData, updateNrGsValues
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
@@ -55,6 +54,7 @@ function getVarsFromState(state, prefix) {
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
         cashValuesData: state[prefix + "cashDataRows"],
+        resultsData: state[prefix + "resultsDataRows"]
     }
 }
 
@@ -93,7 +93,8 @@ const BusinessPlanTab = React.memo(function (props) {
             projectParamsBpYear,
             outputMaxYear,
             bpYear,
-            cashValuesData
+            cashValuesData,
+            resultsData,
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -206,6 +207,23 @@ const BusinessPlanTab = React.memo(function (props) {
             maxWidth: "150px",
             wrap: 'yes'
         }].concat(cashTableYear.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                minWidth: "150px",
+                maxWidth: "150px",
+                wrap: 'yes'
+            }
+        }))
+
+        const resultsColumn = [{
+            name: '',
+            selector: 'name',
+            minWidth: "150px",
+            maxWidth: "150px",
+            wrap: 'yes'
+        }].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -400,7 +418,46 @@ const BusinessPlanTab = React.memo(function (props) {
                     energy_savings: case_data.common_params.energy_savings
                 }, case_data.current_params, case_data.planned_params)
             })
+
+            getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
+                if (r.data) {
+                    console.log("data.data", r.data)
+                    let cashData = getCashData(r.data)
+                    dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
+                    dispatch(keyValueUpdateAction(prefix + "outputMaxYear", r.data.max_year))
+
+                    let resultsData = getResultsData(r.data)
+                    dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
+                }
+            })
         }
+
+        function getCashData(data) {
+            return Object.values(data.cash_values).map((item, id) => {
+                id++
+                return {
+                    id: id,
+                    name: item.name,
+                    ...createObjectByYears(data.max_year, i =>
+                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                          disabled={true}/>)
+                }
+            })
+        }
+
+        function getResultsData(data) {
+            return Object.values(data.results).map((item, id) => {
+                id++
+                return {
+                    id: id,
+                    name: item.name,
+                    ...createObjectByYears(bpYear, i =>
+                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                          disabled={true}/>)
+                }
+            })
+        }
+
 
         return (
             <div>
@@ -569,7 +626,8 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal handleClose={handleClose} cashValuesColumn={cashValuesColumn}
-                                                         cashValuesData={cashValuesData}/> : ""}
+                                                         cashValuesData={cashValuesData} resultsColumn={resultsColumn}
+                                                         resultsData={resultsData}/> : ""}
                     </Col>
 
                 </Row>

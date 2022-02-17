@@ -108,23 +108,6 @@ function Project(props) {
                                 dispatch(keyValueUpdateAction("BusinessPlan_financingDuration", item.value))
                         })
                     })
-
-                    getOutputData(dispatch, "BusinessPlan_outputData", project_id, r.data.cases.map(c => c.id)).then(data => {
-                        if (data.data) {
-                            let cashData = Object.values(data.data.cash_values).map((item, id) => {
-                                id++
-                                return {
-                                    id: id,
-                                    name: item.name,
-                                    ...createObjectByYears(data.data.max_year, i =>
-                                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                                          disabled={true}/>)
-                                }
-                            })
-                            dispatch(keyValueUpdateAction("BusinessPlan_cashDataRows", cashData))
-                            dispatch(keyValueUpdateAction("BusinessPlan_outputMaxYear", data.data.max_year))
-                        }
-                    })
                     dispatch(prefixUpdateAction("FinancialAnalysis_params", r.data.params))
                     dispatch(prefixUpdateAction("ProjectRating_params", r.data.params))
                     dispatch(prefixUpdateAction("MonteCarlo_previous", _.pick(r.data.params, Object.keys(MonteCarlo_default))))
