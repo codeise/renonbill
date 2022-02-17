@@ -7,7 +7,8 @@ import {keyValueUpdateAction} from "./actions";
 
 const AuthenticatedRoute = ({component: Component, state, dispatch, ...rest}) => {
     useEffect(() => {
-        if (localStorage.getItem('user_id') && !state["current_user"]) {
+        if (localStorage.getItem('user_id') && (!state["current_user"] || !(state["current_user"].data))) {
+            console.log("load users")
             fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", dispatch, {},
                 "current_user")
         }

@@ -2,7 +2,6 @@ import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
-import {editProjectParams} from "./Services/Project";
 
 const UNAUTHORIZED_STATUS_CODE = 302
 
