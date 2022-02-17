@@ -75,12 +75,12 @@ def get_constants_by_user_id(request, user_id):
 
 
 @api_view(['GET'])
-def user_constants_exist(request, user_id):
+def constants_exist(request, project_id):
     try:
-        constants_service.get_by_user_id(user_id)
-        return Response({"exists": True}, status=status.HTTP_204_NO_CONTENT)
+        constants_service.get_by_user_id(project_service.get_by_id(project_id).user_id)
+        return Response({"exists": True}, status=status.HTTP_200_OK)
     except Constants.DoesNotExist:
-        return Response({"exists": False}, status=status.HTTP_204_NO_CONTENT)
+        return Response({"exists": False}, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])

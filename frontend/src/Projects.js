@@ -9,7 +9,7 @@ import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {exportProject, userConstantsExist} from "./CoreFunctions";
+import {exportProject, constantsExist} from "./CoreFunctions";
 import {projectsStyles} from "./common_styles";
 
 function Projects(props) {
@@ -43,7 +43,8 @@ function Projects(props) {
                                              text: "You must upload constants in order to be able to open projects!"
                                          })
                                      } else {
-                                         userConstantsExist(dispatch, currentUser.data.id).then(r => {
+                                         constantsExist(dispatch, row.id).then(r => {
+                                             console.log("constantsExist.then", r)
                                              if (!r.data.exists) {
                                                  MySwal.fire({
                                                      title: "Operation failed!",

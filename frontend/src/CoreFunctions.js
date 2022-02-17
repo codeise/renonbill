@@ -121,8 +121,8 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
-function userConstantsExist(dispatch, user_id) {
-    return fetch(BASE_URL + 'api/user_constants_exist/' + user_id, "GET", dispatch, {
+function constantsExist(dispatch, project_id) {
+    return fetch(BASE_URL + 'api/constants_exist/' + project_id, "GET", dispatch, {
         user_id: localStorage.getItem("user_id"),
     })
 }
@@ -168,5 +168,5 @@ export {
     resetMCNPV,
     resetRatingData,
     updateProjectRating,
-    userConstantsExist
+    constantsExist
 }
