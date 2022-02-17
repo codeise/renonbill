@@ -43,6 +43,13 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
     if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: true}))
 
     const fetchHelper = (access_token) => {
+        console.log("fetchHelper", localStorage.getItem("user_id"))
+        if (!localStorage.getItem("user_id")) {
+            console.log("boom")
+            dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+            return Promise.reject()
+        }
+
         return axios({
             method: method,
             url: url,
@@ -69,7 +76,7 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
                                 return fetchHelper(r.data["access"])
                             } else {
                                 dispatch(keyValueUpdateAction("refreshTokensFailed", true))
-                                return Promise.resolve()
+                                return Promise.reject()
                             }
                         })
                     } else if (dispatch && prefix) {
@@ -112,17 +119,6 @@ function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
 
 function isString(val) {
     return typeof val === 'string' || val instanceof String
-}
-
-function digitValidation(fn, val) {
-    let current_char
-    if (val !== '') {
-        current_char = val.charAt(val.length - 1)
-        let rest_of_string = val.slice(0, val.length - 1)
-        if (!((current_char >= '0' && current_char <= '9') ||
-            (current_char === '.' && !rest_of_string.includes('.')))) return false;
-    }
-    fn();
 }
 
 function minMaxValidation(fn, val, min, max) {
@@ -252,7 +248,6 @@ export {
     getRefreshedTokens,
     getErrorsHTML,
     isString,
-    digitValidation,
     _parseInputFloat,
     _parseInputInt,
     dispatchSetField,

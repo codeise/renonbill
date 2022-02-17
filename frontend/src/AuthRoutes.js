@@ -32,7 +32,7 @@ const OnlyGuestRoute = ({component: Component, state, ...rest}) => {
 
     useEffect(() => {
         getRefreshedTokens().then(r => {
-            if (!r.failed) {
+            if (!r.failed && localStorage.getItem("user_id")) {
                 setAuthRedirect(true)
             }
         }).catch(error => {
