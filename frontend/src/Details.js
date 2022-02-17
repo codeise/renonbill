@@ -331,8 +331,7 @@ const Details = React.memo(function (props) {
     ]
 
     useEffect(() => {
-        fetch(BASE_URL + "api/unit_currencies/", "GET", null, dispatch,
-            prefix + "unitCurrencies")
+        fetch(BASE_URL + "api/unit_currencies/", "GET", dispatch, null, prefix + "unitCurrencies")
     }, [dispatch, prefix])
 
     useEffect(() => {

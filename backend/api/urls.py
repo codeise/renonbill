@@ -21,7 +21,7 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
     run_erv_third_case, run_erv_fourth_case, reset_report_data, RegisterView, reset_rating_data, \
-    get_users_by_user_permissions
+    get_users_by_user_permissions, user_constants_exist
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -40,6 +40,7 @@ urlpatterns = [
     path('constants/', ConstantsList.as_view(), name='constants-list'),
     path('constants/<int:pk>', ConstantsDetail.as_view(), name='constants-detail'),
     path('user_constants/<int:user_id>', get_constants_by_user_id, name='user-constants'),
+    path('user_constants_exist/<int:user_id>', user_constants_exist, name='user-constants-exist'),
     path('case_info_constants/<int:user_id>', get_case_constants, name='case-constants'),
     path('project_cases/<int:project_id>', get_cases_by_project_id, name='project-cases'),
     path('user_projects/<int:user_id>', get_projects_by_user_id, name='user-projects'),

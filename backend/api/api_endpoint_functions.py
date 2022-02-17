@@ -74,6 +74,15 @@ def get_constants_by_user_id(request, user_id):
     return Response(constants_serializer.data, status=status.HTTP_200_OK)
 
 
+@api_view(['GET'])
+def user_constants_exist(request, user_id):
+    try:
+        constants_service.get_by_user_id(user_id)
+        return Response({"exists": True}, status=status.HTTP_204_NO_CONTENT)
+    except Constants.DoesNotExist:
+        return Response({"exists": False}, status=status.HTTP_204_NO_CONTENT)
+
+
 @api_view(['POST'])
 def upload_constants(request):
     # form = ConstantsForm(request.POST, request.FILES)
@@ -457,4 +466,4 @@ class RegisterView(APIView):
             user_serializer.save()
         else:
             return Response(user_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        return Response(user_serializer.data.id, status=status.HTTP_200_OK)
+        return Response(user_serializer.data['id'], status=status.HTTP_200_OK)

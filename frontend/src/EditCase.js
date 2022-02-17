@@ -58,12 +58,12 @@ function EditCase(props) {
 
     useEffect(() => {
         if (dispatch) fetch(BASE_URL + 'api/case_info_constants/' + localStorage.getItem("user_id"),
-            "GET", {}, dispatch, prefix + "caseInfoConstants")
+            "GET", dispatch, {}, prefix + "caseInfoConstants")
     }, [dispatch, prefix])
 
     useEffect(() => {
         fetch(BASE_URL + 'api/default_discount_rates/' + localStorage.getItem("user_id"), 'GET',
-            null, dispatch, prefix + "discountRateConstants")
+            dispatch, null, prefix + "discountRateConstants")
     }, [dispatch])
 
     useEffect(() => {

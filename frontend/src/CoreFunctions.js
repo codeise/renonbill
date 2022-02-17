@@ -1,4 +1,4 @@
-import {calcFetch, dispatchSetField, downloadFile, fetch, financialSaveParamsToDB} from "./commonFunctions";
+import {calcFetch, downloadFile, fetch} from "./commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import {BASE_URL} from "./environment_vars";
 import {
@@ -69,8 +69,8 @@ function fetchReportData(dispatch, project_id) {
     })
 }
 
-function generateReportExcel(project_id, headerLabel, subHeaderLabel) {
-    return fetch(BASE_URL + 'api/generate_report_excel/', 'POST',
+function generateReportExcel(dispatch, project_id, headerLabel, subHeaderLabel) {
+    return fetch(BASE_URL + 'api/generate_report_excel/', 'POST', dispatch,
         {
             user_id: localStorage.getItem("user_id"),
             project_id: project_id,
@@ -80,8 +80,8 @@ function generateReportExcel(project_id, headerLabel, subHeaderLabel) {
         .then(r => downloadFile(r.data, "report.xlsx"))
 }
 
-function exportProject(project_id, project_name) {
-    return fetch(BASE_URL + 'api/export_project/' + project_id, "GET", {
+function exportProject(dispatch, project_id, project_name) {
+    return fetch(BASE_URL + 'api/export_project/' + project_id, "GET", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
     }, null, null, null, true)
@@ -89,7 +89,7 @@ function exportProject(project_id, project_name) {
 }
 
 function resetReportData(dispatch, project_id, engineering_analysis = false) {
-    return fetch(BASE_URL + 'api/reset_report_data/', "POST", {
+    return fetch(BASE_URL + 'api/reset_report_data/', "POST", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         engineering_analysis: engineering_analysis,
@@ -97,7 +97,7 @@ function resetReportData(dispatch, project_id, engineering_analysis = false) {
 }
 
 function resetRatingData(dispatch, project_id) {
-    return fetch(BASE_URL + 'api/reset_rating_data/', "POST", {
+    return fetch(BASE_URL + 'api/reset_rating_data/', "POST", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
     })
@@ -121,6 +121,12 @@ function calculate_volume(floor_area, floor_count, wall_height) {
     return floor_area * floor_count * wall_height
 }
 
+function userConstantsExist(dispatch, user_id) {
+    return fetch(BASE_URL + 'api/user_constants_exist/' + user_id, "GET", dispatch, {
+        user_id: localStorage.getItem("user_id"),
+    })
+}
+
 function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
     const MySwal = withReactContent(Swal)
     const errors = validateRatingParams(params)
@@ -128,7 +134,7 @@ function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
         dispatch(keyValueUpdateAction("ProjectRating_validationErrors", {}))
         dispatch(prefixUpdateAction("ProjectRating_params", params))
         dispatch(prefixUpdateAction("FinancialAnalysis_params", params))
-        editProjectParams(project_id, params)
+        editProjectParams(dispatch, project_id, params)
             .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
     } else {
         MySwal.fire({
@@ -162,4 +168,5 @@ export {
     resetMCNPV,
     resetRatingData,
     updateProjectRating,
+    userConstantsExist
 }

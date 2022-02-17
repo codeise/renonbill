@@ -110,7 +110,7 @@ const ErvTab = React.memo(function (props) {
     function calculate(url, case_id) {
         setCalculateLabel("Calculating...", case_id)
         const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
-        return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
+        return editCase(dispatch, selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))

@@ -262,7 +262,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
     function update() {
         setUpdateLabel("Updating...")
         const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
-        return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
+        return editCase(dispatch, selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))

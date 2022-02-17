@@ -39,7 +39,7 @@ const MonteCarloSetupModal = React.memo(function (props) {
         dispatch(prefixUpdateAction(prefix + "previous", current))
         dispatch(prefixUpdateAction("Project_params", {...project_params, ...current}))
         if (!_.isEqual(current, previous)) {
-            editProjectParams(project_id, {...project_params, ...current})
+            editProjectParams(dispatch, project_id, {...project_params, ...current})
                 .then(() => resetReportData(dispatch, project_id, true))
                 .then(() => resetRatingData(dispatch, project_id))
                 .then(() => resetEA(dispatch))

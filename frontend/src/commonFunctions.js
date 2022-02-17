@@ -194,28 +194,13 @@ function isErrorStatusCode(status_code) {
 }
 
 function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
-    return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
+    return fetch(BASE_URL + 'api/' + endpoint_name, "POST", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
     }).then(r => {
         dispatch(prefixUpdateAction(state_name, r.data))
         return r
-    })
-}
-
-//TODO: needs to be revised, possibly redundant
-function financialSaveParamsToDB(project_id, project_params, params) {
-    return editProjectParams(project_id, {
-        ...project_params,
-        incentives_check: params['taxCheck'],
-        'incentives_amount_%': params['taxAmount'],
-        incentives_refund_years: params['taxRefundTime'],
-        loan_check: params['loanCheck'],
-        'loan_amount_%': params['loanAmount'],
-        loan_refund_years: params['loanRefundTime'],
-        time_horizon_years: params['timeHorizonYears'],
-        loan_rate: params['loanRate'],
     })
 }
 
@@ -281,7 +266,6 @@ export {
     isSuccessStatusCode,
     isErrorStatusCode,
     calcFetch,
-    financialSaveParamsToDB,
     minValidation,
     maxValidation,
     setCaretPosition,

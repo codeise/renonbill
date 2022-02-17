@@ -34,8 +34,8 @@ function Users(props) {
     const browseFileRef = useRef(null);
 
     const fetchConstants = useCallback(() => {
-        fetch(BASE_URL + 'api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "constants")
+        fetch(BASE_URL + 'api/user_constants/' + localStorage.getItem("user_id"), "GET", dispatch, {},
+            prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
                     setConstantsFileName(r.data.file_name)
@@ -83,13 +83,13 @@ function Users(props) {
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
-        fetch(BASE_URL + 'api/upload_constants/', 'POST', formData).then(r => fetchConstants())
+        fetch(BASE_URL + 'api/upload_constants/', 'POST', dispatch, formData).then(r => fetchConstants())
     }
 
     function onClickDownloadConstants() {
         if (constants.data) {
             fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
-                null, null, null, null, true)
+                dispatch, null, null, null, true)
                 .then(r => downloadFile(r.data, constantsFileName))
         } else MySwal.fire({
             title: "Operation failed!",
@@ -130,8 +130,8 @@ function Users(props) {
         }];
 
     const fetchUsers = () => {
-        return fetch(BASE_URL + 'api/users_by_user_permissions/' + current_user.data.id, "GET", {}, dispatch,
-            prefix + "users")
+        return fetch(BASE_URL + 'api/users_by_user_permissions/' + current_user.data.id, "GET",
+            dispatch, {}, prefix + "users")
     }
 
     useEffect(() => {
@@ -145,7 +145,7 @@ function Users(props) {
             current_user.data && current_user.data.username) ?
             <div>
                 <div className="row">
-                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose}
+                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} dispatch={dispatch}
                                                  handleDelete={handleDelete}/> : null}
                 </div>
                 <div className="row">

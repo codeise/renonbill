@@ -76,10 +76,10 @@ const EquipmentSetup = React.memo(function (props) {
     const plantTypes = state["plantTypes"];
 
     useEffect(() => {
-        fetch(BASE_URL + 'api/heating_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-            dispatch, prefix + "heatingTypes")
-            .then(r => fetch(BASE_URL + 'api/plant_types/', 'GET', {user_id: localStorage.getItem("user_id")},
-                    dispatch, prefix + "plantTypes"))
+        fetch(BASE_URL + 'api/heating_types/', 'GET', dispatch,
+            {user_id: localStorage.getItem("user_id")}, prefix + "heatingTypes")
+            .then(r => fetch(BASE_URL + 'api/plant_types/', 'GET', dispatch,
+                {user_id: localStorage.getItem("user_id")}, prefix + "plantTypes"))
     }, [dispatch, prefix])
 
     useEffect(() => {

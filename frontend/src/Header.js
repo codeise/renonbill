@@ -47,12 +47,12 @@ const Header = React.memo(function (props) {
         dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
     }
     useEffect(() => {
-        fetch(BASE_URL + "api/unit_options/", "GET", null, dispatch, prefix + "unitOptions")
+        fetch(BASE_URL + "api/unit_options/", "GET", dispatch, null, prefix + "unitOptions")
     }, [dispatch, prefix])
 
     function onChangeUnit(e) {
         const new_unit_option = getKeyByValue(unit_options, e.target.value)
-        editProjectParams(props.project_id, {...project_params, unit_option: new_unit_option})
+        editProjectParams(dispatch, props.project_id, {...project_params, unit_option: new_unit_option})
             .then(r => {
                 fetchConsumptionData(dispatch, props.project_id, selected_cases_ids.length ?
                     selected_cases_ids : null)

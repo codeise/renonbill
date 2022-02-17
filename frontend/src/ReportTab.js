@@ -51,7 +51,7 @@ const ReportTab = React.memo(function (props) {
                                     </div>
                                     <div className="mb-1">
                                         <Button size="sm"
-                                                onClick={e => generateReportExcel(project_id, headerLabel, subHeaderLabel)}
+                                                onClick={e => generateReportExcel(dispatch, project_id, headerLabel, subHeaderLabel)}
                                                 className="rb-button rb-purple-button btn btn-primary report-button">Download</Button>
                                     </div>
                                 </div>

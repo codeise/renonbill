@@ -75,7 +75,7 @@ const UpperGraphs = React.memo(function (props) {
                 .then(() => resetMCNPV(dispatch))
         }
 
-        pre_npv_promise.then(() => editProjectParams(project_id, project_params))
+        pre_npv_promise.then(() => editProjectParams(dispatch, project_id, project_params))
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
 
         dispatch(prefixUpdateAction(prefix + "params", project_params))
@@ -281,7 +281,7 @@ const LowerGraphs = React.memo(function (props) {
                 .then(() => fetchRatingData(dispatch, project_id, selected_cases_ids))
         }
 
-        pre_mc_npv_promise.then(() => editProjectParams(project_id, project_params))
+        pre_mc_npv_promise.then(() => editProjectParams(dispatch, project_id, project_params))
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
             .then(() => fetchMCNpvData(dispatch, project_id, selected_cases_ids))
 

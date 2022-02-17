@@ -45,7 +45,7 @@ function Project(props) {
 
     useEffect(() => {
         fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(r => setCasesFetched(true))
-        fetch(BASE_URL + 'api/projects/' + project_id, "GET", {})
+        fetch(BASE_URL + 'api/projects/' + project_id, "GET", dispatch, {})
             .then(r => {
                 const data = r.data
                 if (data && Object.keys(data.params).length > 0) {

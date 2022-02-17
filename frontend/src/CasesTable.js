@@ -196,7 +196,7 @@ const CasesTable = React.memo(function (props) {
 
     function onClickDelete() {
         const deleteCases = () => cases.selected.reduce((a, c) =>
-            a.then(() => deleteCase(c.id)), Promise.resolve())
+            a.then(() => deleteCase(dispatch, c.id)), Promise.resolve())
             .then(() => fetchCases(props.project_id, dispatch, prefix + "cases"))
         if (cases.selected.length > 1) {
             MySwal.fire({
@@ -259,9 +259,9 @@ const CasesTable = React.memo(function (props) {
             }
 
             if (caseToEdit.id) {
-                editCase(caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
+                editCase(dispatch, caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
             } else {
-                addCase(caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
+                addCase(dispatch, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
             }
         } else {
             MySwal.fire({

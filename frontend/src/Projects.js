@@ -9,7 +9,7 @@ import {BASE_URL} from "./environment_vars";
 import {deleteProject} from "./Services/Project";
 import withReactContent from "sweetalert2-react-content";
 import Swal from "sweetalert2";
-import {exportProject} from "./CoreFunctions";
+import {exportProject, userConstantsExist} from "./CoreFunctions";
 import {projectsStyles} from "./common_styles";
 
 function Projects(props) {
@@ -37,11 +37,22 @@ function Projects(props) {
             name: 'Open',
             cell: row => <Button variant="success" size="sm" className="rb-icon"
                                  onClick={() => {
-                                     if (constants.data) setRedirectProjectID(row.id)
-                                     else MySwal.fire({
-                                         title: "Operation failed!",
-                                         text: "You must upload constants in order to be able to open projects!"
-                                     })
+                                     if (!constants.data) {
+                                         MySwal.fire({
+                                             title: "Operation failed!",
+                                             text: "You must upload constants in order to be able to open projects!"
+                                         })
+                                     } else {
+                                         userConstantsExist(dispatch, currentUser.data.id).then(r => {
+                                             if (!r.data.exists) {
+                                                 MySwal.fire({
+                                                     title: "Operation failed!",
+                                                     text: "The user must upload constants in order for you to be " +
+                                                         "able to open their projects!"
+                                                 })
+                                             } else setRedirectProjectID(row.id)
+                                         })
+                                     }
                                  }}>
                 <FolderSymlink/>
             </Button>,
@@ -51,7 +62,7 @@ function Projects(props) {
         },
         {
             name: 'Export',
-            cell: row => <Button onClick={e => exportProject(row.id, row.name)} variant="warning" size="sm"
+            cell: row => <Button onClick={e => exportProject(dispatch, row.id, row.name)} variant="warning" size="sm"
                                  className="rb-icon"><BoxArrowUp/></Button>,
             allowOverflow: true,
             button: true,
@@ -79,7 +90,7 @@ function Projects(props) {
         if (!file) return; //if no file is selected and cancel is pressed, this function gets called with file as null
         const formData = new FormData();
         formData.append("importFile", file, file.name);
-        fetch(BASE_URL + 'api/import_project/', 'POST', formData).then(r => fetchProjects())
+        fetch(BASE_URL + 'api/import_project/', 'POST', dispatch, formData).then(r => fetchProjects())
     }
 
     const handleClose = () => {
@@ -108,10 +119,10 @@ function Projects(props) {
     const fetchProjects = () => {
         if (currentUser && !currentUser.isLoading && currentUser.data) {
             if (currentUser.data.is_superuser) {
-                return fetch(BASE_URL + 'api/projects/', "GET", {}, dispatch, prefix + "projects")
+                return fetch(BASE_URL + 'api/projects/', "GET", dispatch, {}, prefix + "projects")
             } else {
                 return fetch(BASE_URL + 'api/user_projects/' + localStorage.getItem("user_id"),
-                    "GET", {}, dispatch, prefix + "projects")
+                    "GET", dispatch, {}, prefix + "projects")
             }
         }
     }
@@ -121,7 +132,7 @@ function Projects(props) {
     }, [currentUser])
 
     function delProject(id) {
-        deleteProject(id).then(r => fetchProjects())
+        deleteProject(dispatch, id).then(r => fetchProjects())
     }
 
     return (
