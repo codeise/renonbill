@@ -56,6 +56,17 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Energy savings generated each year (kWh/year)</div>
+                            <Card>
+                                <DataTable columns={props.energySavingsColumn}
+                                           data={props.energySavingsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
 
                     </Tab>
                 </Tabs>

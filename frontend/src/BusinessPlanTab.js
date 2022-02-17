@@ -55,7 +55,8 @@ function getVarsFromState(state, prefix) {
         ocID: state[prefix + "ocID"],
         cashValuesData: state[prefix + "cashDataRows"],
         resultsData: state[prefix + "resultsDataRows"],
-        onBillComponentsData: state[prefix + "onBillComponentsDataRows"]
+        onBillComponentsData: state[prefix + "onBillComponentsDataRows"],
+        energySavingsData: state[prefix + "energySavingsDataRows"],
     }
 }
 
@@ -96,7 +97,8 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear,
             cashValuesData,
             resultsData,
-            onBillComponentsData
+            onBillComponentsData,
+            energySavingsData
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -252,6 +254,22 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }))
 
+        const energySavingsColumn = [{
+            name: 'N',
+            selector: 'case_order',
+            minWidth: "150px",
+            maxWidth: "150px",
+            wrap: 'yes'
+        }].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                minWidth: "150px",
+                maxWidth: "150px",
+                wrap: 'yes'
+            }
+        }))
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
@@ -439,7 +457,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
             getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                 if (r.data) {
-                    console.log("data.data", r.data)
+                    console.log(r.data)
                     let cashData = getCashData(r.data)
                     dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
                     dispatch(keyValueUpdateAction(prefix + "outputMaxYear", r.data.max_year))
@@ -448,8 +466,10 @@ const BusinessPlanTab = React.memo(function (props) {
                     dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
 
                     let onBillComponentsData = getOnBillComponentsData(r.data)
-                    console.log(onBillComponentsData)
                     dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
+
+                    let energySavingsData = getEnergySavingsData(r.data)
+                    dispatch(keyValueUpdateAction(prefix + "energySavingsDataRows", energySavingsData))
                 }
             })
         }
@@ -487,6 +507,16 @@ const BusinessPlanTab = React.memo(function (props) {
             })
         }
 
+        function getEnergySavingsData(data) {
+            return Object.values(data.energy_savings).map((item, id) => {
+                return {
+                    case_order: id + 1,
+                    ...createObjectByYears(bpYear, i =>
+                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                          disabled={true}/>)
+                }
+            })
+        }
 
         return (
             <div>
@@ -656,7 +686,10 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal handleClose={handleClose} cashValuesColumn={cashValuesColumn}
                                                          cashValuesData={cashValuesData} resultsColumn={resultsColumn}
-                                                         resultsData={resultsData} onbillColumn={onBillComponentsColumn} onbillData={onBillComponentsData}/> : ""}
+                                                         resultsData={resultsData} onbillColumn={onBillComponentsColumn}
+                                                         onbillData={onBillComponentsData}
+                                                         energySavingsColumn={energySavingsColumn}
+                                                         energySavingsData={energySavingsData}/> : ""}
                     </Col>
 
                 </Row>

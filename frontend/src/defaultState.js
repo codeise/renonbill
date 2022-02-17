@@ -489,7 +489,9 @@ const defaultState = {
     BusinessPlan_outputMaxYear: 0,
     BusinessPlan_cashDataRows: [],
     BusinessPlan_resultsDataRows: [],
-    BusinessPlan_onBillComponentsDataRows: []
+    BusinessPlan_onBillComponentsDataRows: [],
+    BusinessPlan_energySavingsDataRows: [],
+
 }
 
 const default_case_current_params = {
