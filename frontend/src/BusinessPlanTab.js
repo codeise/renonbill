@@ -112,7 +112,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const yearArr = Array(projectParamsBpYear).fill("")
-        const cashTableYear = Array(outputMaxYear).fill("")
+        const maxTableYear = Array(outputMaxYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
@@ -212,7 +212,7 @@ const BusinessPlanTab = React.memo(function (props) {
             minWidth: "150px",
             maxWidth: "150px",
             wrap: 'yes'
-        }].concat(cashTableYear.map((c, i) => {
+        }].concat(maxTableYear.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -475,7 +475,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
             getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                 if (r.data) {
-                    console.log(r.data)
+                    console.log("data", r.data)
                     let cashData = getCashData(r.data)
                     dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
                     dispatch(keyValueUpdateAction(prefix + "outputMaxYear", r.data.max_year))
@@ -496,7 +496,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getCashData(data) {
-            return Object.values(data.cash_values).map((item, id) => {
+            return data.cash_values.map((item, id) => {
                 return {
                     name: item.name,
                     ...createObjectByYears(data.max_year, i =>
@@ -507,7 +507,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getResultsData(data) {
-            return Object.values(data.results).map((item, id) => {
+            return data.results.map((item, id) => {
                 return {
                     name: item.name,
                     ...createObjectByYears(bpYear, i =>
@@ -518,7 +518,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getOnBillComponentsData(data) {
-            return Object.values(data.on_bill_components).map((item, id) => {
+            return data.on_bill_components.map((item, id) => {
                 return {
                     case_order: id + 1,
                     ...createObjectByYears(bpYear, i =>
@@ -529,7 +529,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getEnergySavingsData(data) {
-            return Object.values(data.energy_savings).map((item, id) => {
+            return data.energy_savings.map((item, id) => {
                 return {
                     case_order: id + 1,
                     ...createObjectByYears(bpYear, i =>
@@ -540,7 +540,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getInvestmentsData(data) {
-            return Object.values(data.investments).map((item, id) => {
+            return data.investments.map((item, id) => {
                 return {
                     case_order: item.name,
                     ...createObjectByYears(bpYear, i =>

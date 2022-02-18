@@ -41,8 +41,8 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_year, financing_dura
             {'name': 'Cash Positions'} | dict.fromkeys(range(1, max_year), 0),
         ],
         'energy_savings_generated': [
-            {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, financing_year), 0),
-            {'name': 'Cumulated Energy Savings'} | dict.fromkeys(range(1, financing_year), 0),
+            {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, max_year), 0),
+            {'name': 'Cumulated Energy Savings'} | dict.fromkeys(range(1, max_year), 0),
         ],
     }
 
@@ -83,20 +83,20 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     calculate_operational_costs(oc_project_investments, project, revenue_values, ui_output, scheme_year)
     calculate_revenues(scheme_year, project, revenue_values, ui_output)
     calculate_cash_position_values(scheme_year, project, ui_output)
-    calculate_energy_savings_generated(ordered_cases, financing_duration, project, ui_output)
+    calculate_energy_savings_generated(ordered_cases, scheme_year, project, ui_output)
     return ui_output
 
 
-def calculate_energy_savings_generated(cases, financing_year, project, ui_output):
+def calculate_energy_savings_generated(cases, scheme_year, project, ui_output):
     for i in range(0, len(cases)):
         for j in range(1, project.params['bp_year'] + 1):
-            for k in range(j, j + financing_year - 1):
+            for k in range(j, j + scheme_year - 1):
                 ui_output['energy_savings_generated'][i + 2][k] += ui_output['energy_savings'][i][j]
 
     for i in range(0, len(cases)):
-        for j in range(1, financing_year + project.params['bp_year']):
+        for j in range(1, scheme_year):
             ui_output['energy_savings_generated'][0][j] += ui_output['energy_savings_generated'][i][j]
-    for i in range(1, financing_year + project.params['bp_year']):
+    for i in range(1, scheme_year):
         if i == 1:
             ui_output['energy_savings_generated'][1][i] = ui_output['energy_savings_generated'][0][i]
         else:
