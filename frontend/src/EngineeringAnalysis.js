@@ -110,7 +110,7 @@ const EngineeringAnalysis = React.memo(function (props) {
 
     function runMonteCarlo() {
         setMonteCarloLabel("Running...")
-        return editProjectParams(props.project_id, {...project_params, number_of_monte_carlo_runs: numberOfRuns})
+        return editProjectParams(dispatch, props.project_id, {...project_params, number_of_monte_carlo_runs: numberOfRuns})
             .then(() => fetchMonteCarloData(dispatch, project_id, selected_cases_ids))
             .then(() => setMonteCarloLabel(Project_EngineeringAnalysis_monteCarloLabel))
     }

@@ -19,9 +19,9 @@ import withReactContent from "sweetalert2-react-content";
 
 function getVarsFromState(state, prefix) {
     return {
+        project_cases: state["Project_CasesTable_cases"],
         params: state[prefix + "params"],
         outputData: state[prefix + "outputData"],
-        project_cases: state["Project_CasesTable_cases"],
         project_params: state["Project_params"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
@@ -41,7 +41,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_cases, project_params, cases, outputData} = state
+    const {params, project_params, project_cases, cases, outputData} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -56,14 +56,10 @@ const ErvTab = React.memo(function (props) {
     }
     const inputsDisabled = !selectedCase
 
-    const setParam = (key, value) => {
-        console.log("setParam", key, value)
-        dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
-    }
+    const setParam = (key, value) => dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
 
     useEffect(() => {
-        dispatch(prefixUpdateAction(prefix + "CasesTable_cases",
-            {...project_cases, data: project_cases.data}))
+        dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
     }, [project_cases])
 
     useEffect(() => {
@@ -96,8 +92,7 @@ const ErvTab = React.memo(function (props) {
             <Col sm="6">
                 <TextInputControl value={alias ? params[alias] : ""} {...input_props} disabled={disabled}
                                   onValChange={(v, id) => {
-                                      console.log("onValChange", v, alias)
-                                      if(alias) setParam(alias, v)
+                                      if (alias) setParam(alias, v)
                                   }}/>
             </Col>
         </Form.Group>
@@ -115,7 +110,7 @@ const ErvTab = React.memo(function (props) {
     function calculate(url, case_id) {
         setCalculateLabel("Calculating...", case_id)
         const newSelectedCase = {...selectedCase, common_params: {...selectedCase.common_params, ...params}}
-        return editCase(selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
+        return editCase(dispatch, selectedCase.id, project_id, newSelectedCase.common_params, newSelectedCase.current_params,
             newSelectedCase.planned_params)
             .then(() => updateSelectedCases(dispatch, 1, [newSelectedCase],
                 prefix + "CasesTable_cases"))

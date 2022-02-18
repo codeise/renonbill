@@ -20,7 +20,8 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
-    run_erv_third_case, run_erv_fourth_case, reset_report_data, RegisterView, reset_rating_data
+    run_erv_third_case, run_erv_fourth_case, reset_report_data, RegisterView, reset_rating_data, \
+    get_users_by_user_permissions, constants_exist
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -30,6 +31,7 @@ urlpatterns = [
     path('token/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', CustomTokenRefreshView.as_view(), name='token_refresh'),
     path('register_user/', RegisterView.as_view(), name='register-user'),
+    path('users_by_user_permissions/<int:user_id>', get_users_by_user_permissions, name='users-by-user-permissions'),
     path('projects/', ProjectList.as_view(), name='projects-list'),
     path('projects/<int:pk>', ProjectDetail.as_view(), name='projects-detail'),
     path('auth_test/', auth_test, name='auth-test'),
@@ -38,6 +40,7 @@ urlpatterns = [
     path('constants/', ConstantsList.as_view(), name='constants-list'),
     path('constants/<int:pk>', ConstantsDetail.as_view(), name='constants-detail'),
     path('user_constants/<int:user_id>', get_constants_by_user_id, name='user-constants'),
+    path('constants_exist/<int:project_id>', constants_exist, name='constants-exist'),
     path('case_info_constants/<int:user_id>', get_case_constants, name='case-constants'),
     path('project_cases/<int:project_id>', get_cases_by_project_id, name='project-cases'),
     path('user_projects/<int:user_id>', get_projects_by_user_id, name='user-projects'),

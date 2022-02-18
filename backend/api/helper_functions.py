@@ -1,3 +1,4 @@
+from django.utils.encoding import smart_str
 from rest_framework import status
 from rest_framework.response import Response
 
@@ -7,9 +8,12 @@ from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
 from casecalc.core_functions import fixed_costs, npv
+import random
 
 from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.variable_costs import get_vita
+from hashlib import md5 as md5_constructor
+from hashlib import sha1 as sha_constructor
 
 
 def get_endpoint_common_data(request):

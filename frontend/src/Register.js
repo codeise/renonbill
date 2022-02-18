@@ -39,13 +39,15 @@ function Register(props) {
                             error_msg += '\<br\/\>'
                         }
                     })
-                    console.log(error_msg)
                     Swal.fire({
                         title: "Error occurred!",
                         html: error_msg
                     })
                 }
-            }).then(() => login(username, password).then(() => setAuthRedirect(true)))
+            }).then(() => login(username, password).then(r => {
+                localStorage.setItem("user_id", r.user_id)
+                setAuthRedirect(true)
+            }))
         }
     }
 

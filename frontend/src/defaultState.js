@@ -343,7 +343,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    Home_Users_current_user: null,
+    current_user: null,
     Home_Users_constants: null,
     Home_Users_constants_file_name: "",
     Project_params: default_project_params,

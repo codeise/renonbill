@@ -4,12 +4,12 @@ import {keyValueUpdateAction} from "../actions";
 import {fetchRatingData} from "../CoreFunctions";
 import React from "react";
 
-function editProjectParams(project_id, params) {
-    return fetch(BASE_URL + 'api/project_params/' + project_id, "PUT", {params: params})
+function editProjectParams(dispatch, project_id, params) {
+    return fetch(BASE_URL + 'api/project_params/' + project_id, "PUT", dispatch, {params: params})
 }
 
-function deleteProject(id) {
-    return fetch(BASE_URL + 'api/projects/' + id, "DELETE")
+function deleteProject(dispatch, id) {
+    return fetch(BASE_URL + 'api/projects/' + id, "DELETE", dispatch)
 }
 
 function validateRatingParams(params) {

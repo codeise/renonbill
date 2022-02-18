@@ -25,7 +25,7 @@ function Users(props) {
     const [showAdd, setAddShow] = useState(false);
     const [deleteID, setDeleteID] = useState(null)
     const users = state[prefix + "users"];
-    const current_user = state[prefix + "current_user"]
+    const current_user = state["current_user"]
     const constantsFileName = state[prefix + "constants_file_name"];
     const setConstantsFileName = useCallback(name =>
         dispatch(keyValueUpdateAction(prefix + "constants_file_name", name)), [dispatch, prefix])
@@ -34,8 +34,8 @@ function Users(props) {
     const browseFileRef = useRef(null);
 
     const fetchConstants = useCallback(() => {
-        fetch(BASE_URL + 'api/user_constants/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "constants")
+        fetch(BASE_URL + 'api/user_constants/' + localStorage.getItem("user_id"), "GET", dispatch, {},
+            prefix + "constants")
             .then(r => {
                 if (r.status === 200) {
                     setConstantsFileName(r.data.file_name)
@@ -83,13 +83,13 @@ function Users(props) {
         setConstantsFileName(file.name)
         const formData = new FormData();
         formData.append("constants_file", file, file.name);
-        fetch(BASE_URL + 'api/upload_constants/', 'POST', formData).then(r => fetchConstants())
+        fetch(BASE_URL + 'api/upload_constants/', 'POST', dispatch, formData).then(r => fetchConstants())
     }
 
     function onClickDownloadConstants() {
         if (constants.data) {
             fetch(BASE_URL + 'api/download_constants/' + localStorage.getItem("user_id"), 'GET',
-                null, null, null, null, true)
+                dispatch, null, null, null, true)
                 .then(r => downloadFile(r.data, constantsFileName))
         } else MySwal.fire({
             title: "Operation failed!",
@@ -98,7 +98,7 @@ function Users(props) {
     }
 
     const actions = [];
-    if (current_user && current_user.data && current_user.data.is_superuser) {
+    if (current_user && !current_user.isLoading && current_user.data && current_user.data.is_superuser) {
         actions.push(<Button key={0} variant="primary" className="rb-button rb-green-button" size="sm"
                              onClick={handleAddShow}>Add
             User</Button>);
@@ -129,22 +129,23 @@ function Users(props) {
             width: '56px',
         }];
 
-    const fetchUsers = useCallback(() => {
-        return fetch(BASE_URL + 'api/users/', "GET", {}, dispatch,
-            prefix + "users")
-    }, [dispatch, prefix])
+    const fetchUsers = () => {
+        return fetch(BASE_URL + 'api/users_by_user_permissions/' + current_user.data.id, "GET",
+            dispatch, {}, prefix + "users")
+    }
 
     useEffect(() => {
-        fetch(BASE_URL + 'api/users/' + localStorage.getItem("user_id"), "GET", {},
-            dispatch, prefix + "current_user").then(() => fetchUsers())
-    }, [dispatch, prefix, fetchUsers])
+        if (current_user && !current_user.isLoading && current_user.data) {
+            fetchUsers()
+        }
+    }, [current_user])
 
     return (
         (users && !users.isLoading && current_user && !current_user.isLoading &&
             current_user.data && current_user.data.username) ?
             <div>
                 <div className="row">
-                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose}
+                    {deleteID ? <DeleteUserModal deleteID={deleteID} handleClose={handleDeleteClose} dispatch={dispatch}
                                                  handleDelete={handleDelete}/> : null}
                 </div>
                 <div className="row">

@@ -105,7 +105,7 @@ const ProjectRatingTab = React.memo(function (props) {
     const [currentFocus, setCurrentFocus] = useState(null)
     const project_id = props.project_id
     const state = getVarsFromState(props.state, prefix)
-    const {data, params, project_params, updateLabel} = state
+    const {data, project_params, updateLabel} = state
     const selected_cases_ids = state["cases"].selected.map(c => c.id)
     const pub_rating_print_values = data["pub_rating_print_values"] ?? []
     const {confidence_level} = project_params
@@ -199,7 +199,7 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <Field type="weight" row={row} prefix={prefix} dispatch={dispatch} setFocus={setCurrentFocus}
+            cell: row => <Field type={"weight"} row={row} prefix={"Project_"} dispatch={dispatch} setFocus={setCurrentFocus}
                                 min={1} max={null}/>
         },
         {
@@ -214,7 +214,13 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Min (0)',
             selector: 'min',
             cell: row => {
-                let field_props = {type: "min", row: row, prefix: "Project_", dispatch: dispatch, setFocus: setCurrentFocus}
+                let field_props = {
+                    type: "min",
+                    row: row,
+                    prefix: "Project_",
+                    dispatch: dispatch,
+                    setFocus: setCurrentFocus
+                }
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;
@@ -234,7 +240,13 @@ const ProjectRatingTab = React.memo(function (props) {
             name: 'Max (100)',
             selector: 'max',
             cell: row => {
-                let field_props = {type: "max", row: row, prefix: "Project_", dispatch: dispatch, setFocus: setCurrentFocus}
+                let field_props = {
+                    type: "max",
+                    row: row,
+                    prefix: "Project_",
+                    dispatch: dispatch,
+                    setFocus: setCurrentFocus
+                }
                 if (row.id === "Esav") {
                     field_props["min"] = 0;
                     field_props["max"] = 100;

@@ -16,7 +16,7 @@ function AddProjectModal(props) {
 
     function onSubmit(e) {
         e.preventDefault()
-        fetch(BASE_URL + 'api/projects/', "POST", {
+        fetch(BASE_URL + 'api/projects/', "POST", props.dispatch, {
             "name": name,
             "user_id": localStorage.getItem("user_id"),
             "params": default_project_params

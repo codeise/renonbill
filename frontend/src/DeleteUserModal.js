@@ -7,7 +7,7 @@ import {BASE_URL} from "./environment_vars";
 function DeleteUserModal(props) {
     function onDelete(e) {
         e.preventDefault()
-        fetch(BASE_URL + 'api/users/' + props.deleteID, "DELETE")
+        fetch(BASE_URL + 'api/users/' + props.deleteID, "DELETE", props.dispatch)
             .then(r => {
                 props.handleDelete(r)
             })

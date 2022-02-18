@@ -1,6 +1,6 @@
 import {prefixUpdateAction} from "./actions";
 import TextInputControl from "./TextInputControl";
-import React from "react";
+import React, {useEffect} from "react";
 import {getCaretPosition} from "./commonFunctions";
 
 const Field = ({type, row, prefix, dispatch, setFocus, min = null, max = null, prefix2 = null}) => {

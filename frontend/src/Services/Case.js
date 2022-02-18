@@ -60,8 +60,8 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(project_id, common, current, planned) {
-    return fetch(BASE_URL + 'api/cases/', "POST", {
+function addCase(dispatch, project_id, common, current, planned) {
+    return fetch(BASE_URL + 'api/cases/', "POST", dispatch, {
         project_id: project_id,
         common_params: {
             ...common,
@@ -72,8 +72,8 @@ function addCase(project_id, common, current, planned) {
     })
 }
 
-function editCase(id, project_id, common, current, planned) {
-    return fetch(BASE_URL + 'api/cases/' + id, "PUT", {
+function editCase(dispatch, id, project_id, common, current, planned) {
+    return fetch(BASE_URL + 'api/cases/' + id, "PUT", dispatch, {
         project_id: project_id,
         common_params: common,
         current_params: current,
@@ -81,12 +81,11 @@ function editCase(id, project_id, common, current, planned) {
     })
 }
 
-function deleteCase(id) {
-    return fetch(BASE_URL + 'api/cases/' + id, "DELETE")
+function deleteCase(dispatch, id) {
+    return fetch(BASE_URL + 'api/cases/' + id, "DELETE", dispatch)
 }
 
 function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
-    console.log("updateSelectedCases", selectedCount, selectedRows, prefix)
     dispatch(prefixUpdateAction(prefix, {
         selectedCount: selectedCount,
         selected: selectedRows
@@ -98,8 +97,8 @@ function deselectAllCases(dispatch, prefix) {
 }
 
 function fetchCases(project_id, dispatch, prefix) {
-    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET",
-        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+    return fetch(BASE_URL + 'api/project_cases/' + project_id, "GET", dispatch,
+        {user_id: localStorage.getItem('user_id')}, prefix)
 }
 
 function setTTDefaults(country, building_type, building_year, floor_count, floor_area, caseInfoConstants, dispatch) {

@@ -2,7 +2,8 @@ import axios from "axios";
 import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
-import {editProjectParams} from "./Services/Project";
+
+const UNAUTHORIZED_STATUS_CODE = 302
 
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
@@ -11,12 +12,14 @@ function getNewTokens(username, password) {
 
 function getRefreshedTokens() {
     let refresh_token = localStorage.getItem("refresh_token")
-    if (!refresh_token) {
-        refresh_token = ""
+    if (refresh_token) {
+        return axios.post(BASE_URL + 'api/token/refresh/', {"refresh": refresh_token},
+            {headers: {'Accept': 'application/json; indent=4'}})
+    } else {
+        return Promise.resolve({
+            failed: true
+        })
     }
-
-    return axios.post(BASE_URL + 'api/token/refresh/', {"refresh": refresh_token},
-        {headers: {'Accept': 'application/json; indent=4'}})
 }
 
 function login(name, password) {
@@ -31,7 +34,7 @@ function register_user(username, email, password, confirm_password) {
     return axios.post(BASE_URL + 'api/register_user/', {username, email, password, confirm_password})
 }
 
-function fetch(url, method, data = null, dispatch = null, prefix = null, preReducerCallback = null, blob = false) {
+function fetch(url, method, dispatch, data = null, prefix = null, preReducerCallback = null, blob = false) {
     let access_token = localStorage.getItem("access_token");
     if (!access_token) {
         access_token = ""
@@ -40,6 +43,11 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
     if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: true}))
 
     const fetchHelper = (access_token) => {
+        if (!localStorage.getItem("user_id")) {
+            dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+            return Promise.reject()
+        }
+
         return axios({
             method: method,
             url: url,
@@ -57,14 +65,16 @@ function fetch(url, method, data = null, dispatch = null, prefix = null, preRedu
             return result
         })
             .catch(error => {
-                    if (error.response.status === 401) {
+                    if (error.response.status === 401 || error.response.status === 400 ||
+                        error.response.status === UNAUTHORIZED_STATUS_CODE) {
                         return getRefreshedTokens().then(r => {
-                            localStorage.setItem("access_token", r.data["access"])
-                            localStorage.setItem("refresh_token", r.data["refresh"])
-                            return fetchHelper(r.data["access"])
-                        }).catch(error => {
-                            if (error.response.status === 401 || error.response.status === 400) {
-                                if (dispatch) dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                            if (!r.failed) {
+                                localStorage.setItem("access_token", r.data["access"])
+                                localStorage.setItem("refresh_token", r.data["refresh"])
+                                return fetchHelper(r.data["access"])
+                            } else {
+                                dispatch(keyValueUpdateAction("refreshTokensFailed", true))
+                                return Promise.reject()
                             }
                         })
                     } else if (dispatch && prefix) {
@@ -107,17 +117,6 @@ function getPropsAreEqualFunction(getVarsFromState, getPrefix) {
 
 function isString(val) {
     return typeof val === 'string' || val instanceof String
-}
-
-function digitValidation(fn, val) {
-    let current_char
-    if (val !== '') {
-        current_char = val.charAt(val.length - 1)
-        let rest_of_string = val.slice(0, val.length - 1)
-        if (!((current_char >= '0' && current_char <= '9') ||
-            (current_char === '.' && !rest_of_string.includes('.')))) return false;
-    }
-    fn();
 }
 
 function minMaxValidation(fn, val, min, max) {
@@ -188,28 +187,13 @@ function isErrorStatusCode(status_code) {
 }
 
 function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
-    return fetch(BASE_URL + 'api/' + endpoint_name, "POST", {
+    return fetch(BASE_URL + 'api/' + endpoint_name, "POST", dispatch, {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
         case_ids: case_ids,
     }).then(r => {
         dispatch(prefixUpdateAction(state_name, r.data))
         return r
-    })
-}
-
-//TODO: needs to be revised, possibly redundant
-function financialSaveParamsToDB(project_id, project_params, params) {
-    return editProjectParams(project_id, {
-        ...project_params,
-        incentives_check: params['taxCheck'],
-        'incentives_amount_%': params['taxAmount'],
-        incentives_refund_years: params['taxRefundTime'],
-        loan_check: params['loanCheck'],
-        'loan_amount_%': params['loanAmount'],
-        loan_refund_years: params['loanRefundTime'],
-        time_horizon_years: params['timeHorizonYears'],
-        loan_rate: params['loanRate'],
     })
 }
 
@@ -262,7 +246,6 @@ export {
     getRefreshedTokens,
     getErrorsHTML,
     isString,
-    digitValidation,
     _parseInputFloat,
     _parseInputInt,
     dispatchSetField,
@@ -275,10 +258,10 @@ export {
     isSuccessStatusCode,
     isErrorStatusCode,
     calcFetch,
-    financialSaveParamsToDB,
     minValidation,
     maxValidation,
     setCaretPosition,
     getCaretPosition,
-    downloadFile
+    downloadFile,
+    UNAUTHORIZED_STATUS_CODE
 }
