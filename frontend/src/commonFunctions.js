@@ -43,9 +43,7 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
     if (dispatch && prefix) dispatch(prefixUpdateAction(prefix, {isLoading: true}))
 
     const fetchHelper = (access_token) => {
-        console.log("fetchHelper", localStorage.getItem("user_id"))
         if (!localStorage.getItem("user_id")) {
-            console.log("boom")
             dispatch(keyValueUpdateAction("refreshTokensFailed", true))
             return Promise.reject()
         }

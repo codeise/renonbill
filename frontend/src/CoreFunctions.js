@@ -85,7 +85,7 @@ function exportProject(dispatch, project_id, project_name) {
         user_id: localStorage.getItem("user_id"),
         project_id: project_id,
     }, null, null, null, true)
-        .then(r => downloadFile(r.data, project_name + project_id + ".json"))
+        .then(r => downloadFile(JSON.stringify(r.data), project_name + project_id + ".json"))
 }
 
 function resetReportData(dispatch, project_id, engineering_analysis = false) {

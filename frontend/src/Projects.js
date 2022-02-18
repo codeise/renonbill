@@ -44,7 +44,6 @@ function Projects(props) {
                                          })
                                      } else {
                                          constantsExist(dispatch, row.id).then(r => {
-                                             console.log("constantsExist.then", r)
                                              if (!r.data.exists) {
                                                  MySwal.fire({
                                                      title: "Operation failed!",
