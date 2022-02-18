@@ -10,20 +10,22 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_year, financing_dura
         'max_year': max_year - 1,
         'financing_year': financing_year - 1,
         'results': [
-            {'name': 'Total Investment Costs'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Government Subventions'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Bank Financed Investment'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Utility Financed Investment'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Additional Bill Savings'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Additional Energy Savings'} | dict.fromkeys(range(1, year + 1), 0)
+            {'name': 'Investment cost of interventions for all buildings'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Investment cost of  interventions for all (taking into account government subventions)'} |
+            dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Investment financed by the bank'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Remaining investment financed by the utility'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Additional Annual bill savings generated (€/year) '} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Additional Yearly energy savings generated (kWh/year)'} | dict.fromkeys(range(1, year + 1), 0)
         ],
         'on_bill_components': [],
         'energy_savings': [],
-        'total_renovation_counts': {'name': 'Total Renovation Counts'} | dict.fromkeys(range(1, year + 1), 0),
+        'total_renovation_counts': [{'name': 'Total Renovation Counts'} | dict.fromkeys(range(1, year + 1), 0)],
         'investments': [
-            {'name': 'All Intervention Costs'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Yearly Total Investments'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Cumulated Investments'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Intervention costs of all dwellings (also considering government schemes)'} |
+            dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'TOTAL INVESTMENTS PER YEAR'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'CUMULATED INVESTMENTS'} | dict.fromkeys(range(1, year + 1), 0),
         ],
         'operational_costs': [
             {'name': 'Financial Repayments'} | dict.fromkeys(range(1, max_year), 0),
@@ -73,7 +75,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 
     for i in range(1, project.params['bp_year'] + 1):
         for case in ordered_cases:
-            ui_output['total_renovation_counts'][i] += get_renovation_count_from_bp_cases(case.id, i)
+            ui_output['total_renovation_counts'][0][i] += get_renovation_count_from_bp_cases(case.id, i)
 
     calculate_output_results(bill_savings, ordered_cases, energy_savings, project, ui_output, unitary_costs)
     calculate_on_bill_components(ordered_cases, project, ui_output)
@@ -145,7 +147,7 @@ def calculate_operational_costs(oc_project_investments, project, revenue_values,
         for j in range(2, len(oc_project_investments) + 2):
             ui_output['operational_costs'][j][i] = \
                 round(float(get_value_from_oc_projects(project.id, list(oc_project_investments)[j - 2].name)) *
-                      ui_output['total_renovation_counts'][i], 2)
+                      ui_output['total_renovation_counts'][0][i], 2)
             ui_output['operational_costs'][1][i] -= ui_output['operational_costs'][j][i]
 
     for i in range(1, max_year):

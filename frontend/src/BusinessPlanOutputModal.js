@@ -57,6 +57,17 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             </Card>
                         </Col>
                         <Col sm="12" className="mt-2">
+                            <div className="mb-2">Number of energy efficiency renovations</div>
+                            <Card>
+                                <DataTable columns={props.renovationsColumn}
+                                           data={props.renovationsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
                             <div className="mb-2">Investments</div>
                             <Card>
                                 <DataTable columns={props.investmentsColumn}
@@ -68,10 +79,43 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             </Card>
                         </Col>
                         <Col sm="12" className="mt-2">
+                            <div className="mb-2">Operational Costs</div>
+                            <Card>
+                                <DataTable columns={props.operationalCostsTableColumn}
+                                           data={props.operationalCostsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Revenues</div>
+                            <Card>
+                                <DataTable columns={props.revenuesColumn}
+                                           data={props.revenuesData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
                             <div className="mb-2">Cash Values</div>
                             <Card>
                                 <DataTable columns={props.cashValuesColumn}
                                            data={props.cashValuesData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Energy Savings Generated</div>
+                            <Card>
+                                <DataTable columns={props.eneSavingsGenColumn}
+                                           data={props.eneSavingsGenData}
                                            customStyles={project_styles}
                                            noHeader={true}
                                            conditionalRowStyles={conditionalRowStyles}

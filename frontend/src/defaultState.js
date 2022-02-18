@@ -492,6 +492,10 @@ const defaultState = {
     BusinessPlan_onBillComponentsDataRows: [],
     BusinessPlan_energySavingsDataRows: [],
     BusinessPlan_investmentsDataRows: [],
+    BusinessPlan_operationalCostsDataRows: [],
+    BusinessPlan_revenuesDataRows: [],
+    BusinessPlan_energySavingsGeneratedDataRows: [],
+    BusinessPlan_renovationsDataRows: [],
 
 }
 
