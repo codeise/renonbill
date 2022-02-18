@@ -46,17 +46,6 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             </Card>
                         </Col>
                         <Col sm="12" className="mt-2">
-                            <div className="mb-2">Cash Values</div>
-                            <Card>
-                                <DataTable columns={props.cashValuesColumn}
-                                           data={props.cashValuesData}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
                             <div className="mb-2">Energy savings generated each year (kWh/year)</div>
                             <Card>
                                 <DataTable columns={props.energySavingsColumn}
@@ -67,7 +56,28 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
-
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Investments</div>
+                            <Card>
+                                <DataTable columns={props.investmentsColumn}
+                                           data={props.investmentsData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <div className="mb-2">Cash Values</div>
+                            <Card>
+                                <DataTable columns={props.cashValuesColumn}
+                                           data={props.cashValuesData}
+                                           customStyles={project_styles}
+                                           noHeader={true}
+                                           conditionalRowStyles={conditionalRowStyles}
+                                           className="sliderTable"/>
+                            </Card>
+                        </Col>
                     </Tab>
                 </Tabs>
             </Modal.Body>

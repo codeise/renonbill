@@ -57,6 +57,7 @@ function getVarsFromState(state, prefix) {
         resultsData: state[prefix + "resultsDataRows"],
         onBillComponentsData: state[prefix + "onBillComponentsDataRows"],
         energySavingsData: state[prefix + "energySavingsDataRows"],
+        investmentsData: state[prefix + "investmentsDataRows"],
     }
 }
 
@@ -98,7 +99,8 @@ const BusinessPlanTab = React.memo(function (props) {
             cashValuesData,
             resultsData,
             onBillComponentsData,
-            energySavingsData
+            energySavingsData,
+            investmentsData,
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -256,6 +258,22 @@ const BusinessPlanTab = React.memo(function (props) {
 
         const energySavingsColumn = [{
             name: 'N',
+            selector: 'case_order',
+            minWidth: "150px",
+            maxWidth: "150px",
+            wrap: 'yes'
+        }].concat(yearArr.map((c, i) => {
+            return {
+                name: 'year' + (i + 1),
+                selector: 'year' + (i + 1),
+                style: {marginBottom: '7px', marginTop: '7px'},
+                minWidth: "150px",
+                maxWidth: "150px",
+                wrap: 'yes'
+            }
+        }))
+        const investmentsColumn = [{
+            name: 'name',
             selector: 'case_order',
             minWidth: "150px",
             maxWidth: "150px",
@@ -470,6 +488,9 @@ const BusinessPlanTab = React.memo(function (props) {
 
                     let energySavingsData = getEnergySavingsData(r.data)
                     dispatch(keyValueUpdateAction(prefix + "energySavingsDataRows", energySavingsData))
+
+                    let investmentsData = getInvestmentsData(r.data)
+                    dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
                 }
             })
         }
@@ -511,6 +532,17 @@ const BusinessPlanTab = React.memo(function (props) {
             return Object.values(data.energy_savings).map((item, id) => {
                 return {
                     case_order: id + 1,
+                    ...createObjectByYears(bpYear, i =>
+                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                          disabled={true}/>)
+                }
+            })
+        }
+
+        function getInvestmentsData(data) {
+            return Object.values(data.investments).map((item, id) => {
+                return {
+                    case_order: item.name,
                     ...createObjectByYears(bpYear, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                           disabled={true}/>)
@@ -689,7 +721,9 @@ const BusinessPlanTab = React.memo(function (props) {
                                                          resultsData={resultsData} onbillColumn={onBillComponentsColumn}
                                                          onbillData={onBillComponentsData}
                                                          energySavingsColumn={energySavingsColumn}
-                                                         energySavingsData={energySavingsData}/> : ""}
+                                                         energySavingsData={energySavingsData}
+                                                         investmentsColumn={investmentsColumn}
+                                                         investmentsData={investmentsData}/> : ""}
                     </Col>
 
                 </Row>
