@@ -3,7 +3,7 @@ import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
 
-const UNAUTHORIZED_STATUS_CODE = 302
+const UNAUTHORIZED_STATUS_CODE = 400
 
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
@@ -65,8 +65,7 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
             return result
         })
             .catch(error => {
-                    if (error.response.status === 401 || error.response.status === 400 ||
-                        error.response.status === UNAUTHORIZED_STATUS_CODE) {
+                    if (error.response.status === UNAUTHORIZED_STATUS_CODE) {
                         return getRefreshedTokens().then(r => {
                             if (!r.failed) {
                                 localStorage.setItem("access_token", r.data["access"])
