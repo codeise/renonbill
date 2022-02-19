@@ -34,6 +34,7 @@ import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./
 function getVarsFromState(state, prefix) {
     return {
         project_cases: state["Project_CasesTable_cases"],
+        erv_cases: state["Erv_CasesTable_cases"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
         params: state[prefix + "params"],
@@ -49,6 +50,7 @@ function getVarsFromState(state, prefix) {
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
         outputMaxYear: state[prefix + "outputMaxYear"],
+        outputFinYear: state[prefix + "outputFinYear"],
         bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
@@ -99,6 +101,7 @@ const BusinessPlanTab = React.memo(function (props) {
             financingDuration,
             projectParamsBpYear,
             outputMaxYear,
+            outputFinYear,
             bpYear,
             cashValuesData,
             resultsData,
@@ -111,7 +114,7 @@ const BusinessPlanTab = React.memo(function (props) {
             renovationsData
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases, investmentsID, ocID} = state
+        const {project_cases, cases, erv_cases, investmentsID, ocID} = state
         const [show, setShow] = useState(false);
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
@@ -121,6 +124,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const yearArr = Array(projectParamsBpYear).fill("")
         const maxTableYear = Array(outputMaxYear).fill("")
+        const maxFinYear = Array(outputFinYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
@@ -318,7 +322,7 @@ const BusinessPlanTab = React.memo(function (props) {
             minWidth: "150px",
             maxWidth: "150px",
             wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
+        }].concat(maxTableYear.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -334,7 +338,7 @@ const BusinessPlanTab = React.memo(function (props) {
             minWidth: "150px",
             maxWidth: "150px",
             wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
+        }].concat(maxTableYear.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -372,6 +376,23 @@ const BusinessPlanTab = React.memo(function (props) {
         }, [project_cases])
 
         useEffect(() => {
+            if (erv_cases && !erv_cases.isLoading && !erv_cases.isError) {
+                dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", {
+                    ...cases,
+                    data: cases.data.map((item, i) => {
+                        return {
+                            ...item,
+                            common_params: {
+                                ...item.common_params,
+                                ...erv_cases.data[i].common_params
+                            }
+                        }
+                    })
+                }))
+            }
+        }, [erv_cases])
+
+        useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
                 getCustomValue2ToCustomValue(i + 1, item)
             )))
@@ -400,24 +421,23 @@ const BusinessPlanTab = React.memo(function (props) {
         }, [operationalCostsValues])
 
         function updateTableColumns() {
-            editProjectParams(project_id, {
+            return editProjectParams(project_id, {
                 ...projectParams,
                 bp_year: bpYear
+            }).then(() => {
+                dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
+                dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
+                    return {
+                        id: item.id,
+                        name: item.name,
+                        ...createObjectByYears(bpYear, i => item["year" + i] ?? 0)
+                    }
+                })))
+                nrGsValues.map(item => {
+                    addNrGsYears("nrValues", item)
+                    addNrGsYears("gsValues", item)
+                })
             })
-            dispatchSetField(dispatch, "Project_params", "bp_year", bpYear)
-            dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.map(item => {
-                return {
-                    id: item.id,
-                    name: item.name,
-                    ...createObjectByYears(bpYear, i => item["year" + i] ?? 0)
-                }
-            })))
-            nrGsValues.map(item => {
-                addNrGsYears("nrValues", item)
-                addNrGsYears("gsValues", item)
-            })
-            return Promise.resolve()
-
         }
 
         function addNrGsYears(state_name, item) {
@@ -476,19 +496,19 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addOBRData() {
-            addOperationalCostItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
-            addOperationalCostItem(project_id, considerationsOBRData[1].consideration, financingRate)
-            addOperationalCostItem(project_id, considerationsOBRData[2].consideration, financingDuration)
+            return addOperationalCostItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
+                .then(() => addOperationalCostItem(project_id, considerationsOBRData[1].consideration, financingRate))
+                .then(() => addOperationalCostItem(project_id, considerationsOBRData[2].consideration, financingDuration))
         }
 
         function addOperationalCostData() {
-            operationalCostsValues.map(item => {
-                addOperationalCostItem(project_id, item.name, item.value)
-            })
+            return operationalCostsValues.reduce((p, item) => {
+                return p.then(() => addOperationalCostItem(project_id, item.name, item.value))
+            }, Promise.resolve())
         }
 
         function addBpCaseValues() {
-            addBpCases(bpYear, nrGsValues, cases)
+            return addBpCases(bpYear, nrGsValues, cases)
         }
 
         function addInvestmentValues() {
@@ -522,60 +542,65 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function calculate() {
             handleShow()
-            addInvestments(investmentsValues).then(() => {
-                return addInvestmentValues()
-            })
-            deleteUnusedInvestments(investmentsValues, project_id)
-            deleteUnusedInvestmentYears(project_id)
-            addBpCaseValues()
-            cases.data.map(item => {
-                deleteUnusedCaseYears(item.id, projectParamsBpYear)
-            })
-            addInvestments(operationalCostsValues).then(() => {
-                addOperationalCostData()
-                return Promise.resolve()
-            })
-            addOBRData()
-            cases.data.map(case_data => {
-                editCase(case_data.id, project_id, {
-                    ...case_data.common_params,
-                    on_bill_component: case_data.common_params.on_bill_component,
-                    on_bill_scheme: case_data.common_params.on_bill_scheme,
-                    energy_savings: case_data.common_params.energy_savings
-                }, case_data.current_params, case_data.planned_params)
-            })
+            addInvestments(investmentsValues)
+                .then(() => addInvestmentValues())
+                .then(() => deleteUnusedInvestments(investmentsValues, project_id))
+                .then(() => deleteUnusedInvestmentYears(project_id))
+                .then(() => addBpCaseValues())
+                .then(() => cases.data.reduce((p, item) => {
+                    return p.then(() => deleteUnusedCaseYears(item.id, projectParamsBpYear))
+                }, Promise.resolve()))
+                .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
+                .then(() => addOBRData())
+                .then(() => cases.data.reduce((p, case_data) => {
+                    return p.then(() => editCase(case_data.id, project_id, {
+                        ...case_data.common_params,
+                        on_bill_component: case_data.common_params.on_bill_component,
+                        on_bill_scheme: case_data.common_params.on_bill_scheme,
+                        energy_savings: case_data.common_params.energy_savings
+                    }, case_data.current_params, case_data.planned_params))
+                }, Promise.resolve()))
+                .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
+                    if (r.data) {
+                        let cashData = getCashData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
+                        dispatch(keyValueUpdateAction(prefix + "outputMaxYear", r.data.max_year))
+                        dispatch(keyValueUpdateAction(prefix + "outputFinYear", r.data.financing_year))
 
-            getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
-                if (r.data) {
-                    let cashData = getCashData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
-                    dispatch(keyValueUpdateAction(prefix + "outputMaxYear", r.data.max_year))
+                        let resultsData = getResultsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
 
-                    let resultsData = getResultsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
+                        let onBillComponentsData = getOnBillComponentsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
 
-                    let onBillComponentsData = getOnBillComponentsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
+                        let energySavingsData = getEnergySavingsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "energySavingsDataRows", energySavingsData))
 
-                    let energySavingsData = getEnergySavingsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "energySavingsDataRows", energySavingsData))
+                        let investmentsData = getInvestmentsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
 
-                    let investmentsData = getInvestmentsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
+                        let operationalCostsData = getOperationalCostsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
 
-                    let operationalCostsData = getOperationalCostsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
+                        let revenuesData = getRevenuesData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
 
-                    let revenuesData = getRevenuesData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
+                        let energySavingsGeneratedData = getenergySavingsGeneratedData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
 
-                    let energySavingsGeneratedData = getenergySavingsGeneratedData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
-
-                    let renovationsData = getRenovationsData(r.data)
-                    dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
-                }
-            })
+                        let casenum = 0
+                        let renovations_per_case = nrGsValues.map(item => {
+                            casenum++
+                            return {
+                                ...item.nrValues,
+                                "case_order": casenum
+                            };
+                        })
+                        let renovationsData = getRenovationsData(r.data)
+                        dispatch(keyValueUpdateAction(prefix + "renovationsDataRows",
+                            renovations_per_case.concat(renovationsData)))
+                    }
+                }))
         }
 
         function getCashData(data) {

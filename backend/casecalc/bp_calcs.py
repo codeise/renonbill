@@ -4,11 +4,14 @@ from casecalc.bp_helper_functions import get_renovation_count_from_bp_cases, get
 import numpy_financial as npf
 
 
-def initialize_ui_output(cases, year, bp_list, oc_list, max_year, financing_duration):
+def initialize_ui_output(cases, year, bp_list, oc_list, scheme_year, financing_duration):
     financing_year = year + financing_duration
+    max_year = scheme_year
+    if financing_year > max_year:
+        max_year = financing_year
     ui_output = {
-        'max_year': max_year - 1,
-        'financing_year': financing_year - 1,
+        'max_year': scheme_year - 1,
+        'financing_year': year + financing_duration - 1,
         'results': [
             {'name': 'Investment cost of interventions for all buildings'} | dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Investment cost of  interventions for all (taking into account government subventions)'} |
@@ -28,19 +31,19 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_year, financing_dura
             {'name': 'CUMULATED INVESTMENTS'} | dict.fromkeys(range(1, year + 1), 0),
         ],
         'operational_costs': [
-            {'name': 'Financial Repayments'} | dict.fromkeys(range(1, max_year), 0),
-            {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, max_year), 0)
+            {'name': 'Financial Repayments'} | dict.fromkeys(range(1, scheme_year), 0),
+            {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, scheme_year), 0)
         ],
         'revenues': [
-            {'name': 'Total Net Profits'} | dict.fromkeys(range(1, max_year), 0),
-            {'name': 'Cumulated Net Profits'} | dict.fromkeys(range(1, max_year), 0),
-            {'name': 'Rate of Interests'} | dict.fromkeys(range(1, max_year), 0),
+            {'name': 'Total Net Profits'} | dict.fromkeys(range(1, scheme_year), 0),
+            {'name': 'Cumulated Net Profits'} | dict.fromkeys(range(1, scheme_year), 0),
+            {'name': 'Rate of Interests'} | dict.fromkeys(range(1, scheme_year), 0),
             {'name': 'Total Revenues'}
         ],
         'cash_values': [
-            {'name': 'Cumulated Investments and Costs'} | dict.fromkeys(range(1, max_year), 0),
-            {'name': 'Cumulated Revenues'} | dict.fromkeys(range(1, max_year), 0),
-            {'name': 'Cash Positions'} | dict.fromkeys(range(1, max_year), 0),
+            {'name': 'Cumulated Investments and Costs'} | dict.fromkeys(range(1, scheme_year), 0),
+            {'name': 'Cumulated Revenues'} | dict.fromkeys(range(1, scheme_year), 0),
+            {'name': 'Cash Positions'} | dict.fromkeys(range(1, scheme_year), 0),
         ],
         'energy_savings_generated': [
             {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, max_year), 0),
@@ -50,12 +53,12 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_year, financing_dura
 
     for i in range(0, cases.count()):
         ui_output['on_bill_components'].append(dict.fromkeys(range(1, year + 1), 0))
-        ui_output['energy_savings'].append(dict.fromkeys(range(1, year + 1), 0))
-        ui_output['energy_savings_generated'].append(dict.fromkeys(range(1, financing_year), 0))
+        ui_output['energy_savings'].append(dict.fromkeys(range(1, max_year), 0))
+        ui_output['energy_savings_generated'].append({'name': i + 1} | dict.fromkeys(range(1, max_year), 0))
     for bp_inv in bp_list:
         ui_output['investments'].append({'name': bp_inv.name} | dict.fromkeys(range(1, year + 1), 0))
     for oc_inv in oc_list:
-        ui_output['operational_costs'].append({'name': oc_inv.name} | dict.fromkeys(range(1, year + 1), 0))
+        ui_output['operational_costs'].append({'name': oc_inv.name} | dict.fromkeys(range(1, scheme_year + 1), 0))
     return ui_output
 
 
@@ -63,7 +66,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     ordered_cases = cases.order_by('id')
     scheme_year = 0
     for case in ordered_cases:
-        if case.common_params['on_bill_scheme'] > scheme_year:
+        if int(case.common_params['on_bill_scheme']) > scheme_year:
             scheme_year = case.common_params['on_bill_scheme']
     scheme_year += project.params['bp_year']
     financing_duration = int(get_value_from_oc_projects(project.id, "FI Financing duration"))
@@ -92,7 +95,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 def calculate_energy_savings_generated(cases, scheme_year, project, ui_output):
     for i in range(0, len(cases)):
         for j in range(1, project.params['bp_year'] + 1):
-            for k in range(j, j + scheme_year - 1):
+            for k in range(j, j + scheme_year - project.params['bp_year']):
                 ui_output['energy_savings_generated'][i + 2][k] += ui_output['energy_savings'][i][j]
 
     for i in range(0, len(cases)):
@@ -142,7 +145,7 @@ def calculate_revenues(max_year, project, revenue_values, ui_output):
 
 def calculate_operational_costs(oc_project_investments, project, revenue_values, ui_output, max_year):
     for i in range(1, max_year):
-        ui_output['operational_costs'][0][i] = revenue_values[1][i] * -1
+        ui_output['operational_costs'][0][i] = revenue_values['yearly_loan_fee_payment'][i] * -1
     for i in range(1, project.params['bp_year'] + 1):
         for j in range(2, len(oc_project_investments) + 2):
             ui_output['operational_costs'][j][i] = \
@@ -185,7 +188,6 @@ def calc_revenue_values(project, cases, ui_output, max_year, financing_duration)
                 revenue_values[case_index][j] += ui_output['on_bill_components'][case_index][i]
                 revenue_values['yearly_on_bill'][j] += ui_output['on_bill_components'][case_index][i]
         case_index += 1
-
 
     pmt_values = {}
     for i in range(1, project.params['bp_year'] + 1):

@@ -20,6 +20,7 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.bp_calcs import calculate
+from casecalc.bp_calcs import calculate
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
