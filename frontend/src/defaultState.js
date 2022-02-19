@@ -486,18 +486,17 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    BusinessPlan_outputMaxYear: 0,
-    BusinessPlan_outputFinYear: 0,
-    BusinessPlan_cashDataRows: [],
+    BusinessPlan_schemeYear: 0,
+    BusinessPlan_financialYear: 0,
     BusinessPlan_resultsDataRows: [],
     BusinessPlan_onBillComponentsDataRows: [],
-    BusinessPlan_energySavingsDataRows: [],
+    BusinessPlan_energySavingsGeneratedDataRows: [],
+    BusinessPlan_renovationsDataRows: [],
     BusinessPlan_investmentsDataRows: [],
     BusinessPlan_operationalCostsDataRows: [],
     BusinessPlan_revenuesDataRows: [],
-    BusinessPlan_energySavingsGeneratedDataRows: [],
-    BusinessPlan_renovationsDataRows: [],
-
+    BusinessPlan_cashDataRows: [],
+    BusinessPlan_energySavingsTotalDataRows: [],
 }
 
 const default_case_current_params = {

@@ -49,7 +49,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             <div className="mb-2">Energy savings generated each year (kWh/year)</div>
                             <Card>
                                 <DataTable columns={props.energySavingsColumn}
-                                           data={props.energySavingsData}
+                                           data={props.energySavingsGeneratedData}
                                            customStyles={project_styles}
                                            noHeader={true}
                                            conditionalRowStyles={conditionalRowStyles}
