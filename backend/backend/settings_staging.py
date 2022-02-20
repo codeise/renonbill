@@ -139,7 +139,8 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework.authentication.BasicAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    )
+    ),
+    'EXCEPTION_HANDLER': 'api.helper_functions.custom_exception_handler',
 }
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
