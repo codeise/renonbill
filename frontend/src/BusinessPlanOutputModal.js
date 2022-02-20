@@ -112,7 +112,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                             </Card>
                         </Col>
                         <Col sm="12" className="mt-2">
-                            <div className="mb-2">Energy Savings Generated</div>
+                            <div className="mb-2">Total Energy Savings</div>
                             <Card>
                                 <DataTable columns={props.eneSavingsGenColumn}
                                            data={props.eneSavingsGenData}

@@ -50,7 +50,6 @@ function getVarsFromState(state, prefix) {
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
         schemeYear: state[prefix + "schemeYear"],
-        financialYear: state[prefix + "financialYear"],
         bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
@@ -101,7 +100,6 @@ const BusinessPlanTab = React.memo(function (props) {
             financingDuration,
             projectParamsBpYear,
             schemeYear,
-            financialYear,
             bpYear,
             resultsData,
             onBillComponentsData,
@@ -124,7 +122,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const yearArr = Array(projectParamsBpYear).fill("")
         const schemeTableYear = Array(schemeYear).fill("")
-        const maxFinYear = Array(financialYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
@@ -562,8 +559,8 @@ const BusinessPlanTab = React.memo(function (props) {
                 }, Promise.resolve()))
                 .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                     if (r.data) {
-                        dispatch(keyValueUpdateAction(prefix + "schemeYear", r.data.max_year))
-                        dispatch(keyValueUpdateAction(prefix + "financialYear", r.data.financing_year))
+                        console.log("data", r.data)
+                        dispatch(keyValueUpdateAction("BusinessPlan_schemeYear", r.data.scheme_year))
 
                         let resultsData = getResultsData(r.data)
                         dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
@@ -654,7 +651,7 @@ const BusinessPlanTab = React.memo(function (props) {
             return data.revenues.map((item, id) => {
                 return {
                     case_order: item.name,
-                    ...createObjectByYears(bpYear, i =>
+                    ...createObjectByYears(schemeYear, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                           disabled={true}/>)
                 }
@@ -665,7 +662,7 @@ const BusinessPlanTab = React.memo(function (props) {
             return data.cash_values.map((item, id) => {
                 return {
                     name: item.name,
-                    ...createObjectByYears(data.max_year, i =>
+                    ...createObjectByYears(schemeYear, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                           disabled={true}/>)
                 }
@@ -676,7 +673,7 @@ const BusinessPlanTab = React.memo(function (props) {
             return data.energy_savings_total.map((item, id) => {
                 return {
                     case_order: item.name,
-                    ...createObjectByYears(bpYear, i =>
+                    ...createObjectByYears(schemeYear, i =>
                         <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                           disabled={true}/>)
                 }

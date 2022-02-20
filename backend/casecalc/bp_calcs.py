@@ -5,9 +5,10 @@ import numpy_financial as npf
 
 
 def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financing_duration):
+    financial_count = max(max_scheme_year, financing_duration)
+
     ui_output = {
         'scheme_year': year + max_scheme_year - 1,
-        'financing_duration': year + financing_duration - 1,
         'results': [
             {'name': 'Investment cost of interventions for all buildings'} | dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Investment cost of  interventions for all (taking into account government subventions)'} |
@@ -25,7 +26,7 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
             dict.fromkeys(range(1, year + 1), 0),
         ],
         'operational_costs': [
-            {'name': 'Financial Repayments'} | dict.fromkeys(range(1, year + financing_duration), 0)
+            {'name': 'Financial Repayments'} | dict.fromkeys(range(1, year + financial_count), 0)
         ],
         'revenues': [],
         'cash_values': [
@@ -47,14 +48,14 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
         ui_output['investments'].append({'name': bp_inv.name} | dict.fromkeys(range(1, year + 1), 0))
     for oc_inv in oc_list:
         ui_output['operational_costs'].append(
-            {'name': oc_inv.name} | dict.fromkeys(range(1, year + financing_duration), 0))
+            {'name': oc_inv.name} | dict.fromkeys(range(1, year + financial_count), 0))
 
     ui_output['number_of_renovations'].append(
         {'name': 'Total Renovation Counts'} | dict.fromkeys(range(1, year + 1), 0))
     ui_output['investments'].append({'name': 'TOTAL INVESTMENTS PER YEAR'} | dict.fromkeys(range(1, year + 1), 0))
     ui_output['investments'].append({'name': 'CUMULATED INVESTMENTS'} | dict.fromkeys(range(1, year + 1), 0))
     ui_output['operational_costs'].append(
-        {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, year + financing_duration), 0))
+        {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, year + financial_count), 0))
     ui_output['revenues'].append({'name': 'Total Revenues'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
     ui_output['revenues'].append({'name': 'Total Net Profits'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
     ui_output['revenues'].append({'name': 'Cumulated Net Profits'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
@@ -148,7 +149,7 @@ def calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_v
         if i == 1:
             ui_output['revenues'][case_count + 2][i] = ui_output['revenues'][case_count + 1][i]
         else:
-            ui_output['revenues'][case_count + 2][i] = ui_output['revenues'][case_count + 2][i] + \
+            ui_output['revenues'][case_count + 2][i] = ui_output['revenues'][case_count + 2][i - 1] + \
                                                        ui_output['revenues'][case_count + 1][i]
 
 
@@ -174,7 +175,7 @@ def calculate_revenue_values(cases, financing_duration, max_scheme_year, project
     }
     case_index = 0
     for case in cases:
-        revenue_values[case_index] = dict.fromkeys(range(1, year + max_scheme_year), 0)
+        revenue_values[case_index] = {'name': case_index + 1} | dict.fromkeys(range(1, year + max_scheme_year), 0)
         for i in range(1, year + 1):
             for j in range(i, i + case.common_params['on_bill_scheme']):
                 revenue_values[case_index][j] += ui_output['on_bill_components'][case_index][i]
@@ -204,10 +205,10 @@ def calculate_investments(bp_project_investments, project, ui_output, year):
         ui_output['investments'][bp_count + 1][i] = round(float(ui_output['investments'][0][i]) + total_bp_investments,
                                                           2)
         if i == 1:
-            ui_output['investments'][bp_count + 2][i] = ui_output['investments'][1][i]
+            ui_output['investments'][bp_count + 2][i] = ui_output['investments'][bp_count + 1][i]
         else:
-            ui_output['investments'][bp_count + 2][i] = ui_output['investments'][2][i - 1] + \
-                                                        ui_output['investments'][1][i]
+            ui_output['investments'][bp_count + 2][i] = ui_output['investments'][bp_count + 2][i - 1] + \
+                                                        ui_output['investments'][bp_count + 1][i]
 
 
 def calculate_number_of_renovations(cases, ordered_cases, ui_output, year):
@@ -232,8 +233,8 @@ def calculate_on_bill_components(cases, ui_output, year):
     for i in range(1, year + 1):
         case_index = 0
         for case in cases:
-            ui_output['on_bill_components'][case_index][i] = round(
-                get_renovation_count_from_bp_cases(case.id, i) * case.common_params['on_bill_component'], 2)
+            ui_output['on_bill_components'][case_index][i] = int(get_renovation_count_from_bp_cases(case.id, i)) * \
+                                                             case.common_params['on_bill_component']
             case_index += 1
 
 

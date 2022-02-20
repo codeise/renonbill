@@ -487,7 +487,6 @@ const defaultState = {
         isError: false
     },
     BusinessPlan_schemeYear: 0,
-    BusinessPlan_financialYear: 0,
     BusinessPlan_resultsDataRows: [],
     BusinessPlan_onBillComponentsDataRows: [],
     BusinessPlan_energySavingsGeneratedDataRows: [],
