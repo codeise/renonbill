@@ -1,12 +1,15 @@
+import rest_framework_simplejwt.exceptions
 from django.utils.encoding import smart_str
 from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.views import exception_handler
 
 from api.models import Project
 from api.serializers import CaseSerializer
 from api.services import case as case_service
 from api.services import project as project_service
 from api.services import constants as constants_service
+from backend import settings
 from casecalc.core_functions import fixed_costs, npv
 import random
 
@@ -98,3 +101,14 @@ def get_erv_endpoint_common_data(request):
                                                   statics, p, matrices, ui_output, vita)
 
     return cases[0], cashflow, costs, case_output
+
+
+def custom_exception_handler(exc, context):
+    # Call REST framework's default exception handler first,
+    # to get the standard error response.
+    response = exception_handler(exc, context)
+    if type(exc) == rest_framework_simplejwt.exceptions.InvalidToken or \
+            type(exc) == rest_framework_simplejwt.exceptions.AuthenticationFailed:
+        response.status_code = settings.UNAUTHORIZED_STATUS_CODE
+    # Customize your exception handling here
+    return response

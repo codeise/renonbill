@@ -139,7 +139,8 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework.authentication.BasicAuthentication',
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-    )
+    ),
+    'EXCEPTION_HANDLER': 'api.helper_functions.custom_exception_handler',
 }
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
@@ -155,3 +156,4 @@ CORS_ALLOWED_ORIGINS = [
 ]
 CORS_ALLOW_ALL_ORIGINS = True
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
+UNAUTHORIZED_STATUS_CODE = 400
