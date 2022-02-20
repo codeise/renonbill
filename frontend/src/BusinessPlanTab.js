@@ -30,6 +30,7 @@ import {
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
+import _ from 'lodash'
 
 function getVarsFromState(state, prefix) {
     return {
@@ -63,6 +64,7 @@ function getVarsFromState(state, prefix) {
         revenuesData: state[prefix + "revenuesDataRows"],
         cashValuesData: state[prefix + "cashDataRows"],
         energySavingsTotalData: state[prefix + "energySavingsTotalDataRows"],
+        graphValues: state[prefix + "graphValues"],
     }
 }
 
@@ -110,6 +112,7 @@ const BusinessPlanTab = React.memo(function (props) {
             revenuesData,
             cashValuesData,
             energySavingsTotalData,
+            graphValues,
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, erv_cases, investmentsID, ocID} = state
@@ -559,7 +562,6 @@ const BusinessPlanTab = React.memo(function (props) {
                 }, Promise.resolve()))
                 .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                     if (r.data) {
-                        console.log("data", r.data)
                         dispatch(keyValueUpdateAction("BusinessPlan_schemeYear", r.data.scheme_year))
 
                         let resultsData = getResultsData(r.data)
@@ -588,6 +590,9 @@ const BusinessPlanTab = React.memo(function (props) {
 
                         let energySavingsTotalData = getEnergySavingsTotalData(r.data)
                         dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
+
+                        let graphValues = getGraphValues(r.data.graph_values)
+                        dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
                     }
                 }))
         }
@@ -689,6 +694,10 @@ const BusinessPlanTab = React.memo(function (props) {
                                           disabled={true}/>)
                 }
             })
+        }
+
+        function getGraphValues(data) {
+            return data.map(v => _.omit(v, 'name'))
         }
 
         return (
@@ -872,7 +881,8 @@ const BusinessPlanTab = React.memo(function (props) {
                                                          eneSavingsGenData={energySavingsTotalData}
                                                          eneSavingsGenColumn={energySavingsTotalColumn}
                                                          renovationsData={renovationsData}
-                                                         renovationsColumn={renovationsColumn}/> : ""}
+                                                         renovationsColumn={renovationsColumn}
+                                                         graphValues={graphValues}/> : ""}
                     </Col>
 
                 </Row>

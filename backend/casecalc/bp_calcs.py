@@ -91,7 +91,8 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     revenue_values = calculate_revenue_values(cases, financing_duration, max_scheme_year, project, ui_output, year)
     calculate_operational_costs(cases, financing_duration, oc_project_investments, project, revenue_values, ui_output,
                                 year)
-    calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year)
+    calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year,
+                       len(bp_project_investments))
     calculate_cash_values(max_scheme_year, project, ui_output, year)
     calculate_energy_savings_total(cases, max_scheme_year, ui_output, year)
     ui_output['graph_values'].append(ui_output['investments'][len(bp_project_investments) + 1])
@@ -123,41 +124,52 @@ def calculate_energy_savings_total(cases, max_scheme_year, ui_output, year):
 def calculate_cash_values(max_scheme_year, project, ui_output, year):
     for i in range(1, year + max_scheme_year):
         if i == 1:
-            ui_output['cash_values'][0][i] = ui_output['operational_costs'][1][i] - ui_output['investments'][1][i]
-            ui_output['cash_values'][1][i] = ui_output['revenues'][3][i]
+            ui_output['cash_values'][0][i] = \
+                round(ui_output['operational_costs'][1][i] - ui_output['investments'][1][i], 2)
+            ui_output['cash_values'][1][i] = round(ui_output['revenues'][3][i], 2)
         elif i <= project.params['bp_year']:
-            ui_output['cash_values'][0][i] = ui_output['operational_costs'][1][i] - \
-                                             ui_output['investments'][1][i] + ui_output['cash_values'][0][i - 1]
-            ui_output['cash_values'][1][i] = ui_output['cash_values'][1][i - 1] + ui_output['revenues'][3][i]
+            ui_output['cash_values'][0][i] = \
+                round(ui_output['operational_costs'][1][i] -
+                      ui_output['investments'][1][i] + ui_output['cash_values'][0][i - 1], 2)
+            ui_output['cash_values'][1][i] = round(ui_output['cash_values'][1][i - 1] + ui_output['revenues'][3][i], 2)
         else:
-            ui_output['cash_values'][0][i] = ui_output['operational_costs'][1][i] + ui_output['cash_values'][0][i - 1]
-            ui_output['cash_values'][1][i] = ui_output['cash_values'][1][i - 1] + ui_output['revenues'][3][i]
-        ui_output['cash_values'][2][i] = ui_output['cash_values'][0][i] + ui_output['cash_values'][1][i]
+            ui_output['cash_values'][0][i] = \
+                round(ui_output['operational_costs'][1][i] + ui_output['cash_values'][0][i - 1], 2)
+            ui_output['cash_values'][1][i] = round(ui_output['cash_values'][1][i - 1] + ui_output['revenues'][3][i], 2)
+        ui_output['cash_values'][2][i] = round(ui_output['cash_values'][0][i] + ui_output['cash_values'][1][i], 2)
 
 
-def calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year):
+def calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year, bp_count):
     case_count = len(cases)
     for i in range(0, case_count):
         ui_output['revenues'][i] = revenue_values[i]
     for i in range(1, year + max_scheme_year):
         total_revenue = 0
         for j in range(0, case_count):
-            total_revenue += ui_output['revenues'][j][i]
+            total_revenue += round(ui_output['revenues'][j][i], 2)
         ui_output['revenues'][case_count][i] = total_revenue
-        ui_output['revenues'][case_count + 1][i] = ui_output['revenues'][case_count][i] + \
-                                                   ui_output['operational_costs'][len(oc_project_investments) + 1][i]
+        ui_output['revenues'][case_count + 1][i] = \
+            round(ui_output['revenues'][case_count][i] +
+                  ui_output['operational_costs'][len(oc_project_investments) + 1][i], 2)
         if i == 1:
-            ui_output['revenues'][case_count + 2][i] = ui_output['revenues'][case_count + 1][i]
+            ui_output['revenues'][case_count + 2][i] = round(ui_output['revenues'][case_count + 1][i], 2)
         else:
-            ui_output['revenues'][case_count + 2][i] = ui_output['revenues'][case_count + 2][i - 1] + \
-                                                       ui_output['revenues'][case_count + 1][i]
+            ui_output['revenues'][case_count + 2][i] = \
+                round(ui_output['revenues'][case_count + 2][i - 1] + ui_output['revenues'][case_count + 1][i], 2)
+        if i <= year:
+            ui_output['revenues'][case_count + 3][i] = round((ui_output['revenues'][case_count + 2][i] /
+                                                              ui_output['investments'][bp_count + 2][i] - 1) * 100, 2)
+        else:
+            ui_output['revenues'][case_count + 3][i] = round((ui_output['revenues'][case_count + 2][i] /
+                                                              ui_output['investments'][bp_count + 2][year] - 1) * 100, 2)
+
 
 
 def calculate_operational_costs(cases, financing_duration, oc_project_investments, project, revenue_values, ui_output,
                                 year):
     oc_count = len(oc_project_investments)
     for i in range(1, year + financing_duration):
-        ui_output['operational_costs'][0][i] = revenue_values['yearly_loan_fee_payment'][i] * -1
+        ui_output['operational_costs'][0][i] = round(revenue_values['yearly_loan_fee_payment'][i] * -1, 2)
     for i in range(1, year + 1):
         for j in range(1, oc_count + 1):
             ui_output['operational_costs'][j][i] = \

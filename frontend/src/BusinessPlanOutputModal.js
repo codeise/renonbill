@@ -6,8 +6,15 @@ import DataTable from "react-data-table-component";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {Col} from "antd";
 import Card from "react-bootstrap/Card";
+import {Bar, ComposedChart, CartesianGrid, Line, ReferenceLine, Tooltip, XAxis, YAxis, Scatter} from "recharts";
+
 
 const BusinessPlanOutputModal = React.memo(function (props) {
+    const graph_values = (props.graphValues ?? []).map(v => {
+        return Object.keys(v).map(k => {
+                return {y: v[k]}
+            })
+    });
 
     return (
         <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={props.handleClose}
@@ -122,6 +129,21 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
+                        <div className="mt-3">
+                            <ComposedChart width={500} height={350} data={graph_values}>
+                                <CartesianGrid strokeDasharray="3 3"
+                                               vertical={false}
+                                               horizontal={false}
+                                />
+                                <XAxis dataKey="name"/>
+                                <YAxis domain={['dataMin', 'dataMax']}/>
+                                <Bar dataKey="0" fill="#8884d8" barSize={25}/>
+                                <Bar dataKey="1" fill="#000000" barSize={25}/>
+                                <Bar dataKey="2" fill="#F00000" barSize={25}/>
+                                <Scatter dataKey="3" line={{stroke: 'red', strokeWidth: 3}} fill="red"/>
+                                <Scatter dataKey="4" line={{stroke: 'blue', strokeWidth: 3}} fill="blue"/>
+                            </ComposedChart>
+                        </div>
                     </Tab>
                 </Tabs>
             </Modal.Body>

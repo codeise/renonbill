@@ -496,6 +496,7 @@ const defaultState = {
     BusinessPlan_revenuesDataRows: [],
     BusinessPlan_cashDataRows: [],
     BusinessPlan_energySavingsTotalDataRows: [],
+    BusinessPlan_graphValues: [],
 }
 
 const default_case_current_params = {
