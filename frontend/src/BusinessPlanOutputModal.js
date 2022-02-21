@@ -6,7 +6,7 @@ import DataTable from "react-data-table-component";
 import {conditionalRowStyles, project_styles} from "./common_styles";
 import {Col} from "antd";
 import Card from "react-bootstrap/Card";
-import {Bar, ComposedChart, CartesianGrid, Line, ReferenceLine, Tooltip, XAxis, YAxis, Scatter} from "recharts";
+import {Bar, ComposedChart, CartesianGrid, Line, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
 
 
 const BusinessPlanOutputModal = React.memo(function (props) {
@@ -16,13 +16,15 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             max_year = Object.keys(v).length
         }
     })
-    let graph_values = Array.from({ length: max_year } , () => (
-        {0: 0, 1: 0, 2: 0, 3: 0, 4: 0}));
+    let graph_values = Array.from({ length: max_year } , (element, index) => (
+        {"investments": 0, "operational_costs": 0, "revenues": 0, "profits": 0, "cash_position": 0, "year": index + 1}));
+    const graph_keys = ["investments", "operational_costs", "revenues", "profits", "cash_position"];
     (props.graphValues ?? []).forEach(function(arr, i) {
         Object.keys(arr).forEach(function(key, index) {
-            graph_values[index][i] = arr[key]
+            graph_values[index][graph_keys[i]] = arr[key]
         })
     })
+    console.log("graph_values", graph_values)
 
     return (
         <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={props.handleClose}
@@ -145,13 +147,16 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                                       vertical={false}
                                                       horizontal={false}
                                        />
-                                       <YAxis type="number" width={75} domain={[0, 'dataMax']}/>
+                                       <XAxis dataKey="year" domain={[0, 'dataMax']}/>
+                                       <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
+                                       <ReferenceLine y={0} stroke="#000"/>
                                        <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                                       <Bar dataKey="0" fill="#8884d8" barSize={25} />
-                                       <Bar dataKey="1" fill="#000000" barSize={25}/>
-                                       <Bar dataKey="2" fill="#F00000" barSize={25}/>
-                                       <Scatter dataKey="3" line={{stroke: 'red', strokeWidth: 3}} fill="red"/>
-                                       <Scatter dataKey="4" line={{stroke: 'blue', strokeWidth: 3}} fill="blue"/>
+                                       <Legend />
+                                       <Bar dataKey="investments" fill="#373C78" barSize={25} />
+                                       <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
+                                       <Bar dataKey="revenues" fill="#FAAF14" barSize={25}/>
+                                       <Scatter dataKey="profits" line={{stroke: "#505050", strokeWidth: 3}} fill="#505050"/>
+                                       <Scatter dataKey="cash_position" line={{stroke: "#C8C8C8", strokeWidth: 3}} fill="#C8C8C8"/>
                                    </ComposedChart>
                                </Card>
                            </div>
