@@ -10,11 +10,19 @@ import {Bar, ComposedChart, CartesianGrid, Line, ReferenceLine, Tooltip, XAxis, 
 
 
 const BusinessPlanOutputModal = React.memo(function (props) {
-    const graph_values = (props.graphValues ?? []).map(v => {
-        return Object.keys(v).map(k => {
-                return {y: v[k]}
-            })
-    });
+    let max_year = 0;
+    (props.graphValues ?? []).forEach(v => {
+        if (Object.keys(v).length > max_year){
+            max_year = Object.keys(v).length
+        }
+    })
+    let graph_values = Array.from({ length: max_year } , () => (
+        {0: 0, 1: 0, 2: 0, 3: 0, 4: 0}));
+    (props.graphValues ?? []).forEach(function(arr, i) {
+        Object.keys(arr).forEach(function(key, index) {
+            graph_values[index][i] = arr[key]
+        })
+    })
 
     return (
         <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={props.handleClose}
@@ -129,21 +137,25 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                            className="sliderTable"/>
                             </Card>
                         </Col>
-                        <div className="mt-3">
-                            <ComposedChart width={500} height={350} data={graph_values}>
-                                <CartesianGrid strokeDasharray="3 3"
-                                               vertical={false}
-                                               horizontal={false}
-                                />
-                                <XAxis dataKey="name"/>
-                                <YAxis domain={['dataMin', 'dataMax']}/>
-                                <Bar dataKey="0" fill="#8884d8" barSize={25}/>
-                                <Bar dataKey="1" fill="#000000" barSize={25}/>
-                                <Bar dataKey="2" fill="#F00000" barSize={25}/>
-                                <Scatter dataKey="3" line={{stroke: 'red', strokeWidth: 3}} fill="red"/>
-                                <Scatter dataKey="4" line={{stroke: 'blue', strokeWidth: 3}} fill="blue"/>
-                            </ComposedChart>
-                        </div>
+                       <Col sm="12" className="mt-5">
+                           <div className="mb-3" align="center">
+                               <Card>
+                                   <ComposedChart width={900} height={360} data={graph_values}>
+                                       <CartesianGrid strokeDasharray="3 3"
+                                                      vertical={false}
+                                                      horizontal={false}
+                                       />
+                                       <YAxis type="number" width={75} domain={[0, 'dataMax']}/>
+                                       <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                                       <Bar dataKey="0" fill="#8884d8" barSize={25} />
+                                       <Bar dataKey="1" fill="#000000" barSize={25}/>
+                                       <Bar dataKey="2" fill="#F00000" barSize={25}/>
+                                       <Scatter dataKey="3" line={{stroke: 'red', strokeWidth: 3}} fill="red"/>
+                                       <Scatter dataKey="4" line={{stroke: 'blue', strokeWidth: 3}} fill="blue"/>
+                                   </ComposedChart>
+                               </Card>
+                           </div>
+                       </Col>
                     </Tab>
                 </Tabs>
             </Modal.Body>
