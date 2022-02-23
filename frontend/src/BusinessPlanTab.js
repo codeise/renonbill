@@ -508,7 +508,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function addBpCaseValues() {
-            return addBpCases(bpYear, nrGsValues, cases)
+            return addBpCases(bpYear, nrGsValues)
         }
 
         function addInvestmentValues() {
@@ -711,9 +711,13 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="2">
-                        <TextInputControl min={1} value={bpYear} is_integer_input={true}
+                        <TextInputControl min={1} value={bpYear} is_integer_input={true} id="numOfYears"
                                           onValChange={(v, id) => {
                                               setYears(v)
+                                              setCurrentFocus({
+                                                  id: id,
+                                                  pos: getCaretPosition(document.getElementById(id))
+                                              })
                                           }}
                                           placeholder="number of years"/>
                     </Col>

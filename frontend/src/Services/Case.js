@@ -1,4 +1,4 @@
-import {dispatchSetField, fetch} from "../commonFunctions";
+import {createObjectByYears, dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
     NonEnergyBenefits_params_default,
@@ -10,6 +10,7 @@ import {
 } from "../defaultState";
 import _ from "lodash"
 import {BASE_URL} from "../environment_vars";
+import {addBpCases} from "./BusinessPlan";
 
 function validateCase(caseObj) {
     let {common, current, planned} = caseObj
@@ -60,7 +61,7 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(project_id, common, current, planned) {
+function addCase(project_id, common, current, planned, bp_year) {
     return fetch(BASE_URL + 'api/cases/', "POST", {
         project_id: project_id,
         common_params: {
@@ -69,7 +70,11 @@ function addCase(project_id, common, current, planned) {
         },
         current_params: current,
         planned_params: planned
-    })
+    }).then(r => addBpCases(bp_year, [{
+        case_id: r.data.id,
+        nrValues: createObjectByYears(bp_year, () => 0),
+        gsValues: createObjectByYears(bp_year, () => 0),
+    }]).then(() => r))
 }
 
 function editCase(id, project_id, common, current, planned) {

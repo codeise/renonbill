@@ -1,6 +1,5 @@
-import {dispatchSetField, fetch} from "../commonFunctions";
+import {fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
-import _ from "lodash"
 import {BASE_URL} from "../environment_vars";
 
 function addInvestment(name) {
@@ -29,12 +28,10 @@ function deleteUnusedInvestments(investmentValues, project_id) {
     })
 }
 
-function addBpCases(year_count, nrGsValues, cases) {
+function addBpCases(year_count, nrGsValues) {
     return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', {
         year_count: year_count,
         nrGsValues: nrGsValues,
-        cases: cases
-
     })
 }
 
