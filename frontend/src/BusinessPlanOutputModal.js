@@ -24,7 +24,6 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             graph_values[index][graph_keys[i]] = arr[key]
         })
     })
-    console.log("graph_values", graph_values)
 
     return (
         <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={props.handleClose}
