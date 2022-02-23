@@ -511,7 +511,7 @@ def add_bp_cases(request):
         cases = BpCase.objects.filter(case_id=caseNrgsValues['case_id']).order_by('year')
         bp_cases_serializer = BpCasesSerializer(cases, many=True)
         bp_cases_data = bp_cases_serializer.data
-        if (bp_cases_data):
+        if bp_cases_data:
             for i in range(1, request.data["year_count"] + 1):
                 if i <= len(bp_cases_data):
                     if bp_cases_data[i - 1]["year"] == i:

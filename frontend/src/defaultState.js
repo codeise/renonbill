@@ -32,11 +32,44 @@ const Project_EquipmentSetup_envelope_default = {
     window_to_surface_area_ratio: 0.1, // Envelope properties
 }
 
+const Erv_params_default = {
+    obf1_avg_calc_years: 20,
+    obf2_avg_calc_years: 20,
+    obr1_avg_calc_years: 20,
+    obr2_avg_calc_years: 20,
+
+    obf1_tenure: 10,
+    obf2_tenure: 10,
+    obr1_tenure: 10,
+    obr2_tenure: 10,
+
+    obf1_utility_WACC: 7,
+    obf2_utility_WACC: 7,
+
+    obf2_golden_rule: 10,
+    obr2_golden_rule: 10,
+
+    obf1_onBill_amount: 50,
+    obf2_onBill_amount: 50,
+    obr1_onBill_amount: 50,
+    obr2_onBill_amount: 50,
+
+    obr1_utility_margin: 3,
+    obr2_utility_margin: 3,
+
+    obr2_bank_rate: 7,
+    obr1_bank_rate: 7,
+
+    obr1_invest_repayment: 250,
+    obr2_invest_repayment: 250,
+}
+
 const default_case_common_params = {
     churn_rate: 0,
     default_churn_rate: 0,
     churn_rate_95: 0,
     default_churn_rate_95: 0,
+    ...Erv_params_default,
 }
 
 const business_renovation_data = {
@@ -241,37 +274,6 @@ const default_project_params = {
 };
 
 
-const Erv_params_default = {
-    obf1_avg_calc_years: null,
-    obf2_avg_calc_years: null,
-    obr1_avg_calc_years: null,
-    obr2_avg_calc_years: null,
-
-    obf1_tenure: 10,
-    obf2_tenure: 10,
-    obr1_tenure: 10,
-    obr2_tenure: 10,
-
-    obf1_utility_WACC: 7,
-    obf2_utility_WACC: 7,
-
-    obf2_golden_rule: 10,
-    obr2_golden_rule: 10,
-
-    obf1_onBill_amount: 50,
-    obf2_onBill_amount: 50,
-    obr1_onBill_amount: 50,
-    obr2_onBill_amount: 50,
-
-    obr1_utility_margin: 3,
-    obr2_utility_margin: 3,
-
-    obr2_bank_rate: 7,
-    obr1_bank_rate: 7,
-
-    obr1_invest_repayment: 250,
-    obr2_invest_repayment: 250,
-}
 
 const Erv_outputData_default = {
     obf1_bill_savings: "",
