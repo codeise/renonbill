@@ -164,7 +164,6 @@ def calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_v
                                                               ui_output['investments'][bp_count + 2][year] - 1) * 100, 2)
 
 
-
 def calculate_operational_costs(cases, financing_duration, oc_project_investments, project, revenue_values, ui_output,
                                 year):
     oc_count = len(oc_project_investments)
