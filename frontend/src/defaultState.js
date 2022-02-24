@@ -459,7 +459,7 @@ const defaultState = {
     BusinessPlan_operationalCostsRows: [],
     BusinessPlan_percentageFinanced: 0,
     BusinessPlan_financingRate: 0,
-    BusinessPlan_financingDuration: 0,
+    BusinessPlan_financingDuration: 1,
     BusinessPlan_bp_year: 0,
     BusinessPlan_investmentsID: 1,
     BusinessPlan_ocID: 1,

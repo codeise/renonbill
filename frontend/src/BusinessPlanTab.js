@@ -219,7 +219,7 @@ const BusinessPlanTab = React.memo(function (props) {
             },
             {
                 consideration: 'FI Financing duration',
-                value: <div className="d-flex"><TextInputControl min={0} value={financingDuration} is_integer_input={true}
+                value: <div className="d-flex"><TextInputControl min={1} value={financingDuration} is_integer_input={true}
                                                                  id={"financingDuration"}
                                                                  onValChange={(v, elem_id) => {
                                                                      dispatch(keyValueUpdateAction(prefix + "financingDuration", v))
@@ -677,7 +677,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                         Onbill Scheme:
                                         <TextInputControl id={prefix + "os"}
                                                           value={selected_case ? selected_case.common_params.on_bill_scheme : ""}
-                                                          min={0}
+                                                          min={1}
                                                           disabled={inputsDisabled}
                                                           onValChange={v => {
                                                               updateRenovationDataParam("on_bill_scheme", v)
@@ -719,7 +719,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                     const newItem = {
                                         id: investmentsID,
                                         name: "",
-                                        ...createObjectByYears(projectParamsBpYear, i => "")
+                                        ...createObjectByYears(projectParamsBpYear, i => 0)
                                     }
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
                                     setInvestmentsID(investmentsID + 1);
