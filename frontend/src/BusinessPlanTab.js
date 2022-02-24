@@ -424,7 +424,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }, [operationalCostsValues])
 
         function updateTableColumns() {
-            return editProjectParams(project_id, {
+            return editProjectParams(dispatch, project_id, {
                 ...projectParams,
                 bp_year: bpYear
             }).then(() => {
@@ -512,10 +512,6 @@ const BusinessPlanTab = React.memo(function (props) {
             }, Promise.resolve())
         }
 
-        function addBpCaseValues() {
-            return addBpCases(dispatch, bpYear, nrGsValues)
-        }
-
         function addInvestmentValues() {
             return investmentsValues.reduce((a1, item) => {
                 let i = 0;
@@ -550,7 +546,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 .then(() => addInvestmentValues())
                 .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
                 .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
-                .then(() => addBpCaseValues())
+                .then(() => addBpCases(dispatch, bpYear, nrGsValues))
                 .then(() => cases.data.reduce((p, item) => {
                     return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
                 }, Promise.resolve()))
