@@ -155,8 +155,8 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }))
         const BusinessPlanData = [
-            getBPDataElem(1, "Number of Renovations", "nrValues"),
-            getBPDataElem(2, "Government Subsidy", "gsValues")
+            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
+            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
         ]
         const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
@@ -193,7 +193,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
-                value: <div className="d-flex"><TextInputControl min={0} value={percentageFinanced} is_integer_input={true}
+                value: <div className="d-flex"><TextInputControl min={0} max={100} value={percentageFinanced} is_integer_input={false}
                                                                  id={"percentageFinanced"}
                                                                  onValChange={(v, elem_id) => {
                                                                      dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
@@ -208,7 +208,7 @@ const BusinessPlanTab = React.memo(function (props) {
             },
             {
                 consideration: 'FI Financing rate',
-                value: <div className="d-flex"><TextInputControl min={0} value={financingRate} is_integer_input={true}
+                value: <div className="d-flex"><TextInputControl min={0} max={100} value={financingRate} is_integer_input={false}
                                                                  id={"financingRate"}
                                                                  onValChange={(v, elem_id) => {
                                                                      dispatch(keyValueUpdateAction(prefix + "financingRate", v))
@@ -470,7 +470,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                  toUpdate={"investmentsValues"}
                                  setFocus={setCurrentFocus}/>,
                 ...createObjectByYears(projectParamsBpYear, i =>
-                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0}
+                    <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
                                       onValChange={(v, elem_id) => {
                                           dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
                                               "year" + i, v))
@@ -482,7 +482,7 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }
 
-        function getBPDataElem(id, name, state_name) {
+        function getBPDataElem(id, name, state_name, min, max, is_float) {
             return {
                 id: id,
                 name: name,
@@ -490,7 +490,9 @@ const BusinessPlanTab = React.memo(function (props) {
                     value={caseNrGsValues[state_name] ? caseNrGsValues[state_name]["year" + i] : ""}
                     key={i}
                     id={name + i}
-                    min={0}
+                    min={min}
+                    max={max}
+                    is_integer_input={is_float}
                     disabled={inputsDisabled}
                     onValChange={(v, id) => {
                         setCurrentFocus({

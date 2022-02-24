@@ -105,7 +105,7 @@ function getOnBillComponentsData(data, bpYear) {
         return {
             case_order: id + 1,
             ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0} is_integer_input={false}
                                   disabled={true}/>)
         }
     })
