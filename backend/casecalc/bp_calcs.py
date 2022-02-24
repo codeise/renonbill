@@ -194,8 +194,8 @@ def calculate_revenue_values(cases, financing_duration, max_scheme_year, project
         case_index += 1
     pmt_values = {}
     for i in range(1, year + 1):
-        pmt_values[i] = round(npf.pmt(float(get_value_from_oc_projects(project.id, "FI Financing rate")) / 100,
-                                      financing_duration, ui_output['results'][2][i], 0, 1), 2)
+        pmt_values[i] = float(round(npf.pmt(float(get_value_from_oc_projects(project.id, "FI Financing rate")) / 100,
+                                      financing_duration, ui_output['results'][2][i], 0, 1), 2))
     for i in range(1, year + 1):
         for j in range(i, i + financing_duration):
             if j < year + financing_duration:

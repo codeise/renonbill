@@ -131,6 +131,6 @@ def get_bp_common_data(request):
                     erv_first_case(case, cashflow, cost["total_case_cost"], case_output)
                     break
         except ValueError as e:
-            return e
+            raise e
         bill_savings[case.id] = case_output['obf1_bill_savings'] * 12
     return project, cases, unitary_costs, bill_savings, energy_savings

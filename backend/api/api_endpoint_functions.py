@@ -438,8 +438,15 @@ def reset_rating_data(request):
 
 @api_view(['POST'])
 def calculate_bp_data(request):
-    project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
-    ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
+    try:
+        project, cases, unitary_costs, bill_savings, energy_savings = get_bp_common_data(request)
+        ui_output = calculate(project, cases, unitary_costs, bill_savings, energy_savings)
+    except ZeroDivisionError:
+        return Response({"error": "You either need to have a renovation for year 1 or add an investment which "
+                                  "has a value greater than 0 for year 1"},
+                        status=status.HTTP_400_BAD_REQUEST)
+    except ValueError as e:
+        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
@@ -520,7 +527,7 @@ def add_bp_cases(request):
                         db_case.government_subsidy = caseNrgsValues['gsValues']["year" + str(i)]
                         db_case.save(force_update=True)
                 else:
-                   addBpCase(caseNrgsValues, i)
+                    addBpCase(caseNrgsValues, i)
         else:
             for i in range(1, request.data["year_count"] + 1):
                 addBpCase(caseNrgsValues, i)
@@ -603,6 +610,7 @@ def get_oc_values(request, project_id):
             data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
             oc_response.append(data)
     return Response(oc_response, status=status.HTTP_200_OK)
+
 
 @api_view(['GET'])
 def get_oc_default_values(request, project_id):

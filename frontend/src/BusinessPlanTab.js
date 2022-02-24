@@ -3,6 +3,7 @@ import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
+import Swal from 'sweetalert2'
 import {
     createObjectByYears,
     dispatchSetField,
@@ -45,6 +46,7 @@ import {
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import _ from 'lodash'
+import withReactContent from "sweetalert2-react-content";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -102,6 +104,7 @@ const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID
 };
 
 const BusinessPlanTab = React.memo(function (props) {
+        const MySwal = withReactContent(Swal)
         const prefix = getPrefix()
         const state = getVarsFromState(props.state, prefix)
         const {
@@ -555,7 +558,6 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function calculate() {
-            handleShow()
             addInvestments(investmentsValues)
                 .then(() => addInvestmentValues())
                 .then(() => deleteUnusedInvestments(investmentsValues, project_id))
@@ -575,40 +577,48 @@ const BusinessPlanTab = React.memo(function (props) {
                     }, case_data.current_params, case_data.planned_params))
                 }, Promise.resolve()))
                 .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
-                    if (r.data) {
-                        const newSchemeYear = r.data.scheme_year
-                        dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
-                        let resultsData = getResultsData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
+                        if (r.status === 400 && r.data["error"]) {
+                            MySwal.fire({
+                                title: "Calculation Failed!",
+                                text: r.data["error"]
+                            })
+                        } else if (r.data) {
+                            const newSchemeYear = r.data.scheme_year
+                            dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
+                            let resultsData = getResultsData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
 
-                        let onBillComponentsData = getOnBillComponentsData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
+                            let onBillComponentsData = getOnBillComponentsData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
 
-                        let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
+                            let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
 
-                        let renovationsData = getRenovationsData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
+                            let renovationsData = getRenovationsData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
 
-                        let investmentsData = getInvestmentsData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
+                            let investmentsData = getInvestmentsData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
 
-                        let operationalCostsData = getOperationalCostsData(r.data, bpYear)
-                        dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
+                            let operationalCostsData = getOperationalCostsData(r.data, bpYear)
+                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
 
-                        let revenuesData = getRevenuesData(r.data, newSchemeYear)
-                        dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
+                            let revenuesData = getRevenuesData(r.data, newSchemeYear)
+                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
 
-                        let cashData = getCashData(r.data, newSchemeYear)
-                        dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
+                            let cashData = getCashData(r.data, newSchemeYear)
+                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
 
-                        let energySavingsTotalData = getEnergySavingsTotalData(r.data, newSchemeYear)
-                        dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
+                            let energySavingsTotalData = getEnergySavingsTotalData(r.data, newSchemeYear)
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
 
-                        let graphValues = getGraphValues(r.data.graph_values)
-                        dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
-                    }
-                }))
+                            let graphValues = getGraphValues(r.data.graph_values)
+                            dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
+
+                            handleShow()
+                        }
+                    })
+                )
         }
 
         return (
@@ -774,7 +784,6 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    handleShow()
                                     calculate()
                                 }}
                         > Calculate
