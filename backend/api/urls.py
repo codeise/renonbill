@@ -20,9 +20,11 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     get_consumption_data, get_plant_types, edit_project_params, get_unit_options, get_unit_currencies, run_monte_carlo, \
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
-    run_erv_third_case, run_erv_fourth_case, reset_report_data, RegisterView, reset_rating_data, \
-    get_users_by_user_permissions, constants_exist, \
-    run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data
+    RegisterView, get_users_by_user_permissions, constants_exist, \
+    run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
+    add_investment_value, delete_unused_investment_years, delete_unused_investments, add_bp_cases, \
+    delete_unused_case_years, add_obr_item, get_bp_case_data, get_project_bp_year, get_bp_project_data, get_oc_values, \
+    get_oc_default_values
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
