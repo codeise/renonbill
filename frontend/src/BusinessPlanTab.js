@@ -557,7 +557,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
                 .then(() => addOBRData())
                 .then(() => cases.data.reduce((p, case_data) => {
-                    return p.then(() => editCase(case_data.id, project_id, {
+                    return p.then(() => editCase(dispatch, case_data.id, project_id, {
                         ...case_data.common_params,
                         on_bill_component: case_data.common_params.on_bill_component,
                         on_bill_scheme: case_data.common_params.on_bill_scheme,
