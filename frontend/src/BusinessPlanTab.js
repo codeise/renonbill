@@ -390,12 +390,10 @@ const BusinessPlanTab = React.memo(function (props) {
         })
 
         useEffect(() => {
-            if (erv_cases && !erv_cases.isLoading && !erv_cases.isError && erv_cases.data.length > 0) {
-                const newCases = {...cases, data: erv_cases.data}
-                dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", newCases))
-                fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, newCases.data, bp_data.data, projectParamsBpYear))
-            }
-        }, [erv_cases])
+            const newCases = {...cases, data: project_cases.data}
+            dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", newCases))
+            fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, newCases.data, bp_data.data, projectParamsBpYear))
+        }, [project_cases])
 
         useEffect(() => {
             dispatch(keyValueUpdateAction(prefix + "investmentsRows", investmentsValues.map((item, i) =>
