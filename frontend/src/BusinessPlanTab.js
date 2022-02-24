@@ -25,8 +25,22 @@ import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
     addBpCases,
     addInvestment,
-    addInvestmentValue, addOperationalCostItem, deleteUnusedCaseYears,
-    deleteUnusedInvestments, deleteUnusedInvestmentYears, getOutputData, updateNrGsValues
+    addInvestmentValue,
+    addOperationalCostItem,
+    deleteUnusedCaseYears,
+    deleteUnusedInvestments,
+    deleteUnusedInvestmentYears,
+    getCashData,
+    getEnergySavingsGeneratedData,
+    getEnergySavingsTotalData, getGraphValues,
+    getInvestmentsData,
+    getOnBillComponentsData,
+    getOperationalCostsData,
+    getOutputData,
+    getRenovationsData,
+    getResultsData,
+    getRevenuesData,
+    updateNrGsValues
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
@@ -562,142 +576,39 @@ const BusinessPlanTab = React.memo(function (props) {
                 }, Promise.resolve()))
                 .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                     if (r.data) {
-                        dispatch(keyValueUpdateAction("BusinessPlan_schemeYear", r.data.scheme_year))
-
-                        let resultsData = getResultsData(r.data)
+                        const newSchemeYear = r.data.scheme_year
+                        dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
+                        let resultsData = getResultsData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
 
-                        let onBillComponentsData = getOnBillComponentsData(r.data)
+                        let onBillComponentsData = getOnBillComponentsData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
 
-                        let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data)
+                        let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
 
-                        let renovationsData = getRenovationsData(r.data)
+                        let renovationsData = getRenovationsData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
 
-                        let investmentsData = getInvestmentsData(r.data)
+                        let investmentsData = getInvestmentsData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
 
-                        let operationalCostsData = getOperationalCostsData(r.data)
+                        let operationalCostsData = getOperationalCostsData(r.data, bpYear)
                         dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
 
-                        let revenuesData = getRevenuesData(r.data)
+                        let revenuesData = getRevenuesData(r.data, newSchemeYear)
                         dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
 
-                        let cashData = getCashData(r.data)
+                        let cashData = getCashData(r.data, newSchemeYear)
                         dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
 
-                        let energySavingsTotalData = getEnergySavingsTotalData(r.data)
+                        let energySavingsTotalData = getEnergySavingsTotalData(r.data, newSchemeYear)
                         dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
 
                         let graphValues = getGraphValues(r.data.graph_values)
                         dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
                     }
                 }))
-        }
-
-        function getResultsData(data) {
-            return data.results.map((item, id) => {
-                return {
-                    name: item.name,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getOnBillComponentsData(data) {
-            return data.on_bill_components.map((item, id) => {
-                return {
-                    case_order: id + 1,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getEnergySavingsGeneratedData(data) {
-            return data.energy_savings_generated.map((item, id) => {
-                return {
-                    case_order: id + 1,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getInvestmentsData(data) {
-            return data.investments.map((item, id) => {
-                return {
-                    case_order: item.name,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getOperationalCostsData(data) {
-            return data.operational_costs.map((item, id) => {
-                return {
-                    case_order: item.name,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getRevenuesData(data) {
-            return data.revenues.map((item, id) => {
-                return {
-                    case_order: item.name,
-                    ...createObjectByYears(schemeYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getCashData(data) {
-            return data.cash_values.map((item, id) => {
-                return {
-                    name: item.name,
-                    ...createObjectByYears(schemeYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getEnergySavingsTotalData(data) {
-            return data.energy_savings_total.map((item, id) => {
-                return {
-                    case_order: item.name,
-                    ...createObjectByYears(schemeYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getRenovationsData(data) {
-            return data.number_of_renovations.map((item, id) => {
-                return {
-                    case_order: item.name,
-                    ...createObjectByYears(bpYear, i =>
-                        <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                          disabled={true}/>)
-                }
-            })
-        }
-
-        function getGraphValues(data) {
-            return data.map(v => _.omit(v, 'name'))
         }
 
         return (

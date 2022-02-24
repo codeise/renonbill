@@ -1,6 +1,9 @@
-import {fetch} from "../commonFunctions";
+import {createObjectByYears, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {BASE_URL} from "../environment_vars";
+import TextInputControl from "../TextInputControl";
+import React from "react";
+import _ from 'lodash'
 
 function addInvestment(name) {
     return fetch(BASE_URL + 'api/add_investment/', "POST", {name: name})
@@ -86,6 +89,109 @@ function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     })))
 }
 
+function getResultsData(data, bpYear) {
+    return data.results.map((item, id) => {
+        return {
+            name: item.name,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getOnBillComponentsData(data, bpYear) {
+    return data.on_bill_components.map((item, id) => {
+        return {
+            case_order: id + 1,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getEnergySavingsGeneratedData(data, bpYear) {
+    return data.energy_savings_generated.map((item, id) => {
+        return {
+            case_order: id + 1,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getInvestmentsData(data, bpYear) {
+    return data.investments.map((item, id) => {
+        return {
+            case_order: item.name,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getOperationalCostsData(data, bpYear) {
+    return data.operational_costs.map((item, id) => {
+        return {
+            case_order: item.name,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getRevenuesData(data, schemeYear) {
+    return data.revenues.map((item, id) => {
+        return {
+            case_order: item.name,
+            ...createObjectByYears(schemeYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getCashData(data, schemeYear) {
+    return data.cash_values.map((item, id) => {
+        return {
+            name: item.name,
+            ...createObjectByYears(schemeYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getEnergySavingsTotalData(data, schemeYear) {
+    return data.energy_savings_total.map((item, id) => {
+        return {
+            case_order: item.name,
+            ...createObjectByYears(schemeYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getRenovationsData(data, bpYear) {
+    return data.number_of_renovations.map((item, id) => {
+        return {
+            case_order: item.name,
+            ...createObjectByYears(bpYear, i =>
+                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
+                                  disabled={true}/>)
+        }
+    })
+}
+
+function getGraphValues(data) {
+    return data.map(v => _.omit(v, 'name'))
+}
+
 function getOutputData(dispatch, prefix, project_id, cases_ids) {
     return fetch(BASE_URL + 'api/bp_outputs/', "POST",
         {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, dispatch, prefix)
@@ -102,4 +208,14 @@ export {
     updateNrAndGsValues,
     updateNrGsValues,
     getOutputData,
+    getResultsData,
+    getOnBillComponentsData,
+    getEnergySavingsGeneratedData,
+    getInvestmentsData,
+    getOperationalCostsData,
+    getRevenuesData,
+    getCashData,
+    getRenovationsData,
+    getEnergySavingsTotalData,
+    getGraphValues
 }
