@@ -50,7 +50,7 @@ class CustomTokenRefreshView(TokenRefreshView):
 
 class ProjectList(APIView):
     def get(self, request):
-        projects = Project.objects.all()
+        projects = Project.objects.all().order_by('pk')
         serializer = ProjectSerializer(projects, many=True)
         return Response(serializer.data)
 
