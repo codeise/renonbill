@@ -5,12 +5,12 @@ import TextInputControl from "../TextInputControl";
 import React from "react";
 import _ from 'lodash'
 
-function addInvestment(name) {
-    return fetch(BASE_URL + 'api/add_investment/', "POST", {name: name})
+function addInvestment(dispatch, name) {
+    return fetch(BASE_URL + 'api/add_investment/', "POST", dispatch, {name: name})
 }
 
-function addInvestmentValue(year, value, name, project_id) {
-    return fetch(BASE_URL + 'api/add_investment_value/', 'POST', {
+function addInvestmentValue(dispatch, year, value, name, project_id) {
+    return fetch(BASE_URL + 'api/add_investment_value/', 'POST', dispatch, {
         year: year,
         value: value,
         name: name,
@@ -18,45 +18,38 @@ function addInvestmentValue(year, value, name, project_id) {
     })
 }
 
-function deleteUnusedInvestmentYears(project_id) {
-    return fetch(BASE_URL + 'api/delete_unused_investment_years/', 'POST', {
+function deleteUnusedInvestmentYears(dispatch, project_id) {
+    return fetch(BASE_URL + 'api/delete_unused_investment_years/', 'POST', dispatch, {
         project_id: project_id
     })
 }
 
-function deleteUnusedInvestments(investmentValues, project_id) {
-    return fetch(BASE_URL + 'api/delete_unused_investments/', 'POST', {
+function deleteUnusedInvestments(dispatch, investmentValues, project_id) {
+    return fetch(BASE_URL + 'api/delete_unused_investments/', 'POST', dispatch, {
         investment_values: investmentValues,
         project_id: project_id
     })
 }
 
-function addBpCases(year_count, nrGsValues) {
-    return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', {
+function addBpCases(dispatch, year_count, nrGsValues) {
+    return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', dispatch, {
         year_count: year_count,
         nrGsValues: nrGsValues,
     })
 }
 
-function deleteUnusedCaseYears(case_id, year) {
-    return fetch(BASE_URL + 'api/delete_unused_case_years/', 'POST', {
+function deleteUnusedCaseYears(dispatch, case_id, year) {
+    return fetch(BASE_URL + 'api/delete_unused_case_years/', 'POST', dispatch, {
         case_id: case_id,
         year: year
     })
 }
 
-function addOperationalCostItem(project_id, investment_name, value) {
-    return fetch(BASE_URL + 'api/add_obr_item/', 'POST', {
+function addOperationalCostItem(dispatch, project_id, investment_name, value) {
+    return fetch(BASE_URL + 'api/add_obr_item/', 'POST', dispatch, {
         project_id: project_id,
         investment_name: investment_name,
         value: value
-    })
-}
-
-function updateNrAndGsValues(dispatch, cases) {
-    cases.data.map(item => {
-        dispatch(prefixUpdateAction("BusinessPlan_nrValues",))
-        dispatch(prefixUpdateAction("BusinessPlan_gsValues",))
     })
 }
 
@@ -194,7 +187,7 @@ function getGraphValues(data) {
 
 function getOutputData(dispatch, prefix, project_id, cases_ids) {
     return fetch(BASE_URL + 'api/bp_outputs/', "POST",
-        {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, dispatch, prefix)
+        dispatch, {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, prefix)
 }
 
 export {
@@ -205,7 +198,6 @@ export {
     addBpCases,
     deleteUnusedCaseYears,
     addOperationalCostItem,
-    updateNrAndGsValues,
     updateNrGsValues,
     getOutputData,
     getResultsData,

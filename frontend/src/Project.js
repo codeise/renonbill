@@ -73,7 +73,7 @@ function Project(props) {
                                     if (investments.find(investment => investment.name === item.name)) {
                                         investments = addYearToInvestments(item, investments)
                                     } else {
-                                        addInvestment(id, item, investments)
+                                        addInvestment(dispatch, id, item, investments)
                                         id++;
                                     }
                                 })

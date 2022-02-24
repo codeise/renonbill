@@ -70,7 +70,7 @@ function addCase(dispatch, project_id, common, current, planned, bp_year) {
         },
         current_params: current,
         planned_params: planned
-    }).then(r => addBpCases(bp_year, [{
+    }).then(r => addBpCases(dispatch, bp_year, [{
         case_id: r.data.id,
         nrValues: createObjectByYears(bp_year, () => 0),
         gsValues: createObjectByYears(bp_year, () => 0),
@@ -293,14 +293,14 @@ function setHeating(dispatch, current, planned, set_envelope = true) {
     }
 }
 
-function fetchBpCaseData() {
-    return fetch(BASE_URL + 'api/bp_case_data/', "GET",
+function fetchBpCaseData(dispatch) {
+    return fetch(BASE_URL + 'api/bp_case_data/', "GET", dispatch,
         {user_id: localStorage.getItem('user_id')})
 }
 
 function fetchRenovationData(case_id, dispatch, prefix) {
     return fetch(BASE_URL + 'api/bp_renovation_data/' + case_id, "GET",
-        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+        dispatch, {user_id: localStorage.getItem('user_id')}, prefix)
 }
 
 export {

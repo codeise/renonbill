@@ -389,7 +389,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
         useEffect(() => {
             dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
-            fetchBpCaseData().then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data, projectParamsBpYear))
+            fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data, projectParamsBpYear))
         }, [project_cases])
 
         useEffect(() => {
@@ -510,24 +510,24 @@ const BusinessPlanTab = React.memo(function (props) {
 
         function addInvestments(arr) {
             return arr.reduce((p, item) => {
-                return p.then(() => addInvestment(item.name))
+                return p.then(() => addInvestment(dispatch, item.name))
             }, Promise.resolve())
         }
 
         function addOBRData() {
-            return addOperationalCostItem(project_id, considerationsOBRData[0].consideration, percentageFinanced)
-                .then(() => addOperationalCostItem(project_id, considerationsOBRData[1].consideration, financingRate))
-                .then(() => addOperationalCostItem(project_id, considerationsOBRData[2].consideration, financingDuration))
+            return addOperationalCostItem(dispatch, project_id, considerationsOBRData[0].consideration, percentageFinanced)
+                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[1].consideration, financingRate))
+                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[2].consideration, financingDuration))
         }
 
         function addOperationalCostData() {
             return operationalCostsValues.reduce((p, item) => {
-                return p.then(() => addOperationalCostItem(project_id, item.name, item.value))
+                return p.then(() => addOperationalCostItem(dispatch, project_id, item.name, item.value))
             }, Promise.resolve())
         }
 
         function addBpCaseValues() {
-            return addBpCases(bpYear, nrGsValues)
+            return addBpCases(dispatch, bpYear, nrGsValues)
         }
 
         function addInvestmentValues() {
@@ -538,7 +538,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         let return_val = a2.then(() => {
                             let return_promise = Promise.resolve()
                             if (!(c === 'id' || c === 'name')) {
-                                return_promise = addInvestmentValue(parseInt(c.slice(4)), item[c], item.name, project_id)
+                                return_promise = addInvestmentValue(dispatch, parseInt(c.slice(4)), item[c], item.name, project_id)
                             }
                             return return_promise
                         })
@@ -562,11 +562,11 @@ const BusinessPlanTab = React.memo(function (props) {
         function calculate() {
             addInvestments(investmentsValues)
                 .then(() => addInvestmentValues())
-                .then(() => deleteUnusedInvestments(investmentsValues, project_id))
-                .then(() => deleteUnusedInvestmentYears(project_id))
+                .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
+                .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
                 .then(() => addBpCaseValues())
                 .then(() => cases.data.reduce((p, item) => {
-                    return p.then(() => deleteUnusedCaseYears(item.id, projectParamsBpYear))
+                    return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
                 }, Promise.resolve()))
                 .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
                 .then(() => addOBRData())
