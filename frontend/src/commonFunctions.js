@@ -198,7 +198,6 @@ function calcFetch(dispatch, endpoint_name, project_id, case_ids, state_name) {
 
 function setCaretPosition(elemId, caretPos) {
     var elem = document.getElementById(elemId);
-
     if (elem != null) {
         if (elem.createTextRange) {
             var range = elem.createTextRange();
@@ -238,6 +237,50 @@ function downloadFile(data, filename) {
     link.click();
 }
 
+function createObjectByYears(years, val) {
+    let obj = {}
+    for (let i = 1; i <= years; i++) {
+        obj['year' + i] = val(i);
+    }
+    return obj
+}
+
+function createObjectByCaseCount(val) {
+    let obj = {}
+    obj['case_id'] = val().case_id
+    obj['nrValues'] = val().nrValues
+    obj['gsValues'] = val().gsValues
+    return obj
+}
+
+function addYearToInvestments(investment, investments) {
+    investments.map(item => {
+        if (item.name === investment.name) {
+            item["year" + investment.year] = investment.value
+        }
+    })
+    return investments
+}
+
+function addAdditionYears(last_year, dbYear, investments) {
+    while (dbYear > last_year) {
+        investments.map(item => {
+            Object.assign(item, {["year" + (last_year + 1)]: 0})
+        })
+        last_year++;
+    }
+    return investments
+}
+
+function addInvestment(id, investment, investments) {
+    let year = 'year' + investment["year"]
+    investments.push({
+        'id': id,
+        'name': investment["name"],
+        [year]: investment['value']
+    })
+}
+
 export {
     fetch,
     login,
@@ -262,5 +305,10 @@ export {
     setCaretPosition,
     getCaretPosition,
     downloadFile,
-    UNAUTHORIZED_STATUS_CODE
+    UNAUTHORIZED_STATUS_CODE,
+    createObjectByYears,
+    createObjectByCaseCount,
+    addYearToInvestments,
+    addInvestment,
+    addAdditionYears
 }

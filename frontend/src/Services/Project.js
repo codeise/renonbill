@@ -33,6 +33,21 @@ function validateRatingParams(params) {
     return errors
 }
 
+function fetchDbInvestmentValues(dispatch, prefix, project_id) {
+    return fetch(BASE_URL + 'api/bp_project_data/' + project_id, "GET",
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+}
+
+function fetchOcValues(dispatch, prefix, project_id) {
+    return fetch(BASE_URL + 'api/oc_values/' + project_id, "GET",
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+}
+
+function fetchDefaultOcValues(dispatch, prefix, project_id) {
+    return fetch(BASE_URL + 'api/oc_default_values/' + project_id, "GET",
+        {user_id: localStorage.getItem('user_id')}, dispatch, prefix)
+}
+
 export {
-    editProjectParams, deleteProject, validateRatingParams
+    editProjectParams, deleteProject, validateRatingParams, fetchDbInvestmentValues, fetchOcValues, fetchDefaultOcValues
 }

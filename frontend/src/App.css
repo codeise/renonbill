@@ -154,6 +154,10 @@ body {
     min-width: 60vw; /* Occupy the 90% of the screen width */
     max-width: 85vw;
 }
+.output-modal-w {
+    min-width: 60vw; /* Occupy the 90% of the screen width */
+    max-width: 90vw !important;
+}
 
 .modal-80w {
     min-width: 60vw; /* Occupy the 90% of the screen width */
@@ -698,4 +702,11 @@ body {
 .erv-sub-result{
     color: rgba(222, 40, 54, 0.92) !important;
     font-weight: 300;
+}
+.bp-textbox-label{
+    font-size: 13px;
+    font-weight: 500;
+}
+.bp-button-w{
+    width: 155px
 }

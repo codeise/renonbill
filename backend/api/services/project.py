@@ -30,3 +30,11 @@ def save_report_data(id, data):
     for k, v in data.items():
         current_data[k] = v
     project.save()
+
+
+def get_bp_year(id):
+    project = project_repository.get_by_id(id)
+    params = project.params
+    for k,v in params.items():
+        if(k == "bp_year"):
+            return v

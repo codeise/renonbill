@@ -21,10 +21,10 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     run_npv, run_mc_npv, run_fixed_costs, get_rating_data, get_default_discount_rates, get_nonenergy_data, \
     get_report_data, generate_report_excel, export_project, import_project, run_erv_first_case, run_erv_second_case, \
     run_erv_third_case, run_erv_fourth_case, reset_report_data, RegisterView, reset_rating_data, \
-    get_users_by_user_permissions, constants_exist
+    get_users_by_user_permissions, constants_exist, \
+    run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
-
 
 urlpatterns = [
     path('auth/', include('rest_framework.urls', namespace='rest_framework')),
@@ -69,5 +69,18 @@ urlpatterns = [
     path('erv_third_case/', run_erv_third_case, name='run-erv-third-case'),
     path('erv_fourth_case/', run_erv_fourth_case, name='run-erv-fourth-case'),
     path('reset_report_data/', reset_report_data, name='reset-report-data'),
-    path('reset_rating_data/', reset_rating_data, name='reset-rating-data')
+    path('reset_rating_data/', reset_rating_data, name='reset-rating-data'),
+    path('bp_outputs/', calculate_bp_data, name='bp-outputs'),
+    path('add_investment/', add_investment, name='add-investment'),
+    path('add_investment_value/', add_investment_value, name='add-investment-value'),
+    path('delete_unused_investment_years/', delete_unused_investment_years, name='delete-unused-investment-years'),
+    path('delete_unused_investments/', delete_unused_investments, name='delete-unused-investments'),
+    path('add_bp_cases/', add_bp_cases, name='add-bp-case'),
+    path('delete_unused_case_years/', delete_unused_case_years, name='delete-unused-case-years'),
+    path('add_obr_item/', add_obr_item, name='add-obr-item'),
+    path('bp_case_data/', get_bp_case_data, name='bp_case_data'),
+    path('project_bp_year/<int:project_id>', get_project_bp_year, name='project_bp_year'),
+    path('bp_project_data/<int:project_id>', get_bp_project_data, name='bp_project_data'),
+    path('oc_values/<int:project_id>', get_oc_values, name='oc_values'),
+    path('oc_default_values/<int:project_id>', get_oc_default_values, name='get_oc_default_values')
 ]
