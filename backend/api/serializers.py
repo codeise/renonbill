@@ -6,7 +6,7 @@ from rest_framework.relations import PrimaryKeyRelatedField
 from rest_framework.validators import UniqueValidator
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
-from .models import Project, Case, Constants
+from .models import Project, Case, Constants, BpInvestment, BpProject, BpCase, OcProject
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
@@ -76,6 +76,40 @@ class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
         fields = ['id', 'name', 'user_id', 'params', 'cases']
+
+
+class BpInvestmentSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = BpInvestment
+        fields = ['id', 'name']
+
+
+class BpProjectsSerializer(serializers.ModelSerializer):
+    investment_id = PrimaryKeyRelatedField(source='investment', queryset=BpInvestment.objects.all())
+    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
+    value = serializers.CharField()
+
+    class Meta:
+        model = BpProject
+        fields = ['id', 'year', 'value', 'investment_id', 'project_id']
+
+
+class BpCasesSerializer(serializers.ModelSerializer):
+    case_id = PrimaryKeyRelatedField(source='case', queryset=Case.objects.all())
+
+    class Meta:
+        model = BpCase
+        fields = ['id', 'year', 'renovation_count', 'government_subsidy', 'case_id']
+
+
+class OcProjectSerializer(serializers.ModelSerializer):
+    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
+    investment_id = PrimaryKeyRelatedField(source='investment', queryset=BpInvestment.objects.all())
+
+    class Meta:
+        model = OcProject
+        fields = ['id', 'value', 'investment_id', 'project_id']
 
 
 class RegisterSerializer(serializers.ModelSerializer):

@@ -268,6 +268,7 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
                 prefix + "CasesTable_cases"))
             .then(() => fetchNonEnergyData(dispatch, project_id))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
+            .then(() => fetchCases(project_id, dispatch, "Project_CasesTable_cases"))
             .then(() => setUpdateLabel(NonEnergyBenefits_updateLabel_default))
     }
 

@@ -125,9 +125,8 @@ const ErvTab = React.memo(function (props) {
                     }
                 }))
             .then(() => fetchCases(project_id, dispatch, prefix + "CasesTable_cases"))
+            .then(() => fetchCases(project_id, dispatch, "Project_CasesTable_cases"))
             .then(() => setCalculateLabel(Erv_calculateLabel_default, case_id))
-
-
     }
 
     function getCalculateButton(url, section_id) {

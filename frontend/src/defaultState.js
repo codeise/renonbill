@@ -1,4 +1,5 @@
 import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
+import {createObjectByCaseCount, createObjectByYears} from "./commonFunctions";
 
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
@@ -31,11 +32,50 @@ const Project_EquipmentSetup_envelope_default = {
     window_to_surface_area_ratio: 0.1, // Envelope properties
 }
 
+const Erv_params_default = {
+    obf1_avg_calc_years: 20,
+    obf2_avg_calc_years: 20,
+    obr1_avg_calc_years: 20,
+    obr2_avg_calc_years: 20,
+
+    obf1_tenure: 10,
+    obf2_tenure: 10,
+    obr1_tenure: 10,
+    obr2_tenure: 10,
+
+    obf1_utility_WACC: 7,
+    obf2_utility_WACC: 7,
+
+    obf2_golden_rule: 10,
+    obr2_golden_rule: 10,
+
+    obf1_onBill_amount: 50,
+    obf2_onBill_amount: 50,
+    obr1_onBill_amount: 50,
+    obr2_onBill_amount: 50,
+
+    obr1_utility_margin: 3,
+    obr2_utility_margin: 3,
+
+    obr2_bank_rate: 7,
+    obr1_bank_rate: 7,
+
+    obr1_invest_repayment: 250,
+    obr2_invest_repayment: 250,
+}
+
 const default_case_common_params = {
     churn_rate: 0,
     default_churn_rate: 0,
     churn_rate_95: 0,
     default_churn_rate_95: 0,
+    ...Erv_params_default,
+}
+
+const business_renovation_data = {
+    on_bill_component: 0,
+    on_bill_scheme: 0,
+    energy_savings: 0,
 }
 
 const Project_EditCase_temporaryCase_default = {
@@ -52,6 +92,7 @@ const Project_EditCase_temporaryCase_default = {
     shape: null,
     volume: null,
     ...default_case_common_params,
+    ...business_renovation_data,
 }
 
 const NonEnergyBenefits_params_default = {
@@ -212,7 +253,7 @@ const default_project_rating_params = {
     weight_churn_rate: 1,
     weight_default_rate: 1
 }
-
+const BusinessPlan_years_default = 6;
 const default_project_params = {
     loan_rate: 3,
     loan_check: false,
@@ -229,39 +270,10 @@ const default_project_params = {
     weight_Epsav: "",
     ...default_project_rating_params,
     ...MonteCarlo_default,
+    bp_year: BusinessPlan_years_default
 };
 
-const Erv_params_default = {
-    obf1_avg_calc_years: null,
-    obf2_avg_calc_years: null,
-    obr1_avg_calc_years: null,
-    obr2_avg_calc_years: null,
 
-    obf1_tenure: 10,
-    obf2_tenure: 10,
-    obr1_tenure: 10,
-    obr2_tenure: 10,
-
-    obf1_utility_WACC: 7,
-    obf2_utility_WACC: 7,
-
-    obf2_golden_rule: 10,
-    obr2_golden_rule: 10,
-
-    obf1_onBill_amount: 50,
-    obf2_onBill_amount: 50,
-    obr1_onBill_amount: 50,
-    obr2_onBill_amount: 50,
-
-    obr1_utility_margin: 3,
-    obr2_utility_margin: 3,
-
-    obr2_bank_rate: 7,
-    obr1_bank_rate: 7,
-
-    obr1_invest_repayment: 250,
-    obr2_invest_repayment: 250,
-}
 
 const Erv_outputData_default = {
     obf1_bill_savings: "",
@@ -428,6 +440,65 @@ const defaultState = {
     Report_data: {},
     Report_headerLabel: "Ren On Bill Feasibility Report",
     Report_subHeaderLabel: "AlterFlex Energy Ltd",
+    BusinessPlan_CasesTable_cases: {
+        data: [],
+        isLoading: false,
+        isError: false,
+        selectedCount: 0,
+        selected: []
+    },
+    BusinessPlan_nrGsValues: [],
+    BusinessPlan_investmentsRows: [],
+    BusinessPlan_investmentsValues: [],
+    BusinessPlan_dbInvestmentValues: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_operationalCostsValues: [],
+    BusinessPlan_operationalCostsRows: [],
+    BusinessPlan_percentageFinanced: 0,
+    BusinessPlan_financingRate: 0,
+    BusinessPlan_financingDuration: 1,
+    BusinessPlan_bp_year: 0,
+    BusinessPlan_investmentsID: 1,
+    BusinessPlan_ocID: 1,
+    BusinessPlan_caseData: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_renovationData: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_dbOperationalCosts: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_dbDefaultOperationalCosts: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_outputData: {
+        data: [],
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_schemeYear: 0,
+    BusinessPlan_resultsDataRows: [],
+    BusinessPlan_onBillComponentsDataRows: [],
+    BusinessPlan_energySavingsGeneratedDataRows: [],
+    BusinessPlan_renovationsDataRows: [],
+    BusinessPlan_investmentsDataRows: [],
+    BusinessPlan_operationalCostsDataRows: [],
+    BusinessPlan_revenuesDataRows: [],
+    BusinessPlan_cashDataRows: [],
+    BusinessPlan_energySavingsTotalDataRows: [],
+    BusinessPlan_graphValues: [],
 }
 
 const default_case_current_params = {
@@ -471,5 +542,6 @@ export {
     Erv_outputData_default,
     Erv_calculateLabel_default,
     FinancialAnalysis_mcnpvData_default,
-    Project_EngineeringAnalysis_monteCarloData_default
+    Project_EngineeringAnalysis_monteCarloData_default,
+    BusinessPlan_years_default
 }

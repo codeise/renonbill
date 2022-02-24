@@ -43,6 +43,7 @@ function getVarsFromState(state, prefix) {
         envelope_current: state["Project_EquipmentSetup_envelope_current"],
         envelope_planned: state["Project_EquipmentSetup_envelope_planned"],
         envelope_default: state["Project_EquipmentSetup_envelope_default"],
+        project_params: state["Project_params"]
     }
 }
 
@@ -56,11 +57,8 @@ const CasesTable = React.memo(function (props) {
     const prefix = getPrefix(props.prefix)
     const dispatch = props.dispatch
     const state = getVarsFromState(props.state, prefix)
-    const temporaryCase = state["temporaryCase"]
+    const {temporaryCase, caseInfoConstants, discountRateConstants, disabled, project_params} = state;
     const {floor_count, floor_area} = temporaryCase
-    const caseInfoConstants = state["caseInfoConstants"]
-    const discountRateConstants = state["discountRateConstants"]
-    const disabled = state["disabled"]
     const indexless_cases = state["cases"]
     const cases = {
         ...indexless_cases, data: indexless_cases.data.map((c, i) => {
@@ -261,7 +259,7 @@ const CasesTable = React.memo(function (props) {
             if (caseToEdit.id) {
                 editCase(dispatch, caseToEdit.id, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
             } else {
-                addCase(dispatch, caseToEdit.project_id, temporaryCase, current, planned).then(continuation)
+                addCase(dispatch, caseToEdit.project_id, temporaryCase, current, planned, project_params["bp_year"]).then(continuation)
             }
         } else {
             MySwal.fire({

@@ -1,4 +1,4 @@
-import {dispatchSetField, fetch} from "../commonFunctions";
+import {createObjectByYears, dispatchSetField, fetch} from "../commonFunctions";
 import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {
     NonEnergyBenefits_params_default,
@@ -10,6 +10,7 @@ import {
 } from "../defaultState";
 import _ from "lodash"
 import {BASE_URL} from "../environment_vars";
+import {addBpCases} from "./BusinessPlan";
 
 function validateCase(caseObj) {
     let {common, current, planned} = caseObj
@@ -60,7 +61,7 @@ function validateCase(caseObj) {
     return errors
 }
 
-function addCase(dispatch, project_id, common, current, planned) {
+function addCase(dispatch, project_id, common, current, planned, bp_year) {
     return fetch(BASE_URL + 'api/cases/', "POST", dispatch, {
         project_id: project_id,
         common_params: {
@@ -69,7 +70,11 @@ function addCase(dispatch, project_id, common, current, planned) {
         },
         current_params: current,
         planned_params: planned
-    })
+    }).then(r => addBpCases(dispatch, bp_year, [{
+        case_id: r.data.id,
+        nrValues: createObjectByYears(bp_year, () => 0),
+        gsValues: createObjectByYears(bp_year, () => 0),
+    }]).then(() => r))
 }
 
 function editCase(dispatch, id, project_id, common, current, planned) {
@@ -90,6 +95,19 @@ function updateSelectedCases(dispatch, selectedCount, selectedRows, prefix) {
         selectedCount: selectedCount,
         selected: selectedRows
     }));
+}
+
+function updateCaseData(dispatch, data, selectedCase, prefix) {
+    const newData = data.map(item => {
+        if (item.id === selectedCase.id) {
+            item.common_params = selectedCase.common_params
+            return item
+        }
+        return item
+    })
+    dispatch(prefixUpdateAction(prefix, {
+        data: newData
+    }))
 }
 
 function deselectAllCases(dispatch, prefix) {
@@ -275,6 +293,16 @@ function setHeating(dispatch, current, planned, set_envelope = true) {
     }
 }
 
+function fetchBpCaseData(dispatch) {
+    return fetch(BASE_URL + 'api/bp_case_data/', "GET", dispatch,
+        {user_id: localStorage.getItem('user_id')})
+}
+
+function fetchRenovationData(case_id, dispatch, prefix) {
+    return fetch(BASE_URL + 'api/bp_renovation_data/' + case_id, "GET",
+        dispatch, {user_id: localStorage.getItem('user_id')}, prefix)
+}
+
 export {
     validateCase,
     addCase,
@@ -288,5 +316,8 @@ export {
     setHeating,
     setTTDefaults,
     setEnvelopeDefaults,
-    onBuildingTypeChange
+    onBuildingTypeChange,
+    fetchBpCaseData,
+    fetchRenovationData,
+    updateCaseData
 }
