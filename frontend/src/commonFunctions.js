@@ -3,7 +3,7 @@ import {prefixUpdateAction, keyValueUpdateAction} from "./actions"
 import _ from "lodash";
 import {BASE_URL} from "./environment_vars";
 
-const UNAUTHORIZED_STATUS_CODE = 400
+const UNAUTHORIZED_STATUS_CODE = 490
 
 function getNewTokens(username, password) {
     return axios.post(BASE_URL + 'api/token/', {"username": username, "password": password},
@@ -272,15 +272,6 @@ function addAdditionYears(last_year, dbYear, investments) {
     return investments
 }
 
-function addInvestment(id, investment, investments) {
-    let year = 'year' + investment["year"]
-    investments.push({
-        'id': id,
-        'name': investment["name"],
-        [year]: investment['value']
-    })
-}
-
 export {
     fetch,
     login,
@@ -309,6 +300,5 @@ export {
     createObjectByYears,
     createObjectByCaseCount,
     addYearToInvestments,
-    addInvestment,
     addAdditionYears
 }

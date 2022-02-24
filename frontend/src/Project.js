@@ -18,11 +18,8 @@ import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
 import ReportTab from "./ReportTab";
 import {
     addAdditionYears,
-    addInvestment,
     addYearToInvestments,
-    createObjectByYears,
     fetch,
-    getCaretPosition
 } from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
@@ -34,9 +31,6 @@ import _ from 'lodash'
 import {updateProjectRating} from "./CoreFunctions";
 import BusinessPlanTab from "./BusinessPlanTab";
 import {fetchDbInvestmentValues, fetchOcValues, fetchDefaultOcValues} from "./Services/Project";
-import {getOutputData} from "./Services/BusinessPlan";
-import TextInputControl from "./TextInputControl";
-import Form from "react-bootstrap/Form";
 
 function Project(props) {
     const dispatch = props.dispatch
@@ -58,7 +52,10 @@ function Project(props) {
     const bpYear = state["BusinessPlan_bp_year"]
 
     useEffect(() => {
-        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => setCasesFetched(true))
+        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => {
+            console.log("project casesFetched")
+            setCasesFetched(true)
+        })
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", dispatch, {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
@@ -73,7 +70,7 @@ function Project(props) {
                                     if (investments.find(investment => investment.name === item.name)) {
                                         investments = addYearToInvestments(item, investments)
                                     } else {
-                                        addInvestment(dispatch, id, item, investments)
+                                        investments.push({'id': id, 'name': item["name"], ['year' + item["year"]]: item['value']})
                                         id++;
                                     }
                                 })
@@ -147,7 +144,8 @@ function Project(props) {
                     <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1"
                           className="border-bottom mb-3 ml-0">
                         <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
-                            <CasesTable state={props.state} dispatch={dispatch} prefix={prefix} project_id={project_id}/>
+                            <CasesTable state={props.state} dispatch={dispatch} prefix={prefix}
+                                        project_id={project_id}/>
                             <Row className="mt-3">
                                 <Col sm="5">
                                     {casesFetched ?

@@ -193,7 +193,8 @@ const BusinessPlanTab = React.memo(function (props) {
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={percentageFinanced} is_integer_input={false}
+                value: <div className="d-flex"><TextInputControl min={0} max={100} value={percentageFinanced}
+                                                                 is_integer_input={false}
                                                                  id={"percentageFinanced"}
                                                                  onValChange={(v, elem_id) => {
                                                                      dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
@@ -208,7 +209,8 @@ const BusinessPlanTab = React.memo(function (props) {
             },
             {
                 consideration: 'FI Financing rate',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={financingRate} is_integer_input={false}
+                value: <div className="d-flex"><TextInputControl min={0} max={100} value={financingRate}
+                                                                 is_integer_input={false}
                                                                  id={"financingRate"}
                                                                  onValChange={(v, elem_id) => {
                                                                      dispatch(keyValueUpdateAction(prefix + "financingRate", v))
@@ -388,24 +390,10 @@ const BusinessPlanTab = React.memo(function (props) {
         })
 
         useEffect(() => {
-            dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
-            fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, cases.data, bp_data.data, projectParamsBpYear))
-        }, [project_cases])
-
-        useEffect(() => {
-            if (erv_cases && !erv_cases.isLoading && !erv_cases.isError) {
-                dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", {
-                    ...cases,
-                    data: cases.data.map((item, i) => {
-                        return {
-                            ...item,
-                            common_params: {
-                                ...item.common_params,
-                                ...erv_cases.data[i].common_params
-                            }
-                        }
-                    })
-                }))
+            if (erv_cases && !erv_cases.isLoading && !erv_cases.isError && erv_cases.data.length > 0) {
+                const newCases = {...cases, data: erv_cases.data}
+                dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", newCases))
+                fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, newCases.data, bp_data.data, projectParamsBpYear))
             }
         }, [erv_cases])
 
