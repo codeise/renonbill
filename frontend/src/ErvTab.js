@@ -28,7 +28,8 @@ function getVarsFromState(state, prefix) {
         calculateLabel1: state[prefix + "calculateLabel1"],
         calculateLabel2: state[prefix + "calculateLabel2"],
         calculateLabel3: state[prefix + "calculateLabel3"],
-        calculateLabel4: state[prefix + "calculateLabel4"]
+        calculateLabel4: state[prefix + "calculateLabel4"],
+        erv_params: state[prefix + "params"]
     }
 }
 
@@ -41,7 +42,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_params, project_cases, cases, outputData} = state
+    const {params, project_params, project_cases, cases, outputData, erv_params} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -49,6 +50,13 @@ const ErvTab = React.memo(function (props) {
         obr1_bill_savings, obr1_invest_repayment, obr1_amount_util, obr1_amount_bank, obr1_onBill_amount,
         obr2_bill_savings, obr2_max_onBill, obr2_tenure, obr2_amount_util, obr2_amount_bank, obr2_onBill_amount
     } = outputData
+
+    const {
+        obf1_avg_calc_years,
+        obf2_avg_calc_years,
+        obr1_avg_calc_years,
+        obr2_avg_calc_years
+    } = erv_params
 
     let selectedCase = null
     if (cases.selected.length === 1) {
@@ -164,7 +172,7 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_first_case/', 1)}
 
-                                {getOutputField("Bill Savings,", "12 Years", obf1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obf1_avg_calc_years + " Years", obf1_bill_savings, "mt-3")}
                                 {getOutputField(" OnBill Amount,", "€ / month", obf1_onBill_amount, "mt-3")}
                             </Form>
                         </Card.Body>
@@ -184,7 +192,7 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_second_case/', 2)}
 
-                                {getOutputField("Bill Savings,", "12 Years / 5 dwill", obf2_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obf2_avg_calc_years + " Years / 5 dwill", obf2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / dwill", obf2_max_onBill, "mt-3")}
                                 {getOutputField("Tenure,", "years", obf2_tenure, "mt-3")}
                             </Form>
@@ -212,7 +220,7 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month", obr1_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month", obr1_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month", obr1_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", obr1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -237,7 +245,7 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month", obr2_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month", obr2_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month", obr2_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", obr2_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obr2_avg_calc_years + " Years", obr2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / dwill", obr2_max_onBill, "mt-3")}
                             </Form>
                         </Card.Body>
