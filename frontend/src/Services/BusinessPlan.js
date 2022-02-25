@@ -190,6 +190,11 @@ function getOutputData(dispatch, prefix, project_id, cases_ids) {
         dispatch, {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, prefix)
 }
 
+function getInvestmentsByName(name, dispatch, prefix) {
+    return fetch(BASE_URL + 'api/search_investments/' + name, "GET", dispatch,
+        {user_id: localStorage.getItem('user_id')}, prefix)
+}
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -209,5 +214,6 @@ export {
     getCashData,
     getRenovationsData,
     getEnergySavingsTotalData,
-    getGraphValues
+    getGraphValues,
+    getInvestmentsByName
 }

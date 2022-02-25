@@ -33,7 +33,7 @@ import {
     deleteUnusedInvestmentYears,
     getCashData,
     getEnergySavingsGeneratedData,
-    getEnergySavingsTotalData, getGraphValues,
+    getEnergySavingsTotalData, getGraphValues, getInvestmentsByName,
     getInvestmentsData,
     getOnBillComponentsData,
     getOperationalCostsData,
@@ -88,7 +88,10 @@ function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
 
-const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null}) => {
+const TextField = ({
+                       prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
+    }
+                   }) => {
     return <Form.Control
         type={"text"}
         size={"sm"}
@@ -99,6 +102,7 @@ const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID
             dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
             setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
+            onValChange(e)
         }}
     />
 };
@@ -162,7 +166,7 @@ const BusinessPlanTab = React.memo(function (props) {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
+                style: {marginBottoonValChangem: '7px', marginTop: '7px'},
                 maxWidth: "150px",
             }
         }))
@@ -454,7 +458,12 @@ const BusinessPlanTab = React.memo(function (props) {
                 id: id,
                 name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
                                  toUpdate={"investmentsValues"}
-                                 setFocus={setCurrentFocus}/>,
+                                 setFocus={setCurrentFocus}
+                                 onValChange={e => {
+                                     getInvestmentsByName(e.target.value, dispatch, prefix + "searchedInvestmentsResult").then(data => {
+                                         console.log("data", data)
+                                     })
+                                 }}/>,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
                                       onValChange={(v, elem_id) => {

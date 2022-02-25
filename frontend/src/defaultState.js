@@ -488,6 +488,11 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    BusinessPlan_searchedInvestmentsResult:{
+        data: [],
+        isLoading: false,
+        isError: false
+    },
     BusinessPlan_schemeYear: 0,
     BusinessPlan_resultsDataRows: [],
     BusinessPlan_onBillComponentsDataRows: [],
