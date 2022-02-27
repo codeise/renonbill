@@ -22,6 +22,7 @@
     "react-json-to-table": "^0.1.7",
     "react-router-dom": "^5.2.0",
     "react-scripts": "4.0.3",
+    "react-select": "^5.2.2",
     "react-select-search": "^3.0.9",
     "react-spring": "^9.2.4",
     "recharts": "^2.1.0",

@@ -447,6 +447,8 @@ const defaultState = {
         selectedCount: 0,
         selected: []
     },
+    BusinessPlan_testVal: "",
+    BusinessPlan_testValSave: "",
     BusinessPlan_nrGsValues: [],
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],

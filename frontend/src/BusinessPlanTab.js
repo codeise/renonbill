@@ -46,9 +46,7 @@ import {
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
-import SelectSearch from 'react-select-search';
-import FuzzySearch from 'fuzzy-search';
-
+import AsyncSelect from "react-select/async";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -83,6 +81,8 @@ function getVarsFromState(state, prefix) {
         cashValuesData: state[prefix + "cashDataRows"],
         energySavingsTotalData: state[prefix + "energySavingsTotalDataRows"],
         graphValues: state[prefix + "graphValues"],
+        testVal: state[prefix + "testVal"],
+        testValSave: state[prefix + "testValSave"],
     }
 }
 
@@ -116,6 +116,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const {
             projectParams,
             nrGsValues,
+
             investmentsRows,
             investmentsValues,
             operationalCostsRows,
@@ -136,6 +137,8 @@ const BusinessPlanTab = React.memo(function (props) {
             cashValuesData,
             energySavingsTotalData,
             graphValues,
+            testVal,
+            testValSave
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, erv_cases, investmentsID, ocID} = state
@@ -391,12 +394,10 @@ const BusinessPlanTab = React.memo(function (props) {
         }))
 
         const options = [
-            {name: 'Swedish', value: 'sv'},
-            {name: 'English', value: 'en'},
-        ];
-        const searcher = new FuzzySearch(options, ['name'], {
-            caseSensitive: true,
-        });
+            {value: 'chocolate', label: 'Chocolate'},
+            {value: 'strawberry', label: 'Strawberry'},
+            {value: 'vanilla', label: 'Vanilla'}
+        ]
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
@@ -485,7 +486,8 @@ const BusinessPlanTab = React.memo(function (props) {
                                      }
 
 
-                                 }}/>,
+                                 }}/>
+                ,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
                                       onValChange={(v, elem_id) => {
@@ -636,9 +638,40 @@ const BusinessPlanTab = React.memo(function (props) {
                 )
         }
 
+        const promiseOptions = (inputValue) => {
+            return getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult").then(r => {
+                if (r.data) {
+                    return r.data.map(e => {
+                        return {
+                            value: e.id,
+                            label: e.name
+                        }
+                    })
+                } else {
+                    return []
+                }
+            })
+        }
+
         return (
             <div>
                 <Row>
+                    <Col sm="6">
+                        <AsyncSelect
+                            cacheOptions
+                            defaultOptions
+                            loadOptions={promiseOptions}
+                            components={{
+                                LoadingIndicator: null
+                            }}
+                            inputValue={testVal}
+                            onInputChange={(value, action) => {
+                                if (action.action === "input-change") {
+                                    dispatch(keyValueUpdateAction(prefix + "testVal", value));
+                                }
+                            }}
+                        />
+                    </Col>
                 </Row>
                 <Row>
                     <Col sm="2">
