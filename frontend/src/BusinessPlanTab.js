@@ -45,8 +45,10 @@ import {
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
-import _ from 'lodash'
 import withReactContent from "sweetalert2-react-content";
+import SelectSearch from 'react-select-search';
+import FuzzySearch from 'fuzzy-search';
+
 
 function getVarsFromState(state, prefix) {
     return {
@@ -387,6 +389,14 @@ const BusinessPlanTab = React.memo(function (props) {
                 wrap: 'yes'
             }
         }))
+
+        const options = [
+            {name: 'Swedish', value: 'sv'},
+            {name: 'English', value: 'en'},
+        ];
+        const searcher = new FuzzySearch(options, ['name'], {
+            caseSensitive: true,
+        });
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
@@ -454,15 +464,27 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getCustomValue2ToCustomValue(id, item) {
+            let search_results_list = []
             return {
                 id: id,
                 name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
                                  toUpdate={"investmentsValues"}
                                  setFocus={setCurrentFocus}
                                  onValChange={e => {
-                                     getInvestmentsByName(e.target.value, dispatch, prefix + "searchedInvestmentsResult").then(data => {
-                                         console.log("data", data)
-                                     })
+                                     if (e.target.value.length >= 3) {
+                                         getInvestmentsByName(e.target.value, dispatch, prefix + "searchedInvestmentsResult").then(results => {
+                                             search_results_list = results.data.map((result, index) => {
+                                                 return <li className="list-group-item">result.name</li>
+                                             })
+                                             let test = document.getElementById(id + "name")
+                                             search_results_list.forEach(element => {
+                                                 test.appendChild(element)
+                                             })
+                                             console.log("test", test)
+                                         })
+                                     }
+
+
                                  }}/>,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
@@ -616,6 +638,8 @@ const BusinessPlanTab = React.memo(function (props) {
 
         return (
             <div>
+                <Row>
+                </Row>
                 <Row>
                     <Col sm="2">
                         <Button className="bp-button-w rb-button rb-purple-button"
