@@ -465,29 +465,29 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         function getCustomValue2ToCustomValue(id, item) {
-            let search_results_list = []
             return {
                 id: id,
-                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
-                                 toUpdate={"investmentsValues"}
-                                 setFocus={setCurrentFocus}
-                                 onValChange={e => {
-                                     if (e.target.value.length >= 3) {
-                                         getInvestmentsByName(e.target.value, dispatch, prefix + "searchedInvestmentsResult").then(results => {
-                                             search_results_list = results.data.map((result, index) => {
-                                                 return <li className="list-group-item">result.name</li>
-                                             })
-                                             let test = document.getElementById(id + "name")
-                                             search_results_list.forEach(element => {
-                                                 test.appendChild(element)
-                                             })
-                                             console.log("test", test)
-                                         })
-                                     }
-
-
-                                 }}/>
-                ,
+                name:
+                    <div className='select-dropdown-w mt-2'>
+                        {<AsyncSelect
+                            cacheOptions
+                            defaultOptions
+                            loadOptions={promiseOptions}
+                            components={{
+                                LoadingIndicator: null
+                            }}
+                            id={id + "name"}
+                            prefix={prefix}
+                            key={"name"}
+                            inputValue={item ? item["name"] : ""}
+                            onInputChange={(value, action) => {
+                                if (action.action === "input-change") {
+                                    dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
+                                        "name", value))
+                                }
+                            }}
+                        />}
+                    </div>,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
                                       onValChange={(v, elem_id) => {
@@ -640,8 +640,11 @@ const BusinessPlanTab = React.memo(function (props) {
 
         const promiseOptions = (inputValue) => {
             return getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult").then(r => {
+                console.log("r.data", r.data)
                 if (r.data) {
                     return r.data.map(e => {
+                        console.log("e.id", e.id)
+                        console.log("e.name", e.name)
                         return {
                             value: e.id,
                             label: e.name
@@ -652,12 +655,33 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
             })
         }
-
+        const testColumn = [
+            {
+                name: 'Name',
+                selector: 'name'
+            }
+        ]
+        const testData = [{
+            name: <AsyncSelect
+                cacheOptions
+                defaultOptions
+                loadOptions={promiseOptions}
+                components={{
+                    LoadingIndicator: null
+                }}
+                inputValue={testVal}
+                onInputChange={(value, action) => {
+                    if (action.action === "input-change") {
+                        dispatch(keyValueUpdateAction(prefix + "testVal", value));
+                    }
+                }}
+            />
+        }]
         return (
             <div>
                 <Row>
                     <Col sm="6">
-                        <AsyncSelect
+                        {/* <AsyncSelect
                             cacheOptions
                             defaultOptions
                             loadOptions={promiseOptions}
@@ -670,7 +694,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                     dispatch(keyValueUpdateAction(prefix + "testVal", value));
                                 }
                             }}
-                        />
+                        />*/}
                     </Col>
                 </Row>
                 <Row>
@@ -830,6 +854,32 @@ const BusinessPlanTab = React.memo(function (props) {
                                        conditionalRowStyles={conditionalRowStyles}
                                        className="sliderTable"/>
                         </Card>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        TEST
+                        <Card>
+                            <DataTable columns={testColumn}
+                                       data={testData}
+                                       customStyles={project_styles}
+                                       noHeader={true}
+                                       expandableRows={true}
+                                       conditionalRowStyles={conditionalRowStyles}
+                                       className="sliderTable"/>
+                        </Card>
+                        <AsyncSelect
+                            cacheOptions
+                            defaultOptions
+                            loadOptions={promiseOptions}
+                            components={{
+                                LoadingIndicator: null
+                            }}
+                            inputValue={testVal}
+                            onInputChange={(value, action) => {
+                                if (action.action === "input-change") {
+                                    dispatch(keyValueUpdateAction(prefix + "testVal", value));
+                                }
+                            }}
+                        />
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
