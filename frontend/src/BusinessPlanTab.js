@@ -167,12 +167,13 @@ const BusinessPlanTab = React.memo(function (props) {
             getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
             getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
         ]
-        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
+        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px", allowOverflow: 'yes'}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
                 style: {marginBottoonValChangem: '7px', marginTop: '7px'},
                 maxWidth: "150px",
+                allowOverflow: 'yes'
             }
         }))
         const operationalCostsColumn = [
@@ -468,7 +469,7 @@ const BusinessPlanTab = React.memo(function (props) {
             return {
                 id: id,
                 name:
-                    <div className='select-dropdown-w mt-2'>
+                    <div className='select-dropdown-w mt-2 mb-2'>
                         {<AsyncSelect
                             cacheOptions
                             defaultOptions
@@ -486,6 +487,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                         "name", value))
                                 }
                             }}
+                            menuPlacement={"top"}
                         />}
                     </div>,
                 ...createObjectByYears(projectParamsBpYear, i =>
@@ -640,11 +642,8 @@ const BusinessPlanTab = React.memo(function (props) {
 
         const promiseOptions = (inputValue) => {
             return getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult").then(r => {
-                console.log("r.data", r.data)
                 if (r.data) {
                     return r.data.map(e => {
-                        console.log("e.id", e.id)
-                        console.log("e.name", e.name)
                         return {
                             value: e.id,
                             label: e.name
@@ -658,7 +657,8 @@ const BusinessPlanTab = React.memo(function (props) {
         const testColumn = [
             {
                 name: 'Name',
-                selector: 'name'
+                selector: 'name',
+                allowOverflow: 'yes'
             }
         ]
         const testData = [{
@@ -670,11 +670,13 @@ const BusinessPlanTab = React.memo(function (props) {
                     LoadingIndicator: null
                 }}
                 inputValue={testVal}
+                id={"test"}
                 onInputChange={(value, action) => {
                     if (action.action === "input-change") {
                         dispatch(keyValueUpdateAction(prefix + "testVal", value));
                     }
                 }}
+
             />
         }]
         return (
@@ -864,7 +866,8 @@ const BusinessPlanTab = React.memo(function (props) {
                                        noHeader={true}
                                        expandableRows={true}
                                        conditionalRowStyles={conditionalRowStyles}
-                                       className="sliderTable"/>
+                                       className="sliderTestTable"
+                            />
                         </Card>
                         <AsyncSelect
                             cacheOptions
