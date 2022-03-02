@@ -159,14 +159,15 @@ const ErvTab = React.memo(function (props) {
                 </Col>
                 <Col sm="6" className="mt-3">
                     <Card className="h-100">
+                        <h5 className="card-title ml-3 mt-2">Onbill Financing</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obf1_avg_calc_years", true,
-                                    1, time_horizon_years)}
+                                    1, time_horizon_years, "years")}
                                 {getField("Tenure,", "obf1_tenure", true, 1, undefined,
                                     "years")}
                                 {getField("Utility WACC", "obf1_utility_WACC", false, 0, undefined,
-                                    null, "mb-2")}
+                                    "%", "mb-2")}
                                 {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
@@ -181,12 +182,13 @@ const ErvTab = React.memo(function (props) {
                 </Col>
                 <Col sm="6" className="mt-3">
                     <Card>
+                        <h5 className="card-title ml-3 mt-2">Onbill Financing With Golden Rule</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obf2_avg_calc_years", true,
-                                    1, time_horizon_years)}
-                                {getField("Golden rule", "obf2_golden_rule", false, 0, 100)}
-                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, undefined)}
+                                    1, time_horizon_years, "years")}
+                                {getField("Golden rule", "obf2_golden_rule", false, 0, 100, "%")}
+                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, undefined, "%")}
                                 {getField("OnBill Amount,", "obf2_onBill_amount", false, 1, undefined,
                                     "€ / month / dwill", "mt-3 mb-2")}
 
@@ -203,14 +205,15 @@ const ErvTab = React.memo(function (props) {
             <Row className="mt-3">
                 <Col sm="6">
                     <Card className="h-100">
+                        <h5 className="card-title ml-3 mt-2">Onbill Repayment</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obr1_avg_calc_years", true,
-                                    1, time_horizon_years)}
+                                    1, time_horizon_years, "years")}
                                 {getField("Tenure,", "obr1_tenure", true, 1, undefined,
                                     "years")}
-                                {getField("Utility Margin", "obr1_utility_margin", false, 0, undefined)}
-                                {getField("Bank Rate", "obr1_bank_rate", false, 0, undefined)}
+                                {getField("Utility Margin", "obr1_utility_margin", false, 0, undefined, "%")}
+                                {getField("Bank Rate", "obr1_bank_rate", false, 0, undefined, "%")}
                                 {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
@@ -227,15 +230,16 @@ const ErvTab = React.memo(function (props) {
                 </Col>
                 <Col sm="6">
                     <Card>
+                        <h5 className="card-title ml-3 mt-2">Onbill Repayment With Golden Rule</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obr2_avg_calc_years", true,
-                                    1, time_horizon_years)}
-                                {getField("Golden rule", "obr2_golden_rule", false, 0, 100)}
+                                    1, time_horizon_years, "years")}
+                                {getField("Golden rule", "obr2_golden_rule", false, 0, 100, "%")}
                                 {getField("Utility Margin", "obr2_utility_margin", false, 0,
-                                    undefined, null, "mt-3 mb-2")}
+                                    undefined, "%", "mt-3 mb-2")}
                                 {getField("Bank Rate", "obr2_bank_rate", false, 0, undefined,
-                                    null, "mt-3 mb-2")}
+                                    "%", "mt-3 mb-2")}
                                 {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, undefined,
                                     "€ / month", "mt-3")}
 

@@ -156,9 +156,9 @@ const BusinessPlanTab = React.memo(function (props) {
         }))
         const BusinessPlanData = [
             getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
-            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
+            getBPDataElem(2, "Government Subsidy (%)", "gsValues", 0, 100, true)
         ]
-        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
+        const customColumn = [{name: 'investment name (€)', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
             return {
                 name: 'year' + (i + 1),
                 selector: 'year' + (i + 1),
@@ -168,7 +168,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }))
         const operationalCostsColumn = [
             {
-                name: '',
+                name: 'Operational Cost Name (€)',
                 selector: 'name',
                 style: {marginBottom: '7px', marginTop: '7px'},
             },
@@ -651,7 +651,7 @@ const BusinessPlanTab = React.memo(function (props) {
                             <Row>
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
-                                        Onbill Component:
+                                        Onbill Component (€):
                                         <TextInputControl id={prefix + "oc"}
                                                           value={selected_case ? selected_case.common_params.on_bill_component : ""}
                                                           min={0}
@@ -668,7 +668,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                 </Col>
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
-                                        Onbill Scheme:
+                                        Onbill Scheme (years):
                                         <TextInputControl id={prefix + "os"}
                                                           value={selected_case ? selected_case.common_params.on_bill_scheme : ""}
                                                           min={1}
@@ -687,7 +687,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                 </Col>
                                 <Col sm="4">
                                     <label className="bp-textbox-label">
-                                        Energy Savings:
+                                        Energy Savings (years):
                                         <TextInputControl id={prefix + "es"}
                                                           value={selected_case ? selected_case.common_params.energy_savings : ""}
                                                           min={0}
