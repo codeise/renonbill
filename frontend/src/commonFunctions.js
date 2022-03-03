@@ -60,7 +60,8 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
         }).then(result => {
             if (dispatch && prefix)
                 dispatch(prefixUpdateAction(prefix, {
-                    data: preReducerCallback ? preReducerCallback(result.data) : result.data
+                    data: preReducerCallback ? preReducerCallback(result.data) : result.data,
+                    isError: false,
                 }))
             return result
         })

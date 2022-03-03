@@ -27,15 +27,15 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue,
-    addOperationalCostItem,
+    addOperationalCostItem, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
-    deleteUnusedInvestmentYears,
-    getCashData,
+    deleteUnusedInvestmentYears, getBusinessPlanColumns,
+    getCashData, getConsiderationsOBRColumns, getCustomColumns,
     getEnergySavingsGeneratedData,
     getEnergySavingsTotalData, getGraphValues, getInvestmentsByName,
     getInvestmentsData,
-    getOnBillComponentsData,
+    getOnBillComponentsData, getOperationalCostsColumns,
     getOperationalCostsData,
     getOutputData,
     getRenovationsData,
@@ -66,48 +66,17 @@ function getVarsFromState(state, prefix) {
         financingDuration: state[prefix + "financingDuration"],
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
-        schemeYear: state[prefix + "schemeYear"],
         bpYear: state[prefix + "bp_year"],
         caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
-        resultsData: state[prefix + "resultsDataRows"],
-        onBillComponentsData: state[prefix + "onBillComponentsDataRows"],
-        energySavingsGeneratedData: state[prefix + "energySavingsGeneratedDataRows"],
-        renovationsData: state[prefix + "renovationsDataRows"],
-        investmentsData: state[prefix + "investmentsDataRows"],
-        operationalCostsData: state[prefix + "operationalCostsDataRows"],
-        revenuesData: state[prefix + "revenuesDataRows"],
-        cashValuesData: state[prefix + "cashDataRows"],
-        energySavingsTotalData: state[prefix + "energySavingsTotalDataRows"],
         graphValues: state[prefix + "graphValues"],
-        testVal: state[prefix + "testVal"],
-        testValSave: state[prefix + "testValSave"],
     }
 }
 
 function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
-
-const TextField = ({
-                       prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
-    }
-                   }) => {
-    return <Form.Control
-        type={"text"}
-        size={"sm"}
-        id={elemID ? elemID : id + _key}
-        key={_key}
-        value={item ? item[_key] : ""}
-        onChange={e => {
-            dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
-                _key, e.target.value))
-            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
-            onValChange(e)
-        }}
-    />
-};
 
 const BusinessPlanTab = React.memo(function (props) {
         const MySwal = withReactContent(Swal)
@@ -116,7 +85,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const {
             projectParams,
             nrGsValues,
-
             investmentsRows,
             investmentsValues,
             operationalCostsRows,
@@ -125,20 +93,7 @@ const BusinessPlanTab = React.memo(function (props) {
             financingRate,
             financingDuration,
             projectParamsBpYear,
-            schemeYear,
             bpYear,
-            resultsData,
-            onBillComponentsData,
-            energySavingsGeneratedData,
-            renovationsData,
-            investmentsData,
-            operationalCostsData,
-            revenuesData,
-            cashValuesData,
-            energySavingsTotalData,
-            graphValues,
-            testVal,
-            testValSave
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, erv_cases, investmentsID, ocID} = state
@@ -149,56 +104,13 @@ const BusinessPlanTab = React.memo(function (props) {
         const caseNrGsValues = selected_case ? nrGsValues.find(elem => elem.case_id === selected_case.id) : [];
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
-        const yearArr = Array(projectParamsBpYear).fill("")
-        const schemeTableYear = Array(schemeYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
-        let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                maxWidth: "150px",
-            }
-        }))
         const BusinessPlanData = [
             getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
             getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
-        ]
-        const customColumn = [{name: 'investment name', selector: 'name', minWidth: "150px", allowOverflow: 'yes'}].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottoonValChangem: '7px', marginTop: '7px'},
-                maxWidth: "150px",
-                allowOverflow: 'yes'
-            }
-        }))
-        const operationalCostsColumn = [
-            {
-                name: '',
-                selector: 'name',
-                style: {marginBottom: '7px', marginTop: '7px'},
-            },
-            {
-                name: '€/Year',
-                selector: 'value',
-                style: {marginBottom: '7px', marginTop: '7px'},
-            }
-        ]
-        const considerationsOBRColumn = [
-            {
-                name: 'Considerations for OBR schemes',
-                selector: 'consideration',
-                style: {marginBottom: '7px', marginTop: '7px'}
-            },
-            {
-                name: '',
-                selector: 'value',
-                style: {marginBottom: '7px', marginTop: '7px'}
-            }
         ]
         const considerationsOBRData = [
             {
@@ -247,158 +159,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 </div>
             }
         ]
-        const cashValuesColumn = [{
-            name: 'Name',
-            selector: 'name',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
 
-        const resultsColumn = [{
-            name: 'Name',
-            selector: 'name',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const onBillComponentsColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-
-        const energySavingsGeneratedColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const investmentsColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const operationalCostsTableColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const revenuesColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const energySavingsTotalColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const renovationsColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-
-        const options = [
-            {value: 'chocolate', label: 'Chocolate'},
-            {value: 'strawberry', label: 'Strawberry'},
-            {value: 'vanilla', label: 'Vanilla'}
-        ]
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
@@ -422,7 +183,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     const id = i + 1;
                     return {
                         id: id,
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
+                        name: <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
                                          item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
                                          setFocus={setCurrentFocus}/>,
                         value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
@@ -604,35 +365,16 @@ const BusinessPlanTab = React.memo(function (props) {
                         } else if (r.data) {
                             const newSchemeYear = r.data.scheme_year
                             dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
-                            let resultsData = getResultsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
-
-                            let onBillComponentsData = getOnBillComponentsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
-
-                            let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
-
-                            let renovationsData = getRenovationsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
-
-                            let investmentsData = getInvestmentsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
-
-                            let operationalCostsData = getOperationalCostsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
-
-                            let revenuesData = getRevenuesData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
-
-                            let cashData = getCashData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
-
-                            let energySavingsTotalData = getEnergySavingsTotalData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
-
-                            let graphValues = getGraphValues(r.data.graph_values)
-                            dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
+                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", getResultsData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", getOnBillComponentsData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", getEnergySavingsGeneratedData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", getRenovationsData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", getInvestmentsData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", getOperationalCostsData(r.data, bpYear)))
+                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", getRevenuesData(r.data, newSchemeYear)))
+                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", getCashData(r.data, newSchemeYear)))
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows",  getEnergySavingsTotalData(r.data, newSchemeYear)))
+                            dispatch(keyValueUpdateAction(prefix + "graphValues", getGraphValues(r.data.graph_values)))
 
                             handleShow()
                         }
@@ -654,51 +396,9 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
             })
         }
-        const testColumn = [
-            {
-                name: 'Name',
-                selector: 'name',
-                allowOverflow: 'yes'
-            }
-        ]
-        const testData = [{
-            name: <AsyncSelect
-                cacheOptions
-                defaultOptions
-                loadOptions={promiseOptions}
-                components={{
-                    LoadingIndicator: null
-                }}
-                inputValue={testVal}
-                id={"test"}
-                onInputChange={(value, action) => {
-                    if (action.action === "input-change") {
-                        dispatch(keyValueUpdateAction(prefix + "testVal", value));
-                    }
-                }}
 
-            />
-        }]
         return (
             <div>
-                <Row>
-                    <Col sm="6">
-                        {/* <AsyncSelect
-                            cacheOptions
-                            defaultOptions
-                            loadOptions={promiseOptions}
-                            components={{
-                                LoadingIndicator: null
-                            }}
-                            inputValue={testVal}
-                            onInputChange={(value, action) => {
-                                if (action.action === "input-change") {
-                                    dispatch(keyValueUpdateAction(prefix + "testVal", value));
-                                }
-                            }}
-                        />*/}
-                    </Col>
-                </Row>
                 <Row>
                     <Col sm="2">
                         <Button className="bp-button-w rb-button rb-purple-button"
@@ -730,7 +430,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card className="mt-4">
                             <DataTable
                                 data={BusinessPlanData}
-                                columns={BusinessPlanColumn}
+                                columns={getBusinessPlanColumns(projectParamsBpYear)}
                                 customStyles={project_styles}
                                 noHeader={true}
                                 conditionalRowStyles={conditionalRowStyles}
@@ -815,7 +515,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         <Card>
                             <DataTable
-                                columns={customColumn}
+                                columns={getCustomColumns(projectParamsBpYear)}
                                 data={investmentsRows}
                                 customStyles={project_styles}
                                 noHeader={true}
@@ -839,7 +539,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-2">
                         <Card>
                             <DataTable
-                                columns={operationalCostsColumn}
+                                columns={getOperationalCostsColumns()}
                                 data={operationalCostsRows}
                                 customStyles={project_styles}
                                 noHeader={true}
@@ -849,40 +549,13 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="12" className="mt-2">
                         <Card>
-                            <DataTable columns={considerationsOBRColumn}
+                            <DataTable columns={getConsiderationsOBRColumns()}
                                        data={considerationsOBRData}
                                        customStyles={project_styles}
                                        noHeader={true}
                                        conditionalRowStyles={conditionalRowStyles}
                                        className="sliderTable"/>
                         </Card>
-                    </Col>
-                    <Col sm="12" className="mt-2">
-                        TEST
-                        <Card>
-                            <DataTable columns={testColumn}
-                                       data={testData}
-                                       customStyles={project_styles}
-                                       noHeader={true}
-                                       expandableRows={true}
-                                       conditionalRowStyles={conditionalRowStyles}
-                                       className="sliderTestTable"
-                            />
-                        </Card>
-                        <AsyncSelect
-                            cacheOptions
-                            defaultOptions
-                            loadOptions={promiseOptions}
-                            components={{
-                                LoadingIndicator: null
-                            }}
-                            inputValue={testVal}
-                            onInputChange={(value, action) => {
-                                if (action.action === "input-change") {
-                                    dispatch(keyValueUpdateAction(prefix + "testVal", value));
-                                }
-                            }}
-                        />
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
@@ -893,23 +566,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="12">
-                        {show ? <BusinessPlanOutputModal handleClose={handleClose} resultsColumn={resultsColumn}
-                                                         resultsData={resultsData} onbillColumn={onBillComponentsColumn}
-                                                         onbillData={onBillComponentsData}
-                                                         energySavingsColumn={energySavingsGeneratedColumn}
-                                                         energySavingsGeneratedData={energySavingsGeneratedData}
-                                                         investmentsColumn={investmentsColumn}
-                                                         investmentsData={investmentsData}
-                                                         operationalCostsData={operationalCostsData}
-                                                         operationalCostsTableColumn={operationalCostsTableColumn}
-                                                         revenuesData={revenuesData} revenuesColumn={revenuesColumn}
-                                                         cashValuesColumn={cashValuesColumn}
-                                                         cashValuesData={cashValuesData}
-                                                         eneSavingsGenData={energySavingsTotalData}
-                                                         eneSavingsGenColumn={energySavingsTotalColumn}
-                                                         renovationsData={renovationsData}
-                                                         renovationsColumn={renovationsColumn}
-                                                         graphValues={graphValues}/> : ""}
+                        {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}/> : ""}
                     </Col>
 
                 </Row>

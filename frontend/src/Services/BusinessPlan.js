@@ -1,9 +1,10 @@
-import {createObjectByYears, fetch} from "../commonFunctions";
-import {keyValueUpdateAction, prefixUpdateAction} from "../actions";
+import {createObjectByYears, fetch, getCaretPosition} from "../commonFunctions";
+import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {BASE_URL} from "../environment_vars";
 import TextInputControl from "../TextInputControl";
 import React from "react";
 import _ from 'lodash'
+import Form from "react-bootstrap/Form";
 
 function addInvestment(dispatch, name) {
     return fetch(BASE_URL + 'api/add_investment/', "POST", dispatch, {name: name})
@@ -195,6 +196,214 @@ function getInvestmentsByName(name, dispatch, prefix) {
         {user_id: localStorage.getItem('user_id')}, prefix)
 }
 
+const getCustomColumns = projectParamsBpYear => [{name: 'investment name', selector: 'name', minWidth: "150px", allowOverflow: 'yes'}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottoonValChangem: '7px', marginTop: '7px'},
+        maxWidth: "150px",
+        allowOverflow: 'yes'
+    }
+}))
+const getOperationalCostsColumns = () => [
+    {
+        name: '',
+        selector: 'name',
+        style: {marginBottom: '7px', marginTop: '7px'},
+    },
+    {
+        name: '€/Year',
+        selector: 'value',
+        style: {marginBottom: '7px', marginTop: '7px'},
+    }
+]
+const getConsiderationsOBRColumns = () => [
+    {
+        name: 'Considerations for OBR schemes',
+        selector: 'consideration',
+        style: {marginBottom: '7px', marginTop: '7px'}
+    },
+    {
+        name: '',
+        selector: 'value',
+        style: {marginBottom: '7px', marginTop: '7px'}
+    }
+]
+const getCashValuesColumns = schemeYear => [{
+    name: 'Name',
+    selector: 'name',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(schemeYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getBusinessPlanColumns = projectParamsBpYear => [{
+    name: '',
+    selector: 'name'
+}].concat((Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        maxWidth: "150px",
+    }
+})))
+const getResultsColumns = projectParamsBpYear => [{
+    name: 'Name',
+    selector: 'name',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getOnBillComponentsColumns = projectParamsBpYear => [{
+    name: 'N',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getEnergySavingsGeneratedColumns = projectParamsBpYear => [{
+    name: 'N',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getInvestmentsColumns = projectParamsBpYear => [{
+    name: 'Name',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getOperationalCostsTableColumns = projectParamsBpYear => [{
+    name: 'Name',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getRevenuesColumns = schemeYear => [{
+    name: 'Name',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(schemeYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getEnergySavingsTotalColumns = schemeYear => [{
+    name: 'Name',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(schemeYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+const getRenovationsColumns = projectParamsBpYear => [{
+    name: 'N',
+    selector: 'case_order',
+    minWidth: "150px",
+    maxWidth: "150px",
+    wrap: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+    return {
+        name: 'year' + (i + 1),
+        selector: 'year' + (i + 1),
+        style: {marginBottom: '7px', marginTop: '7px'},
+        minWidth: "150px",
+        maxWidth: "150px",
+        wrap: 'yes'
+    }
+}))
+
+const BPTextField = ({
+                       prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
+    }
+                   }) => {
+    return <Form.Control
+        type={"text"}
+        size={"sm"}
+        id={elemID ? elemID : id + _key}
+        key={_key}
+        value={item ? item[_key] : ""}
+        onChange={e => {
+            dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
+                _key, e.target.value))
+            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
+            onValChange(e)
+        }}
+    />
+};
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -215,5 +424,19 @@ export {
     getRenovationsData,
     getEnergySavingsTotalData,
     getGraphValues,
-    getInvestmentsByName
+    getInvestmentsByName,
+    getResultsColumns,
+    getCustomColumns,
+    getOperationalCostsColumns,
+    getConsiderationsOBRColumns,
+    getCashValuesColumns,
+    getBusinessPlanColumns,
+    getOnBillComponentsColumns,
+    getEnergySavingsGeneratedColumns,
+    getInvestmentsColumns,
+    getOperationalCostsTableColumns,
+    getRevenuesColumns,
+    getEnergySavingsTotalColumns,
+    getRenovationsColumns,
+    BPTextField
 }
