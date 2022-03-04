@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
-import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import Swal from 'sweetalert2'
 import {
@@ -11,8 +10,6 @@ import {
     getPropsAreEqualFunction,
     setCaretPosition
 } from "./commonFunctions";
-import {conditionalRowStyles, project_styles} from "./common_styles";
-import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {
     arrayItemUpdateAction,
@@ -27,20 +24,14 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue,
-    addOperationalCostItem, BPTextField,
+    addOperationalCostItem, BPDataTable, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
-    deleteUnusedInvestmentYears, getBusinessPlanColumns,
-    getCashData, getConsiderationsOBRColumns, getCustomColumns,
-    getEnergySavingsGeneratedData,
-    getEnergySavingsTotalData, getGraphValues, getInvestmentsByName,
-    getInvestmentsData,
-    getOnBillComponentsData, getOperationalCostsColumns,
-    getOperationalCostsData,
+    deleteUnusedInvestmentYears, getBPData, getBusinessPlanColumns,
+    getConsiderationsOBRColumns, getCustomColumns,
+    getGraphValues, getInvestmentsByName,
+    getOperationalCostsColumns,
     getOutputData,
-    getRenovationsData,
-    getResultsData,
-    getRevenuesData,
     updateNrGsValues
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
@@ -51,14 +42,11 @@ import AsyncSelect from "react-select/async";
 function getVarsFromState(state, prefix) {
     return {
         project_cases: state["Project_CasesTable_cases"],
-        erv_cases: state["Erv_CasesTable_cases"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
-        params: state[prefix + "params"],
         nrGsValues: state[prefix + "nrGsValues"],
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
-        dbInvestmentValues: state[prefix + "dbInvestmentValues"].data,
         operationalCostsRows: state[prefix + "operationalCostsRows"],
         operationalCostsValues: state[prefix + "operationalCostsValues"],
         percentageFinanced: state[prefix + "percentageFinanced"],
@@ -67,10 +55,8 @@ function getVarsFromState(state, prefix) {
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
         bpYear: state[prefix + "bp_year"],
-        caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
-        graphValues: state[prefix + "graphValues"],
     }
 }
 
@@ -96,7 +82,7 @@ const BusinessPlanTab = React.memo(function (props) {
             bpYear,
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases, erv_cases, investmentsID, ocID} = state
+        const {project_cases, cases, investmentsID, ocID} = state
         const [show, setShow] = useState(false);
         const [currentFocus, setCurrentFocus] = useState(null)
         const project_editCase = "Project_EditCase_temporaryCase"
@@ -108,10 +94,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
-        const BusinessPlanData = [
-            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
-            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
-        ]
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
@@ -184,8 +166,8 @@ const BusinessPlanTab = React.memo(function (props) {
                     return {
                         id: id,
                         name: <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
-                                         item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
-                                         setFocus={setCurrentFocus}/>,
+                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
+                                           setFocus={setCurrentFocus}/>,
                         value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
                                                  onValChange={(v, elem_id) => {
                                                      dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
@@ -365,15 +347,15 @@ const BusinessPlanTab = React.memo(function (props) {
                         } else if (r.data) {
                             const newSchemeYear = r.data.scheme_year
                             dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
-                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", getResultsData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", getOnBillComponentsData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", getEnergySavingsGeneratedData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", getRenovationsData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", getInvestmentsData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", getOperationalCostsData(r.data, bpYear)))
-                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", getRevenuesData(r.data, newSchemeYear)))
-                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", getCashData(r.data, newSchemeYear)))
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows",  getEnergySavingsTotalData(r.data, newSchemeYear)))
+                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", getBPData(r.data.results, bpYear, "name", true)))
+                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", getBPData(r.data.on_bill_components, bpYear, "case_order", false)))
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", getBPData(r.data.energy_savings_generated, bpYear, "case_order", false)))
+                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", getBPData(r.data.number_of_renovations, bpYear, "case_order", true)))
+                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", getBPData(r.data.investments, bpYear, "case_order", true)))
+                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", getBPData(r.data.operational_costs, bpYear, "case_order", true)))
+                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", getBPData(r.data.revenues, newSchemeYear, "case_order", true)))
+                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", getBPData(r.data.cash_values, newSchemeYear, "name", true)))
+                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", getBPData(r.data.energy_savings_total, newSchemeYear, "case_order", true)))
                             dispatch(keyValueUpdateAction(prefix + "graphValues", getGraphValues(r.data.graph_values)))
 
                             handleShow()
@@ -401,10 +383,8 @@ const BusinessPlanTab = React.memo(function (props) {
             <div>
                 <Row>
                     <Col sm="2">
-                        <Button className="bp-button-w rb-button rb-purple-button"
-                                onClick={() => {
-                                    updateTableColumns()
-                                }}>Set number of years
+                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns}>
+                            Set number of years
                         </Button>
                     </Col>
                     <Col sm="2">
@@ -426,18 +406,10 @@ const BusinessPlanTab = React.memo(function (props) {
                                         prefix={prefix} project_id={project_id} disableUI={true}/>
                         </Card>
                     </Col>
-                    <Col sm="12">
-                        <Card className="mt-4">
-                            <DataTable
-                                data={BusinessPlanData}
-                                columns={getBusinessPlanColumns(projectParamsBpYear)}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"
-                            />
-                        </Card>
-                    </Col>
+                    <BPDataTable columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
+                        getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
+                        getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
+                    ]}/>
                     <Col sm="12">
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
@@ -502,68 +474,33 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    const newItem = {
+                                    dispatch(arrayUpdateAction(prefix + "investmentsValues", {
                                         id: investmentsID,
                                         name: "",
                                         ...createObjectByYears(projectParamsBpYear, i => 0)
-                                    }
-                                    dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
+                                    }))
                                     setInvestmentsID(investmentsID + 1);
                                 }}>Add investment
                         </Button>
                     </Col>
-                    <Col sm="12">
-                        <Card>
-                            <DataTable
-                                columns={getCustomColumns(projectParamsBpYear)}
-                                data={investmentsRows}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"/>
-                        </Card>
-                    </Col>
+                    <BPDataTable columns={getCustomColumns(projectParamsBpYear)} data={investmentsRows}/>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    const newItem = {
+                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", {
                                         id: ocID,
                                         name: "",
                                         value: 0
-                                    }
-                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
+                                    }))
                                     setOcID(ocID + 1);
                                 }}>Add operational cost
                         </Button>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <Card>
-                            <DataTable
-                                columns={getOperationalCostsColumns()}
-                                data={operationalCostsRows}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"/>
-                        </Card>
-                    </Col>
-                    <Col sm="12" className="mt-2">
-                        <Card>
-                            <DataTable columns={getConsiderationsOBRColumns()}
-                                       data={considerationsOBRData}
-                                       customStyles={project_styles}
-                                       noHeader={true}
-                                       conditionalRowStyles={conditionalRowStyles}
-                                       className="sliderTable"/>
-                        </Card>
-                    </Col>
+                    <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
+                    <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
-                                onClick={() => {
-                                    calculate()
-                                }}
-                        > Calculate
-                        </Button>
+                                onClick={calculate}>Calculate</Button>
                     </Col>
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}/> : ""}

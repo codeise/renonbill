@@ -2,17 +2,16 @@ import React from "react";
 import {Modal, Tab, Tabs} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import {getPropsAreEqualFunction} from "./commonFunctions";
-import DataTable from "react-data-table-component";
-import {conditionalRowStyles, project_styles} from "./common_styles";
 import {Col} from "antd";
 import Card from "react-bootstrap/Card";
-import {Bar, ComposedChart, CartesianGrid, Line, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
+import {Bar, ComposedChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
 import {
+    BPDataTable,
     getCashValuesColumns,
     getEnergySavingsGeneratedColumns, getEnergySavingsTotalColumns, getInvestmentsColumns,
-    getOnBillComponentsColumns, getOperationalCostsColumns,
+    getOnBillComponentsColumns, getOperationalCostsTableColumns,
     getRenovationsColumns,
-    getResultsColumns, getRevenuesColumn, getRevenuesColumns
+    getResultsColumns, getRevenuesColumns
 } from "./Services/BusinessPlan";
 
 function getVarsFromState(state, prefix) {
@@ -77,6 +76,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
         })
     })
 
+
     return (
         <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={handleClose}
                id="bpOutputModal">
@@ -89,107 +89,27 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                       className="border-bottom mb-3 ml-0 mr-0"
                       activeKey={0}>
                     <Tab eventKey={0} title="simplified">
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Results</div>
-                            <Card>
-                                <DataTable columns={getResultsColumns(projectParamsBpYear)}
-                                           data={resultsDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Onbill Components</div>
-                            <Card>
-                                <DataTable columns={getOnBillComponentsColumns(projectParamsBpYear)}
-                                           data={onBillComponentsDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Energy savings generated each year (kWh/year)</div>
-                            <Card>
-                                <DataTable columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                           data={energySavingsGeneratedDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Number of energy efficiency renovations</div>
-                            <Card>
-                                <DataTable columns={getRenovationsColumns(projectParamsBpYear)}
-                                           data={renovationsDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Investments</div>
-                            <Card>
-                                <DataTable columns={getInvestmentsColumns(projectParamsBpYear)}
-                                           data={investmentsDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Operational Costs</div>
-                            <Card>
-                                <DataTable columns={getOperationalCostsColumns()}
-                                           data={operationalCostsDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Revenues</div>
-                            <Card>
-                                <DataTable columns={getRevenuesColumns(schemeYear)}
-                                           data={revenuesDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Cash Values</div>
-                            <Card>
-                                <DataTable columns={getCashValuesColumns(schemeYear)}
-                                           data={cashValuesDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <div className="mb-2">Total Energy Savings</div>
-                            <Card>
-                                <DataTable columns={getEnergySavingsTotalColumns(schemeYear)}
-                                           data={energySavingsTotalDataRows}
-                                           customStyles={project_styles}
-                                           noHeader={true}
-                                           conditionalRowStyles={conditionalRowStyles}
-                                           className="sliderTable"/>
-                            </Card>
-                        </Col>
+                        <BPDataTable label={"Results"} columns={getResultsColumns(projectParamsBpYear)}
+                                     data={resultsDataRows}/>
+                        <BPDataTable label={"Onbill Components"}
+                                     columns={getOnBillComponentsColumns(projectParamsBpYear)}
+                                     data={onBillComponentsDataRows}/>
+                        <BPDataTable label={"Energy savings generated each year (kWh/year)"}
+                                     columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
+                                     data={energySavingsGeneratedDataRows}/>
+                        <BPDataTable label={"Number of energy efficiency renovations"}
+                                     columns={getRenovationsColumns(projectParamsBpYear)}
+                                     data={renovationsDataRows}/>
+                        <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
+                                     data={investmentsDataRows}/>
+                        <BPDataTable label={"Operational Costs"} columns={getOperationalCostsTableColumns(projectParamsBpYear)}
+                                     data={operationalCostsDataRows}/>
+                        <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
+                                     data={revenuesDataRows}/>
+                        <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
+                                     data={cashValuesDataRows}/>
+                        <BPDataTable label={"Total Energy Savings"} columns={getEnergySavingsTotalColumns(schemeYear)}
+                                     data={energySavingsTotalDataRows}/>
                         <Col sm="12" className="mt-5">
                             <div className="mb-3" align="center">
                                 <Card>

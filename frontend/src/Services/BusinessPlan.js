@@ -5,6 +5,10 @@ import TextInputControl from "../TextInputControl";
 import React from "react";
 import _ from 'lodash'
 import Form from "react-bootstrap/Form";
+import {Col} from "antd";
+import Card from "react-bootstrap/Card";
+import DataTable from "react-data-table-component";
+import {conditionalRowStyles, project_styles} from "../common_styles";
 
 function addInvestment(dispatch, name) {
     return fetch(BASE_URL + 'api/add_investment/', "POST", dispatch, {name: name})
@@ -54,6 +58,16 @@ function addOperationalCostItem(dispatch, project_id, investment_name, value) {
     })
 }
 
+function getOutputData(dispatch, prefix, project_id, cases_ids) {
+    return fetch(BASE_URL + 'api/bp_outputs/', "POST",
+        dispatch, {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, prefix)
+}
+
+function getInvestmentsByName(name, dispatch, prefix) {
+    return fetch(BASE_URL + 'api/search_investments/' + name, "GET", dispatch,
+        {user_id: localStorage.getItem('user_id')}, prefix)
+}
+
 function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     dispatch(keyValueUpdateAction("BusinessPlan_nrGsValues", cases.map(item => {
         const bp_data = cases_bp_data.filter(elem => elem.case_id === item.id)
@@ -83,99 +97,11 @@ function updateNrGsValues(dispatch, nrGsValues, cases, cases_bp_data, dbYear) {
     })))
 }
 
-function getResultsData(data, bpYear) {
-    return data.results.map((item, id) => {
+function getBPData(data, year, key, put_name) {
+    return data.map((item, id) => {
         return {
-            name: item.name,
-            ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getOnBillComponentsData(data, bpYear) {
-    return data.on_bill_components.map((item, id) => {
-        return {
-            case_order: id + 1,
-            ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0} is_integer_input={false}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getEnergySavingsGeneratedData(data, bpYear) {
-    return data.energy_savings_generated.map((item, id) => {
-        return {
-            case_order: id + 1,
-            ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getInvestmentsData(data, bpYear) {
-    return data.investments.map((item, id) => {
-        return {
-            case_order: item.name,
-            ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getOperationalCostsData(data, bpYear) {
-    return data.operational_costs.map((item, id) => {
-        return {
-            case_order: item.name,
-            ...createObjectByYears(bpYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getRevenuesData(data, schemeYear) {
-    return data.revenues.map((item, id) => {
-        return {
-            case_order: item.name,
-            ...createObjectByYears(schemeYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getCashData(data, schemeYear) {
-    return data.cash_values.map((item, id) => {
-        return {
-            name: item.name,
-            ...createObjectByYears(schemeYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getEnergySavingsTotalData(data, schemeYear) {
-    return data.energy_savings_total.map((item, id) => {
-        return {
-            case_order: item.name,
-            ...createObjectByYears(schemeYear, i =>
-                <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
-                                  disabled={true}/>)
-        }
-    })
-}
-
-function getRenovationsData(data, bpYear) {
-    return data.number_of_renovations.map((item, id) => {
-        return {
-            case_order: item.name,
-            ...createObjectByYears(bpYear, i =>
+            [key]: put_name ? item.name : id + 1,
+            ...createObjectByYears(year, i =>
                 <TextInputControl key={i} value={item[i]} id={id + "year" + i} min={0}
                                   disabled={true}/>)
         }
@@ -186,17 +112,12 @@ function getGraphValues(data) {
     return data.map(v => _.omit(v, 'name'))
 }
 
-function getOutputData(dispatch, prefix, project_id, cases_ids) {
-    return fetch(BASE_URL + 'api/bp_outputs/', "POST",
-        dispatch, {user_id: localStorage.getItem('user_id'), project_id: project_id, case_ids: cases_ids}, prefix)
-}
-
-function getInvestmentsByName(name, dispatch, prefix) {
-    return fetch(BASE_URL + 'api/search_investments/' + name, "GET", dispatch,
-        {user_id: localStorage.getItem('user_id')}, prefix)
-}
-
-const getCustomColumns = projectParamsBpYear => [{name: 'investment name', selector: 'name', minWidth: "150px", allowOverflow: 'yes'}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
+const getCustomColumns = projectParamsBpYear => [{
+    name: 'investment name',
+    selector: 'name',
+    minWidth: "150px",
+    allowOverflow: 'yes'
+}].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
     return {
         name: 'year' + (i + 1),
         selector: 'year' + (i + 1),
@@ -386,9 +307,9 @@ const getRenovationsColumns = projectParamsBpYear => [{
 }))
 
 const BPTextField = ({
-                       prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
+                         prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
     }
-                   }) => {
+                     }) => {
     return <Form.Control
         type={"text"}
         size={"sm"}
@@ -404,6 +325,20 @@ const BPTextField = ({
     />
 };
 
+const BPDataTable = ({label, columns, data}) => {
+    return <Col sm="12" className="mt-2">
+        {label ? <div className="mb-2">{label}</div> : null}
+        <Card>
+            <DataTable columns={columns}
+                       data={data}
+                       customStyles={project_styles}
+                       noHeader={true}
+                       conditionalRowStyles={conditionalRowStyles}
+                       className="sliderTable"/>
+        </Card>
+    </Col>
+}
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -414,15 +349,6 @@ export {
     addOperationalCostItem,
     updateNrGsValues,
     getOutputData,
-    getResultsData,
-    getOnBillComponentsData,
-    getEnergySavingsGeneratedData,
-    getInvestmentsData,
-    getOperationalCostsData,
-    getRevenuesData,
-    getCashData,
-    getRenovationsData,
-    getEnergySavingsTotalData,
     getGraphValues,
     getInvestmentsByName,
     getResultsColumns,
@@ -438,5 +364,7 @@ export {
     getRevenuesColumns,
     getEnergySavingsTotalColumns,
     getRenovationsColumns,
-    BPTextField
+    BPTextField,
+    BPDataTable,
+    getBPData
 }
