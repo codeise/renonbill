@@ -190,9 +190,15 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     one_digit = "{:.1f}"
     two_digit = "{:.2f}"
 
-    ui_output["green_graph"] = point_graph_conversion(vets_org(exp_van, dev_2))
-    ui_output["blue_graph"] = point_graph_conversion(exp_van)
-    ui_output["red_graph"] = point_graph_conversion(vetd_org(exp_van, dev_2))
+    green_graph_dict = vets_org(exp_van.copy(), dev_2)
+    y_min = green_graph_dict[min(green_graph_dict.keys(), key=(lambda k: green_graph_dict[k]))]
+    y_max = green_graph_dict[max(green_graph_dict.keys(), key=(lambda k: green_graph_dict[k]))]
+
+    delta_y, init_y_min = align_mcnpv_scatter(green_graph_dict, y_max, y_min)
+    delta_graph, graph_min = get_delta_graph(green_graph_dict)
+    ui_output["green_graph"] = point_graph_conversion(green_graph_dict, y_min, y_max, graph_min, delta_graph, (delta_y, init_y_min))
+    ui_output["blue_graph"] = point_graph_conversion(exp_van.copy(), y_min, y_max, graph_min, delta_graph)
+    ui_output["red_graph"] = point_graph_conversion(vetd_org(exp_van.copy(), dev_2), y_min, y_max, graph_min, delta_graph)
     ui_output["bar_graph"] = convert_graph_to_array(vector_to_isto_mc(van_vita_mc, 60, y_min, y_max, nrun))
     ui_output["print_values"] = {}
     exp_van_rounded = {}
@@ -255,9 +261,33 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     ui_output["print_values"]["lab_cond_loss"] = format_s(c_loss, area)
 
 
-def point_graph_conversion(graph_dict):
+def point_graph_conversion(graph_dict, y_min, y_max, graph_min, delta_graph, align_data=None):
+    if not align_data:
+        delta_y, init_y_min = align_mcnpv_scatter(graph_dict, y_max, y_min)
+    else:
+        delta_y, init_y_min = align_data
+    for key in graph_dict.keys():
+        graph_dict[key] = (graph_dict[key] - graph_min) * (delta_y / delta_graph) + init_y_min
     arr = list(graph_dict.items())
     return map(lambda e: {"x": e[0], "y": e[1]}, arr)
+
+
+def get_delta_graph(graph_dict):
+    graph_min = graph_dict[min(graph_dict.keys(), key=(lambda k: graph_dict[k]))]
+    graph_max = graph_dict[max(graph_dict.keys(), key=(lambda k: graph_dict[k]))]
+    delta_graph = graph_max - graph_min
+    return delta_graph, graph_min
+
+
+def align_mcnpv_scatter(graph_dict, y_max, y_min):
+    delta_y = y_max - y_min
+    init_y_min = y_min
+    y_min -= delta_y * 0.2
+    y_max += delta_y * 0.1
+    rat_y = 390 / (y_max - y_min)
+    for key in graph_dict.keys():
+        graph_dict[key] = -(390 - (graph_dict[key] - y_min) * rat_y)
+    return delta_y, init_y_min
 
 
 def vector_to_isto_mc(vector, m, y_min, y_max, nrun):
