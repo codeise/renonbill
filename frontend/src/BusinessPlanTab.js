@@ -39,7 +39,6 @@ import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import AsyncSelect from "react-select/async";
-import {conditionalRowStyles, project_styles} from "./common_styles";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -95,51 +94,34 @@ const BusinessPlanTab = React.memo(function (props) {
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
+
+        const ConsiderationOBRTextInput = ({id, value, min, max, label}) => {
+            return <div className="d-flex"><TextInputControl min={min} max={max} value={value}
+                                                             is_integer_input={false}
+                                                             id={id}
+                                                             onValChange={(v, elem_id) => {
+                                                                 dispatch(keyValueUpdateAction(prefix + id, v))
+                                                                 setCurrentFocus({
+                                                                     id: elem_id,
+                                                                     pos: getCaretPosition(document.getElementById(elem_id))
+                                                                 })
+                                                             }}/>
+                <div className="mt-2 ml-2"> {label}</div>
+            </div>
+        }
+
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={percentageFinanced}
-                                                                 is_integer_input={false}
-                                                                 id={"percentageFinanced"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> %</div>
-                </div>
-
+                value: <ConsiderationOBRTextInput id={"percentageFinanced"} value={percentageFinanced} min={0} max={100} label={"%"}/>
             },
             {
                 consideration: 'FI Financing rate',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={financingRate}
-                                                                 is_integer_input={false}
-                                                                 id={"financingRate"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "financingRate", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> %</div>
-                </div>
+                value: <ConsiderationOBRTextInput id={"financingRate"} value={financingRate} min={0} max={100} label={"%"}/>
             },
             {
                 consideration: 'FI Financing duration',
-                value: <div className="d-flex"><TextInputControl min={1} value={financingDuration} is_integer_input={true}
-                                                                 id={"financingDuration"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "financingDuration", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> years</div>
-                </div>
+                value: <ConsiderationOBRTextInput id={"financingDuration"} value={financingDuration} min={1} label={"years"}/>
             }
         ]
 
