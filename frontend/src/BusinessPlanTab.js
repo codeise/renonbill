@@ -87,7 +87,6 @@ const BusinessPlanTab = React.memo(function (props) {
         const {project_cases, cases, investmentsID, ocID} = state
         const [show, setShow] = useState(false);
         const [currentFocus, setCurrentFocus] = useState(null)
-        const project_editCase = "Project_EditCase_temporaryCase"
         const selected_case = cases.selected[0]
         const caseNrGsValues = selected_case ? nrGsValues.find(elem => elem.case_id === selected_case.id) : [];
         const inputsDisabled = cases.selected.length !== 1;
@@ -183,6 +182,24 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
             )))
         }, [operationalCostsValues])
+
+        const BPLabelTextbox = ({id, field_name, minVal}) => {
+            return <label className="bp-textbox-label">
+                Onbill Component:
+                <TextInputControl id={id}
+                                  value={selected_case ? selected_case.common_params[field_name] : ""}
+                                  min={minVal}
+                                  disabled={inputsDisabled}
+                                  onValChange={v => {
+                                      updateRenovationDataParam(field_name, v)
+                                      setCurrentFocus({
+                                          id: id,
+                                          pos: getCaretPosition(document.getElementById(id))
+                                      })
+                                  }}/>
+            </label>
+
+        }
 
         function updateTableColumns() {
             return editProjectParams(dispatch, project_id, {
@@ -421,59 +438,13 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Onbill Component:
-                                        <TextInputControl id={prefix + "oc"}
-                                                          value={selected_case ? selected_case.common_params.on_bill_component : ""}
-                                                          min={0}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("on_bill_component", v)
-                                                              setCurrentFocus({
-                                                                  id: prefix + "oc",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "oc"))
-                                                              })
-                                                          }}/>
-                                    </label>
-
+                                    <BPLabelTextbox id={prefix + "oc"} field_name={"on_bill_component"} minVal={0}/>
                                 </Col>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Onbill Scheme:
-                                        <TextInputControl id={prefix + "os"}
-                                                          value={selected_case ? selected_case.common_params.on_bill_scheme : ""}
-                                                          min={1}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("on_bill_scheme", v)
-                                                              dispatch(prefixUpdateAction(project_editCase, {
-                                                                  on_bill_scheme: v
-                                                              }))
-                                                              setCurrentFocus({
-                                                                  id: prefix + "os",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "os"))
-                                                              })
-                                                          }}/>
-                                    </label>
+                                    <BPLabelTextbox id={prefix + "os"} field_name={"on_bill_scheme"} minVal={1}/>
                                 </Col>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Energy Savings:
-                                        <TextInputControl id={prefix + "es"}
-                                                          value={selected_case ? selected_case.common_params.energy_savings : ""}
-                                                          min={0}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("energy_savings", v)
-                                                              dispatch(prefixUpdateAction(project_editCase, {
-                                                                  energy_savings: v
-                                                              }))
-                                                              setCurrentFocus({
-                                                                  id: prefix + "es",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "es"))
-                                                              })
-                                                          }}/>
-                                    </label>
+                                    <BPLabelTextbox id={prefix + "es"} field_name={"energy_savings"} minVal={0}/>
                                 </Col>
                             </Row>
                         </Card>
