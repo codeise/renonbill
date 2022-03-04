@@ -325,10 +325,10 @@ const BPTextField = ({
     />
 };
 
-const BPDataTable = ({label, columns, data}) => {
-    return <Col sm="12" className="mt-2">
+const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
+    return <React.Fragment>
         {label ? <div className="mb-2">{label}</div> : null}
-        <Card>
+        <Card className={cardClassName}>
             <DataTable columns={columns}
                        data={data}
                        customStyles={project_styles}
@@ -336,7 +336,7 @@ const BPDataTable = ({label, columns, data}) => {
                        conditionalRowStyles={conditionalRowStyles}
                        className="sliderTable"/>
         </Card>
-    </Col>
+    </React.Fragment>
 }
 
 export {

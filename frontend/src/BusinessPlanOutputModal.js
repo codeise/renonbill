@@ -89,27 +89,47 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                       className="border-bottom mb-3 ml-0 mr-0"
                       activeKey={0}>
                     <Tab eventKey={0} title="simplified">
-                        <BPDataTable label={"Results"} columns={getResultsColumns(projectParamsBpYear)}
-                                     data={resultsDataRows}/>
-                        <BPDataTable label={"Onbill Components"}
-                                     columns={getOnBillComponentsColumns(projectParamsBpYear)}
-                                     data={onBillComponentsDataRows}/>
-                        <BPDataTable label={"Energy savings generated each year (kWh/year)"}
-                                     columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                     data={energySavingsGeneratedDataRows}/>
-                        <BPDataTable label={"Number of energy efficiency renovations"}
-                                     columns={getRenovationsColumns(projectParamsBpYear)}
-                                     data={renovationsDataRows}/>
-                        <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
-                                     data={investmentsDataRows}/>
-                        <BPDataTable label={"Operational Costs"} columns={getOperationalCostsTableColumns(projectParamsBpYear)}
-                                     data={operationalCostsDataRows}/>
-                        <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
-                                     data={revenuesDataRows}/>
-                        <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
-                                     data={cashValuesDataRows}/>
-                        <BPDataTable label={"Total Energy Savings"} columns={getEnergySavingsTotalColumns(schemeYear)}
-                                     data={energySavingsTotalDataRows}/>
+                        <Col sm="12" className="mt-2"><BPDataTable label={"Results"}
+                                                                   columns={getResultsColumns(projectParamsBpYear)}
+                                                                   data={resultsDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Onbill Components"}
+                                         columns={getOnBillComponentsColumns(projectParamsBpYear)}
+                                         data={onBillComponentsDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Energy savings generated each year (kWh/year)"}
+                                         columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
+                                         data={energySavingsGeneratedDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Number of energy efficiency renovations"}
+                                         columns={getRenovationsColumns(projectParamsBpYear)}
+                                         data={renovationsDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
+                                         data={investmentsDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Operational Costs"}
+                                         columns={getOperationalCostsTableColumns(projectParamsBpYear)}
+                                         data={operationalCostsDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
+                                         data={revenuesDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
+                                         data={cashValuesDataRows}/>
+                        </Col>
+                        <Col sm="12" className="mt-2">
+                            <BPDataTable label={"Total Energy Savings"}
+                                         columns={getEnergySavingsTotalColumns(schemeYear)}
+                                         data={energySavingsTotalDataRows}/>
+                        </Col>
                         <Col sm="12" className="mt-5">
                             <div className="mb-3" align="center">
                                 <Card>

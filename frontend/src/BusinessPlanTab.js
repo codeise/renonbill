@@ -11,6 +11,7 @@ import {
     setCaretPosition
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
+import DataTable from "react-data-table-component";
 import {
     arrayItemUpdateAction,
     arrayUpdateAction,
@@ -38,6 +39,7 @@ import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import AsyncSelect from "react-select/async";
+import {conditionalRowStyles, project_styles} from "./common_styles";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -406,10 +408,15 @@ const BusinessPlanTab = React.memo(function (props) {
                                         prefix={prefix} project_id={project_id} disableUI={true}/>
                         </Card>
                     </Col>
-                    <BPDataTable columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
-                        getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
-                        getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
-                    ]}/>
+
+                    <Col sm="12">
+                        <BPDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
+                            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
+                            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
+                        ]}/>
+                    </Col>
+
+
                     <Col sm="12">
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
@@ -483,7 +490,9 @@ const BusinessPlanTab = React.memo(function (props) {
                                 }}>Add investment
                         </Button>
                     </Col>
-                    <BPDataTable columns={getCustomColumns(projectParamsBpYear)} data={investmentsRows}/>
+                    <Col sm="12">
+                        <BPDataTable columns={getCustomColumns(projectParamsBpYear)} data={investmentsRows}/>
+                    </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
@@ -496,8 +505,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                 }}>Add operational cost
                         </Button>
                     </Col>
-                    <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
-                    <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
+                    <Col sm="12" className="mt-2">
+                        <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
+                    </Col>
+                    <Col sm="12" className="mt-2">
+                        <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
+                    </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
                                 onClick={calculate}>Calculate</Button>
