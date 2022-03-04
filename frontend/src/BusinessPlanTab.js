@@ -88,7 +88,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const [show, setShow] = useState(false);
         const [currentFocus, setCurrentFocus] = useState(null)
         const selected_case = cases.selected[0]
-        const caseNrGsValues = selected_case ? nrGsValues.find(elem => elem.case_id === selected_case.id) : [];
+        const caseNrGsValues = selected_case ? (nrGsValues.find(elem => elem.case_id === selected_case.id) ?? []) : [];
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
         const handleShow = () => setShow(true)
