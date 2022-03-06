@@ -299,7 +299,7 @@ const LowerGraphs = React.memo(function (props) {
                     <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 30}}>
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
-                        <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]}
+                        <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]} allowDataOverflow="true"
                                tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
