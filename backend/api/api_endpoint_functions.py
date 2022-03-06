@@ -661,3 +661,11 @@ def get_oc_default_values(request, project_id):
             data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
             oc_response.append(data)
     return Response(oc_response, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def search_investments(request, name):
+    investments = BpInvestment.objects.all().filter(name__istartswith=name).order_by("name")
+    investments_serializer = BpInvestmentSerializer(investments, many=True)
+    return Response(investments_serializer.data, status=status.HTTP_200_OK)
+    

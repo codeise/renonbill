@@ -1,7 +1,6 @@
 import React, {useEffect, useState} from "react"
 import {Col} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
-import DataTable from "react-data-table-component";
 import Card from "react-bootstrap/Card";
 import Swal from 'sweetalert2'
 import {
@@ -11,14 +10,11 @@ import {
     getPropsAreEqualFunction,
     setCaretPosition
 } from "./commonFunctions";
-import {conditionalRowStyles, project_styles} from "./common_styles";
-import Form from "react-bootstrap/Form";
 import CasesTable from "./CasesTable";
 import {
     arrayItemUpdateAction,
     arrayUpdateAction,
     keyValueUpdateAction,
-    prefixUpdateAction
 } from "./actions";
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
@@ -27,38 +23,28 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue,
-    addOperationalCostItem,
+    addOperationalCostItem, BPDataTable, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
-    deleteUnusedInvestmentYears,
-    getCashData,
-    getEnergySavingsGeneratedData,
-    getEnergySavingsTotalData, getGraphValues,
-    getInvestmentsData,
-    getOnBillComponentsData,
-    getOperationalCostsData,
+    deleteUnusedInvestmentYears, getBusinessPlanColumns,
+    getConsiderationsOBRColumns, getCustomColumns, getInvestmentsByName,
+    getOperationalCostsColumns,
     getOutputData,
-    getRenovationsData,
-    getResultsData,
-    getRevenuesData,
     updateNrGsValues
 } from "./Services/BusinessPlan";
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
-import _ from 'lodash'
 import withReactContent from "sweetalert2-react-content";
+import AsyncSelect from "react-select/async";
 
 function getVarsFromState(state, prefix) {
     return {
         project_cases: state["Project_CasesTable_cases"],
-        erv_cases: state["Erv_CasesTable_cases"],
         cases: state[prefix + "CasesTable_cases"],
         cases_table_disabled: state[prefix + "CasesTable_disabled"],
-        params: state[prefix + "params"],
         nrGsValues: state[prefix + "nrGsValues"],
         investmentsRows: state[prefix + "investmentsRows"],
         investmentsValues: state[prefix + "investmentsValues"],
-        dbInvestmentValues: state[prefix + "dbInvestmentValues"].data,
         operationalCostsRows: state[prefix + "operationalCostsRows"],
         operationalCostsValues: state[prefix + "operationalCostsValues"],
         percentageFinanced: state[prefix + "percentageFinanced"],
@@ -66,42 +52,16 @@ function getVarsFromState(state, prefix) {
         financingDuration: state[prefix + "financingDuration"],
         projectParams: state["Project_params"],
         projectParamsBpYear: state["Project_params"].bp_year,
-        schemeYear: state[prefix + "schemeYear"],
         bpYear: state[prefix + "bp_year"],
-        caseData: state[prefix + "caseData"],
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
-        resultsData: state[prefix + "resultsDataRows"],
-        onBillComponentsData: state[prefix + "onBillComponentsDataRows"],
-        energySavingsGeneratedData: state[prefix + "energySavingsGeneratedDataRows"],
-        renovationsData: state[prefix + "renovationsDataRows"],
-        investmentsData: state[prefix + "investmentsDataRows"],
-        operationalCostsData: state[prefix + "operationalCostsDataRows"],
-        revenuesData: state[prefix + "revenuesDataRows"],
-        cashValuesData: state[prefix + "cashDataRows"],
-        energySavingsTotalData: state[prefix + "energySavingsTotalDataRows"],
-        graphValues: state[prefix + "graphValues"],
+        outputData: state[prefix + "outputData"]
     }
 }
 
 function getPrefix(prefix = null) {
     return "BusinessPlan_"
 }
-
-const TextField = ({prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null}) => {
-    return <Form.Control
-        type={"text"}
-        size={"sm"}
-        id={elemID ? elemID : id + _key}
-        key={_key}
-        value={item ? item[_key] : ""}
-        onChange={e => {
-            dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
-                _key, e.target.value))
-            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
-        }}
-    />
-};
 
 const BusinessPlanTab = React.memo(function (props) {
         const MySwal = withReactContent(Swal)
@@ -118,271 +78,53 @@ const BusinessPlanTab = React.memo(function (props) {
             financingRate,
             financingDuration,
             projectParamsBpYear,
-            schemeYear,
             bpYear,
-            resultsData,
-            onBillComponentsData,
-            energySavingsGeneratedData,
-            renovationsData,
-            investmentsData,
-            operationalCostsData,
-            revenuesData,
-            cashValuesData,
-            energySavingsTotalData,
-            graphValues,
         } = state
         const {dispatch, project_id} = props
-        const {project_cases, cases, erv_cases, investmentsID, ocID} = state
+        const {project_cases, cases, investmentsID, ocID} = state
         const [show, setShow] = useState(false);
         const [currentFocus, setCurrentFocus] = useState(null)
-        const project_editCase = "Project_EditCase_temporaryCase"
         const selected_case = cases.selected[0]
-        const caseNrGsValues = selected_case ? nrGsValues.find(elem => elem.case_id === selected_case.id) : [];
+        const caseNrGsValues = selected_case ? (nrGsValues.find(elem => elem.case_id === selected_case.id) ?? []) : [];
         const inputsDisabled = cases.selected.length !== 1;
         const setYears = v => dispatch(keyValueUpdateAction(prefix + "bp_year", v))
-        const yearArr = Array(projectParamsBpYear).fill("")
-        const schemeTableYear = Array(schemeYear).fill("")
         const handleShow = () => setShow(true)
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
-        let BusinessPlanColumn = [{name: '', selector: 'name'}].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                maxWidth: "150px",
-            }
-        }))
-        const BusinessPlanData = [
-            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
-            getBPDataElem(2, "Government Subsidy (%)", "gsValues", 0, 100, true)
-        ]
-        const customColumn = [{name: 'investment name (€)', selector: 'name', minWidth: "150px"}].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                maxWidth: "150px",
-            }
-        }))
-        const operationalCostsColumn = [
-            {
-                name: 'Operational Cost Name (€)',
-                selector: 'name',
-                style: {marginBottom: '7px', marginTop: '7px'},
-            },
-            {
-                name: '€/Year',
-                selector: 'value',
-                style: {marginBottom: '7px', marginTop: '7px'},
-            }
-        ]
-        const considerationsOBRColumn = [
-            {
-                name: 'Considerations for OBR schemes',
-                selector: 'consideration',
-                style: {marginBottom: '7px', marginTop: '7px'}
-            },
-            {
-                name: '',
-                selector: 'value',
-                style: {marginBottom: '7px', marginTop: '7px'}
-            }
-        ]
+
+        const ConsiderationOBRTextInput = ({id, value, min, max, label}) => {
+            return <div className="d-flex"><TextInputControl min={min} max={max} value={value}
+                                                             is_integer_input={false}
+                                                             id={id}
+                                                             onValChange={(v, elem_id) => {
+                                                                 dispatch(keyValueUpdateAction(prefix + id, v))
+                                                                 setCurrentFocus({
+                                                                     id: elem_id,
+                                                                     pos: getCaretPosition(document.getElementById(elem_id))
+                                                                 })
+                                                             }}/>
+                <div className="mt-2 ml-2"> {label}</div>
+            </div>
+        }
+
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={percentageFinanced}
-                                                                 is_integer_input={false}
-                                                                 id={"percentageFinanced"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "percentageFinanced", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> %</div>
-                </div>
-
+                value: <ConsiderationOBRTextInput id={"percentageFinanced"} value={percentageFinanced} min={0} max={100}
+                                                  label={"%"}/>
             },
             {
                 consideration: 'FI Financing rate',
-                value: <div className="d-flex"><TextInputControl min={0} max={100} value={financingRate}
-                                                                 is_integer_input={false}
-                                                                 id={"financingRate"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "financingRate", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> %</div>
-                </div>
+                value: <ConsiderationOBRTextInput id={"financingRate"} value={financingRate} min={0} max={100} label={"%"}/>
             },
             {
                 consideration: 'FI Financing duration',
-                value: <div className="d-flex"><TextInputControl min={1} value={financingDuration} is_integer_input={true}
-                                                                 id={"financingDuration"}
-                                                                 onValChange={(v, elem_id) => {
-                                                                     dispatch(keyValueUpdateAction(prefix + "financingDuration", v))
-                                                                     setCurrentFocus({
-                                                                         id: elem_id,
-                                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                                     })
-                                                                 }}/>
-                    <div className="mt-2 ml-2"> years</div>
-                </div>
+                value: <ConsiderationOBRTextInput id={"financingDuration"} value={financingDuration} min={1}
+                                                  label={"years"}/>
             }
         ]
-        const cashValuesColumn = [{
-            name: 'Name',
-            selector: 'name',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
 
-        const resultsColumn = [{
-            name: 'Name',
-            selector: 'name',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const onBillComponentsColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-
-        const energySavingsGeneratedColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const investmentsColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const operationalCostsTableColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const revenuesColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const energySavingsTotalColumn = [{
-            name: 'Name',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(schemeTableYear.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
-        const renovationsColumn = [{
-            name: 'N',
-            selector: 'case_order',
-            minWidth: "150px",
-            maxWidth: "150px",
-            wrap: 'yes'
-        }].concat(yearArr.map((c, i) => {
-            return {
-                name: 'year' + (i + 1),
-                selector: 'year' + (i + 1),
-                style: {marginBottom: '7px', marginTop: '7px'},
-                minWidth: "150px",
-                maxWidth: "150px",
-                wrap: 'yes'
-            }
-        }))
         useEffect(() => {
             if (currentFocus) {
                 setCaretPosition(currentFocus.id, currentFocus.pos)
@@ -406,9 +148,9 @@ const BusinessPlanTab = React.memo(function (props) {
                     const id = i + 1;
                     return {
                         id: id,
-                        name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
-                                         item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
-                                         setFocus={setCurrentFocus}/>,
+                        name: <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
+                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
+                                           setFocus={setCurrentFocus}/>,
                         value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
                                                  onValChange={(v, elem_id) => {
                                                      dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
@@ -422,6 +164,24 @@ const BusinessPlanTab = React.memo(function (props) {
                 }
             )))
         }, [operationalCostsValues])
+
+        const BPLabelTextbox = ({id, field_name, minVal, label}) => {
+            return <label className="bp-textbox-label">
+                {label}
+                <TextInputControl id={id}
+                                  value={selected_case ? selected_case.common_params[field_name] : ""}
+                                  min={minVal}
+                                  disabled={inputsDisabled}
+                                  onValChange={v => {
+                                      updateRenovationDataParam(field_name, v)
+                                      setCurrentFocus({
+                                          id: id,
+                                          pos: getCaretPosition(document.getElementById(id))
+                                      })
+                                  }}/>
+            </label>
+
+        }
 
         function updateTableColumns() {
             return editProjectParams(dispatch, project_id, {
@@ -452,9 +212,28 @@ const BusinessPlanTab = React.memo(function (props) {
         function getCustomValue2ToCustomValue(id, item) {
             return {
                 id: id,
-                name: <TextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
-                                 toUpdate={"investmentsValues"}
-                                 setFocus={setCurrentFocus}/>,
+                name:
+                    <div className='select-dropdown-w mt-2 mb-2'>
+                        {<AsyncSelect
+                            cacheOptions
+                            defaultOptions
+                            loadOptions={promiseOptions}
+                            components={{
+                                LoadingIndicator: null
+                            }}
+                            id={id + "name"}
+                            prefix={prefix}
+                            key={"name"}
+                            inputValue={item ? item["name"] : ""}
+                            onInputChange={(value, action) => {
+                                if (action.action === "input-change") {
+                                    dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
+                                        "name", value))
+                                }
+                            }}
+                            menuPlacement={"top"}
+                        />}
+                    </div>,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
                                       onValChange={(v, elem_id) => {
@@ -560,59 +339,40 @@ const BusinessPlanTab = React.memo(function (props) {
                         energy_savings: case_data.common_params.energy_savings
                     }, case_data.current_params, case_data.planned_params))
                 }, Promise.resolve()))
-                .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
+                .then(() => getOutputData(dispatch, prefix + "outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                         if (r.status === 400 && r.data["error"]) {
                             MySwal.fire({
                                 title: "Calculation Failed!",
                                 text: r.data["error"]
                             })
                         } else if (r.data) {
-                            const newSchemeYear = r.data.scheme_year
-                            dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
-                            let resultsData = getResultsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", resultsData))
-
-                            let onBillComponentsData = getOnBillComponentsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", onBillComponentsData))
-
-                            let energySavingsGeneratedData = getEnergySavingsGeneratedData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", energySavingsGeneratedData))
-
-                            let renovationsData = getRenovationsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", renovationsData))
-
-                            let investmentsData = getInvestmentsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", investmentsData))
-
-                            let operationalCostsData = getOperationalCostsData(r.data, bpYear)
-                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", operationalCostsData))
-
-                            let revenuesData = getRevenuesData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", revenuesData))
-
-                            let cashData = getCashData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", cashData))
-
-                            let energySavingsTotalData = getEnergySavingsTotalData(r.data, newSchemeYear)
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", energySavingsTotalData))
-
-                            let graphValues = getGraphValues(r.data.graph_values)
-                            dispatch(keyValueUpdateAction(prefix + "graphValues", graphValues))
-
                             handleShow()
                         }
                     })
                 )
         }
 
+        const promiseOptions = (inputValue) => {
+            return getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult").then(r => {
+                if (r.data) {
+                    return r.data.map(e => {
+                        return {
+                            value: e.id,
+                            label: e.name
+                        }
+                    })
+                } else {
+                    return []
+                }
+            })
+        }
+
         return (
             <div>
                 <Row>
                     <Col sm="2">
-                        <Button className="bp-button-w rb-button rb-purple-button"
-                                onClick={() => {
-                                    updateTableColumns()
-                                }}>Set number of years
+                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns}>
+                            Set number of years
                         </Button>
                     </Col>
                     <Col sm="2">
@@ -634,75 +394,29 @@ const BusinessPlanTab = React.memo(function (props) {
                                         prefix={prefix} project_id={project_id} disableUI={true}/>
                         </Card>
                     </Col>
+
                     <Col sm="12">
-                        <Card className="mt-4">
-                            <DataTable
-                                data={BusinessPlanData}
-                                columns={BusinessPlanColumn}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"
-                            />
-                        </Card>
+                        <BPDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
+                            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
+                            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
+                        ]}/>
                     </Col>
+
+
                     <Col sm="12">
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Onbill Component (€):
-                                        <TextInputControl id={prefix + "oc"}
-                                                          value={selected_case ? selected_case.common_params.on_bill_component : ""}
-                                                          min={0}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("on_bill_component", v)
-                                                              setCurrentFocus({
-                                                                  id: prefix + "oc",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "oc"))
-                                                              })
-                                                          }}/>
-                                    </label>
-
+                                    <BPLabelTextbox id={prefix + "oc"} field_name={"on_bill_component"} minVal={0}
+                                                    label={"Onbill Component:"}/>
                                 </Col>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Onbill Scheme (years):
-                                        <TextInputControl id={prefix + "os"}
-                                                          value={selected_case ? selected_case.common_params.on_bill_scheme : ""}
-                                                          min={1}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("on_bill_scheme", v)
-                                                              dispatch(prefixUpdateAction(project_editCase, {
-                                                                  on_bill_scheme: v
-                                                              }))
-                                                              setCurrentFocus({
-                                                                  id: prefix + "os",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "os"))
-                                                              })
-                                                          }}/>
-                                    </label>
+                                    <BPLabelTextbox id={prefix + "os"} field_name={"on_bill_scheme"} minVal={1}
+                                                    label={"Onbill Scheme: "}/>
                                 </Col>
                                 <Col sm="4">
-                                    <label className="bp-textbox-label">
-                                        Energy Savings (years):
-                                        <TextInputControl id={prefix + "es"}
-                                                          value={selected_case ? selected_case.common_params.energy_savings : ""}
-                                                          min={0}
-                                                          disabled={inputsDisabled}
-                                                          onValChange={v => {
-                                                              updateRenovationDataParam("energy_savings", v)
-                                                              dispatch(prefixUpdateAction(project_editCase, {
-                                                                  energy_savings: v
-                                                              }))
-                                                              setCurrentFocus({
-                                                                  id: prefix + "es",
-                                                                  pos: getCaretPosition(document.getElementById(prefix + "es"))
-                                                              })
-                                                          }}/>
-                                    </label>
+                                    <BPLabelTextbox id={prefix + "es"} field_name={"energy_savings"} minVal={0}
+                                                    label={"Energy Savings: "}/>
                                 </Col>
                             </Row>
                         </Card>
@@ -710,87 +424,42 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    const newItem = {
+                                    dispatch(arrayUpdateAction(prefix + "investmentsValues", {
                                         id: investmentsID,
                                         name: "",
                                         ...createObjectByYears(projectParamsBpYear, i => 0)
-                                    }
-                                    dispatch(arrayUpdateAction(prefix + "investmentsValues", newItem))
+                                    }))
                                     setInvestmentsID(investmentsID + 1);
                                 }}>Add investment
                         </Button>
                     </Col>
                     <Col sm="12">
-                        <Card>
-                            <DataTable
-                                columns={customColumn}
-                                data={investmentsRows}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"/>
-                        </Card>
+                        <BPDataTable columns={getCustomColumns(projectParamsBpYear)} data={investmentsRows}/>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
-                                    const newItem = {
+                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", {
                                         id: ocID,
                                         name: "",
                                         value: 0
-                                    }
-                                    dispatch(arrayUpdateAction(prefix + "operationalCostsValues", newItem))
+                                    }))
                                     setOcID(ocID + 1);
                                 }}>Add operational cost
                         </Button>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <Card>
-                            <DataTable
-                                columns={operationalCostsColumn}
-                                data={operationalCostsRows}
-                                customStyles={project_styles}
-                                noHeader={true}
-                                conditionalRowStyles={conditionalRowStyles}
-                                className="sliderTable"/>
-                        </Card>
+                        <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <Card>
-                            <DataTable columns={considerationsOBRColumn}
-                                       data={considerationsOBRData}
-                                       customStyles={project_styles}
-                                       noHeader={true}
-                                       conditionalRowStyles={conditionalRowStyles}
-                                       className="sliderTable"/>
-                        </Card>
+                        <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
-                                onClick={() => {
-                                    calculate()
-                                }}
-                        > Calculate
-                        </Button>
+                                onClick={calculate}>Calculate</Button>
                     </Col>
                     <Col sm="12">
-                        {show ? <BusinessPlanOutputModal handleClose={handleClose} resultsColumn={resultsColumn}
-                                                         resultsData={resultsData} onbillColumn={onBillComponentsColumn}
-                                                         onbillData={onBillComponentsData}
-                                                         energySavingsColumn={energySavingsGeneratedColumn}
-                                                         energySavingsGeneratedData={energySavingsGeneratedData}
-                                                         investmentsColumn={investmentsColumn}
-                                                         investmentsData={investmentsData}
-                                                         operationalCostsData={operationalCostsData}
-                                                         operationalCostsTableColumn={operationalCostsTableColumn}
-                                                         revenuesData={revenuesData} revenuesColumn={revenuesColumn}
-                                                         cashValuesColumn={cashValuesColumn}
-                                                         cashValuesData={cashValuesData}
-                                                         eneSavingsGenData={energySavingsTotalData}
-                                                         eneSavingsGenColumn={energySavingsTotalColumn}
-                                                         renovationsData={renovationsData}
-                                                         renovationsColumn={renovationsColumn}
-                                                         graphValues={graphValues}/> : ""}
+                        {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}/> : ""}
                     </Col>
 
                 </Row>

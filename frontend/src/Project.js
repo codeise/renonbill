@@ -22,7 +22,7 @@ import {
     fetch,
 } from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
-import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "./actions";
+import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
 import MonteCarloSetupModal from "./MonteCarloSetupModal";
 import CommercialRating from "./CommercialRating";
 import ErvTab from "./ErvTab";
@@ -47,22 +47,16 @@ function Project(props) {
     const project_rating_params = state["ProjectRating_params"]
     const project_params = state["Project_params"]
     const selected_cases_ids = state["Project_CasesTable_cases"].selected.map(c => c.id)
-    const all_cases_ids = cases.data.map(c => c.id)
     const [prevTabKey, setPrevTabKey] = useState("caseDefinition");
-    const bpYear = state["BusinessPlan_bp_year"]
 
     useEffect(() => {
-        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => {
-            console.log("project casesFetched")
-            setCasesFetched(true)
-        })
+        fetchCases(project_id, dispatch, prefix + "CasesTable_cases").then(cases_data => setCasesFetched(true))
         fetch(BASE_URL + 'api/projects/' + project_id, "GET", dispatch, {})
             .then(r => {
                 if (Object.keys(r.data.params).length > 0) {
                     dispatch(prefixUpdateAction("Project_params", r.data.params))
                     dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
-                    fetchDbInvestmentValues(dispatch, "BusinessPlan_dbInvestmentValues", project_id)
-                        .then(data => {
+                    fetchDbInvestmentValues(dispatch, project_id).then(data => {
                             let investments = []
                             let id = state["BusinessPlan_investmentsID"]
                             if (data.data.length) {
@@ -81,7 +75,7 @@ function Project(props) {
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
                             dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
                         })
-                    fetchOcValues(dispatch, "BusinessPlan_dbOperationalCosts", project_id).then(data => {
+                    fetchOcValues(dispatch, project_id).then(data => {
                         let id = state["BusinessPlan_ocID"]
                         let oc_values = []
                         data.data.forEach(item => {
@@ -95,7 +89,7 @@ function Project(props) {
                         dispatch(keyValueUpdateAction("BusinessPlan_ocID", id))
                         dispatch(keyValueUpdateAction("BusinessPlan_operationalCostsValues", oc_values))
                     })
-                    fetchDefaultOcValues(dispatch, "BusinessPlan_dbDefaultOperationalCosts", project_id).then(data => {
+                    fetchDefaultOcValues(dispatch, project_id).then(data => {
                         data.data.map(item => {
                             if (item.name === "% of investment financed by FI")
                                 dispatch(keyValueUpdateAction("BusinessPlan_percentageFinanced", item.value))

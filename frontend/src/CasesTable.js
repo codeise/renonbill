@@ -284,7 +284,7 @@ const CasesTable = React.memo(function (props) {
             selectedCount: 0,
             data: last_case.id ? cases.data : other_data
         }))
-        loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
+        // loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases), probably redundant, remove after testing
         dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
     }
 

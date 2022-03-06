@@ -232,7 +232,7 @@ function loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRa
     }
 
     updateDiscountRate(dispatch, country, discountRateConstants)
-    setHeating(dispatch, defaultHeatingState, defaultHeatingState, false)
+    setHeating(dispatch, defaultHeatingState, defaultHeatingState)
 }
 
 function setHeating(dispatch, current, planned, set_envelope = true) {
@@ -298,11 +298,6 @@ function fetchBpCaseData(dispatch) {
         {user_id: localStorage.getItem('user_id')})
 }
 
-function fetchRenovationData(case_id, dispatch, prefix) {
-    return fetch(BASE_URL + 'api/bp_renovation_data/' + case_id, "GET",
-        dispatch, {user_id: localStorage.getItem('user_id')}, prefix)
-}
-
 export {
     validateCase,
     addCase,
@@ -318,6 +313,5 @@ export {
     setEnvelopeDefaults,
     onBuildingTypeChange,
     fetchBpCaseData,
-    fetchRenovationData,
     updateCaseData
 }

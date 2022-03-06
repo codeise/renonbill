@@ -579,6 +579,11 @@ body {
     overflow-x: hidden;
 }
 
+.sliderTable .rdt_TableBody {
+    overflow-x: visible !important;
+}
+
+
 /*.row.equal {
     display: flex;
     flex-wrap: wrap;
@@ -633,10 +638,6 @@ body {
 .item-block {
     padding-right: 12px;
     padding-left: 12px;
-}
-
-.sliderTable .rdt_TableBody {
-    overflow-x: visible !important;
 }
 
 .input-range__slider-container {
@@ -709,4 +710,22 @@ body {
 }
 .bp-button-w{
     width: 155px
+}
+.select-dropdown-w{
+    width: 130px;
+}
+.cell {
+    width: 100px;
+}
+.cell .grow {
+     width: auto;
+     flex-grow: 1;
+ }
+
+.css-1w9j89e-menu{
+    position: relative !important;
+}
+.eDiUsm div:first-child{
+    position: absolute;
+    top: 3px;
 }
