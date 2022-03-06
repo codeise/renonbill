@@ -450,11 +450,6 @@ const defaultState = {
     BusinessPlan_nrGsValues: [],
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
-    BusinessPlan_dbInvestmentValues: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
     BusinessPlan_operationalCostsValues: [],
     BusinessPlan_operationalCostsRows: [],
     BusinessPlan_percentageFinanced: 0,
@@ -463,28 +458,8 @@ const defaultState = {
     BusinessPlan_bp_year: 0,
     BusinessPlan_investmentsID: 1,
     BusinessPlan_ocID: 1,
-    BusinessPlan_caseData: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_renovationData: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_dbOperationalCosts: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_dbDefaultOperationalCosts: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
     BusinessPlan_outputData: {
-        data: [],
+        data: {},
         isLoading: false,
         isError: false
     },
@@ -493,17 +468,6 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    BusinessPlan_schemeYear: 0,
-    BusinessPlan_resultsDataRows: [],
-    BusinessPlan_onBillComponentsDataRows: [],
-    BusinessPlan_energySavingsGeneratedDataRows: [],
-    BusinessPlan_renovationsDataRows: [],
-    BusinessPlan_investmentsDataRows: [],
-    BusinessPlan_operationalCostsDataRows: [],
-    BusinessPlan_revenuesDataRows: [],
-    BusinessPlan_cashDataRows: [],
-    BusinessPlan_energySavingsTotalDataRows: [],
-    BusinessPlan_graphValues: [],
 }
 
 const default_case_current_params = {

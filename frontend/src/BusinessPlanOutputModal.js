@@ -6,9 +6,9 @@ import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import {Bar, ComposedChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
 import {
-    BPDataTable,
+    BPDataTable, getBPData,
     getCashValuesColumns,
-    getEnergySavingsGeneratedColumns, getEnergySavingsTotalColumns, getInvestmentsColumns,
+    getEnergySavingsGeneratedColumns, getEnergySavingsTotalColumns, getGraphValues, getInvestmentsColumns,
     getOnBillComponentsColumns, getOperationalCostsTableColumns,
     getRenovationsColumns,
     getResultsColumns, getRevenuesColumns
@@ -17,17 +17,7 @@ import {
 function getVarsFromState(state, prefix) {
     return {
         projectParamsBpYear: state["Project_params"].bp_year,
-        schemeYear: state["BusinessPlan_schemeYear"],
-        graphValues: state["BusinessPlan_graphValues"],
-        resultsDataRows: state["BusinessPlan_resultsDataRows"],
-        onBillComponentsDataRows: state["BusinessPlan_onBillComponentsDataRows"],
-        energySavingsGeneratedDataRows: state["BusinessPlan_energySavingsGeneratedDataRows"],
-        renovationsDataRows: state["BusinessPlan_renovationsDataRows"],
-        investmentsDataRows: state["BusinessPlan_investmentsDataRows"],
-        operationalCostsDataRows: state["BusinessPlan_operationalCostsDataRows"],
-        revenuesDataRows: state["BusinessPlan_revenuesDataRows"],
-        cashValuesDataRows: state["BusinessPlan_cashDataRows"],
-        energySavingsTotalDataRows: state["BusinessPlan_energySavingsTotalDataRows"],
+        outputData: state["BusinessPlan_outputData"],
     }
 }
 
@@ -39,23 +29,12 @@ const BusinessPlanOutputModal = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state)
     const {handleClose} = props
-    const {
-        projectParamsBpYear,
-        schemeYear,
-        resultsDataRows,
-        onBillComponentsDataRows,
-        energySavingsGeneratedDataRows,
-        renovationsDataRows,
-        graphValues,
-        investmentsDataRows,
-        operationalCostsDataRows,
-        revenuesDataRows,
-        cashValuesDataRows,
-        energySavingsTotalDataRows
-    } = state
+    const {projectParamsBpYear, outputData} = state
+    const schemeYear = outputData.data?.scheme_year;
+    const graphValues = getGraphValues(outputData.data?.graph_values ?? []);
 
     let max_year = 0;
-    (graphValues ?? []).forEach(v => {
+    graphValues.forEach(v => {
         if (Object.keys(v).length > max_year) {
             max_year = Object.keys(v).length
         }
@@ -70,102 +49,102 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             "year": index + 1
         }));
     const graph_keys = ["investments", "operational_costs", "revenues", "profits", "cash_position"];
-    (graphValues ?? []).forEach(function (arr, i) {
+    graphValues.forEach(function (arr, i) {
         Object.keys(arr).forEach(function (key, index) {
             graph_values[index][graph_keys[i]] = arr[key]
         })
     })
 
-
     return (
-        <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={handleClose}
-               id="bpOutputModal">
-            <Modal.Header className="rb-modal-header">
-                <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                <Tabs defaultActiveKey="profile"
-                      id="uncontrolled-tab-example"
-                      className="border-bottom mb-3 ml-0 mr-0"
-                      activeKey={0}>
-                    <Tab eventKey={0} title="simplified">
-                        <Col sm="12" className="mt-2"><BPDataTable label={"Results"}
-                                                                   columns={getResultsColumns(projectParamsBpYear)}
-                                                                   data={resultsDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Onbill Components"}
-                                         columns={getOnBillComponentsColumns(projectParamsBpYear)}
-                                         data={onBillComponentsDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Energy savings generated each year (kWh/year)"}
-                                         columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                         data={energySavingsGeneratedDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Number of energy efficiency renovations"}
-                                         columns={getRenovationsColumns(projectParamsBpYear)}
-                                         data={renovationsDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
-                                         data={investmentsDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Operational Costs"}
-                                         columns={getOperationalCostsTableColumns(projectParamsBpYear)}
-                                         data={operationalCostsDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
-                                         data={revenuesDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
-                                         data={cashValuesDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-2">
-                            <BPDataTable label={"Total Energy Savings"}
-                                         columns={getEnergySavingsTotalColumns(schemeYear)}
-                                         data={energySavingsTotalDataRows}/>
-                        </Col>
-                        <Col sm="12" className="mt-5">
-                            <div className="mb-3" align="center">
-                                <Card>
-                                    <ComposedChart width={900} height={360} data={graph_values}>
-                                        <CartesianGrid strokeDasharray="3 3"
-                                                       vertical={false}
-                                                       horizontal={false}
-                                        />
-                                        <XAxis dataKey="year" domain={[0, 'dataMax']}/>
-                                        <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
-                                        <ReferenceLine y={0} stroke="#000"/>
-                                        <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                                        <Legend/>
-                                        <Bar dataKey="investments" fill="#373C78" barSize={25}/>
-                                        <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
-                                        <Bar dataKey="revenues" fill="#FAAF14" barSize={25}/>
-                                        <Scatter dataKey="profits" line={{stroke: "#505050", strokeWidth: 3}}
-                                                 fill="#505050"/>
-                                        <Scatter dataKey="cash_position" line={{stroke: "#C8C8C8", strokeWidth: 3}}
-                                                 fill="#C8C8C8"/>
-                                    </ComposedChart>
-                                </Card>
-                            </div>
-                        </Col>
-                    </Tab>
-                </Tabs>
-            </Modal.Body>
-            <Modal.Footer>
-                <div className="float-right mt-2">
-                    <Button className="rb-button rb-red-button mr-2"
-                            onClick={handleClose}>Cancel</Button>
-                </div>
-            </Modal.Footer>
-        </Modal>
+        !outputData.isLoading && !outputData.isError && Object.keys(outputData.data).length > 0 ?
+            <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={handleClose}
+                   id="bpOutputModal">
+                <Modal.Header className="rb-modal-header">
+                    <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
+                    <Tabs defaultActiveKey="profile"
+                          id="uncontrolled-tab-example"
+                          className="border-bottom mb-3 ml-0 mr-0"
+                          activeKey={0}>
+                        <Tab eventKey={0} title="simplified">
+                            <Col sm="12" className="mt-2"><BPDataTable label={"Results"}
+                                                                       columns={getResultsColumns(projectParamsBpYear)}
+                                                                       data={getBPData(outputData.data?.results ?? [], projectParamsBpYear, "name", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Onbill Components"}
+                                             columns={getOnBillComponentsColumns(projectParamsBpYear)}
+                                             data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", false)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Energy savings generated each year (kWh/year)"}
+                                             columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
+                                             data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", false)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Number of energy efficiency renovations"}
+                                             columns={getRenovationsColumns(projectParamsBpYear)}
+                                             data={getBPData(outputData.data?.number_of_renovations ?? [], projectParamsBpYear, "case_order", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
+                                             data={getBPData(outputData.data?.investments ?? [], projectParamsBpYear, "case_order", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Operational Costs"}
+                                             columns={getOperationalCostsTableColumns(projectParamsBpYear)}
+                                             data={getBPData(outputData.data?.operational_costs ?? [], projectParamsBpYear, "case_order", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
+                                             data={getBPData(outputData.data?.revenues ?? [], schemeYear, "case_order", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
+                                             data={getBPData(outputData.data?.cash_values ?? [], schemeYear, "name", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-2">
+                                <BPDataTable label={"Total Energy Savings"}
+                                             columns={getEnergySavingsTotalColumns(schemeYear)}
+                                             data={getBPData(outputData.data?.energy_savings_total ?? [], schemeYear, "case_order", true)}/>
+                            </Col>
+                            <Col sm="12" className="mt-5">
+                                <div className="mb-3" align="center">
+                                    <Card>
+                                        <ComposedChart width={900} height={360} data={graph_values}>
+                                            <CartesianGrid strokeDasharray="3 3"
+                                                           vertical={false}
+                                                           horizontal={false}
+                                            />
+                                            <XAxis dataKey="year" domain={[0, 'dataMax']}/>
+                                            <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
+                                            <ReferenceLine y={0} stroke="#000"/>
+                                            <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                                            <Legend/>
+                                            <Bar dataKey="investments" fill="#373C78" barSize={25}/>
+                                            <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
+                                            <Bar dataKey="revenues" fill="#FAAF14" barSize={25}/>
+                                            <Scatter dataKey="profits" line={{stroke: "#505050", strokeWidth: 3}}
+                                                     fill="#505050"/>
+                                            <Scatter dataKey="cash_position" line={{stroke: "#C8C8C8", strokeWidth: 3}}
+                                                     fill="#C8C8C8"/>
+                                        </ComposedChart>
+                                    </Card>
+                                </div>
+                            </Col>
+                        </Tab>
+                    </Tabs>
+                </Modal.Body>
+                <Modal.Footer>
+                    <div className="float-right mt-2">
+                        <Button className="rb-button rb-red-button mr-2"
+                                onClick={handleClose}>Cancel</Button>
+                    </div>
+                </Modal.Footer>
+            </Modal> : null
     );
 
-}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
+}, getPropsAreEqualFunction(getVarsFromState, () => null))
 
 export default BusinessPlanOutputModal

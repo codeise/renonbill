@@ -11,12 +11,10 @@ import {
     setCaretPosition
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
-import DataTable from "react-data-table-component";
 import {
     arrayItemUpdateAction,
     arrayUpdateAction,
     keyValueUpdateAction,
-    prefixUpdateAction
 } from "./actions";
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
@@ -28,9 +26,8 @@ import {
     addOperationalCostItem, BPDataTable, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
-    deleteUnusedInvestmentYears, getBPData, getBusinessPlanColumns,
-    getConsiderationsOBRColumns, getCustomColumns,
-    getGraphValues, getInvestmentsByName,
+    deleteUnusedInvestmentYears, getBusinessPlanColumns,
+    getConsiderationsOBRColumns, getCustomColumns, getInvestmentsByName,
     getOperationalCostsColumns,
     getOutputData,
     updateNrGsValues
@@ -58,6 +55,7 @@ function getVarsFromState(state, prefix) {
         bpYear: state[prefix + "bp_year"],
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
+        outputData: state[prefix + "outputData"]
     }
 }
 
@@ -113,7 +111,8 @@ const BusinessPlanTab = React.memo(function (props) {
         const considerationsOBRData = [
             {
                 consideration: '% of investment financed by FI',
-                value: <ConsiderationOBRTextInput id={"percentageFinanced"} value={percentageFinanced} min={0} max={100} label={"%"}/>
+                value: <ConsiderationOBRTextInput id={"percentageFinanced"} value={percentageFinanced} min={0} max={100}
+                                                  label={"%"}/>
             },
             {
                 consideration: 'FI Financing rate',
@@ -121,7 +120,8 @@ const BusinessPlanTab = React.memo(function (props) {
             },
             {
                 consideration: 'FI Financing duration',
-                value: <ConsiderationOBRTextInput id={"financingDuration"} value={financingDuration} min={1} label={"years"}/>
+                value: <ConsiderationOBRTextInput id={"financingDuration"} value={financingDuration} min={1}
+                                                  label={"years"}/>
             }
         ]
 
@@ -339,26 +339,13 @@ const BusinessPlanTab = React.memo(function (props) {
                         energy_savings: case_data.common_params.energy_savings
                     }, case_data.current_params, case_data.planned_params))
                 }, Promise.resolve()))
-                .then(() => getOutputData(dispatch, "BusinessPlan_outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
+                .then(() => getOutputData(dispatch, prefix + "outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
                         if (r.status === 400 && r.data["error"]) {
                             MySwal.fire({
                                 title: "Calculation Failed!",
                                 text: r.data["error"]
                             })
                         } else if (r.data) {
-                            const newSchemeYear = r.data.scheme_year
-                            dispatch(keyValueUpdateAction(prefix + "schemeYear", newSchemeYear))
-                            dispatch(keyValueUpdateAction(prefix + "resultsDataRows", getBPData(r.data.results, bpYear, "name", true)))
-                            dispatch(keyValueUpdateAction(prefix + "onBillComponentsDataRows", getBPData(r.data.on_bill_components, bpYear, "case_order", false)))
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsGeneratedDataRows", getBPData(r.data.energy_savings_generated, bpYear, "case_order", false)))
-                            dispatch(keyValueUpdateAction(prefix + "renovationsDataRows", getBPData(r.data.number_of_renovations, bpYear, "case_order", true)))
-                            dispatch(keyValueUpdateAction(prefix + "investmentsDataRows", getBPData(r.data.investments, bpYear, "case_order", true)))
-                            dispatch(keyValueUpdateAction(prefix + "operationalCostsDataRows", getBPData(r.data.operational_costs, bpYear, "case_order", true)))
-                            dispatch(keyValueUpdateAction(prefix + "revenuesDataRows", getBPData(r.data.revenues, newSchemeYear, "case_order", true)))
-                            dispatch(keyValueUpdateAction(prefix + "cashDataRows", getBPData(r.data.cash_values, newSchemeYear, "name", true)))
-                            dispatch(keyValueUpdateAction(prefix + "energySavingsTotalDataRows", getBPData(r.data.energy_savings_total, newSchemeYear, "case_order", true)))
-                            dispatch(keyValueUpdateAction(prefix + "graphValues", getGraphValues(r.data.graph_values)))
-
                             handleShow()
                         }
                     })
