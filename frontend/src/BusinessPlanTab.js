@@ -165,9 +165,9 @@ const BusinessPlanTab = React.memo(function (props) {
             )))
         }, [operationalCostsValues])
 
-        const BPLabelTextbox = ({id, field_name, minVal}) => {
+        const BPLabelTextbox = ({id, field_name, minVal, label}) => {
             return <label className="bp-textbox-label">
-                Onbill Component:
+                {label}
                 <TextInputControl id={id}
                                   value={selected_case ? selected_case.common_params[field_name] : ""}
                                   min={minVal}
@@ -407,13 +407,16 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "oc"} field_name={"on_bill_component"} minVal={0}/>
+                                    <BPLabelTextbox id={prefix + "oc"} field_name={"on_bill_component"} minVal={0}
+                                                    label={"Onbill Component:"}/>
                                 </Col>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "os"} field_name={"on_bill_scheme"} minVal={1}/>
+                                    <BPLabelTextbox id={prefix + "os"} field_name={"on_bill_scheme"} minVal={1}
+                                                    label={"Onbill Scheme: "}/>
                                 </Col>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "es"} field_name={"energy_savings"} minVal={0}/>
+                                    <BPLabelTextbox id={prefix + "es"} field_name={"energy_savings"} minVal={0}
+                                                    label={"Energy Savings: "}/>
                                 </Col>
                             </Row>
                         </Card>
