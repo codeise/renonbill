@@ -236,7 +236,9 @@ const LowerGraphs = React.memo(function (props) {
     const dispatch = props.dispatch
     const project_id = props.project_id
     const {project_params, mcnpvLabel, mcnpvData, params} = state
-    const {green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
+    const {graph_ymin, graph_ymax, green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
+    console.log("graph_ymin", graph_ymin)
+    console.log("graph_ymax", graph_ymax)
     const {
         lab_cond_loss, lab_dpbp_cb05, lab_irr_cb95, lab_irr_cvar, lab_irr_cvar_bp, lab_irr_var, lab_irr_var_bp,
         lab_loss, lab_mc_dpbp, lab_mc_irr, lab_mc_pbp, lab_mc_pi, lab_mc_van, lab_npv_cvar, lab_npv_cvar_bp,
@@ -297,7 +299,7 @@ const LowerGraphs = React.memo(function (props) {
                     <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 30}}>
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
-                        <YAxis type="number" dataKey="y" width={45} domain={['dataMin', 'dataMax']}
+                        <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]}
                                tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
