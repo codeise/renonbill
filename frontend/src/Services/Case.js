@@ -232,7 +232,7 @@ function loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRa
     }
 
     updateDiscountRate(dispatch, country, discountRateConstants)
-    setHeating(dispatch, defaultHeatingState, defaultHeatingState, false)
+    setHeating(dispatch, defaultHeatingState, defaultHeatingState)
 }
 
 function setHeating(dispatch, current, planned, set_envelope = true) {
