@@ -30,6 +30,7 @@ from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
+from casecalc.prepare_bp_report_file import create_bp_workbook
 from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
@@ -668,4 +669,43 @@ def search_investments(request, name):
     investments = BpInvestment.objects.all().filter(name__istartswith=name).order_by("name")
     investments_serializer = BpInvestmentSerializer(investments, many=True)
     return Response(investments_serializer.data, status=status.HTTP_200_OK)
-    
+
+
+@api_view(['POST'])
+def generate_bp_report(request):
+    response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    response['Content-Disposition'] = "attachment; filename=report.xlsx"
+    workbook = xlsxwriter.Workbook(response, {'in_memory': True})
+    worksheet = workbook.add_worksheet('test')
+    worksheet.write(0, 0, 'Hello Excel')
+    # worksheet = workbook.add_worksheet('Report')
+
+    input = {
+        "case_values": {
+            "1": {
+                "nr": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                "gs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                "onbill_component": 1000,
+                "onbill_scheme": 1,
+                "energy_savings": 1
+            }
+        },
+        "bp_list": {
+            "1": {"name": "name1", "1": 10, "2": 20, "3": 30, "4": 40, "5": 50, "6": 60, "7": 70, "8": 80, "9": 90, "10": 100},
+            "2": {"name": "name2", "1": 10, "2": 20, "3": 30, "4": 40, "5": 50, "6": 60, "7": 70, "8": 80, "9": 90, "10": 100}
+        },
+        "oc_list": {
+            "1":  ("name1", 1000),
+            "2":  ("name2", 1500)
+        },
+        "obr_list": {
+            "1": ("% of investment financed by FI", 50),
+            "2": ("FI Financing rate", 3),
+            "3": ("FI Financing duration", 10),
+        }
+    }
+    # input needs to be changed to request.data["input"]
+    # create_bp_workbook(workbook, worksheet, input, request.data["output"],
+                       # request.data["bp_year"], request.data["scheme_year"])
+    workbook.close()
+    return response

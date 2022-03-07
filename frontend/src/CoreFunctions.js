@@ -150,6 +150,17 @@ function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
     }
 }
 
+function downloadBpExcel(props, outputData, bp_year, scheme_year) {
+    const {dispatch} = props
+    return fetch(BASE_URL + 'api/generate_bp_report/', 'POST', dispatch, {
+        user_id: localStorage.getItem("user_id"),
+        output: outputData.data,
+        bp_year: bp_year,
+        scheme_year:scheme_year
+    }, null, null, null, true)
+        .then(r => downloadFile(r.data, "report.xlsx"))
+}
+
 export {
     fetchConsumptionData,
     fetchMonteCarloData,
@@ -168,5 +179,6 @@ export {
     resetMCNPV,
     resetRatingData,
     updateProjectRating,
-    constantsExist
+    constantsExist,
+    downloadBpExcel
 }

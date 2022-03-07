@@ -237,8 +237,6 @@ const LowerGraphs = React.memo(function (props) {
     const project_id = props.project_id
     const {project_params, mcnpvLabel, mcnpvData, params} = state
     const {graph_ymin, graph_ymax, green_graph, blue_graph, red_graph, bar_graph, print_values} = mcnpvData
-    console.log("graph_ymin", graph_ymin)
-    console.log("graph_ymax", graph_ymax)
     const {
         lab_cond_loss, lab_dpbp_cb05, lab_irr_cb95, lab_irr_cvar, lab_irr_cvar_bp, lab_irr_var, lab_irr_var_bp,
         lab_loss, lab_mc_dpbp, lab_mc_irr, lab_mc_pbp, lab_mc_pi, lab_mc_van, lab_npv_cvar, lab_npv_cvar_bp,

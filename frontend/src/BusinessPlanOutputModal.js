@@ -1,7 +1,7 @@
 import React from "react";
 import {Modal, Tab, Tabs} from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import {getPropsAreEqualFunction} from "./commonFunctions";
+import {downloadFile, fetch, getPropsAreEqualFunction} from "./commonFunctions";
 import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import {Bar, ComposedChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
@@ -13,6 +13,8 @@ import {
     getRenovationsColumns,
     getResultsColumns, getRevenuesColumns
 } from "./Services/BusinessPlan";
+import {BASE_URL} from "./environment_vars";
+import {downloadBpExcel} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -137,6 +139,10 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                     </Tabs>
                 </Modal.Body>
                 <Modal.Footer>
+                    <div className="float-right mt-2">
+                        <Button className="rb-button rb-blue-button mr-2"
+                                onClick={e => downloadBpExcel(props, outputData, projectParamsBpYear ,schemeYear)}>Download</Button>
+                    </div>
                     <div className="float-right mt-2">
                         <Button className="rb-button rb-red-button mr-2"
                                 onClick={handleClose}>Cancel</Button>
