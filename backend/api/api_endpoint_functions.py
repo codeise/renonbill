@@ -1,6 +1,8 @@
+import io
+
 from django.db.models import Q
 from django.contrib.auth.models import User
-from django.http import HttpResponse
+from django.http import HttpResponse, StreamingHttpResponse
 from rest_framework import status, permissions
 from rest_framework.decorators import api_view
 from rest_framework.renderers import JSONRenderer
@@ -675,11 +677,9 @@ def search_investments(request, name):
 def generate_bp_report(request):
     response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
     response['Content-Disposition'] = "attachment; filename=report.xlsx"
-    workbook = xlsxwriter.Workbook(response, {'in_memory': True})
-    worksheet = workbook.add_worksheet('test')
-    worksheet.write(0, 0, 'Hello Excel')
-    # worksheet = workbook.add_worksheet('Report')
 
+    workbook = xlsxwriter.Workbook(response, {'in_memory': True})
+    worksheet = workbook.add_worksheet("Report")
     input = {
         "case_values": {
             "1": {
@@ -705,7 +705,7 @@ def generate_bp_report(request):
         }
     }
     # input needs to be changed to request.data["input"]
-    # create_bp_workbook(workbook, worksheet, input, request.data["output"],
-                       # request.data["bp_year"], request.data["scheme_year"])
+    create_bp_workbook(workbook, worksheet, input, request.data["output"],
+                       request.data["bp_year"], request.data["scheme_year"])
     workbook.close()
     return response

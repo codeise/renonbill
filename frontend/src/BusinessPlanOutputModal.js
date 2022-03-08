@@ -30,7 +30,7 @@ function getPrefix(prefix = null) {
 const BusinessPlanOutputModal = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state)
-    const {handleClose} = props
+    const {handleClose, dispatch} = props
     const {projectParamsBpYear, outputData} = state
     const schemeYear = outputData.data?.scheme_year;
     const graphValues = getGraphValues(outputData.data?.graph_values ?? []);
@@ -141,7 +141,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                 <Modal.Footer>
                     <div className="float-right mt-2">
                         <Button className="rb-button rb-blue-button mr-2"
-                                onClick={e => downloadBpExcel(props, outputData, projectParamsBpYear ,schemeYear)}>Download</Button>
+                                onClick={e => downloadBpExcel(dispatch, outputData, projectParamsBpYear ,schemeYear)}>Download</Button>
                     </div>
                     <div className="float-right mt-2">
                         <Button className="rb-button rb-red-button mr-2"

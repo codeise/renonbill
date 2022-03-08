@@ -76,8 +76,11 @@ function generateReportExcel(dispatch, project_id, headerLabel, subHeaderLabel) 
             project_id: project_id,
             headerLabel: headerLabel,
             subHeaderLabel: subHeaderLabel
-        }, null, null, null, true)
-        .then(r => downloadFile(r.data, "report.xlsx"))
+        }, null, null, true)
+        .then(r => {
+            console.log("report r", r)
+            return downloadFile(r.data, "report.xlsx")
+        })
 }
 
 function exportProject(dispatch, project_id, project_name) {
@@ -150,14 +153,13 @@ function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
     }
 }
 
-function downloadBpExcel(props, outputData, bp_year, scheme_year) {
-    const {dispatch} = props
+function downloadBpExcel(dispatch, outputData, bp_year, scheme_year) {
     return fetch(BASE_URL + 'api/generate_bp_report/', 'POST', dispatch, {
         user_id: localStorage.getItem("user_id"),
         output: outputData.data,
         bp_year: bp_year,
         scheme_year:scheme_year
-    }, null, null, null, true)
+    }, null, null, true)
         .then(r => downloadFile(r.data, "report.xlsx"))
 }
 
