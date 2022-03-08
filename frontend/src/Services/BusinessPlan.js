@@ -339,6 +339,48 @@ const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
     </React.Fragment>
 }
 
+function getBPReportDataFromState(state) {
+    const nrGsValues = state["BusinessPlan_nrGsValues"];
+    const investmentValues = state["BusinessPlan_investmentsValues"]
+    const operationalCostsValues = state["BusinessPlan_operationalCostsValues"]
+    const bp_cases = state["BusinessPlan_CasesTable_cases"].data;
+
+    const get_bp_case = id => bp_cases.find(c => c.id === id);
+
+    const get_obj_consecutive = arr => {
+        let obj = {}
+        for (let i = 1; i <= arr.length; i++) {
+            obj[i] = arr[i - 1];
+        }
+        return obj
+    }
+
+    return {
+        "case_values": get_obj_consecutive(nrGsValues.map(case_nrGsValues => {
+            return {
+                nr: Object.keys(case_nrGsValues.nrValues).map(nr_key => case_nrGsValues.nrValues[nr_key]),
+                gs: Object.keys(case_nrGsValues.nrValues).map(gs_key => case_nrGsValues.gsValues[gs_key]),
+                onbill_component: get_bp_case(case_nrGsValues.case_id).common_params.on_bill_component,
+                onbill_scheme: get_bp_case(case_nrGsValues.case_id).common_params.on_bill_scheme,
+                energy_savings: get_bp_case(case_nrGsValues.case_id).common_params.energy_savings,
+            }
+        })),
+        "bp_list": get_obj_consecutive(investmentValues.map(investment => {
+            const years_obj = _.omit(investment, ['id', 'name'])
+            return {
+                name: investment.name,
+                ...get_obj_consecutive(Object.keys(years_obj).map(_key => years_obj[_key]))
+            }
+        })),
+        "oc_list": get_obj_consecutive(operationalCostsValues.map(oc => [oc.name, oc.value])),
+        "obr_list": {
+            1: state["BusinessPlan_percentageFinanced"],
+            2: state["BusinessPlan_financingRate"],
+            3: state["BusinessPlan_financingDuration"]
+        }
+    }
+}
+
 export {
     addInvestment,
     addInvestmentValue,
@@ -366,5 +408,6 @@ export {
     getRenovationsColumns,
     BPTextField,
     BPDataTable,
-    getBPData
+    getBPData,
+    getBPReportDataFromState
 }

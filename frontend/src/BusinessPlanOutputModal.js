@@ -6,7 +6,7 @@ import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import {Bar, ComposedChart, CartesianGrid, ReferenceLine, Tooltip, XAxis, YAxis, Scatter, Legend} from "recharts";
 import {
-    BPDataTable, getBPData,
+    BPDataTable, getBPData, getBPReportDataFromState,
     getCashValuesColumns,
     getEnergySavingsGeneratedColumns, getEnergySavingsTotalColumns, getGraphValues, getInvestmentsColumns,
     getOnBillComponentsColumns, getOperationalCostsTableColumns,
@@ -141,7 +141,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                 <Modal.Footer>
                     <div className="float-right mt-2">
                         <Button className="rb-button rb-blue-button mr-2"
-                                onClick={e => downloadBpExcel(dispatch, outputData, projectParamsBpYear ,schemeYear)}>Download</Button>
+                                onClick={e => downloadBpExcel(dispatch, outputData, projectParamsBpYear, schemeYear, getBPReportDataFromState(props.state))}>Download</Button>
                     </div>
                     <div className="float-right mt-2">
                         <Button className="rb-button rb-red-button mr-2"

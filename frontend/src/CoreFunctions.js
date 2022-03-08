@@ -153,12 +153,13 @@ function updateProjectRating(dispatch, project_id, params, selected_cases_ids) {
     }
 }
 
-function downloadBpExcel(dispatch, outputData, bp_year, scheme_year) {
+function downloadBpExcel(dispatch, outputData, bp_year, scheme_year, input_dict) {
     return fetch(BASE_URL + 'api/generate_bp_report/', 'POST', dispatch, {
         user_id: localStorage.getItem("user_id"),
+        input: input_dict,
         output: outputData.data,
         bp_year: bp_year,
-        scheme_year:scheme_year
+        scheme_year: scheme_year
     }, null, null, true)
         .then(r => downloadFile(r.data, "report.xlsx"))
 }

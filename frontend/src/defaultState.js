@@ -74,7 +74,7 @@ const default_case_common_params = {
 
 const business_renovation_data = {
     on_bill_component: 0,
-    on_bill_scheme: 0,
+    on_bill_scheme: 1,
     energy_savings: 0,
 }
 
