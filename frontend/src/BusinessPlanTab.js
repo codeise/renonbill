@@ -479,7 +479,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                 onClick={calculate} disabled={calculateLabel === "Calculating..."}>{calculateLabel}</Button>
                     </Col>
                     <Col sm="12">
-                        {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}/> : ""}
+                        {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose} dispatch={dispatch}/> : ""}
                     </Col>
 
                 </Row>
