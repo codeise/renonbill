@@ -214,25 +214,10 @@ const BusinessPlanTab = React.memo(function (props) {
                 id: id,
                 name:
                     <div className='select-dropdown-w mt-2 mb-2'>
-                        {<AsyncSelect
-                            cacheOptions
-                            defaultOptions
-                            loadOptions={promiseOptions}
-                            components={{
-                                LoadingIndicator: null
-                            }}
-                            id={id + "name"}
-                            prefix={prefix}
-                            key={"name"}
-                            inputValue={item ? item["name"] : ""}
-                            onInputChange={(value, action) => {
-                                if (action.action === "input-change") {
-                                    dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id,
-                                        "name", value))
-                                }
-                            }}
-                            menuPlacement={"top"}
-                        />}
+                        <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
+                                   toUpdate={"investmentsValues"}
+                                   setFocus={setCurrentFocus}/>
+
                     </div>,
                 ...createObjectByYears(projectParamsBpYear, i =>
                     <TextInputControl key={i} value={item["year" + i]} id={id + "year" + i} min={0} is_integer_input={false}
