@@ -370,7 +370,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
         return (
             <div>
-                <div className="mb-5 mt-5 container scroll-group">
+                <div className="mb-5 mt-5 scroll-group">
                     <Row className="border rounded-top pt-1 pb-1"
                          style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500"}}>
                         <Col sm="2">
