@@ -246,6 +246,10 @@ function createObjectByYears(years, val) {
     return obj
 }
 
+function hasDuplicates(array) {
+    return (new Set(array)).size !== array.length;
+}
+
 function createObjectByCaseCount(val) {
     let obj = {}
     obj['case_id'] = val().case_id
@@ -301,5 +305,6 @@ export {
     createObjectByYears,
     createObjectByCaseCount,
     addYearToInvestments,
-    addAdditionYears
+    addAdditionYears,
+    hasDuplicates
 }

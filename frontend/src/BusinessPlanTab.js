@@ -7,7 +7,7 @@ import {
     createObjectByYears,
     dispatchSetField,
     getCaretPosition,
-    getPropsAreEqualFunction,
+    getPropsAreEqualFunction, hasDuplicates,
     setCaretPosition
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
@@ -36,6 +36,7 @@ import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import AsyncSelect from "react-select/async";
+import {BusinessPlan_calculateLabel_default} from "./defaultState";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -55,7 +56,8 @@ function getVarsFromState(state, prefix) {
         bpYear: state[prefix + "bp_year"],
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
-        outputData: state[prefix + "outputData"]
+        outputData: state[prefix + "outputData"],
+        calculateLabel: state[prefix + "calculateLabel"]
     }
 }
 
@@ -79,6 +81,7 @@ const BusinessPlanTab = React.memo(function (props) {
             financingDuration,
             projectParamsBpYear,
             bpYear,
+            calculateLabel
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -92,6 +95,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
+        const setCalculateLabel = l => dispatch(keyValueUpdateAction(prefix + "calculateLabel", l))
 
         const ConsiderationOBRTextInput = ({id, value, min, max, label}) => {
             return <div className="d-flex"><TextInputControl min={min} max={max} value={value}
@@ -215,8 +219,8 @@ const BusinessPlanTab = React.memo(function (props) {
                 name:
                     <div className='select-dropdown-w mt-2 mb-2'>
                         <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"} item={item}
-                                   toUpdate={"investmentsValues"}
-                                   setFocus={setCurrentFocus}/>
+                                     toUpdate={"investmentsValues"}
+                                     setFocus={setCurrentFocus}/>
 
                     </div>,
                 ...createObjectByYears(projectParamsBpYear, i =>
@@ -305,36 +309,67 @@ const BusinessPlanTab = React.memo(function (props) {
             updateCaseData(dispatch, cases.data, newSelectedCase, prefix + "CasesTable_cases")
         }
 
+        //Temporary front-end validation until all calculate isn't moved to a single route where the validation can be moved to backend
+        function validateInput() {
+            for (let i = 0; i < investmentsValues.length; i++) {
+                if (!investmentsValues[i].name) return "Investments' names cannot be empty!"
+            }
+
+            for (let i = 0; i < operationalCostsValues.length; i++) {
+                if (!operationalCostsValues[i].name) return "Operational Costs' names cannot be empty!"
+            }
+
+            if (hasDuplicates(investmentsValues.map(e => e.name))) {
+                return "Investments' names should be unique"
+            }
+
+            if (hasDuplicates(operationalCostsValues.map(e => e.name))) {
+                return "Operational costs' names should be unique"
+            }
+
+            return ""
+        }
+
         function calculate() {
-            addInvestments(investmentsValues)
-                .then(() => addInvestmentValues())
-                .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
-                .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
-                .then(() => addBpCases(dispatch, bpYear, nrGsValues))
-                .then(() => cases.data.reduce((p, item) => {
-                    return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
-                }, Promise.resolve()))
-                .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
-                .then(() => addOBRData())
-                .then(() => cases.data.reduce((p, case_data) => {
-                    return p.then(() => editCase(dispatch, case_data.id, project_id, {
-                        ...case_data.common_params,
-                        on_bill_component: case_data.common_params.on_bill_component,
-                        on_bill_scheme: case_data.common_params.on_bill_scheme,
-                        energy_savings: case_data.common_params.energy_savings
-                    }, case_data.current_params, case_data.planned_params))
-                }, Promise.resolve()))
-                .then(() => getOutputData(dispatch, prefix + "outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
-                        if (r.status === 400 && r.data["error"]) {
-                            MySwal.fire({
-                                title: "Calculation Failed!",
-                                text: r.data["error"]
-                            })
-                        } else if (r.data) {
-                            handleShow()
-                        }
-                    })
-                )
+            const validation_error = validateInput()
+            if (validation_error) {
+                MySwal.fire({
+                    title: "Input Validation Failed!",
+                    text: validation_error
+                })
+            } else {
+                setCalculateLabel("Calculating...");
+                addInvestments(investmentsValues)
+                    .then(() => addInvestmentValues())
+                    .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
+                    .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
+                    .then(() => addBpCases(dispatch, bpYear, nrGsValues))
+                    .then(() => cases.data.reduce((p, item) => {
+                        return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
+                    }, Promise.resolve()))
+                    .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
+                    .then(() => addOBRData())
+                    .then(() => cases.data.reduce((p, case_data) => {
+                        return p.then(() => editCase(dispatch, case_data.id, project_id, {
+                            ...case_data.common_params,
+                            on_bill_component: case_data.common_params.on_bill_component,
+                            on_bill_scheme: case_data.common_params.on_bill_scheme,
+                            energy_savings: case_data.common_params.energy_savings
+                        }, case_data.current_params, case_data.planned_params))
+                    }, Promise.resolve()))
+                    .then(() => getOutputData(dispatch, prefix + "outputData", project_id, project_cases.data.map(c => c.id)).then(r => {
+                            if (r.status === 400 && r.data["error"]) {
+                                MySwal.fire({
+                                    title: "Calculation Failed!",
+                                    text: r.data["error"]
+                                })
+                            } else if (r.data) {
+                                handleShow()
+                            }
+                            setCalculateLabel(BusinessPlan_calculateLabel_default)
+                        })
+                    )
+            }
         }
 
         const promiseOptions = (inputValue) => {
@@ -441,7 +476,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
-                                onClick={calculate}>Calculate</Button>
+                                onClick={calculate} disabled={calculateLabel === "Calculating..."}>{calculateLabel}</Button>
                     </Col>
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}/> : ""}

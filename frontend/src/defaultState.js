@@ -294,6 +294,7 @@ const FinancialAnalysis_mcnpvLabel_default = "Run"
 const ProjectRating_updateLabel_default = "Update"
 const NonEnergyBenefits_updateLabel_default = "Update"
 const Erv_calculateLabel_default = "Calculate"
+const BusinessPlan_calculateLabel_default = "Calculate"
 const FinancialAnalysis_mcnpvData_default = {
     green_graph: [],
     blue_graph: [],
@@ -468,6 +469,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
+    BusinessPlan_calculateLabel: BusinessPlan_calculateLabel_default
 }
 
 const default_case_current_params = {
@@ -512,5 +514,6 @@ export {
     Erv_calculateLabel_default,
     FinancialAnalysis_mcnpvData_default,
     Project_EngineeringAnalysis_monteCarloData_default,
-    BusinessPlan_years_default
+    BusinessPlan_years_default,
+    BusinessPlan_calculateLabel_default
 }
