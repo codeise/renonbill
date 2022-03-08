@@ -36,6 +36,7 @@ import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import AsyncSelect from "react-select/async";
+import Form from "react-bootstrap/Form";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -369,6 +370,160 @@ const BusinessPlanTab = React.memo(function (props) {
 
         return (
             <div>
+                <div className="mb-5 mt-5 container scroll-group">
+                    <Row className="border rounded-top pt-1 pb-1"
+                         style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500"}}>
+                        <Col sm="2">
+                            Investment name
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year1</div>
+
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year2</div>
+
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year3</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year4</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year5</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year6</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year7</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year8</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year9</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year10</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year11</div>
+                        </Col>
+
+                    </Row>
+                    <Row className="border pt-2 pb-2" style={{backgroundColor: '#ffffff'}}>
+                        <Col sm="2">
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+
+
+                    </Row>
+                </div>
                 <Row>
                     <Col sm="2">
                         <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns}>
