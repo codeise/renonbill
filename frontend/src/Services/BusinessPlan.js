@@ -374,9 +374,9 @@ function getBPReportDataFromState(state) {
         })),
         "oc_list": get_obj_consecutive(operationalCostsValues.map(oc => [oc.name, oc.value])),
         "obr_list": {
-            1: state["BusinessPlan_percentageFinanced"],
-            2: state["BusinessPlan_financingRate"],
-            3: state["BusinessPlan_financingDuration"]
+            1: ["% of investment financed by FI", state["BusinessPlan_percentageFinanced"]],
+            2: ["FI Financing rate", state["BusinessPlan_financingRate"]],
+            3: ["FI Financing duration", state["BusinessPlan_financingDuration"]]
         }
     }
 }
