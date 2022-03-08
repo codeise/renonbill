@@ -680,32 +680,12 @@ def generate_bp_report(request):
 
     workbook = xlsxwriter.Workbook(response, {'in_memory': True})
     worksheet = workbook.add_worksheet("Report")
-    input = {
-        "case_values": {
-            "1": {
-                "nr": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-                "gs": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-                "onbill_component": 1000,
-                "onbill_scheme": 1,
-                "energy_savings": 1
-            }
-        },
-        "bp_list": {
-            "1": {"name": "name1", "1": 10, "2": 20, "3": 30, "4": 40, "5": 50, "6": 60, "7": 70, "8": 80, "9": 90, "10": 100},
-            "2": {"name": "name2", "1": 10, "2": 20, "3": 30, "4": 40, "5": 50, "6": 60, "7": 70, "8": 80, "9": 90, "10": 100}
-        },
-        "oc_list": {
-            "1":  ("name1", 1000),
-            "2":  ("name2", 1500)
-        },
-        "obr_list": {
-            "1": ("% of investment financed by FI", 50),
-            "2": ("FI Financing rate", 3),
-            "3": ("FI Financing duration", 10),
-        }
-    }
-    # input needs to be changed to request.data["input"]
-    create_bp_workbook(workbook, worksheet, input, request.data["output"],
+    worksheet.set_column('A:A', 30)
+    worksheet.set_column('B:B', 30)
+    worksheet.set_column('C:C', 25)
+    worksheet.set_column('D:AZ', 20)
+
+    create_bp_workbook(workbook, worksheet, request.data["input"], request.data["output"],
                        request.data["bp_year"], request.data["scheme_year"])
     workbook.close()
     return response

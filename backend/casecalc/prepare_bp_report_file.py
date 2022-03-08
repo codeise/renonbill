@@ -9,12 +9,15 @@ def create_bp_workbook(workbook, worksheet, input, output, bp_year, scheme_year)
 
 
 def set_formats(workbook):
-    section_name = workbook.add_format({'font_name': 'Calibri', 'font_size': 16, 'align': 'center', 'valign': 'top'})
-    table_name = workbook.add_format({'font_name': 'Calibri', 'font_size': 16, 'align': 'center', 'valign': 'top'})
-    column_name = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 12,
+    section_name = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 20,
                                       'align': 'center', 'valign': 'top'})
-    row_name = workbook.add_format({'font_name': 'Calibri', 'font_size': 12, 'align': 'center', 'valign': 'top'})
-    cell = workbook.add_format({'font_name': 'Calibri', 'font_size': 12, 'align': 'center', 'valign': 'top'})
+    table_name = workbook.add_format({'bold': True, 'font_name': 'Calibri', 'font_size': 14, 'valign': 'top'})
+    column_name = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'bg_color': '#D9E1F2',
+                                        'align': 'center', 'valign': 'vcenter',
+                                        'bottom': 1, 'top': 1, 'text_wrap': True})
+    row_name = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, 'valign': 'bottom'})
+    cell = workbook.add_format({'font_name': 'Calibri', 'font_size': 11, "bg_color": '#F2F2F2',
+                                        'align': 'center', 'valign': 'bottom', 'bottom': 1, 'top': 1})
     return section_name, table_name, column_name, row_name, cell
 
 
@@ -150,7 +153,8 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
         table_initial_y += 1
         for revenue_key in revenue.keys():
             if revenue_key == "name":
-                if revenue_key in ["Total Revenues", "Total Net Profits", "Cumulated Net Profits", "Rate of Interests"]:
+                if revenue[revenue_key] in \
+                        ["Total Revenues", "Total Net Profits", "Cumulated Net Profits", "Rate of Interests"]:
                     worksheet.write(table_initial_y, 2, revenue[revenue_key], row_name)
                 else:
                     worksheet.write(table_initial_y, 2, "Case " + str(revenue[revenue_key]), row_name)
@@ -175,7 +179,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
         table_initial_y += 1
         for est_key in est.keys():
             if est_key == "name":
-                if est_key in ["Total Energy Savings", "Cumulated Energy Savings"]:
+                if est[est_key] in ["Total Energy Savings", "Cumulated Energy Savings"]:
                     worksheet.write(table_initial_y, 2, est[est_key], row_name)
                 else:
                     worksheet.write(table_initial_y, 2, "Case " + str(est[est_key]), row_name)
