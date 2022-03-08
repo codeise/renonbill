@@ -74,7 +74,7 @@ const default_case_common_params = {
 
 const business_renovation_data = {
     on_bill_component: 0,
-    on_bill_scheme: 0,
+    on_bill_scheme: 1,
     energy_savings: 0,
 }
 
@@ -294,6 +294,7 @@ const FinancialAnalysis_mcnpvLabel_default = "Run"
 const ProjectRating_updateLabel_default = "Update"
 const NonEnergyBenefits_updateLabel_default = "Update"
 const Erv_calculateLabel_default = "Calculate"
+const BusinessPlan_calculateLabel_default = "Calculate"
 const FinancialAnalysis_mcnpvData_default = {
     green_graph: [],
     blue_graph: [],
@@ -450,11 +451,6 @@ const defaultState = {
     BusinessPlan_nrGsValues: [],
     BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
-    BusinessPlan_dbInvestmentValues: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
     BusinessPlan_operationalCostsValues: [],
     BusinessPlan_operationalCostsRows: [],
     BusinessPlan_percentageFinanced: 0,
@@ -463,42 +459,17 @@ const defaultState = {
     BusinessPlan_bp_year: 0,
     BusinessPlan_investmentsID: 1,
     BusinessPlan_ocID: 1,
-    BusinessPlan_caseData: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_renovationData: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_dbOperationalCosts: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
-    BusinessPlan_dbDefaultOperationalCosts: {
-        data: [],
-        isLoading: false,
-        isError: false
-    },
     BusinessPlan_outputData: {
+        data: {},
+        isLoading: false,
+        isError: false
+    },
+    BusinessPlan_searchedInvestmentsResult:{
         data: [],
         isLoading: false,
         isError: false
     },
-    BusinessPlan_schemeYear: 0,
-    BusinessPlan_resultsDataRows: [],
-    BusinessPlan_onBillComponentsDataRows: [],
-    BusinessPlan_energySavingsGeneratedDataRows: [],
-    BusinessPlan_renovationsDataRows: [],
-    BusinessPlan_investmentsDataRows: [],
-    BusinessPlan_operationalCostsDataRows: [],
-    BusinessPlan_revenuesDataRows: [],
-    BusinessPlan_cashDataRows: [],
-    BusinessPlan_energySavingsTotalDataRows: [],
-    BusinessPlan_graphValues: [],
+    BusinessPlan_calculateLabel: BusinessPlan_calculateLabel_default
 }
 
 const default_case_current_params = {
@@ -543,5 +514,6 @@ export {
     Erv_calculateLabel_default,
     FinancialAnalysis_mcnpvData_default,
     Project_EngineeringAnalysis_monteCarloData_default,
-    BusinessPlan_years_default
+    BusinessPlan_years_default,
+    BusinessPlan_calculateLabel_default
 }

@@ -1,6 +1,8 @@
+import io
+
 from django.db.models import Q
 from django.contrib.auth.models import User
-from django.http import HttpResponse
+from django.http import HttpResponse, StreamingHttpResponse
 from rest_framework import status, permissions
 from rest_framework.decorators import api_view
 from rest_framework.renderers import JSONRenderer
@@ -30,6 +32,7 @@ from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
+from casecalc.prepare_bp_report_file import create_bp_workbook
 from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
@@ -661,3 +664,28 @@ def get_oc_default_values(request, project_id):
             data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
             oc_response.append(data)
     return Response(oc_response, status=status.HTTP_200_OK)
+
+
+@api_view(['GET'])
+def search_investments(request, name):
+    investments = BpInvestment.objects.all().filter(name__istartswith=name).order_by("name")
+    investments_serializer = BpInvestmentSerializer(investments, many=True)
+    return Response(investments_serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def generate_bp_report(request):
+    response = HttpResponse(content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    response['Content-Disposition'] = "attachment; filename=report.xlsx"
+
+    workbook = xlsxwriter.Workbook(response, {'in_memory': True})
+    worksheet = workbook.add_worksheet("Report")
+    worksheet.set_column('A:A', 30)
+    worksheet.set_column('B:B', 30)
+    worksheet.set_column('C:C', 25)
+    worksheet.set_column('D:AZ', 20)
+
+    create_bp_workbook(workbook, worksheet, request.data["input"], request.data["output"],
+                       request.data["bp_year"], request.data["scheme_year"])
+    workbook.close()
+    return response

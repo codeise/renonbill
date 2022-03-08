@@ -107,43 +107,43 @@ const CasesTable = React.memo(function (props) {
             sortable: true,
         },
         {
-            name: 'Floor Area',
+            name: 'Floor Area (m2)',
             selector: 'common_params.floor_area',
             sortable: true,
         },
         {
-            name: 'Invest.',
+            name: 'Invest. (€)',
             selector: 'fixed_costs.total_case_cost',
             sortable: true,
         },
         {
-            name: 'Net Inv.',
+            name: 'Net Inv. (€)',
             selector: 'fixed_costs.cost_loan_bonus',
             sortable: true,
         },
         {
-            name: 'NPV',
+            name: 'NPV (€)',
             selector: 'fixed_costs.qvan',
             sortable: true,
         },
         {
-            name: 'NPV/m2',
+            name: 'NPV/m2 (€/m2)',
             selector: 'fixed_costs.qvan_m2',
             sortable: true,
         },
         {
-            name: 'IRR',
+            name: 'IRR (%)',
             selector: 'fixed_costs.qirr',
             sortable: true,
         },
         {
-            name: 'IRR-DRate',
+            name: 'IRR-DRate (%)',
             selector: 'fixed_costs.qirr_discount',
             sortable: true,
             cell: row => _parseInputFloat(parseFloat(row.fixed_costs.qirr_discount).toFixed(2))
         },
         {
-            name: 'DRate',
+            name: 'DRate (%)',
             selector: 'fixed_costs.discount_rate',
             sortable: true,
             cell: row => _parseInputFloat(parseFloat(row.fixed_costs.discount_rate).toFixed(2))
@@ -284,7 +284,7 @@ const CasesTable = React.memo(function (props) {
             selectedCount: 0,
             data: last_case.id ? cases.data : other_data
         }))
-        loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases)
+        // loadDefaultInput(floor_count, floor_area, caseInfoConstants, discountRateConstants, dispatch, cases), probably redundant, remove after testing
         dispatch(keyValueUpdateAction("Project_EditCase_validationErrors", {}))
     }
 

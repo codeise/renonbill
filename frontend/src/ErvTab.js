@@ -28,7 +28,8 @@ function getVarsFromState(state, prefix) {
         calculateLabel1: state[prefix + "calculateLabel1"],
         calculateLabel2: state[prefix + "calculateLabel2"],
         calculateLabel3: state[prefix + "calculateLabel3"],
-        calculateLabel4: state[prefix + "calculateLabel4"]
+        calculateLabel4: state[prefix + "calculateLabel4"],
+        erv_params: state[prefix + "params"]
     }
 }
 
@@ -41,7 +42,7 @@ const ErvTab = React.memo(function (props) {
     const prefix = getPrefix()
     const state = getVarsFromState(props.state, prefix)
     const {dispatch, project_id} = props
-    const {params, project_params, project_cases, cases, outputData} = state
+    const {params, project_params, project_cases, cases, outputData, erv_params} = state
     const {time_horizon_years} = project_params //vita
 
     const {
@@ -50,11 +51,22 @@ const ErvTab = React.memo(function (props) {
         obr2_bill_savings, obr2_max_onBill, obr2_tenure, obr2_amount_util, obr2_amount_bank, obr2_onBill_amount
     } = outputData
 
+    const {
+        obf1_avg_calc_years,
+        obf2_avg_calc_years,
+        obr1_avg_calc_years,
+        obr2_avg_calc_years
+    } = erv_params
+
     let selectedCase = null
     if (cases.selected.length === 1) {
-        selectedCase = cases.selected[0]
+        let newSelected = cases.data.filter(c => {
+            if (c.id === cases.selected[0].id) return c;
+        })
+        selectedCase = newSelected[0]
     }
     const inputsDisabled = !selectedCase
+    const dwill_count = ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "")
 
     const setParam = (key, value) => dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
 
@@ -64,6 +76,7 @@ const ErvTab = React.memo(function (props) {
 
     useEffect(() => {
         if (selectedCase) {
+            selectedCase = cases.selected[0]
             dispatch(prefixUpdateAction(prefix + "params", _.pick(selectedCase.common_params,
                 Object.keys(Erv_params_default))))
         } else if (cases.selectedCount === 0) {
@@ -151,20 +164,21 @@ const ErvTab = React.memo(function (props) {
                 </Col>
                 <Col sm="6" className="mt-3">
                     <Card className="h-100">
+                        <h5 className="card-title ml-3 mt-2">Onbill Financing</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obf1_avg_calc_years", true,
-                                    1, time_horizon_years)}
+                                    1, time_horizon_years, "years")}
                                 {getField("Tenure,", "obf1_tenure", true, 1, undefined,
                                     "years")}
                                 {getField("Utility WACC", "obf1_utility_WACC", false, 0, undefined,
-                                    null, "mb-2")}
+                                    "%", "mb-2")}
                                 {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
                                 {getCalculateButton('erv_first_case/', 1)}
 
-                                {getOutputField("Bill Savings,", "12 Years", obf1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obf1_avg_calc_years + " Years", obf1_bill_savings, "mt-3")}
                                 {getOutputField(" OnBill Amount,", "€ / month", obf1_onBill_amount, "mt-3")}
                             </Form>
                         </Card.Body>
@@ -173,19 +187,20 @@ const ErvTab = React.memo(function (props) {
                 </Col>
                 <Col sm="6" className="mt-3">
                     <Card>
+                        <h5 className="card-title ml-3 mt-2">Onbill Financing With Golden Rule</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obf2_avg_calc_years", true,
-                                    1, time_horizon_years)}
-                                {getField("Golden rule", "obf2_golden_rule", false, 0, 100)}
-                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, undefined)}
+                                    1, time_horizon_years, "years")}
+                                {getField("Golden rule", "obf2_golden_rule", false, 0, 100, "%")}
+                                {getField("Utility WACC", "obf2_utility_WACC", false, 0, undefined, "%")}
                                 {getField("OnBill Amount,", "obf2_onBill_amount", false, 1, undefined,
                                     "€ / month / dwill", "mt-3 mb-2")}
 
                                 {getCalculateButton('erv_second_case/', 2)}
 
-                                {getOutputField("Bill Savings,", "12 Years / 5 dwill", obf2_bill_savings, "mt-3")}
-                                {getOutputField("Max OnBill,", "€ / month / dwill", obf2_max_onBill, "mt-3")}
+                                {getOutputField("Bill Savings,", obf2_avg_calc_years + " Years / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obf2_bill_savings, "mt-3")}
+                                {getOutputField("Max OnBill,", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obf2_max_onBill, "mt-3")}
                                 {getOutputField("Tenure,", "years", obf2_tenure, "mt-3")}
                             </Form>
                         </Card.Body>
@@ -195,14 +210,15 @@ const ErvTab = React.memo(function (props) {
             <Row className="mt-3">
                 <Col sm="6">
                     <Card className="h-100">
+                        <h5 className="card-title ml-3 mt-2">Onbill Repayment</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obr1_avg_calc_years", true,
-                                    1, time_horizon_years)}
+                                    1, time_horizon_years, "years")}
                                 {getField("Tenure,", "obr1_tenure", true, 1, undefined,
                                     "years")}
-                                {getField("Utility Margin", "obr1_utility_margin", false, 0, undefined)}
-                                {getField("Bank Rate", "obr1_bank_rate", false, 0, undefined)}
+                                {getField("Utility Margin", "obr1_utility_margin", false, 0, undefined, "%")}
+                                {getField("Bank Rate", "obr1_bank_rate", false, 0, undefined, "%")}
                                 {getField(null, null, null, undefined, undefined,
                                     null, "mb-2", {visibility: 'hidden'})}
 
@@ -212,22 +228,23 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month", obr1_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month", obr1_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month", obr1_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", obr1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
                 </Col>
                 <Col sm="6">
                     <Card>
+                        <h5 className="card-title ml-3 mt-2">Onbill Repayment With Golden Rule</h5>
                         <Card.Body>
                             <Form className="font-size-95">
                                 {getField("Average Calculation Years", "obr2_avg_calc_years", true,
-                                    1, time_horizon_years)}
-                                {getField("Golden rule", "obr2_golden_rule", false, 0, 100)}
+                                    1, time_horizon_years, "years")}
+                                {getField("Golden rule", "obr2_golden_rule", false, 0, 100, "%")}
                                 {getField("Utility Margin", "obr2_utility_margin", false, 0,
-                                    undefined, null, "mt-3 mb-2")}
+                                    undefined, "%", "mt-3 mb-2")}
                                 {getField("Bank Rate", "obr2_bank_rate", false, 0, undefined,
-                                    null, "mt-3 mb-2")}
+                                    "%", "mt-3 mb-2")}
                                 {getField("Invest. Repayment,", "obr2_invest_repayment", false, 1, undefined,
                                     "€ / month", "mt-3")}
 
@@ -237,8 +254,8 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month", obr2_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month", obr2_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month", obr2_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", "12 Years", obr2_bill_savings, "mt-3")}
-                                {getOutputField("Max OnBill,", "€ / month / dwill", obr2_max_onBill, "mt-3")}
+                                {getOutputField("Bill Savings,", obr2_avg_calc_years + " Years", obr2_bill_savings, "mt-3")}
+                                {getOutputField("Max OnBill,", "€ / month / " + dwill_count + " dwill", obr2_max_onBill, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
