@@ -4,7 +4,7 @@ def create_bp_workbook(workbook, worksheet, input, output, bp_year, scheme_year)
     worksheet.write(0, 0, "INPUTS", section_name)
     table_initial_y = set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_year)
 
-    worksheet.write(0, 0, "OUTPUTS", section_name)
+    worksheet.write(table_initial_y, 0, "OUTPUTS", section_name)
     set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_year, scheme_year, table_initial_y)
 
 
@@ -138,13 +138,17 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
     table_initial_y += 2
     worksheet.write(table_initial_y, 1, "Operational Costs", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, scheme_year, column_name)
+
     for operation_cost in output["operational_costs"]:
+        entry_count = 0
         table_initial_y += 1
         for oc_key in operation_cost.keys():
             if oc_key == "name":
                 worksheet.write(table_initial_y, 2, operation_cost[oc_key], row_name)
             else:
-                worksheet.write(table_initial_y, 2 + int(oc_key), operation_cost[oc_key], cell)
+                if entry_count < scheme_year:
+                    worksheet.write(table_initial_y, 2 + int(oc_key), operation_cost[oc_key], cell)
+                    entry_count += 1
 
     table_initial_y += 2
     worksheet.write(table_initial_y, 1, "Revenues", table_name)
