@@ -69,8 +69,8 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
 
 
 def format_output(ui_output):
-    for dict_name in ["results", "on_bill_components", "energy_savings_generated", "number_of_renovations",
-                      "investments", "operational_costs", "revenues", "cash_values", "energy_savings_total"]:
+    for dict_name in ["results", "on_bill_components", "energy_savings_generated", "investments", "operational_costs",
+                      "revenues", "cash_values", "energy_savings_total"]:
         for selected_dict in ui_output[dict_name]:
             for key in selected_dict.keys():
                 if key != "name":

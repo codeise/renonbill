@@ -41,7 +41,9 @@ def get_investments_by_bp_project(project_id):
 
 
 def get_investments_by_oc_project(project_id):
-    list_result = [entry for entry in OcProject.objects.filter(project_id=project_id).order_by('investment_id').values()]
+    list_result = [entry for entry in OcProject.objects.filter(project_id=project_id)
+        .exclude(investment__name__in=["% of investment financed by FI", "FI Financing rate", "FI Financing duration"])
+        .order_by('investment_id').values()]
     investments = set()
     for element in list_result:
         investments.add(BpInvestment.objects.filter(pk=element['investment_id']).get())
