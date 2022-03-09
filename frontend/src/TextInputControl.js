@@ -20,7 +20,7 @@ function getPrefix(prefix) {
 const TextInputControl = React.memo(function (props) {
     const {onValChange, min, max, value} = props
     const default_val = props.default_val ?? (min ?? 0)
-    const inputsDisabled = props.inputsDisabled ?? 0
+    const inputsDisabled = props.inputsDisabled ?? false
     let is_integer_input = props["is_integer_input"] ?? true
 
     const getNewValue = (val, dot_check = true) => {
