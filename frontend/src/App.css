@@ -732,11 +732,9 @@ body {
 
 .scroll-group{
     overflow-x: auto !important;
-    white-space: nowrap !important;
 }
 .scroll-group > .row {
     flex-wrap:nowrap !important;
-    background-color: blue !important;
 }
 .scroll-group > .row > .col {
     display: inline-block !important;
