@@ -373,8 +373,8 @@ const BusinessPlanTab = React.memo(function (props) {
                 <div className="mb-5 mt-5 scroll-group container">
                     <Row className="border rounded-top pt-1 pb-1"
                          style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500"}}>
-                        <Col sm="2">
-                            Investment name
+                        <Col>
+                            <div style={{minWidth:"110px",maxWidth: "110px"}}>Investment name</div>
                         </Col>
                         <Col>
                             <div style={{minWidth: "70px"}}> year1</div>
@@ -411,14 +411,39 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Col>
                             <div style={{minWidth: "70px"}}> year11</div>
                         </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year12</div>
+                        </Col>
+                        <Col>
+                            <div style={{minWidth: "70px"}}> year13</div>
+                        </Col>
 
                     </Row>
                     <Row className="border pt-2 pb-2" style={{backgroundColor: '#ffffff'}}>
-                        <Col sm="2">
+                        <Col>
                             <Form.Control
                                 type={"text"}
                                 size={"sm"}
                                 onChange={() => console.log("test")}
+                                style={{minWidth:"110px",maxWidth: "110px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
+                            />
+                        </Col>
+                        <Col>
+                            <Form.Control
+                                type={"text"}
+                                size={"sm"}
+                                onChange={() => console.log("test")}
+                                className="float-right"
+                                style={{minWidth: "70px"}}
                             />
                         </Col>
                         <Col>

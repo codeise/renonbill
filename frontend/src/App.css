@@ -735,6 +735,7 @@ body {
 }
 .scroll-group > .row {
     flex-wrap:nowrap !important;
+    float: left;
 }
 .scroll-group > .row > .col {
     display: inline-block !important;
