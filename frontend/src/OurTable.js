@@ -1,16 +1,27 @@
-import React from "react"
+import React, {useEffect} from "react"
 import Form from "react-bootstrap/Form";
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import AsyncSelect from "react-select/async";
 import {arrayItemUpdateAction} from "./actions";
 import TextInputControl from "./TextInputControl";
+import {setCaretPosition} from "./commonFunctions";
 
 const OurTable = ({columns, data, loadOptions, onSelectInputChange, onTextboxInputChange}) => {
+    useEffect(() => {
+        let investmentValuesRow = document.querySelector('.investmentValuesRow')
+        let rowWidth = 0
+        if (investmentValuesRow) {
+            rowWidth = investmentValuesRow.offsetWidth;
+        }
+        if (rowWidth !== 0) {
+            document.querySelector('.investmentValuesHeaderRow').style.minWidth = rowWidth + "px";
+        }
+    })
     return (
         <div className="mb-5 mt-5 scroll-group container">
-            <Row className="border rounded-top pt-1 pb-1"
-                 style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500", minWidth: "888px"}}>
+            <Row className="border rounded-top pt-1 pb-1 investmentValuesHeaderRow"
+                 style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500"}}>
                 {columns.map((item, id) => {
                         if (id === 0) {
                             return <Col>
@@ -24,7 +35,8 @@ const OurTable = ({columns, data, loadOptions, onSelectInputChange, onTextboxInp
                 )}
             </Row>
             {data.map(item => {
-                return <Row className="border pt-2 pb-2" style={{backgroundColor: '#ffffff', minWidth: "888px"}}>
+                return <Row className="border pt-2 pb-2 investmentValuesRow"
+                            style={{backgroundColor: '#ffffff'}}>
                     {columns.map((column, index) => {
                         if (index === 0) {
                             return <Col>
