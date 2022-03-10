@@ -449,7 +449,6 @@ const defaultState = {
         selected: []
     },
     BusinessPlan_nrGsValues: [],
-    BusinessPlan_investmentsRows: [],
     BusinessPlan_investmentsValues: [],
     BusinessPlan_operationalCostsValues: [],
     BusinessPlan_operationalCostsRows: [],
