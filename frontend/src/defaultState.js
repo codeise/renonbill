@@ -1,6 +1,3 @@
-import NonEnergyBenefitsTab from "./NonEnergyBenefitsTab";
-import {createObjectByCaseCount, createObjectByYears} from "./commonFunctions";
-
 const Project_EquipmentSetup_heating_default = {
     heating_type: 1,
     burner_type: 1,
@@ -468,7 +465,7 @@ const defaultState = {
         isLoading: false,
         isError: false
     },
-    BusinessPlan_calculateLabel: BusinessPlan_calculateLabel_default
+    BusinessPlan_calculateLabel: BusinessPlan_calculateLabel_default,
 }
 
 const default_case_current_params = {

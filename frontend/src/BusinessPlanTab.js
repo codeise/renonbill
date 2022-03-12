@@ -5,10 +5,8 @@ import Card from "react-bootstrap/Card";
 import Swal from 'sweetalert2'
 import {
     createObjectByYears,
-    dispatchSetField,
-    getCaretPosition,
-    getPropsAreEqualFunction, hasDuplicates,
-    setCaretPosition
+    dispatchSetField, getCaretPosition,
+    getPropsAreEqualFunction, hasDuplicates, setCaretPosition,
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
@@ -35,9 +33,8 @@ import {
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
-import AsyncSelect from "react-select/async";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
-import OurTable from "./OurTable";
+import SearchTable from "./SearchTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -57,7 +54,8 @@ function getVarsFromState(state, prefix) {
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
         outputData: state[prefix + "outputData"],
-        calculateLabel: state[prefix + "calculateLabel"]
+        calculateLabel: state[prefix + "calculateLabel"],
+        searchedInvestmentsResult: state[prefix + "searchedInvestmentsResult"]
     }
 }
 
@@ -80,7 +78,8 @@ const BusinessPlanTab = React.memo(function (props) {
             financingDuration,
             projectParamsBpYear,
             bpYear,
-            calculateLabel
+            calculateLabel,
+            searchedInvestmentsResult
         } = state
         const {dispatch, project_id} = props
         const {project_cases, cases, investmentsID, ocID} = state
@@ -94,12 +93,19 @@ const BusinessPlanTab = React.memo(function (props) {
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
         const setCalculateLabel = l => dispatch(keyValueUpdateAction(prefix + "calculateLabel", l))
+        const [currentFocus, setCurrentFocus] = useState(null)
 
         const ConsiderationOBRTextInput = ({id, value, min, max, label}) => {
             return <div className="d-flex"><TextInputControl min={min} max={max} value={value}
                                                              is_integer_input={false}
                                                              id={id}
-                                                             onValChange={(v, elem_id) => dispatch(keyValueUpdateAction(prefix + id, v))}/>
+                                                             onValChange={(v, elem_id) => {
+                                                                 dispatch(keyValueUpdateAction(prefix + id, v))
+                                                                 setCurrentFocus({
+                                                                     id: elem_id,
+                                                                     pos: getCaretPosition(document.getElementById(elem_id))
+                                                                 })
+                                                             }}/>
                 <div className="mt-2 ml-2"> {label}</div>
             </div>
         }
@@ -122,6 +128,12 @@ const BusinessPlanTab = React.memo(function (props) {
         ]
 
         useEffect(() => {
+            if (currentFocus) {
+                setCaretPosition(currentFocus.id, currentFocus.pos)
+            }
+        })
+
+        useEffect(() => {
             const newCases = {...cases, data: project_cases.data}
             dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", newCases))
             fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, newCases.data, bp_data.data, projectParamsBpYear))
@@ -133,12 +145,17 @@ const BusinessPlanTab = React.memo(function (props) {
                     return {
                         id: id,
                         name: <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
-                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}/>,
+                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
+                                           setFocus={setCurrentFocus}/>,
                         value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
-                                                 onValChange={(v, elem_id) =>
+                                                 onValChange={(v, elem_id) => {
                                                      dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
                                                          "value", v))
-                                                 }/>
+                                                     setCurrentFocus({
+                                                         id: elem_id,
+                                                         pos: getCaretPosition(document.getElementById(elem_id))
+                                                     })
+                                                 }}/>
                     }
                 }
             )))
@@ -151,7 +168,13 @@ const BusinessPlanTab = React.memo(function (props) {
                                   value={selected_case ? selected_case.common_params[field_name] : ""}
                                   min={minVal}
                                   disabled={inputsDisabled}
-                                  onValChange={v => updateRenovationDataParam(field_name, v)}
+                                  onValChange={v => {
+                                      updateRenovationDataParam(field_name, v)
+                                      setCurrentFocus({
+                                          id: id,
+                                          pos: getCaretPosition(document.getElementById(id))
+                                      })
+                                  }}
                 />
             </label>
 
@@ -195,12 +218,16 @@ const BusinessPlanTab = React.memo(function (props) {
                     max={max}
                     is_integer_input={is_float}
                     disabled={inputsDisabled}
-                    onValChange={(v, id) =>
+                    onValChange={(v, id) => {
+                        setCurrentFocus({
+                            id: id,
+                            pos: getCaretPosition(document.getElementById(id))
+                        })
                         dispatch(arrayItemUpdateAction(prefix + "nrGsValues", caseNrGsValues["case_id"], state_name, {
                             ...caseNrGsValues[state_name],
                             ["year" + i]: v
                         }, "case_id"))
-                    }/>),
+                    }}/>),
 
             }
         }
@@ -315,21 +342,7 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }
 
-        const loadSelectOptions = (inputValue) => {
-            return getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult").then(r => {
-                if (r.data) {
-                    return r.data.map(e => {
-                        return {
-                            value: e.id,
-                            label: e.name
-                        }
-                    })
-                } else {
-                    return []
-                }
-            })
-        }
-
+        const loadData = inputValue => getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult")
         const updateInvestmentsValues = (id, key, value) =>
             dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id, key, value))
 
@@ -343,7 +356,13 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="2">
                         <TextInputControl min={1} value={bpYear} is_integer_input={true} id="numOfYears"
-                                          onValChange={(v, id) => setYears(v)}
+                                          onValChange={(v, id) => {
+                                              setYears(v)
+                                              setCurrentFocus({
+                                                  id: id,
+                                                  pos: getCaretPosition(document.getElementById(id))
+                                              })
+                                          }}
                                           placeholder="number of years"/>
                     </Col>
                 </Row>
@@ -394,10 +413,23 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="12">
-                        <OurTable columns={getCustomColumns(projectParamsBpYear)} data={investmentsValues}
-                                  loadOptions={loadSelectOptions}
-                                  onSelectInputChange={updateInvestmentsValues}
-                                  onTextboxInputChange={updateInvestmentsValues}/>
+                        <SearchTable columns={getCustomColumns(projectParamsBpYear)}
+                                     data={investmentsValues}
+                                     state={props.state}
+                                     prefix={prefix}
+                                     dataSource={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
+                                         return {
+                                             value: e.id,
+                                             text: e.name
+                                         }
+                                     }) : []}
+                            // onSelectOptionChange={option => console.log("option selected", option)}
+                                     onSelectInputChange={(id, key, value) => {
+                                         updateInvestmentsValues(id, key, value)
+                                         loadData(value)
+                                     }}
+                                     onTextboxInputChange={updateInvestmentsValues}/>
+
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"

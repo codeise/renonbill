@@ -39,7 +39,7 @@ const CommercialRating = React.memo(function (props) {
                                   dispatchSetField(dispatch, "Project_EditCase_temporaryCase", alias, v)
                                   setCurrentFocus({id: i, pos: getCaretPosition(document.getElementById(i))})
                               }}
-                              inputsDisabled = {props.inputsDisabled}
+                              disabled={props.inputsDisabled}
             />
         </div>
     }
