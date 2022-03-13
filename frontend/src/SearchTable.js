@@ -2,8 +2,7 @@ import React, {useEffect} from "react"
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
 import TextInputControl from "./TextInputControl";
-import InlineAutocomplete from 'react-inline-autocomplete';
-import 'react-inline-autocomplete/dist/index.css';
+import {AutoComplete} from "antd";
 
 const SearchTable = props => {
     const onSelectOptionChange = props.onSelectOptionChange ?? (() => {
@@ -37,19 +36,19 @@ const SearchTable = props => {
                         if (index === 0) {
                             style = {minWidth: "110px", maxWidth: "110px"}
                             console.log("I AM RENDERING THE SEARCH with", props.dataSource)
-                            innerComponent = <InlineAutocomplete
-                                key={index}
-                                className="inline-autocomplete-example"
-                                dataSource={props.dataSource}
+                            innerComponent = <AutoComplete
+                                options={props.dataSource}
+                                style={{width: 200}}
+                                onSelect={data => console.log("selected", data)}
+                                onSearch={searchText => console.log("searched", searchText)}
                                 value={item[column.selector]}
-                                caseSensitive={false}
                                 onChange={value => props.onSelectInputChange(item.id, column.selector, value)}
-                                onSelect={onSelectOptionChange}/>
+                                placeholder="input here"
+                            />
                         }
                         return <Col key={index}>
                             <div style={style}>
-                                {innerComponent}
-                                {props.dataSource.length}
+                                {innerComponent} 
                             </div>
                         </Col>
                     })}

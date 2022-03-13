@@ -12,7 +12,7 @@ import CasesTable from "./CasesTable";
 import {
     arrayItemUpdateAction,
     arrayUpdateAction,
-    keyValueUpdateAction,
+    keyValueUpdateAction, prefixUpdateAction,
 } from "./actions";
 import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
@@ -342,7 +342,10 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }
 
-        const loadData = inputValue => getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult")
+        const loadData = inputValue => {
+            if (!inputValue) dispatch(prefixUpdateAction(prefix + "searchedInvestmentsResult", {data: []}))
+            else getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult")
+        }
         const updateInvestmentsValues = (id, key, value) =>
             dispatch(arrayItemUpdateAction(prefix + "investmentsValues", id, key, value))
 
@@ -419,14 +422,13 @@ const BusinessPlanTab = React.memo(function (props) {
                                      prefix={prefix}
                                      dataSource={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
                                          return {
-                                             value: e.id,
-                                             text: e.name
+                                             id: e.id,
+                                             value: e.name,
                                          }
                                      }) : []}
-                            // onSelectOptionChange={option => console.log("option selected", option)}
                                      onSelectInputChange={(id, key, value) => {
-                                         updateInvestmentsValues(id, key, value)
                                          loadData(value)
+                                         updateInvestmentsValues(id, key, value)
                                      }}
                                      onTextboxInputChange={updateInvestmentsValues}/>
 
