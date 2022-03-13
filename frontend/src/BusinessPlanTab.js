@@ -34,7 +34,8 @@ import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
-import SearchTable from "./SearchTable";
+import CustomDataTable from "./CustomDataTable";
+import {AutoComplete} from "antd";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -343,7 +344,7 @@ const BusinessPlanTab = React.memo(function (props) {
         }
 
         const loadData = inputValue => {
-            if (!inputValue) dispatch(prefixUpdateAction(prefix + "searchedInvestmentsResult", {data: []}))
+            if (!inputValue.trim()) dispatch(prefixUpdateAction(prefix + "searchedInvestmentsResult", {data: []}))
             else getInvestmentsByName(inputValue, dispatch, prefix + "searchedInvestmentsResult")
         }
         const updateInvestmentsValues = (id, key, value) =>
@@ -416,22 +417,38 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="12">
-                        <SearchTable columns={getCustomColumns(projectParamsBpYear)}
-                                     data={investmentsValues}
-                                     state={props.state}
-                                     prefix={prefix}
-                                     dataSource={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
+                        <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
+                                         data={investmentsValues.map(item => {
                                          return {
-                                             id: e.id,
-                                             value: e.name,
+                                             ...item,
+                                             name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
+                                                 <AutoComplete
+                                                     options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
+                                                         return {
+                                                             id: e.id,
+                                                             value: e.name,
+                                                         }
+                                                     }) : []}
+                                                     style={{width: 200}}
+                                                     onSelect={data => console.log("selected", data)}
+                                                     onSearch={searchText => console.log("searched", searchText)}
+                                                     value={item.name}
+                                                     onChange={value => {
+                                                         loadData(value)
+                                                         updateInvestmentsValues(item.id, "name", value)
+                                                     }}
+                                                     placeholder="input here"
+                                                 />
+                                             </div>,
+                                             ...createObjectByYears(projectParamsBpYear, i => <div
+                                                 style={{minWidth: "70px"}} key={i}>
+                                                 <TextInputControl
+                                                     value={item["year" + i]} min={0}
+                                                     is_integer_input={false}
+                                                     onValChange={(v, elem_id) => updateInvestmentsValues(item.id, "year" + i, v)}/>
+                                             </div>)
                                          }
-                                     }) : []}
-                                     onSelectInputChange={(id, key, value) => {
-                                         loadData(value)
-                                         updateInvestmentsValues(id, key, value)
-                                     }}
-                                     onTextboxInputChange={updateInvestmentsValues}/>
-
+                                     })}/>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"

@@ -115,17 +115,15 @@ function getGraphValues(data) {
 const getCustomColumns = projectParamsBpYear => [{
     name: 'investment name',
     selector: 'name',
-    minWidth: "150px",
-    allowOverflow: 'yes'
+    style: {minWidth: "110px", maxWidth: "110px"}
 }].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
     return {
         name: 'year' + (i + 1),
         selector: 'year' + (i + 1),
-        style: {marginBottoonValChangem: '7px', marginTop: '7px'},
-        maxWidth: "150px",
-        allowOverflow: 'yes'
+        style: {minWidth: "70px"}
     }
 }))
+
 const getOperationalCostsColumns = () => [
     {
         name: '',
