@@ -36,6 +36,7 @@ import withReactContent from "sweetalert2-react-content";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
+import OurTable from "./OurTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -423,13 +424,13 @@ const BusinessPlanTab = React.memo(function (props) {
                                              ...item,
                                              name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
                                                  <AutoComplete
+                                                     style={{width: 110}}
                                                      options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
                                                          return {
                                                              id: e.id,
                                                              value: e.name,
                                                          }
                                                      }) : []}
-                                                     style={{width: 200}}
                                                      onSelect={data => console.log("selected", data)}
                                                      onSearch={searchText => console.log("searched", searchText)}
                                                      value={item.name}
