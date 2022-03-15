@@ -735,6 +735,8 @@ body {
 }
 .scroll-group > .row {
     flex-wrap:nowrap !important;
+}
+.rowFloatLeft{
     float: left;
 }
 .scroll-group > .row > .col {

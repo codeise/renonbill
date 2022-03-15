@@ -1,16 +1,30 @@
 import React, {useEffect, useRef} from "react"
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
+import {forEach} from "react-bootstrap/ElementChildren";
 
 const CustomDataTable = ({columns, data}) => {
     const observer = new MutationObserver((mutationList, observer) => {
-        console.log("mutation callback", mutationList, observer)
+        /*console.log("mutation callback", mutationList, observer)*/
         setTimeout(() => {
             console.log(mutationList[mutationList.length - 1].target.offsetWidth)
             document.querySelector('.investmentValuesHeaderRow').style.minWidth =
                 mutationList[mutationList.length - 1].target.offsetWidth + "px"
         }, 100)
+        
+
     })
+    useEffect(() => {
+        let tableScrollPart = document.querySelector('.scroll-group')
+        if(isOverflown(tableScrollPart)){
+            console.log("tableScrollPartOverflow",isOverflown(tableScrollPart))
+            let rows = document.getElementById('table').getElementsByClassName('row');
+            Object.keys(rows).forEach((r)=>{rows[r].classList.add("rowFloatLeft")})
+        }
+    })
+    function isOverflown(element) {
+        return element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth;
+    }
 
     useEffect(() => {
         console.log("start the observation")
