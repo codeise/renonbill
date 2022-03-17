@@ -94,19 +94,12 @@ const BusinessPlanTab = React.memo(function (props) {
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
         const setCalculateLabel = l => dispatch(keyValueUpdateAction(prefix + "calculateLabel", l))
-        const [currentFocus, setCurrentFocus] = useState(null)
 
         const ConsiderationOBRTextInput = ({id, value, min, max, label}) => {
             return <div className="d-flex"><TextInputControl min={min} max={max} value={value}
                                                              is_integer_input={false}
                                                              id={id}
-                                                             onValChange={(v, elem_id) => {
-                                                                 dispatch(keyValueUpdateAction(prefix + id, v))
-                                                                 setCurrentFocus({
-                                                                     id: elem_id,
-                                                                     pos: getCaretPosition(document.getElementById(elem_id))
-                                                                 })
-                                                             }}/>
+                                                             onValChange={(v, elem_id) => dispatch(keyValueUpdateAction(prefix + id, v))}/>
                 <div className="mt-2 ml-2"> {label}</div>
             </div>
         }
@@ -189,16 +182,12 @@ const BusinessPlanTab = React.memo(function (props) {
                     max={max}
                     is_integer_input={is_float}
                     disabled={inputsDisabled}
-                    onValChange={(v, id) => {
-                        setCurrentFocus({
-                            id: id,
-                            pos: getCaretPosition(document.getElementById(id))
-                        })
+                    onValChange={(v, id) =>
                         dispatch(arrayItemUpdateAction(prefix + "nrGsValues", caseNrGsValues["case_id"], state_name, {
                             ...caseNrGsValues[state_name],
                             ["year" + i]: v
                         }, "case_id"))
-                    }}/>),
+                    }/>),
 
             }
         }
@@ -330,13 +319,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="2">
                         <TextInputControl min={1} value={bpYear} is_integer_input={true} id="numOfYears"
-                                          onValChange={(v, id) => {
-                                              setYears(v)
-                                              setCurrentFocus({
-                                                  id: id,
-                                                  pos: getCaretPosition(document.getElementById(id))
-                                              })
-                                          }}
+                                          onValChange={(v, id) => setYears(v)}
                                           placeholder="number of years"/>
                     </Col>
                 </Row>
