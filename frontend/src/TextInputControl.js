@@ -9,15 +9,7 @@ import {
 } from "./commonFunctions";
 import _ from "lodash"
 
-function getVarsFromState(state, prefix) {
-    return {}
-}
-
-function getPrefix(prefix) {
-    return prefix
-}
-
-const TextInputControl = React.memo(function (props) {
+const TextInputControl = props => {
     const {onValChange, min, max, value} = props
     const default_val = props.default_val ?? (min ?? 0)
     let is_integer_input = props["is_integer_input"] ?? true
@@ -83,6 +75,6 @@ const TextInputControl = React.memo(function (props) {
             value={getValue(value)}
         />
     )
-}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
+}
 
 export default TextInputControl

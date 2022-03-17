@@ -337,6 +337,14 @@ const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
     </React.Fragment>
 }
 
+const BPLabelTextbox = ({id, onValChange, value, inputsDisabled, minVal, label}) => {
+    return <label className="bp-textbox-label">
+        {label}
+        <TextInputControl id={id} value={value} min={minVal} disabled={inputsDisabled} onValChange={onValChange}/>
+    </label>
+
+}
+
 function getBPReportDataFromState(state) {
     const nrGsValues = state["BusinessPlan_nrGsValues"];
     const investmentValues = state["BusinessPlan_investmentsValues"]
@@ -407,5 +415,6 @@ export {
     BPTextField,
     BPDataTable,
     getBPData,
-    getBPReportDataFromState
+    getBPReportDataFromState,
+    BPLabelTextbox
 }

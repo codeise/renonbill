@@ -21,7 +21,7 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue,
-    addOperationalCostItem, BPDataTable, BPTextField,
+    addOperationalCostItem, BPLabelTextbox, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
     deleteUnusedInvestmentYears, getBusinessPlanColumns,
@@ -36,7 +36,6 @@ import withReactContent from "sweetalert2-react-content";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
-import OurTable from "./OurTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -130,12 +129,6 @@ const BusinessPlanTab = React.memo(function (props) {
         ]
 
         useEffect(() => {
-            if (currentFocus) {
-                setCaretPosition(currentFocus.id, currentFocus.pos)
-            }
-        })
-
-        useEffect(() => {
             const newCases = {...cases, data: project_cases.data}
             dispatch(keyValueUpdateAction(prefix + "CasesTable_cases", newCases))
             fetchBpCaseData(dispatch).then(bp_data => updateNrGsValues(dispatch, nrGsValues, newCases.data, bp_data.data, projectParamsBpYear))
@@ -147,40 +140,16 @@ const BusinessPlanTab = React.memo(function (props) {
                     return {
                         id: id,
                         name: <BPTextField dispatch={dispatch} prefix={prefix} id={id} key={"name"} _key={"name"}
-                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}
-                                           setFocus={setCurrentFocus}/>,
+                                           item={item} toUpdate={"operationalCostsValues"} elemID={"eName" + id}/>,
                         value: <TextInputControl key={i} value={item["value"]} id={"value" + id} min={0}
                                                  onValChange={(v, elem_id) => {
                                                      dispatch(arrayItemUpdateAction(prefix + "operationalCostsValues", id,
                                                          "value", v))
-                                                     setCurrentFocus({
-                                                         id: elem_id,
-                                                         pos: getCaretPosition(document.getElementById(elem_id))
-                                                     })
                                                  }}/>
                     }
                 }
             )))
         }, [operationalCostsValues])
-
-        const BPLabelTextbox = ({id, field_name, minVal, label}) => {
-            return <label className="bp-textbox-label">
-                {label}
-                <TextInputControl id={id}
-                                  value={selected_case ? selected_case.common_params[field_name] : ""}
-                                  min={minVal}
-                                  disabled={inputsDisabled}
-                                  onValChange={v => {
-                                      updateRenovationDataParam(field_name, v)
-                                      setCurrentFocus({
-                                          id: id,
-                                          pos: getCaretPosition(document.getElementById(id))
-                                      })
-                                  }}
-                />
-            </label>
-
-        }
 
         function updateTableColumns() {
             return editProjectParams(dispatch, project_id, {
@@ -380,7 +349,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
 
                     <Col sm="12">
-                        <BPDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
+                        <CustomDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
                             getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
                             getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
                         ]}/>
@@ -391,15 +360,27 @@ const BusinessPlanTab = React.memo(function (props) {
                         <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "oc"} field_name={"on_bill_component"} minVal={0}
+                                    <BPLabelTextbox id={prefix + "oc"}
+                                                    value={selected_case ? selected_case.common_params["on_bill_component"] : ""}
+                                                    inputsDisabled={inputsDisabled}
+                                                    onValChange={v => updateRenovationDataParam("on_bill_component", v)}
+                                                    minVal={0}
                                                     label={"Onbill Component:"}/>
                                 </Col>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "os"} field_name={"on_bill_scheme"} minVal={1}
+                                    <BPLabelTextbox id={prefix + "os"}
+                                                    value={selected_case ? selected_case.common_params["on_bill_scheme"] : ""}
+                                                    inputsDisabled={inputsDisabled}
+                                                    onValChange={v => updateRenovationDataParam("on_bill_scheme", v)}
+                                                    minVal={1}
                                                     label={"Onbill Scheme: "}/>
                                 </Col>
                                 <Col sm="4">
-                                    <BPLabelTextbox id={prefix + "es"} field_name={"energy_savings"} minVal={0}
+                                    <BPLabelTextbox id={prefix + "es"}
+                                                    value={selected_case ? selected_case.common_params["energy_savings"] : ""}
+                                                    inputsDisabled={inputsDisabled}
+                                                    onValChange={v => updateRenovationDataParam("energy_savings", v)}
+                                                    minVal={0}
                                                     label={"Energy Savings: "}/>
                                 </Col>
                             </Row>
@@ -420,36 +401,36 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
                                          data={investmentsValues.map(item => {
-                                         return {
-                                             ...item,
-                                             name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
-                                                 <AutoComplete
-                                                     style={{width: 110}}
-                                                     options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
-                                                         return {
-                                                             id: e.id,
-                                                             value: e.name,
-                                                         }
-                                                     }) : []}
-                                                     onSelect={data => console.log("selected", data)}
-                                                     onSearch={searchText => console.log("searched", searchText)}
-                                                     value={item.name}
-                                                     onChange={value => {
-                                                         loadData(value)
-                                                         updateInvestmentsValues(item.id, "name", value)
-                                                     }}
-                                                     placeholder="input here"
-                                                 />
-                                             </div>,
-                                             ...createObjectByYears(projectParamsBpYear, i => <div
-                                                 style={{minWidth: "70px"}} key={i}>
-                                                 <TextInputControl
-                                                     value={item["year" + i]} min={0}
-                                                     is_integer_input={false}
-                                                     onValChange={(v, elem_id) => updateInvestmentsValues(item.id, "year" + i, v)}/>
-                                             </div>)
-                                         }
-                                     })}/>
+                                             return {
+                                                 ...item,
+                                                 name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
+                                                     <AutoComplete
+                                                         style={{width: 110}}
+                                                         options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
+                                                             return {
+                                                                 id: e.id,
+                                                                 value: e.name,
+                                                             }
+                                                         }) : []}
+                                                         onSelect={data => console.log("selected", data)}
+                                                         onSearch={searchText => console.log("searched", searchText)}
+                                                         value={item.name}
+                                                         onChange={value => {
+                                                             loadData(value)
+                                                             updateInvestmentsValues(item.id, "name", value)
+                                                         }}
+                                                         placeholder="input here"
+                                                     />
+                                                 </div>,
+                                                 ...createObjectByYears(projectParamsBpYear, i => <div
+                                                     style={{minWidth: "70px"}} key={i}>
+                                                     <TextInputControl
+                                                         value={item["year" + i]} min={0}
+                                                         is_integer_input={false}
+                                                         onValChange={(v, elem_id) => updateInvestmentsValues(item.id, "year" + i, v)}/>
+                                                 </div>)
+                                             }
+                                         })}/>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
@@ -464,10 +445,10 @@ const BusinessPlanTab = React.memo(function (props) {
                         </Button>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
+                        <CustomDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
+                        <CustomDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
