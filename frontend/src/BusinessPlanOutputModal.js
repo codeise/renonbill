@@ -53,9 +53,10 @@ const BusinessPlanOutputModal = React.memo(function (props) {
     const graph_keys = ["investments", "operational_costs", "revenues", "profits", "cash_position"];
     graphValues.forEach(function (arr, i) {
         Object.keys(arr).forEach(function (key, index) {
-            graph_values[index][graph_keys[i]] = arr[key]
+            graph_values[index][graph_keys[i]] = parseFloat(arr[key])
         })
     })
+    console.log("graph_values", graph_values)
 
     return (
         !outputData.isLoading && !outputData.isError && Object.keys(outputData.data).length > 0 ?
