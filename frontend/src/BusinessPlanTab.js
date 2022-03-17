@@ -5,8 +5,8 @@ import Card from "react-bootstrap/Card";
 import Swal from 'sweetalert2'
 import {
     createObjectByYears,
-    dispatchSetField, getCaretPosition,
-    getPropsAreEqualFunction, hasDuplicates, setCaretPosition,
+    dispatchSetField,
+    getPropsAreEqualFunction, hasDuplicates,
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
