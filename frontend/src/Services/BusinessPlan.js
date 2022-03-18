@@ -305,7 +305,7 @@ const getRenovationsColumns = projectParamsBpYear => [{
 }))
 
 const BPTextField = ({
-                         prefix, dispatch, id, _key, item, toUpdate, elemID = null, onValChange = e => {
+                         prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
     }
                      }) => {
     return <Form.Control
@@ -317,6 +317,7 @@ const BPTextField = ({
         onChange={e => {
             dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
+            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
             onValChange(e)
         }}
     />
