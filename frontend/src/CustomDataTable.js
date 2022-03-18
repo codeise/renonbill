@@ -1,7 +1,6 @@
-import React, {useEffect, useRef, useState} from "react"
+import React, {useEffect} from "react"
 import Row from "react-bootstrap/Row";
 import {Col} from "react-bootstrap";
-import {forEach} from "react-bootstrap/ElementChildren";
 import {isOverflown} from "./commonFunctions";
 
 const CustomDataTable = ({columns, data}) => {
