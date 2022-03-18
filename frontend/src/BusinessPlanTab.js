@@ -21,7 +21,7 @@ import {
     addBpCases,
     addInvestment,
     addInvestmentValue,
-    addOperationalCostItem, BPDataTable, BPTextField,
+    addOperationalCostItem, BPDataTable, BPLabelTextbox, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
     deleteUnusedInvestmentYears, getBusinessPlanColumns,
