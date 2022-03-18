@@ -693,11 +693,11 @@ def generate_bp_report(request):
 
 
 @api_view(['POST'])
-def delete_unused_oc_project(request, project_id):
+def delete_unused_oc_data(request):
     current_investment_ids = []
     for values in request.data['investment_values']:
-        investment = BpInvestment.objects.filter(Q(name=values['name']) & Q(project_id=project_id)).first()
+        investment = BpInvestment.objects.filter(Q(name=values['name']) & Q(project_id=request.data['project_id'])).first()
         if investment:
             current_investment_ids.append(investment.id)
-    OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=project_id)).delete()
+    OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=request.data['project_id'])).delete()
     return Response({}, status=status.HTTP_201_CREATED)

@@ -36,6 +36,13 @@ function deleteUnusedInvestments(dispatch, investmentValues, project_id) {
     })
 }
 
+function deleteUnusedOcData(dispatch, oc_data, project_id) {
+    return fetch(BASE_URL + 'api/delete_unused_oc_data/', 'POST', dispatch, {
+        oc_data: oc_data,
+        project_id: project_id
+    })
+}
+
 function addBpCases(dispatch, year_count, nrGsValues) {
     return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', dispatch, {
         year_count: year_count,
@@ -392,6 +399,7 @@ export {
     addInvestmentValue,
     deleteUnusedInvestmentYears,
     deleteUnusedInvestments,
+    deleteUnusedOcData,
     addBpCases,
     deleteUnusedCaseYears,
     addOperationalCostItem,

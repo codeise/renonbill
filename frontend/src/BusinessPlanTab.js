@@ -24,7 +24,7 @@ import {
     addOperationalCostItem, BPDataTable, BPLabelTextbox, BPTextField,
     deleteUnusedCaseYears,
     deleteUnusedInvestments,
-    deleteUnusedInvestmentYears, getBusinessPlanColumns,
+    deleteUnusedInvestmentYears, deleteUnusedOcData, getBusinessPlanColumns,
     getConsiderationsOBRColumns, getCustomColumns, getInvestmentsByName,
     getOperationalCostsColumns,
     getOutputData,
@@ -302,6 +302,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
                     }, Promise.resolve()))
                     .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
+                    .then(() => deleteUnusedOcData(dispatch, operationalCostsValues, project_id))
                     .then(() => addOBRData())
                     .then(() => cases.data.reduce((p, case_data) => {
                         return p.then(() => editCase(dispatch, case_data.id, project_id, {
