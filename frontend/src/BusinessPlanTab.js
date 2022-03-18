@@ -6,7 +6,7 @@ import Swal from 'sweetalert2'
 import {
     createObjectByYears,
     dispatchSetField, getCaretPosition,
-    getPropsAreEqualFunction, hasDuplicates, setCaretPosition,
+    getPropsAreEqualFunction, hasDuplicates, isOverflown, setCaretPosition,
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
@@ -36,7 +36,6 @@ import withReactContent from "sweetalert2-react-content";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
-import OurTable from "./OurTable";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -420,36 +419,34 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
                                          data={investmentsValues.map(item => {
-                                         return {
-                                             ...item,
-                                             name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
-                                                 <AutoComplete
-                                                     style={{width: 110}}
-                                                     options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
-                                                         return {
-                                                             id: e.id,
-                                                             value: e.name,
-                                                         }
-                                                     }) : []}
-                                                     onSelect={data => console.log("selected", data)}
-                                                     onSearch={searchText => console.log("searched", searchText)}
-                                                     value={item.name}
-                                                     onChange={value => {
-                                                         loadData(value)
-                                                         updateInvestmentsValues(item.id, "name", value)
-                                                     }}
-                                                     placeholder="input here"
-                                                 />
-                                             </div>,
-                                             ...createObjectByYears(projectParamsBpYear, i => <div
-                                                 style={{minWidth: "70px"}} key={i}>
-                                                 <TextInputControl
-                                                     value={item["year" + i]} min={0}
-                                                     is_integer_input={false}
-                                                     onValChange={(v, elem_id) => updateInvestmentsValues(item.id, "year" + i, v)}/>
-                                             </div>)
-                                         }
-                                     })}/>
+                                             return {
+                                                 ...item,
+                                                 name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
+                                                     <AutoComplete
+                                                         style={{width: 110}}
+                                                         options={!searchedInvestmentsResult.isLoading && !searchedInvestmentsResult.isError ? searchedInvestmentsResult.data.map(e => {
+                                                             return {
+                                                                 id: e.id,
+                                                                 value: e.name,
+                                                             }
+                                                         }) : []}
+                                                         value={item.name}
+                                                         onChange={value => {
+                                                             loadData(value)
+                                                             updateInvestmentsValues(item.id, "name", value)
+                                                         }}
+                                                         placeholder="input here"
+                                                     />
+                                                 </div>,
+                                                 ...createObjectByYears(projectParamsBpYear, i => <div
+                                                     style={{minWidth: "70px"}} key={i}>
+                                                     <TextInputControl
+                                                         value={item["year" + i]} min={0}
+                                                         is_integer_input={false}
+                                                         onValChange={(v, elem_id) => updateInvestmentsValues(item.id, "year" + i, v)}/>
+                                                 </div>)
+                                             }
+                                         })}/>
                     </Col>
                     <Col sm="12" className="mt-3 mb-1">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
