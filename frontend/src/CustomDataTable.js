@@ -26,7 +26,7 @@ const CustomDataTable = ({columns, data}) => {
     }, [])
 
     return (
-        <div className="mb-5 mt-5 scroll-group container" id="table" style={{display: "block"}}
+        <div className="mt-1 mb-3 scroll-group container" id="table" style={{display: "block"}}
              onScroll={() => {
                  // if(initialScroll)
                  fixTableWidth()

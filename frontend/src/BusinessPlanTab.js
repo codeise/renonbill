@@ -368,7 +368,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
 
                     <Col sm="12">
-                        <Card className="mt-4 pl-3 pt-2 pb-2">
+                        <Card className="mb-3 mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
                                     <BPLabelTextbox id={prefix + "oc"}
@@ -406,7 +406,7 @@ const BusinessPlanTab = React.memo(function (props) {
                             </Row>
                         </Card>
                     </Col>
-                    <Col sm="12" className="mt-3 mb-1">
+                    <Col sm="12" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", {
