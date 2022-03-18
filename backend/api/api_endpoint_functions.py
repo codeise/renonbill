@@ -27,6 +27,7 @@ import os.path
 
 from casecalc.bp_calcs import calculate
 from casecalc.bp_calcs import calculate
+from casecalc.bp_helper_functions import get_investments_by_bp_project, get_investments_by_oc_project
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
@@ -689,3 +690,14 @@ def generate_bp_report(request):
                        request.data["bp_year"], request.data["scheme_year"])
     workbook.close()
     return response
+
+
+@api_view(['POST'])
+def delete_unused_oc_data(request):
+    current_investment_ids = []
+    for values in request.data['oc_data']:
+        investment = BpInvestment.objects.filter(name=values['name']).first()
+        if investment:
+            current_investment_ids.append(investment.id)
+    OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=request.data['project_id'])).delete()
+    return Response({}, status=status.HTTP_201_CREATED)
