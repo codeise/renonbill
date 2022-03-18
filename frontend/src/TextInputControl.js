@@ -9,18 +9,9 @@ import {
 } from "./commonFunctions";
 import _ from "lodash"
 
-function getVarsFromState(state, prefix) {
-    return {}
-}
-
-function getPrefix(prefix) {
-    return prefix
-}
-
-const TextInputControl = React.memo(function (props) {
+const TextInputControl = props => {
     const {onValChange, min, max, value} = props
     const default_val = props.default_val ?? (min ?? 0)
-    const inputsDisabled = props.inputsDisabled ?? false
     let is_integer_input = props["is_integer_input"] ?? true
 
     const getNewValue = (val, dot_check = true) => {
@@ -82,9 +73,8 @@ const TextInputControl = React.memo(function (props) {
             onWheel={e => e.target.blur()}
             {..._.omit(props, ["is_integer_input", "onValChange"])}
             value={getValue(value)}
-            disabled={inputsDisabled}
         />
     )
-}, getPropsAreEqualFunction(getVarsFromState, getPrefix))
+}
 
 export default TextInputControl

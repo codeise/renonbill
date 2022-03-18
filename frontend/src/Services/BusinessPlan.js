@@ -115,17 +115,15 @@ function getGraphValues(data) {
 const getCustomColumns = projectParamsBpYear => [{
     name: 'investment name',
     selector: 'name',
-    minWidth: "150px",
-    allowOverflow: 'yes'
+    style: {minWidth: "110px", maxWidth: "110px"}
 }].concat(Array(projectParamsBpYear).fill("").map((c, i) => {
     return {
         name: 'year' + (i + 1),
         selector: 'year' + (i + 1),
-        style: {marginBottoonValChangem: '7px', marginTop: '7px'},
-        maxWidth: "150px",
-        allowOverflow: 'yes'
+        style: {minWidth: "70px"}
     }
 }))
+
 const getOperationalCostsColumns = () => [
     {
         name: '',
@@ -307,7 +305,7 @@ const getRenovationsColumns = projectParamsBpYear => [{
 }))
 
 const BPTextField = ({
-                         prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
+                         prefix, dispatch, id, _key, item, toUpdate, elemID = null, onValChange = e => {
     }
                      }) => {
     return <Form.Control
@@ -319,7 +317,6 @@ const BPTextField = ({
         onChange={e => {
             dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
-            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
             onValChange(e)
         }}
     />
@@ -337,6 +334,14 @@ const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
                        className="sliderTable"/>
         </Card>
     </React.Fragment>
+}
+
+const BPLabelTextbox = ({id, onValChange, value, inputsDisabled, minVal, label}) => {
+    return <label className="bp-textbox-label">
+        {label}
+        <TextInputControl id={id} value={value} min={minVal} disabled={inputsDisabled} onValChange={onValChange}/>
+    </label>
+
 }
 
 function getBPReportDataFromState(state) {
@@ -409,5 +414,6 @@ export {
     BPTextField,
     BPDataTable,
     getBPData,
-    getBPReportDataFromState
+    getBPReportDataFromState,
+    BPLabelTextbox
 }

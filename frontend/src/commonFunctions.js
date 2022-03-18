@@ -278,6 +278,10 @@ function addAdditionYears(last_year, dbYear, investments) {
     return investments
 }
 
+function isOverflown(element) {
+    return element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth;
+}
+
 export {
     fetch,
     login,
@@ -307,5 +311,6 @@ export {
     createObjectByCaseCount,
     addYearToInvestments,
     addAdditionYears,
-    hasDuplicates
+    hasDuplicates,
+    isOverflown,
 }

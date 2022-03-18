@@ -77,10 +77,7 @@ function generateReportExcel(dispatch, project_id, headerLabel, subHeaderLabel) 
             headerLabel: headerLabel,
             subHeaderLabel: subHeaderLabel
         }, null, null, true)
-        .then(r => {
-            console.log("report r", r)
-            return downloadFile(r.data, "report.xlsx")
-        })
+        .then(r => downloadFile(r.data, "report.xlsx"))
 }
 
 function exportProject(dispatch, project_id, project_name) {

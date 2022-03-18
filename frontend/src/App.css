@@ -729,3 +729,17 @@ body {
     position: absolute;
     top: 3px;
 }
+
+.scroll-group{
+    overflow-x: auto !important;
+}
+.scroll-group > .row {
+    flex-wrap:nowrap !important;
+}
+.rowFloatLeft{
+    float: left;
+}
+.scroll-group > .row > .col {
+    display: inline-block !important;
+    float: none !important;
+}

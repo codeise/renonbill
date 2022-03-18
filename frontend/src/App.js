@@ -1,5 +1,6 @@
 import './App.css';
 import './selectSearch.css';
+import 'antd/dist/antd.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {BrowserRouter as Router, Switch,} from "react-router-dom";
 import Login from "./Login";
@@ -12,7 +13,6 @@ import Home from "./Home";
 import Logout from "./Logout";
 import Report from "./Report";
 import Register from "./Register";
-
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
