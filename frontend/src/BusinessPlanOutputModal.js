@@ -13,7 +13,6 @@ import {
     getRenovationsColumns,
     getResultsColumns, getRevenuesColumns
 } from "./Services/BusinessPlan";
-import {BASE_URL} from "./environment_vars";
 import {downloadBpExcel} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
@@ -56,7 +55,6 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             graph_values[index][graph_keys[i]] = parseFloat(arr[key])
         })
     })
-    console.log("graph_values", graph_values)
 
     return (
         !outputData.isLoading && !outputData.isError && Object.keys(outputData.data).length > 0 ?
@@ -71,14 +69,14 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                                                data={getBPData(outputData.data?.results ?? [], projectParamsBpYear, "name", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Onbill Components"}
+                        <BPDataTable label={"Onbill Components (€)"}
                                      columns={getOnBillComponentsColumns(projectParamsBpYear)}
-                                     data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", false)}/>
+                                     data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
                         <BPDataTable label={"Energy savings generated each year (kWh/year)"}
                                      columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                     data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", false)}/>
+                                     data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
                         <BPDataTable label={"Number of energy efficiency renovations"}
@@ -86,11 +84,11 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                      data={getBPData(outputData.data?.number_of_renovations ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
+                        <BPDataTable label={"Investments (€)"} columns={getInvestmentsColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.investments ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Operational Costs"}
+                        <BPDataTable label={"Operational Costs (€)"}
                                      columns={getOperationalCostsTableColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.operational_costs ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
@@ -99,11 +97,11 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                      data={getBPData(outputData.data?.revenues ?? [], schemeYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
+                        <BPDataTable label={"Cash Values (€)"} columns={getCashValuesColumns(schemeYear)}
                                      data={getBPData(outputData.data?.cash_values ?? [], schemeYear, "name", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Total Energy Savings"}
+                        <BPDataTable label={"Total Energy Savings (kWh)"}
                                      columns={getEnergySavingsTotalColumns(schemeYear)}
                                      data={getBPData(outputData.data?.energy_savings_total ?? [], schemeYear, "case_order", true)}/>
                     </Col>

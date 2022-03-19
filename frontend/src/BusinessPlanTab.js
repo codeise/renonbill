@@ -361,8 +361,8 @@ const BusinessPlanTab = React.memo(function (props) {
 
                     <Col sm="12">
                         <BPDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
-                            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
-                            getBPDataElem(2, "Government Subsidy", "gsValues", 0, 100, true)
+                            getBPDataElem(1, "Number of Renovations (yrs)", "nrValues", 0, undefined, false),
+                            getBPDataElem(2, "Government Subsidy (%)", "gsValues", 0, 100, true)
                         ]}/>
                     </Col>
 
@@ -379,7 +379,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                         setCurrentFocus(null)
                                                     }}
                                                     minVal={0}
-                                                    label={"Onbill Component:"}/>
+                                                    label={"Onbill Component (€):"}/>
                                 </Col>
                                 <Col sm="4">
                                     <BPLabelTextbox id={prefix + "os"}
@@ -390,7 +390,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                         setCurrentFocus(null)
                                                     }}
                                                     minVal={1}
-                                                    label={"Onbill Scheme: "}/>
+                                                    label={"Duration of On-bill Scheme (yrs): "}/>
                                 </Col>
                                 <Col sm="4">
                                     <BPLabelTextbox id={prefix + "es"}
@@ -401,12 +401,13 @@ const BusinessPlanTab = React.memo(function (props) {
                                                         setCurrentFocus(null)
                                                     }}
                                                     minVal={0}
-                                                    label={"Energy Savings: "}/>
+                                                    label={"Duration of Energy Savings (yrs): "}/>
                                 </Col>
                             </Row>
                         </Card>
                     </Col>
-                    <Col sm="12" className="mt-3 mb-2">
+                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div></Col>
+                    <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", {
@@ -454,7 +455,8 @@ const BusinessPlanTab = React.memo(function (props) {
                                              }
                                          })}/>
                     </Col>
-                    <Col sm="12" className="mt-3 mb-1">
+                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Operational Costs (€)</div></Col>
+                    <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", {

@@ -168,11 +168,11 @@ function Project(props) {
                         <Tab eventKey="details" title="Details" disabled={tabs_disabled}>
                             <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
                         </Tab>
-                        <Tab eventKey="engineeringAnalysis" title="Engineering Analysis" disabled={tabs_disabled}>
+                        <Tab eventKey="engineeringAnalysis" title="Engineering" disabled={tabs_disabled}>
                             <EngineeringAnalysis prefix={prefix} state={state} dispatch={dispatch}
                                                  project_id={project_id}/>
                         </Tab>
-                        <Tab eventKey="financialAnalysis" title="Financial Analysis" disabled={tabs_disabled}>
+                        <Tab eventKey="financialAnalysis" title="Financial" disabled={tabs_disabled}>
                             <FinancialAnalysisTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                         <Tab eventKey="projectRating" title="Project Rating" disabled={tabs_disabled}>
@@ -183,13 +183,13 @@ function Project(props) {
                             <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id}
                                                   key="nonEnergyBenefitsTab1"/>
                         </Tab>
-                        <Tab eventKey="ervTab" title="Erv" disabled={tabs_disabled}>
+                        <Tab eventKey="ervTab" title="Onbill" disabled={tabs_disabled}>
                             <ErvTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                         <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
                             <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
-                        <Tab eventKey="businessPlanTab" title="B.Plan" disabled={tabs_disabled}>
+                        <Tab eventKey="businessPlanTab" title="Business Plan" disabled={tabs_disabled}>
                             <BusinessPlanTab state={state} dispatch={dispatch} project_id={project_id}/>
                         </Tab>
                     </Tabs>
