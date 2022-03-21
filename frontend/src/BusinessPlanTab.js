@@ -361,7 +361,7 @@ const BusinessPlanTab = React.memo(function (props) {
 
                     <Col sm="12">
                         <BPDataTable cardClassName='mt-4' columns={getBusinessPlanColumns(projectParamsBpYear)} data={[
-                            getBPDataElem(1, "Number of Renovations (yrs)", "nrValues", 0, undefined, false),
+                            getBPDataElem(1, "Number of Renovations", "nrValues", 0, undefined, false),
                             getBPDataElem(2, "Government Subsidy (%)", "gsValues", 0, 100, true)
                         ]}/>
                     </Col>
