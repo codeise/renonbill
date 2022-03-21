@@ -74,7 +74,7 @@ def format_output(ui_output):
         for selected_dict in ui_output[dict_name]:
             for key in selected_dict.keys():
                 if key != "name":
-                    selected_dict[key] = int(float(selected_dict[key]))
+                    selected_dict[key] = '{:,}'.format(int(float(selected_dict[key])))
 
 
 def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
