@@ -65,14 +65,14 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
     for key in input["oc_list"].keys():
         table_initial_y += 1
         worksheet.write(table_initial_y, 2, input["oc_list"][key][0])
-        worksheet.write(table_initial_y, 3, input["oc_list"][key][1])
+        worksheet.write(table_initial_y, 3, input["oc_list"][key][1], cell)
 
     table_initial_y += 2
     worksheet.write(table_initial_y, 1, "Considerations for OBR schemes", table_name)
     for key in input["obr_list"].keys():
         table_initial_y += 1
         worksheet.write(table_initial_y, 2, input["obr_list"][key][0])
-        worksheet.write(table_initial_y, 3, input["obr_list"][key][1])
+        worksheet.write(table_initial_y, 3, input["obr_list"][key][1], cell)
     return table_initial_y + 2
 
 
@@ -95,7 +95,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
         table_initial_y += 1
         for obc_key in obc.keys():
             if obc_key == "name":
-                worksheet.write(table_initial_y, 2, "Case " + str(obc[obc_key]), row_name)
+                worksheet.write(table_initial_y, 2, str(obc[obc_key]), row_name)
             else:
                 worksheet.write(table_initial_y, 2 + int(obc_key), obc[obc_key], cell)
 
@@ -106,7 +106,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
         table_initial_y += 1
         for esg_key in esg.keys():
             if esg_key == "name":
-                worksheet.write(table_initial_y, 2, "Case " + str(esg[esg_key]), row_name)
+                worksheet.write(table_initial_y, 2, str(esg[esg_key]), row_name)
             else:
                 worksheet.write(table_initial_y, 2 + int(esg_key), esg[esg_key], cell)
 
@@ -120,7 +120,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 if esg[esg_key] == "Total Renovation Counts":
                     worksheet.write(table_initial_y, 2, esg[esg_key], row_name)
                 else:
-                    worksheet.write(table_initial_y, 2, "Case " + str(esg[esg_key]), row_name)
+                    worksheet.write(table_initial_y, 2, str(esg[esg_key]), row_name)
             else:
                 worksheet.write(table_initial_y, 2 + int(esg_key), esg[esg_key], cell)
 
@@ -161,7 +161,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                         ["Total Revenues", "Total Net Profits", "Cumulated Net Profits", "Rate of Interests"]:
                     worksheet.write(table_initial_y, 2, revenue[revenue_key], row_name)
                 else:
-                    worksheet.write(table_initial_y, 2, "Case " + str(revenue[revenue_key]), row_name)
+                    worksheet.write(table_initial_y, 2, str(revenue[revenue_key]), row_name)
             else:
                 worksheet.write(table_initial_y, 2 + int(revenue_key), revenue[revenue_key], cell)
 
@@ -186,6 +186,6 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 if est[est_key] in ["Total Energy Savings", "Cumulated Energy Savings"]:
                     worksheet.write(table_initial_y, 2, est[est_key], row_name)
                 else:
-                    worksheet.write(table_initial_y, 2, "Case " + str(est[est_key]), row_name)
+                    worksheet.write(table_initial_y, 2, str(est[est_key]), row_name)
             else:
                 worksheet.write(table_initial_y, 2 + int(est_key), est[est_key], cell)

@@ -1,3 +1,4 @@
+import copy
 import io
 
 from django.db.models import Q
@@ -686,7 +687,18 @@ def generate_bp_report(request):
     worksheet.set_column('C:C', 25)
     worksheet.set_column('D:AZ', 20)
 
-    create_bp_workbook(workbook, worksheet, request.data["input"], request.data["output"],
+    input = copy.deepcopy(request.data["input"])
+    for case_value in input['case_values']:
+        input['case_values'][case_value]['onbill_component'] = '{:,}'.format(int(float(input['case_values'][case_value]['onbill_component'])))
+
+    for bp in input['bp_list']:
+        for key in input['bp_list'][bp].keys():
+            if key != "name":
+                input['bp_list'][bp][key] = '{:,}'.format(int(float(input['bp_list'][bp][key])))
+    for oc in input['oc_list']:
+        input['oc_list'][oc][1] = '{:,}'.format(int(float(input['oc_list'][oc][1])))
+
+    create_bp_workbook(workbook, worksheet, input, request.data["output"],
                        request.data["bp_year"], request.data["scheme_year"])
     workbook.close()
     return response

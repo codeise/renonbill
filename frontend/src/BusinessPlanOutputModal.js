@@ -13,7 +13,6 @@ import {
     getRenovationsColumns,
     getResultsColumns, getRevenuesColumns
 } from "./Services/BusinessPlan";
-import {BASE_URL} from "./environment_vars";
 import {downloadBpExcel} from "./CoreFunctions";
 
 function getVarsFromState(state, prefix) {
@@ -56,7 +55,6 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             graph_values[index][graph_keys[i]] = parseFloat(arr[key])
         })
     })
-    console.log("graph_values", graph_values)
 
     return (
         !outputData.isLoading && !outputData.isError && Object.keys(outputData.data).length > 0 ?
@@ -66,48 +64,49 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                     <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <Col sm="12" className="mt-2"><BPDataTable label={"Results"}
-                                                               columns={getResultsColumns(projectParamsBpYear)}
-                                                               data={getBPData(outputData.data?.results ?? [], projectParamsBpYear, "name", true)}/>
+                    <Col sm="12" className="mt-2 mb-3"><BPDataTable label={"Results"}
+                                                                    columns={getResultsColumns(projectParamsBpYear)}
+                                                                    data={getBPData(outputData.data?.results ?? [], projectParamsBpYear, "name", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Onbill Components"}
+                    <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Onbill Components (€)"}
                                      columns={getOnBillComponentsColumns(projectParamsBpYear)}
-                                     data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", false)}/>
+                                     data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
+                    <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Energy savings generated each year (kWh/year)"}
                                      columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                     data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", false)}/>
+                                     data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
+                    <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Number of energy efficiency renovations"}
                                      columns={getRenovationsColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.number_of_renovations ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Investments"} columns={getInvestmentsColumns(projectParamsBpYear)}
+                    <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Investments (€)"} columns={getInvestmentsColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.investments ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Operational Costs"}
+                    <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Operational Costs (€)"}
                                      columns={getOperationalCostsTableColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.operational_costs ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
+                    <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
                                      data={getBPData(outputData.data?.revenues ?? [], schemeYear, "case_order", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Cash Values"} columns={getCashValuesColumns(schemeYear)}
+                    <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Cash Values (€)"} columns={getCashValuesColumns(schemeYear)}
                                      data={getBPData(outputData.data?.cash_values ?? [], schemeYear, "name", true)}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
-                        <BPDataTable label={"Total Energy Savings"}
+                    <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Total Energy Savings (kWh)"}
                                      columns={getEnergySavingsTotalColumns(schemeYear)}
                                      data={getBPData(outputData.data?.energy_savings_total ?? [], schemeYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-5">
+                        <div className="mb-2">RenOnBill Pilot Program - P&L Analysis</div>
                         <div className="mb-3" align="center">
                             <Card>
                                 <ComposedChart width={900} height={360} data={graph_values}>
@@ -119,7 +118,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                     <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
                                     <ReferenceLine y={0} stroke="#000"/>
                                     <Tooltip cursor={{strokeDasharray: '3 3'}}/>
-                                    <Legend/>
+                                    <Legend />
                                     <Bar dataKey="investments" fill="#373C78" barSize={25}/>
                                     <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
                                     <Bar dataKey="revenues" fill="#FAAF14" barSize={25}/>

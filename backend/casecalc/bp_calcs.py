@@ -1,3 +1,5 @@
+import copy
+
 from casecalc.bp_helper_functions import get_renovation_count_from_bp_cases, get_value_from_oc_projects, \
     get_investments_by_bp_project, get_value_from_bp_projects, get_investments_by_oc_project, \
     get_government_subsidy_from_bp_cases
@@ -10,11 +12,11 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
     ui_output = {
         'scheme_year': year + max_scheme_year - 1,
         'results': [
-            {'name': 'Investment cost of interventions for all buildings'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Investment cost of  interventions for all (taking into account government subventions)'} |
+            {'name': 'Investment cost of interventions for all buildings (€)'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Investment cost of  interventions for all (€, taking into account government subventions)'} |
             dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Investment financed by the bank'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Remaining investment financed by the utility'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Investment financed by the bank (€)'} | dict.fromkeys(range(1, year + 1), 0),
+            {'name': 'Remaining investment financed by the utility (€)'} | dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Additional Annual bill savings generated (€/year) '} | dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Additional Yearly energy savings generated (kWh/year)'} | dict.fromkeys(range(1, year + 1), 0)
         ],
@@ -39,11 +41,11 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
     }
 
     for i in range(0, len(cases)):
-        ui_output['on_bill_components'].append({'name': i + 1} | dict.fromkeys(range(1, year + 1), 0))
-        ui_output['energy_savings_generated'].append({'name': i + 1} | dict.fromkeys(range(1, year + 1), 0))
-        ui_output['number_of_renovations'].append({'name': i + 1} | dict.fromkeys(range(1, year + 1), 0))
-        ui_output['revenues'].append({'name': i + 1} | dict.fromkeys(range(1, year + max_scheme_year), 0))
-        ui_output['energy_savings_total'].append({'name': i + 1} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+        ui_output['on_bill_components'].append({'name':  "Case " + str(i + 1)} | dict.fromkeys(range(1, year + 1), 0))
+        ui_output['energy_savings_generated'].append({'name':  "Case " + str(i + 1)} | dict.fromkeys(range(1, year + 1), 0))
+        ui_output['number_of_renovations'].append({'name': "Case " + str(i + 1)} | dict.fromkeys(range(1, year + 1), 0))
+        ui_output['revenues'].append({'name': "Case " + str(i + 1)} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+        ui_output['energy_savings_total'].append({'name': "Case " + str(i + 1)} | dict.fromkeys(range(1, year + max_scheme_year), 0))
     for bp_inv in bp_list:
         ui_output['investments'].append({'name': bp_inv.name} | dict.fromkeys(range(1, year + 1), 0))
     for oc_inv in oc_list:
@@ -56,10 +58,10 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
     ui_output['investments'].append({'name': 'CUMULATED INVESTMENTS'} | dict.fromkeys(range(1, year + 1), 0))
     ui_output['operational_costs'].append(
         {'name': 'Total Operational Costs'} | dict.fromkeys(range(1, year + financial_count), 0))
-    ui_output['revenues'].append({'name': 'Total Revenues'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
-    ui_output['revenues'].append({'name': 'Total Net Profits'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
-    ui_output['revenues'].append({'name': 'Cumulated Net Profits'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
-    ui_output['revenues'].append({'name': 'Rate of Interests'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+    ui_output['revenues'].append({'name': 'Total Revenues (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+    ui_output['revenues'].append({'name': 'Total Net Profits (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+    ui_output['revenues'].append({'name': 'Cumulated Net Profits (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+    ui_output['revenues'].append({'name': 'Rate of Interests (%)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
 
     ui_output['energy_savings_total'].append(
         {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
@@ -69,12 +71,14 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
 
 
 def format_output(ui_output):
+    formated_ui_output = copy.deepcopy(ui_output)
     for dict_name in ["results", "on_bill_components", "energy_savings_generated", "investments", "operational_costs",
                       "revenues", "cash_values", "energy_savings_total"]:
-        for selected_dict in ui_output[dict_name]:
+        for selected_dict in formated_ui_output[dict_name]:
             for key in selected_dict.keys():
                 if key != "name":
-                    selected_dict[key] = "{:.2f}".format(selected_dict[key])
+                    selected_dict[key] = '{:,}'.format(int(float(selected_dict[key])))
+    return formated_ui_output
 
 
 def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
@@ -109,8 +113,9 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     ui_output['graph_values'].append(ui_output['revenues'][len(cases)])
     ui_output['graph_values'].append(ui_output['revenues'][len(cases) + 1])
     ui_output['graph_values'].append(ui_output['cash_values'][2])
-    format_output(ui_output)
-    return ui_output
+    tmp = format_output(ui_output)
+    tmp['graph_values'] = ui_output['graph_values']
+    return tmp
 
 
 def calculate_energy_savings_total(cases, max_scheme_year, ui_output, year):
@@ -195,7 +200,7 @@ def calculate_revenue_values(cases, financing_duration, max_scheme_year, project
     }
     case_index = 0
     for case in cases:
-        revenue_values[case_index] = {'name': case_index + 1} | dict.fromkeys(range(1, year + max_scheme_year), 0)
+        revenue_values[case_index] = {'name': "Case " + str(case_index + 1) + " (€)"} | dict.fromkeys(range(1, year + max_scheme_year), 0)
         for i in range(1, year + 1):
             for j in range(i, i + case.common_params['on_bill_scheme']):
                 revenue_values[case_index][j] += ui_output['on_bill_components'][case_index][i]
