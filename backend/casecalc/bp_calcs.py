@@ -1,3 +1,5 @@
+import copy
+
 from casecalc.bp_helper_functions import get_renovation_count_from_bp_cases, get_value_from_oc_projects, \
     get_investments_by_bp_project, get_value_from_bp_projects, get_investments_by_oc_project, \
     get_government_subsidy_from_bp_cases
@@ -69,12 +71,14 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
 
 
 def format_output(ui_output):
+    formated_ui_output = copy.deepcopy(ui_output)
     for dict_name in ["results", "on_bill_components", "energy_savings_generated", "investments", "operational_costs",
                       "revenues", "cash_values", "energy_savings_total"]:
-        for selected_dict in ui_output[dict_name]:
+        for selected_dict in formated_ui_output[dict_name]:
             for key in selected_dict.keys():
                 if key != "name":
                     selected_dict[key] = '{:,}'.format(int(float(selected_dict[key])))
+    return formated_ui_output
 
 
 def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
@@ -109,8 +113,9 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     ui_output['graph_values'].append(ui_output['revenues'][len(cases)])
     ui_output['graph_values'].append(ui_output['revenues'][len(cases) + 1])
     ui_output['graph_values'].append(ui_output['cash_values'][2])
-    format_output(ui_output)
-    return ui_output
+    tmp = format_output(ui_output)
+    tmp['graph_values'] = ui_output['graph_values']
+    return tmp
 
 
 def calculate_energy_savings_total(cases, max_scheme_year, ui_output, year):

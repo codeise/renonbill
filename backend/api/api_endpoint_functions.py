@@ -686,7 +686,8 @@ def generate_bp_report(request):
     worksheet.set_column('C:C', 25)
     worksheet.set_column('D:AZ', 20)
 
-    create_bp_workbook(workbook, worksheet, request.data["input"], request.data["output"],
+    input = request.data["input"]
+    create_bp_workbook(workbook, worksheet, input, request.data["output"],
                        request.data["bp_year"], request.data["scheme_year"])
     workbook.close()
     return response
