@@ -13,6 +13,7 @@ import Home from "./Home";
 import Logout from "./Logout";
 import Report from "./Report";
 import Register from "./Register";
+import NotFoundPage from "./NotFoundPage";
 
 function App() {
     const [state, dispatch] = useReducer(reducer, 1, init);
@@ -35,6 +36,8 @@ function App() {
                                         component={Project} dispatch={dispatch} state={state}/>
                     <AuthenticatedRoute exact path="/report/:id"
                                         component={Report} dispatch={dispatch} state={state}/>
+                    <AuthenticatedRoute exact path="/project_not_found"
+                                        component={NotFoundPage} dispatch={dispatch} state={state}/>
                 </Switch>
             </Router> : null
     );
