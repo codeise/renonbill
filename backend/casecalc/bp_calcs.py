@@ -113,7 +113,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     ui_output['graph_values'].append(ui_output['revenues'][len(cases)])
     ui_output['graph_values'].append(ui_output['revenues'][len(cases) + 1])
     ui_output['graph_values'].append(ui_output['cash_values'][2])
-    
+
     for graph_value in ui_output["graph_values"]:
         for key in graph_value.keys():
             if key != "name":
