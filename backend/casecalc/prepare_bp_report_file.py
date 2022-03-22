@@ -69,7 +69,7 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
 
     table_initial_y += 2
     worksheet.write(table_initial_y, 1, "Considerations for OBR schemes", table_name)
-    obr_unit = " (€)"
+    obr_unit = " (%)"
     for key in input["obr_list"].keys():
         if key == "3":
             obr_unit = " (yrs)"
