@@ -1,6 +1,7 @@
 const login_route = "/login"
 const register_route = "/register"
 const home_route = "/home"
+const project_not_found_route = "/project_not_found"
 
 const monte_carlo_desc_obj = {
     thermal_prop: {
@@ -284,5 +285,5 @@ const monte_carlo_desc_obj = {
 }
 
 export {
-    login_route, register_route, home_route, monte_carlo_desc_obj
+    login_route, register_route, home_route, project_not_found_route,monte_carlo_desc_obj
 }

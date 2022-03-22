@@ -743,3 +743,32 @@ body {
     display: inline-block !important;
     float: none !important;
 }
+.not-found-title{
+    font-size: 12em;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+    margin-top: 0.8em;
+}
+.not-found-text{
+    font-size: 2.3em;
+    color: white;
+    text-align: center;
+    font-weight: 500;
+}
+.not-found-button{
+    background-color: #292838 !important;
+    border-color: #0e0e0e !important;
+    font-size: 18px !important;
+    width: 20% !important;
+    height: 50px !important;
+    margin-top: 15px;
+}
+.not-found-button:hover{
+    background-color: #43405b !important;
+
+}
+.house-icon{
+    padding-bottom: 3px;
+    margin-right: 7px;
+}
