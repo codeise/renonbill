@@ -38,19 +38,19 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
         for i in range(0, bp_year):
             worksheet.write(table_initial_y + 1, 3 + i, input["case_values"][key]["nr"][i], cell)
 
-        worksheet.write(table_initial_y + 2, 2, "Government Subsidy", row_name)
+        worksheet.write(table_initial_y + 2, 2, "Government Subsidy (%)", row_name)
         for i in range(0, bp_year):
             worksheet.write(table_initial_y + 2, 3 + i, input["case_values"][key]["gs"][i], cell)
 
-        worksheet.write(table_initial_y + 4, 2, "Onbill Component", row_name)
+        worksheet.write(table_initial_y + 4, 2, "Onbill Component (€)", row_name)
         worksheet.write(table_initial_y + 4, 3, input["case_values"][key]["onbill_component"], cell)
-        worksheet.write(table_initial_y + 5, 2, "Onbill Scheme", row_name)
+        worksheet.write(table_initial_y + 5, 2, "Onbill Scheme (yrs)", row_name)
         worksheet.write(table_initial_y + 5, 3, input["case_values"][key]["onbill_scheme"], cell)
-        worksheet.write(table_initial_y + 6, 2, "Energy Savings", row_name)
+        worksheet.write(table_initial_y + 6, 2, "Energy Savings (yrs)", row_name)
         worksheet.write(table_initial_y + 6, 3, input["case_values"][key]["energy_savings"], cell)
 
     table_initial_y += 8
-    worksheet.write(table_initial_y, 1, "Investments", table_name)
+    worksheet.write(table_initial_y, 1, "Investments (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, bp_year, column_name)
     for key in input["bp_list"].keys():
         table_initial_y += 1
@@ -61,7 +61,7 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
                 worksheet.write(table_initial_y, 2 + int(bp_key), input["bp_list"][key][bp_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Operational Costs", table_name)
+    worksheet.write(table_initial_y, 1, "Operational Costs (€)", table_name)
     for key in input["oc_list"].keys():
         table_initial_y += 1
         worksheet.write(table_initial_y, 2, input["oc_list"][key][0])
@@ -69,9 +69,12 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
 
     table_initial_y += 2
     worksheet.write(table_initial_y, 1, "Considerations for OBR schemes", table_name)
+    obr_unit = " (€)"
     for key in input["obr_list"].keys():
+        if key == "3":
+            obr_unit = " (yrs)"
         table_initial_y += 1
-        worksheet.write(table_initial_y, 2, input["obr_list"][key][0])
+        worksheet.write(table_initial_y, 2, input["obr_list"][key][0] + obr_unit)
         worksheet.write(table_initial_y, 3, input["obr_list"][key][1], cell)
     return table_initial_y + 2
 
@@ -89,7 +92,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 worksheet.write(table_initial_y, 2 + int(result_key), result[result_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Onbill Components", table_name)
+    worksheet.write(table_initial_y, 1, "Onbill Components (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, bp_year, column_name)
     for obc in output["on_bill_components"]:
         table_initial_y += 1
@@ -125,7 +128,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 worksheet.write(table_initial_y, 2 + int(esg_key), esg[esg_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Investments", table_name)
+    worksheet.write(table_initial_y, 1, "Investments (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, bp_year, column_name)
     for investment in output["investments"]:
         table_initial_y += 1
@@ -136,7 +139,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 worksheet.write(table_initial_y, 2 + int(investments_key), investment[investments_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Operational Costs", table_name)
+    worksheet.write(table_initial_y, 1, "Operational Costs (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, scheme_year, column_name)
 
     for operation_cost in output["operational_costs"]:
@@ -166,7 +169,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 worksheet.write(table_initial_y, 2 + int(revenue_key), revenue[revenue_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Cash Values", table_name)
+    worksheet.write(table_initial_y, 1, "Cash Values (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, scheme_year, column_name)
     for cash_value in output["cash_values"]:
         table_initial_y += 1
@@ -177,7 +180,7 @@ def set_outputs(worksheet, table_name, column_name, row_name, cell, output, bp_y
                 worksheet.write(table_initial_y, 2 + int(cash_value_key), cash_value[cash_value_key], cell)
 
     table_initial_y += 2
-    worksheet.write(table_initial_y, 1, "Total Energy Savings", table_name)
+    worksheet.write(table_initial_y, 1, "Total Energy Savings (kWh)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, scheme_year, column_name)
     for est in output["energy_savings_total"]:
         table_initial_y += 1
