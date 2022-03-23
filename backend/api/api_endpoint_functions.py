@@ -520,15 +520,9 @@ def add_investment_value(project_id, investment_name, year, value):
             serializer.save()
 
 
-@api_view(['POST'])
-def delete_unused_investment_years(request):
-    project = Project.objects.filter(pk=request.data["project_id"]).get()
-    try:
-        BpProject.objects.filter(
-            Q(project_id=request.data['project_id']) & Q(year__gt=project.params['bp_year'])).delete()
-    except BpProject.DoesNotExist:
-        return Response({}, status=status.HTTP_201_CREATED)
-    return Response({}, status=status.HTTP_201_CREATED)
+def delete_unused_investment_years(project_id):
+    project = Project.objects.filter(pk=project_id).get()
+    BpProject.objects.filter(Q(project_id=project_id) & Q(year__gt=project.params['bp_year'])).delete()
 
 
 @api_view(['POST'])
@@ -711,4 +705,5 @@ def calculate_bp(request):
             if key != "id" and key != "name":
                 add_investment_value(request.data['project_id'], investment['name'], int(key[4:]),
                                      investment[key])
+    delete_unused_investment_years(request.data['project_id'])
     return Response({}, status=status.HTTP_201_CREATED)
