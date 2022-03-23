@@ -218,43 +218,6 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }
 
-        function addInvestments(arr) {
-            return arr.reduce((p, item) => {
-                return p.then(() => addInvestment(dispatch, item.name))
-            }, Promise.resolve())
-        }
-
-        function addOBRData() {
-            return addOperationalCostItem(dispatch, project_id, considerationsOBRData[0].consideration, percentageFinanced)
-                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[1].consideration, financingRate))
-                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[2].consideration, financingDuration))
-        }
-
-        function addOperationalCostData() {
-            return operationalCostsValues.reduce((p, item) => {
-                return p.then(() => addOperationalCostItem(dispatch, project_id, item.name, item.value))
-            }, Promise.resolve())
-        }
-
-        function addInvestmentValues() {
-            return investmentsValues.reduce((a1, item) => {
-                let i = 0;
-                return a1.then(() => {
-                    return Object.keys(item).reduce((a2, c) => {
-                        let return_val = a2.then(() => {
-                            let return_promise = Promise.resolve()
-                            if (!(c === 'id' || c === 'name')) {
-                                return_promise = addInvestmentValue(dispatch, parseInt(c.slice(4)), item[c], item.name, project_id)
-                            }
-                            return return_promise
-                        })
-                        i++;
-                        return return_val
-                    }, Promise.resolve())
-                })
-            }, Promise.resolve())
-        }
-
         function updateRenovationDataParam(param_name, value) {
             const newSelectedCase = {
                 ...selected_case,
@@ -286,10 +249,29 @@ const BusinessPlanTab = React.memo(function (props) {
             return ""
         }
 
-        function save_bp_data(project_id, dispatch, investmentsValues) {
+        function save_bp_data(project_id, dispatch, investmentsValues, bp_year, nrGsValues, cases,
+                              projectParamsBpYear, operationalCostsValues, considerationsOBRData, percentageFinanced, financingRate, financingDuration) {
+            let obrData = [];
+            let obrNames = considerationsOBRData.map(obr => {
+                return obr.consideration
+            })
+            let obrValues = [percentageFinanced, financingRate, financingDuration]
+            for(let i = 0; i < 3; i++)
+            {
+                obrData.push({
+                    'name': obrNames[i],
+                    'value': obrValues[i]
+                    })
+            }
             return fetch(BASE_URL + 'api/calculate_bp/', 'POST', dispatch, {
                 project_id: project_id,
-                investmentsValues: investmentsValues
+                investmentsValues: investmentsValues,
+                bp_year: bp_year,
+                nrGsValues: nrGsValues,
+                cases: cases,
+                projectParamsBpYear: projectParamsBpYear,
+                operationalCostsValues: operationalCostsValues,
+                obrData: obrData
             })
         }
 
@@ -302,18 +284,8 @@ const BusinessPlanTab = React.memo(function (props) {
                 })
             } else {
                 setCalculateLabel("Calculating...");
-                save_bp_data(project_id, dispatch, investmentsValues)
-                addInvestments(investmentsValues)
-                    .then(() => addInvestmentValues())
-                    .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
-                    .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
-                    .then(() => addBpCases(dispatch, bpYear, nrGsValues))
-                    .then(() => cases.data.reduce((p, item) => {
-                        return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
-                    }, Promise.resolve()))
-                    .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
-                    .then(() => deleteUnusedOcData(dispatch, operationalCostsValues, project_id))
-                    .then(() => addOBRData())
+                save_bp_data(project_id, dispatch, investmentsValues, bpYear, nrGsValues, cases, projectParamsBpYear,
+                    operationalCostsValues, considerationsOBRData, percentageFinanced, financingRate, financingDuration)
                     .then(() => cases.data.reduce((p, case_data) => {
                         return p.then(() => editCase(dispatch, case_data.id, project_id, {
                             ...case_data.common_params,
@@ -416,7 +388,9 @@ const BusinessPlanTab = React.memo(function (props) {
                             </Row>
                         </Card>
                     </Col>
-                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div></Col>
+                    <Col sm="6" className="mt-3">
+                        <div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div>
+                    </Col>
                     <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {
@@ -465,7 +439,9 @@ const BusinessPlanTab = React.memo(function (props) {
                                              }
                                          })}/>
                     </Col>
-                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Operational Costs (€)</div></Col>
+                    <Col sm="6" className="mt-3">
+                        <div className="mt-3 mb-1"> Operational Costs (€)</div>
+                    </Col>
                     <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
                                 onClick={() => {

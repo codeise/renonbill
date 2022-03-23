@@ -525,25 +525,22 @@ def delete_unused_investment_years(project_id):
     BpProject.objects.filter(Q(project_id=project_id) & Q(year__gt=project.params['bp_year'])).delete()
 
 
-@api_view(['POST'])
-def delete_unused_investments(request):
+def delete_unused_investments(project_id, investment_values):
     investment_ids = []
-    for values in request.data['investment_values']:
+    for values in investment_values:
         investment = BpInvestment.objects.filter(name=values['name']).first()
         if investment:
             investment_ids.append(investment.id)
-    BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=request.data['project_id'])).delete()
-    return Response({}, status=status.HTTP_201_CREATED)
+    BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=project_id)).delete()
 
 
-@api_view(['POST'])
-def add_bp_cases(request):
-    for caseNrgsValues in request.data["nrGsValues"]:
+def add_bp_cases(year_count, nrgs_values):
+    for caseNrgsValues in nrgs_values:
         cases = BpCase.objects.filter(case_id=caseNrgsValues['case_id']).order_by('year')
         bp_cases_serializer = BpCasesSerializer(cases, many=True)
         bp_cases_data = bp_cases_serializer.data
         if bp_cases_data:
-            for i in range(1, request.data["year_count"] + 1):
+            for i in range(1, year_count + 1):
                 if i <= len(bp_cases_data):
                     if bp_cases_data[i - 1]["year"] == i:
                         db_case = BpCase.objects.filter(Q(case_id=caseNrgsValues['case_id']) & Q(year=i)).get()
@@ -551,15 +548,13 @@ def add_bp_cases(request):
                         db_case.government_subsidy = caseNrgsValues['gsValues']["year" + str(i)]
                         db_case.save(force_update=True)
                 else:
-                    addBpCase(caseNrgsValues, i)
+                    add_bp_case(caseNrgsValues, i)
         else:
-            for i in range(1, request.data["year_count"] + 1):
-                addBpCase(caseNrgsValues, i)
-
-    return Response("", status=status.HTTP_200_OK)
+            for i in range(1, year_count + 1):
+                add_bp_case(caseNrgsValues, i)
 
 
-def addBpCase(caseNrgsValues, i):
+def add_bp_case(caseNrgsValues, i):
     data = {
         "year": i,
         "renovation_count": caseNrgsValues['nrValues']["year" + str(i)],
@@ -571,33 +566,29 @@ def addBpCase(caseNrgsValues, i):
         serializer.save()
 
 
-@api_view(['POST'])
-def delete_unused_case_years(request):
+def delete_unused_case_years(case_id, year):
     try:
-        BpCase.objects.filter(Q(case_id=request.data['case_id']) & Q(year__gt=request.data['year'])).delete()
+        BpCase.objects.filter(Q(case_id=case_id) & Q(year__gt=year)).delete()
     except BpProject.DoesNotExist:
         return Response({}, status=status.HTTP_201_CREATED)
     return Response({}, status=status.HTTP_201_CREATED)
 
 
-@api_view(['POST'])
-def add_obr_item(request):
-    investment = BpInvestment.objects.filter(name=request.data['investment_name']).first()
-    entry = OcProject.objects.filter(Q(project_id=request.data['project_id']) & Q(investment_id=investment.id))
+def add_obr_item(project_id, investment_name, value):
+    investment = BpInvestment.objects.filter(name=investment_name).first()
+    entry = OcProject.objects.filter(Q(project_id=project_id) & Q(investment_id=investment.id))
     if entry.exists():
         tmp = entry.first()
-        tmp.value = request.data['value']
+        tmp.value = value
         tmp.save(force_update=True)
         return Response({}, status=status.HTTP_201_CREATED)
     else:
-        request_data = {'value': request.data['value'],
+        request_data = {'value': value,
                         'investment_id': investment.id,
-                        'project_id': request.data['project_id']}
+                        'project_id': project_id}
         serializer = OcProjectSerializer(data=request_data)
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])
@@ -686,15 +677,13 @@ def generate_bp_report(request):
     return response
 
 
-@api_view(['POST'])
-def delete_unused_oc_data(request):
+def delete_unused_oc_data(project_id, operational_costs):
     current_investment_ids = []
-    for values in request.data['oc_data']:
+    for values in operational_costs:
         investment = BpInvestment.objects.filter(name=values['name']).first()
         if investment:
             current_investment_ids.append(investment.id)
-    OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=request.data['project_id'])).delete()
-    return Response({}, status=status.HTTP_201_CREATED)
+    OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=project_id)).delete()
 
 
 @api_view(['POST'])
@@ -706,4 +695,15 @@ def calculate_bp(request):
                 add_investment_value(request.data['project_id'], investment['name'], int(key[4:]),
                                      investment[key])
     delete_unused_investment_years(request.data['project_id'])
+    delete_unused_investments(request.data['project_id'], request.data['investmentsValues'])
+    add_bp_cases(request.data['bp_year'], request.data['nrGsValues'])
+    for case in request.data['cases']['data']:
+        delete_unused_case_years(case['id'], request.data['projectParamsBpYear'])
+    for investment in request.data['operationalCostsValues']:
+        add_investment({'name': investment['name']})
+    for operational_cost in request.data['operationalCostsValues']:
+        add_obr_item(request.data['project_id'], operational_cost['name'], operational_cost['value'])
+    delete_unused_oc_data(request.data['project_id'], request.data['operationalCostsValues'])
+    for obr_item in request.data['obrData']:
+        add_obr_item(request.data['project_id'], obr_item['name'], obr_item['value'])
     return Response({}, status=status.HTTP_201_CREATED)
