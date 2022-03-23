@@ -492,44 +492,32 @@ def calculate_bp_data(request):
     return Response(ui_output, status=status.HTTP_200_OK)
 
 
-@api_view(['POST'])
-def add_investment(request):
-    serializer = BpInvestmentSerializer(data=request.data)
+def add_investment(investment):
+    serializer = BpInvestmentSerializer(data=investment)
     if serializer.is_valid():
         serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(['POST'])
-def add_investment_value(request):
-    investment = BpInvestment.objects.filter(name=request.data['name']).first()
-    request_data = {'year': request.data['year'],
-                    'value': request.data['value'],
-                    'investment_id': investment.id,
-                    'project_id': request.data['project_id']}
-    serializer = BpProjectsSerializer(data=request_data)
+def add_investment_value(project_id, investment_name, year, value):
+    investment = BpInvestment.objects.filter(name=investment_name).first()
+    serializer = BpProjectsSerializer(data={'year': year,
+                                            'value': value,
+                                            'investment_id': investment.id,
+                                            'project_id': project_id})
     bp_project_investment = BpProject.objects.filter(
-        Q(investment_id=request_data['investment_id']) & Q(project_id=request_data['project_id']))
+        Q(investment_id=investment.id) & Q(project_id=project_id))
     if bp_project_investment.exists():
-        year = bp_project_investment.filter(year=request_data['year'])
+        year = bp_project_investment.filter(year=year)
         if year.exists():
             tmp = year.first()
-            tmp.value = request_data['value']
+            tmp.value = value
             tmp.save(force_update=True)
         else:
-            return create_bp_project(serializer)
+            if serializer.is_valid():
+                serializer.save()
     else:
-
-        return create_bp_project(serializer)
-    return Response(serializer.initial_data, status=status.HTTP_201_CREATED)
-
-
-def create_bp_project(serializer):
-    if serializer.is_valid():
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        if serializer.is_valid():
+            serializer.save()
 
 
 @api_view(['POST'])
@@ -712,4 +700,15 @@ def delete_unused_oc_data(request):
         if investment:
             current_investment_ids.append(investment.id)
     OcProject.objects.filter(~Q(investment_id__in=current_investment_ids) & Q(project_id=request.data['project_id'])).delete()
+    return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def calculate_bp(request):
+    for investment in request.data['investmentsValues']:
+        add_investment({'name': investment['name']})
+        for key in investment.keys():
+            if key != "id" and key != "name":
+                add_investment_value(request.data['project_id'], investment['name'], int(key[4:]),
+                                     investment[key])
     return Response({}, status=status.HTTP_201_CREATED)

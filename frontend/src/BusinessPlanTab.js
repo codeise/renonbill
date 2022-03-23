@@ -6,7 +6,7 @@ import Swal from 'sweetalert2'
 import {
     createObjectByYears,
     dispatchSetField, isOverflown,
-    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition,
+    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition, fetch,
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
@@ -36,6 +36,8 @@ import withReactContent from "sweetalert2-react-content";
 import {BusinessPlan_calculateLabel_default} from "./defaultState";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
+import {BASE_URL} from "./environment_vars";
+import project from "./Project";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -284,6 +286,13 @@ const BusinessPlanTab = React.memo(function (props) {
             return ""
         }
 
+        function save_bp_data(project_id, dispatch, investmentsValues) {
+            return fetch(BASE_URL + 'api/calculate_bp/', 'POST', dispatch, {
+                project_id: project_id,
+                investmentsValues: investmentsValues
+            })
+        }
+
         function calculate() {
             const validation_error = validateInput()
             if (validation_error) {
@@ -293,6 +302,7 @@ const BusinessPlanTab = React.memo(function (props) {
                 })
             } else {
                 setCalculateLabel("Calculating...");
+                save_bp_data(project_id, dispatch, investmentsValues)
                 addInvestments(investmentsValues)
                     .then(() => addInvestmentValues())
                     .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
