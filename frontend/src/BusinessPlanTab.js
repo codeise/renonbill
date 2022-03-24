@@ -263,7 +263,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     'value': obrValues[i]
                     })
             }
-            return fetch(BASE_URL + 'api/calculate_bp/', 'POST', dispatch, {
+            return fetch(BASE_URL + 'api/save_bp_data/', 'POST', dispatch, {
                 project_id: project_id,
                 investmentsValues: investmentsValues,
                 bp_year: bp_year,

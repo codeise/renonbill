@@ -687,7 +687,7 @@ def delete_unused_oc_data(project_id, operational_costs):
 
 
 @api_view(['POST'])
-def calculate_bp(request):
+def save_bp_data(request):
     for investment in request.data['investmentsValues']:
         add_investment({'name': investment['name']})
         for key in investment.keys():
