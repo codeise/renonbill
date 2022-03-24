@@ -44,7 +44,8 @@ function Project(props) {
     const [casesFetched, setCasesFetched] = useState(false)
     const case_edited = state["Project_CasesTable_disabled"]
     const showMonteCarlo = state["Header_showMonteCarloSetup"]
-    const tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited
+    const all_tabs_disabled = state["BusinessPlan_calculationInProgress"]
+    const non_cd_tabs_disabled = (!cases.isError && !cases.isLoading && !cases.data.length) || case_edited || all_tabs_disabled
     const fa_params = state["FinancialAnalysis_params"]
     const project_rating_params = state["ProjectRating_params"]
     const project_params = state["Project_params"]
@@ -153,7 +154,8 @@ function Project(props) {
                                 comboboxVisible={true} monteCarloVisible={true}/>
                         <Tabs onSelect={onTabChange} defaultActiveKey="caseDefinition" id="tabs1"
                               className="border-bottom mb-3 ml-0">
-                            <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color">
+                            <Tab eventKey="caseDefinition" title="Case Definition" tabClassName="tab-text-color"
+                                 disabled={all_tabs_disabled}>
                                 <CasesTable state={props.state} dispatch={dispatch} prefix={prefix}
                                             project_id={project_id}/>
                                 <Row className="mt-3">
@@ -183,31 +185,31 @@ function Project(props) {
                                     </Col>
                                 </Row>
                             </Tab>
-                            <Tab eventKey="details" title="Details" disabled={tabs_disabled}>
+                            <Tab eventKey="details" title="Details" disabled={non_cd_tabs_disabled}>
                                 <Details dispatch={dispatch} state={state} project_id={project_id} prefix={prefix}/>
                             </Tab>
-                            <Tab eventKey="engineeringAnalysis" title="Engineering" disabled={tabs_disabled}>
+                            <Tab eventKey="engineeringAnalysis" title="Engineering" disabled={non_cd_tabs_disabled}>
                                 <EngineeringAnalysis prefix={prefix} state={state} dispatch={dispatch}
                                                      project_id={project_id}/>
                             </Tab>
-                            <Tab eventKey="financialAnalysis" title="Financial" disabled={tabs_disabled}>
+                            <Tab eventKey="financialAnalysis" title="Financial" disabled={non_cd_tabs_disabled}>
                                 <FinancialAnalysisTab state={state} dispatch={dispatch} project_id={project_id}/>
                             </Tab>
-                            <Tab eventKey="projectRating" title="Project Rating" disabled={tabs_disabled}>
+                            <Tab eventKey="projectRating" title="Project Rating" disabled={non_cd_tabs_disabled}>
                                 <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id}
                                                   key="projectRatingTab1"/>
                             </Tab>
-                            <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={tabs_disabled}>
+                            <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={non_cd_tabs_disabled}>
                                 <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id}
                                                       key="nonEnergyBenefitsTab1"/>
                             </Tab>
-                            <Tab eventKey="ervTab" title="Onbill" disabled={tabs_disabled}>
+                            <Tab eventKey="ervTab" title="Onbill" disabled={non_cd_tabs_disabled}>
                                 <ErvTab state={state} dispatch={dispatch} project_id={project_id}/>
                             </Tab>
-                            <Tab eventKey="reportTab" title="Report" disabled={tabs_disabled}>
+                            <Tab eventKey="reportTab" title="Report" disabled={non_cd_tabs_disabled}>
                                 <ReportTab state={state} dispatch={dispatch} project_id={project_id}/>
                             </Tab>
-                            <Tab eventKey="businessPlanTab" title="Business Plan" disabled={tabs_disabled}>
+                            <Tab eventKey="businessPlanTab" title="Business Plan" disabled={non_cd_tabs_disabled}>
                                 <BusinessPlanTab state={state} dispatch={dispatch} project_id={project_id}/>
                             </Tab>
                         </Tabs>

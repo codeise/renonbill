@@ -17,6 +17,7 @@ function getVarsFromState(state, prefix) {
         unitOptions: state[prefix + "unitOptions"],
         showMonteCarloSetup: state[prefix + "showMonteCarloSetup"],
         consumptionData: state["Project_Details_consumptionData"],
+        calculationInProgress: state["BusinessPlan_calculationInProgress"]
     }
 }
 
@@ -42,7 +43,8 @@ const Header = React.memo(function (props) {
     const hdd_val = hdd ? (hdd[singular_case_id] ?? "") : ""
     const rad_val = rad ? (rad[singular_case_id] ?? "") : ""
     const tday_val = tday ? (tday[singular_case_id] ?? "") : ""
-
+    const {calculationInProgress} = state;
+    
     const handleMonteCarloShow = () => {
         dispatch(keyValueUpdateAction(prefix + "showMonteCarloSetup", true))
     }
@@ -69,11 +71,13 @@ const Header = React.memo(function (props) {
                 <div className="d-flex">
                     <div className="small-combobox">
                         {props.comboboxVisible && unit_options ?
-                            <ComboBox value={unit_options[unit_option]} options={getValues(unit_options)}
+                            <ComboBox disabled={calculationInProgress}
+                                      value={unit_options[unit_option]} options={getValues(unit_options)}
                                       onChange={onChangeUnit}/>
                             : ""}
                     </div>
                     {props.show_back_to_home ? <div className="ml-3"><Button className="rb-button rb-purple-button"
+                                                                             disabled={calculationInProgress}
                                                                              onClick={() => window.location.href = "/"}>Go
                             back to Home</Button></div>
                         : null}
@@ -104,7 +108,8 @@ const Header = React.memo(function (props) {
                                             <div className="item-block border-right">
                                                 <h5 className="climate-box-item">Tmed</h5>
                                                 <div className="climate-box-it-value">{t_med_val}</div>
-                                            </div></div>
+                                            </div>
+                                        </div>
                                         <div className="flex-grow-1">
                                             <div className="item-block">
                                                 <h5 className="climate-box-item">Tmin</h5>
@@ -124,7 +129,8 @@ const Header = React.memo(function (props) {
                     <Col sm="5" className="pr-0">
                         {props.project_id && props.monteCarloVisible && !case_edited ?
                             <Button className="rb-button rb-purple-button float-right"
-                                    onClick={handleMonteCarloShow}>Monte Carlo
+                                    onClick={handleMonteCarloShow}
+                                    disabled={calculationInProgress}>Monte Carlo
                                 Setup</Button> : null}
                     </Col>
                     <Col sm="5" className="center">
