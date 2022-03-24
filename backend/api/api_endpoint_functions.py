@@ -534,7 +534,13 @@ def delete_unused_investments(project_id, investment_values):
     BpProject.objects.filter(~Q(investment_id__in=investment_ids) & Q(project_id=project_id)).delete()
 
 
-def add_bp_cases(year_count, nrgs_values):
+@api_view(['POST'])
+def add_bp_cases(request):
+    add_bp_cases_common(request.data["year_count"], request.data["nrGsValues"])
+    return Response("", status=status.HTTP_200_OK)
+
+
+def add_bp_cases_common(year_count, nrgs_values):
     for caseNrgsValues in nrgs_values:
         cases = BpCase.objects.filter(case_id=caseNrgsValues['case_id']).order_by('year')
         bp_cases_serializer = BpCasesSerializer(cases, many=True)
@@ -696,7 +702,7 @@ def save_bp_data(request):
                                      investment[key])
     delete_unused_investment_years(request.data['project_id'])
     delete_unused_investments(request.data['project_id'], request.data['investmentsValues'])
-    add_bp_cases(request.data['bp_year'], request.data['nrGsValues'])
+    add_bp_cases_common(request.data['bp_year'], request.data['nrGsValues'])
     for case in request.data['cases']['data']:
         delete_unused_case_years(case['id'], request.data['projectParamsBpYear'])
     for investment in request.data['operationalCostsValues']:
