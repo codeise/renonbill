@@ -24,7 +24,7 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     run_erv_third_case, run_erv_fourth_case, reset_report_data, reset_rating_data, calculate_bp_data, add_investment, \
     add_investment_value, delete_unused_investment_years, delete_unused_investments, delete_unused_oc_data, add_bp_cases, \
     delete_unused_case_years, add_obr_item, get_bp_case_data, get_project_bp_year, get_bp_project_data, get_oc_values, \
-    get_oc_default_values, search_investments, generate_bp_report
+    get_oc_default_values, search_investments, generate_bp_report, save_bp_data
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -73,13 +73,7 @@ urlpatterns = [
     path('reset_report_data/', reset_report_data, name='reset-report-data'),
     path('reset_rating_data/', reset_rating_data, name='reset-rating-data'),
     path('bp_outputs/', calculate_bp_data, name='bp-outputs'),
-    path('add_investment/', add_investment, name='add-investment'),
-    path('add_investment_value/', add_investment_value, name='add-investment-value'),
-    path('delete_unused_investment_years/', delete_unused_investment_years, name='delete-unused-investment-years'),
-    path('delete_unused_investments/', delete_unused_investments, name='delete-unused-investments'),
     path('add_bp_cases/', add_bp_cases, name='add-bp-case'),
-    path('delete_unused_case_years/', delete_unused_case_years, name='delete-unused-case-years'),
-    path('add_obr_item/', add_obr_item, name='add-obr-item'),
     path('bp_case_data/', get_bp_case_data, name='bp_case_data'),
     path('project_bp_year/<int:project_id>', get_project_bp_year, name='project_bp_year'),
     path('bp_project_data/<int:project_id>', get_bp_project_data, name='bp_project_data'),
@@ -87,5 +81,5 @@ urlpatterns = [
     path('oc_default_values/<int:project_id>', get_oc_default_values, name='get_oc_default_values'),
     path('search_investments/<str:name>', search_investments, name='search_investments'),
     path('generate_bp_report/', generate_bp_report, name='generate_bp_report_excel'),
-    path('delete_unused_oc_data/', delete_unused_oc_data, name='delete-unused-oc-data'),
+    path('save_bp_data/', save_bp_data, name='save_bp_data-bp'),
 ]

@@ -10,58 +10,10 @@ import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, project_styles} from "../common_styles";
 
-function addInvestment(dispatch, name) {
-    return fetch(BASE_URL + 'api/add_investment/', "POST", dispatch, {name: name})
-}
-
-function addInvestmentValue(dispatch, year, value, name, project_id) {
-    return fetch(BASE_URL + 'api/add_investment_value/', 'POST', dispatch, {
-        year: year,
-        value: value,
-        name: name,
-        project_id: project_id
-    })
-}
-
-function deleteUnusedInvestmentYears(dispatch, project_id) {
-    return fetch(BASE_URL + 'api/delete_unused_investment_years/', 'POST', dispatch, {
-        project_id: project_id
-    })
-}
-
-function deleteUnusedInvestments(dispatch, investmentValues, project_id) {
-    return fetch(BASE_URL + 'api/delete_unused_investments/', 'POST', dispatch, {
-        investment_values: investmentValues,
-        project_id: project_id
-    })
-}
-
-function deleteUnusedOcData(dispatch, oc_data, project_id) {
-    return fetch(BASE_URL + 'api/delete_unused_oc_data/', 'POST', dispatch, {
-        oc_data: oc_data,
-        project_id: project_id
-    })
-}
-
 function addBpCases(dispatch, year_count, nrGsValues) {
     return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', dispatch, {
         year_count: year_count,
         nrGsValues: nrGsValues,
-    })
-}
-
-function deleteUnusedCaseYears(dispatch, case_id, year) {
-    return fetch(BASE_URL + 'api/delete_unused_case_years/', 'POST', dispatch, {
-        case_id: case_id,
-        year: year
-    })
-}
-
-function addOperationalCostItem(dispatch, project_id, investment_name, value) {
-    return fetch(BASE_URL + 'api/add_obr_item/', 'POST', dispatch, {
-        project_id: project_id,
-        investment_name: investment_name,
-        value: value
     })
 }
 
@@ -395,14 +347,7 @@ function getBPReportDataFromState(state) {
 }
 
 export {
-    addInvestment,
-    addInvestmentValue,
-    deleteUnusedInvestmentYears,
-    deleteUnusedInvestments,
-    deleteUnusedOcData,
     addBpCases,
-    deleteUnusedCaseYears,
-    addOperationalCostItem,
     updateNrGsValues,
     getOutputData,
     getGraphValues,

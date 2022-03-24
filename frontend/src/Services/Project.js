@@ -1,7 +1,5 @@
 import {fetch} from "../commonFunctions";
 import {BASE_URL} from "../environment_vars";
-import {keyValueUpdateAction} from "../actions";
-import {fetchRatingData} from "../CoreFunctions";
 import React from "react";
 
 function editProjectParams(dispatch, project_id, params) {

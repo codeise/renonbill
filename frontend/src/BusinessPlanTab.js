@@ -5,8 +5,8 @@ import Card from "react-bootstrap/Card";
 import Swal from 'sweetalert2'
 import {
     createObjectByYears,
-    dispatchSetField, isOverflown,
-    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition,
+    dispatchSetField,
+    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition, fetch,
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
@@ -18,14 +18,13 @@ import Button from "react-bootstrap/Button";
 import TextInputControl from "./TextInputControl";
 import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
-    addBpCases,
-    addInvestment,
-    addInvestmentValue,
-    addOperationalCostItem, BPDataTable, BPLabelTextbox, BPTextField,
-    deleteUnusedCaseYears,
-    deleteUnusedInvestments,
-    deleteUnusedInvestmentYears, deleteUnusedOcData, getBusinessPlanColumns,
-    getConsiderationsOBRColumns, getCustomColumns, getInvestmentsByName,
+    BPDataTable,
+    BPLabelTextbox,
+    BPTextField,
+    getBusinessPlanColumns,
+    getConsiderationsOBRColumns,
+    getCustomColumns,
+    getInvestmentsByName,
     getOperationalCostsColumns,
     getOutputData,
     updateNrGsValues
@@ -33,9 +32,9 @@ import {
 import {editProjectParams} from "./Services/Project";
 import {editCase, fetchBpCaseData, updateCaseData, updateSelectedCases} from "./Services/Case";
 import withReactContent from "sweetalert2-react-content";
-import {BusinessPlan_calculateLabel_default} from "./defaultState";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
+import {BASE_URL} from "./environment_vars";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -55,8 +54,8 @@ function getVarsFromState(state, prefix) {
         investmentsID: state[prefix + "investmentsID"],
         ocID: state[prefix + "ocID"],
         outputData: state[prefix + "outputData"],
-        calculateLabel: state[prefix + "calculateLabel"],
-        searchedInvestmentsResult: state[prefix + "searchedInvestmentsResult"]
+        searchedInvestmentsResult: state[prefix + "searchedInvestmentsResult"],
+        calculationInProgress: state[prefix + "calculationInProgress"]
     }
 }
 
@@ -79,7 +78,7 @@ const BusinessPlanTab = React.memo(function (props) {
             financingDuration,
             projectParamsBpYear,
             bpYear,
-            calculateLabel,
+            calculationInProgress,
             searchedInvestmentsResult
         } = state
         const {dispatch, project_id} = props
@@ -93,7 +92,7 @@ const BusinessPlanTab = React.memo(function (props) {
         const handleClose = () => setShow(false)
         const setInvestmentsID = v => dispatch(keyValueUpdateAction(prefix + "investmentsID", v))
         const setOcID = v => dispatch(keyValueUpdateAction(prefix + "ocID", v))
-        const setCalculateLabel = l => dispatch(keyValueUpdateAction(prefix + "calculateLabel", l))
+        const setCalculationInProgress = v => dispatch(keyValueUpdateAction(prefix + "calculationInProgress", v))
         const [currentFocus, setCurrentFocus] = useState(null)
 
 
@@ -216,43 +215,6 @@ const BusinessPlanTab = React.memo(function (props) {
             }
         }
 
-        function addInvestments(arr) {
-            return arr.reduce((p, item) => {
-                return p.then(() => addInvestment(dispatch, item.name))
-            }, Promise.resolve())
-        }
-
-        function addOBRData() {
-            return addOperationalCostItem(dispatch, project_id, considerationsOBRData[0].consideration, percentageFinanced)
-                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[1].consideration, financingRate))
-                .then(() => addOperationalCostItem(dispatch, project_id, considerationsOBRData[2].consideration, financingDuration))
-        }
-
-        function addOperationalCostData() {
-            return operationalCostsValues.reduce((p, item) => {
-                return p.then(() => addOperationalCostItem(dispatch, project_id, item.name, item.value))
-            }, Promise.resolve())
-        }
-
-        function addInvestmentValues() {
-            return investmentsValues.reduce((a1, item) => {
-                let i = 0;
-                return a1.then(() => {
-                    return Object.keys(item).reduce((a2, c) => {
-                        let return_val = a2.then(() => {
-                            let return_promise = Promise.resolve()
-                            if (!(c === 'id' || c === 'name')) {
-                                return_promise = addInvestmentValue(dispatch, parseInt(c.slice(4)), item[c], item.name, project_id)
-                            }
-                            return return_promise
-                        })
-                        i++;
-                        return return_val
-                    }, Promise.resolve())
-                })
-            }, Promise.resolve())
-        }
-
         function updateRenovationDataParam(param_name, value) {
             const newSelectedCase = {
                 ...selected_case,
@@ -284,6 +246,31 @@ const BusinessPlanTab = React.memo(function (props) {
             return ""
         }
 
+        function save_bp_data(project_id, dispatch, investmentsValues, bp_year, nrGsValues, cases,
+                              projectParamsBpYear, operationalCostsValues, considerationsOBRData, percentageFinanced, financingRate, financingDuration) {
+            let obrData = [];
+            let obrNames = considerationsOBRData.map(obr => {
+                return obr.consideration
+            })
+            let obrValues = [percentageFinanced, financingRate, financingDuration]
+            for (let i = 0; i < 3; i++) {
+                obrData.push({
+                    'name': obrNames[i],
+                    'value': obrValues[i]
+                })
+            }
+            return fetch(BASE_URL + 'api/save_bp_data/', 'POST', dispatch, {
+                project_id: project_id,
+                investmentsValues: investmentsValues,
+                bp_year: bp_year,
+                nrGsValues: nrGsValues,
+                cases: cases,
+                projectParamsBpYear: projectParamsBpYear,
+                operationalCostsValues: operationalCostsValues,
+                obrData: obrData
+            })
+        }
+
         function calculate() {
             const validation_error = validateInput()
             if (validation_error) {
@@ -292,18 +279,9 @@ const BusinessPlanTab = React.memo(function (props) {
                     text: validation_error
                 })
             } else {
-                setCalculateLabel("Calculating...");
-                addInvestments(investmentsValues)
-                    .then(() => addInvestmentValues())
-                    .then(() => deleteUnusedInvestments(dispatch, investmentsValues, project_id))
-                    .then(() => deleteUnusedInvestmentYears(dispatch, project_id))
-                    .then(() => addBpCases(dispatch, bpYear, nrGsValues))
-                    .then(() => cases.data.reduce((p, item) => {
-                        return p.then(() => deleteUnusedCaseYears(dispatch, item.id, projectParamsBpYear))
-                    }, Promise.resolve()))
-                    .then(() => addInvestments(operationalCostsValues).then(() => addOperationalCostData()))
-                    .then(() => deleteUnusedOcData(dispatch, operationalCostsValues, project_id))
-                    .then(() => addOBRData())
+                setCalculationInProgress(true)
+                save_bp_data(project_id, dispatch, investmentsValues, bpYear, nrGsValues, cases, projectParamsBpYear,
+                    operationalCostsValues, considerationsOBRData, percentageFinanced, financingRate, financingDuration)
                     .then(() => cases.data.reduce((p, case_data) => {
                         return p.then(() => editCase(dispatch, case_data.id, project_id, {
                             ...case_data.common_params,
@@ -321,7 +299,7 @@ const BusinessPlanTab = React.memo(function (props) {
                             } else if (r.data) {
                                 handleShow()
                             }
-                            setCalculateLabel(BusinessPlan_calculateLabel_default)
+                            setCalculationInProgress(false)
                         })
                     )
             }
@@ -338,7 +316,7 @@ const BusinessPlanTab = React.memo(function (props) {
             <div>
                 <Row>
                     <Col sm="2">
-                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns}>
+                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns} disabled={calculationInProgress}>
                             Set number of years
                         </Button>
                     </Col>
@@ -406,9 +384,12 @@ const BusinessPlanTab = React.memo(function (props) {
                             </Row>
                         </Card>
                     </Col>
-                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div></Col>
+                    <Col sm="6" className="mt-3">
+                        <div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div>
+                    </Col>
                     <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
+                                disabled={calculationInProgress}
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", {
                                         id: investmentsID,
@@ -455,9 +436,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                              }
                                          })}/>
                     </Col>
-                    <Col sm="6" className="mt-3"><div className="mt-3 mb-1"> Operational Costs (€)</div></Col>
+                    <Col sm="6" className="mt-3">
+                        <div className="mt-3 mb-1"> Operational Costs (€)</div>
+                    </Col>
                     <Col sm="6" className="mt-3 mb-2">
                         <Button className="bp-button-w rb-button rb-purple-button float-right"
+                                disabled={calculationInProgress}
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", {
                                         id: ocID,
@@ -476,7 +460,8 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">
                         <Button className="equipment-modal-button rb-button rb-purple-button float-right"
-                                onClick={calculate} disabled={calculateLabel === "Calculating..."}>{calculateLabel}</Button>
+                                onClick={calculate}
+                                disabled={calculationInProgress}>{calculationInProgress ? "Calculating..." : "Calculate"}</Button>
                     </Col>
                     <Col sm="12">
                         {show ? <BusinessPlanOutputModal state={props.state} handleClose={handleClose}
