@@ -64,6 +64,7 @@ def set_cases_list(column_names, data, part_header, worksheet):
         worksheet.write(cases_starting_row, 1, "#" + str(index))
         for i in range(0, len(cases_values)):
             worksheet.write(cases_starting_row, 2 + i, tmp_dict["common_params"][cases_values[i]])
+        cases_starting_row += 1
         index += 1
 
 

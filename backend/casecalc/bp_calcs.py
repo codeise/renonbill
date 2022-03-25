@@ -135,7 +135,7 @@ def calculate_energy_savings_total(cases, max_scheme_year, ui_output, year):
             ui_output['energy_savings_total'][case_count][j] += ui_output['energy_savings_total'][i][j]
     for i in range(1, max_scheme_year + year):
         if i == 1:
-            ui_output['energy_savings_total'][1][i] = ui_output['energy_savings_total'][case_count][i]
+            ui_output['energy_savings_total'][case_count + 1][i] = ui_output['energy_savings_total'][case_count][i]
         else:
             ui_output['energy_savings_total'][case_count + 1][i] = \
                 ui_output['energy_savings_total'][case_count + 1][i - 1] + \
