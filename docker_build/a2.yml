@@ -1,0 +1,140 @@
+version: '3'
+
+networks:
+  a2:
+
+services:
+  timescale:
+    image: timescale/timescaledb:latest-pg12
+    command: postgres -c work_mem=1GB -c shared_buffers=8GB -c effective_cache_size=10GB -c random_page_cost=1.1 -c max_parallel_workers_per_gather=0
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: Avat303@
+      POSTGRES_DB: a2 # user: postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - 54320:5432
+    networks:
+      - a2
+
+  grafana:
+    build:
+      context: ./grafana
+      dockerfile: Dockerfile
+    user: $CUID
+    ports:
+      - 3000:3000
+#    extra_hosts:
+#      - "www.grafanapi.com:$HOST_IP"
+    environment:
+      GF_INSTALL_PLUGINS: simpod-json-datasource,grafana-piechart-panel
+    volumes:
+      - ./grafana/grafana/:/var/lib/grafana
+      - ./grafana/grafana_config/grafana.ini:/etc/grafana/grafana.ini
+    networks:
+      - a2
+
+  backend:
+    build: ./avatbase
+    command: bash -c "/code/deploy_scripts/run_backend.sh 2>&1 | tee -a /code/avat_dagster/logs/command_log.txt"
+    ports:
+      - "8000:8000"
+    networks:
+      - a2
+    depends_on:
+      - timescale
+    hostname: a2_prod
+    tty: true
+    environment:
+      DJANGO_SETTINGS_MODULE: avat_api.settings
+    volumes:
+      - ./resources:/code/resources
+      - ./settings:/code/avat_api
+      - ${PWD}/logs/backend_log.txt:/code/avat_dagster/logs/log.txt
+      - ${PWD}/logs/backend_command_log.txt:/code/avat_dagster/logs/command_log.txt
+
+  import:
+    build: ./avatbase
+    command: bash -c "/code/deploy_scripts/run_import.sh 2>&1 | tee -a /code/avat_dagster/logs/command_log.txt"
+    tty: true
+    networks:
+      - a2
+    hostname: a2_prod
+    depends_on:
+      - timescale
+    environment:
+      DJANGO_SETTINGS_MODULE: avat_api.settings
+    volumes:
+      - ./resources:/code/resources
+      - ./settings:/code/avat_api
+      - ${PWD}/logs/import_log.txt:/code/avat_dagster/logs/log.txt
+      - ${PWD}/logs/import_command_log.txt:/code/avat_dagster/logs/command_log.txt
+
+  import_status:
+    build: ./avatbase
+    command: bash -c "/code/deploy_scripts/run_import_status.sh 2>&1 | tee -a /code/avat_dagster/logs/command_log.txt"
+    tty: true
+    networks:
+      - a2
+    hostname: a2_prod
+    depends_on:
+      - timescale
+    environment:
+      DJANGO_SETTINGS_MODULE: avat_api.settings
+    volumes:
+      - ./resources:/code/resources
+      - ./settings:/code/avat_api
+      - ${PWD}/logs/import_status_log.txt:/code/avat_dagster/logs/log.txt
+      - ${PWD}/logs/import_status_command_log.txt:/code/avat_dagster/logs/command_log.txt
+
+  import_gold:
+    build: ./avatbase
+    command: bash -c "/code/deploy_scripts/run_import_gold.sh 2>&1 | tee -a /code/avat_dagster/logs/command_log.txt"
+    tty: true
+    networks:
+      - a2
+    hostname: a2_prod
+    depends_on:
+      - timescale
+    environment:
+      DJANGO_SETTINGS_MODULE: avat_api.settings
+      DJANGO_ALLOW_ASYNC_UNSAFE: 'true'
+    volumes:
+      - ./resources:/code/resources
+      - ./settings:/code/avat_api
+      - ${PWD}/logs/import_gold_log.txt:/code/avat_dagster/logs/log.txt
+      - ${PWD}/logs/import_gold_command_log.txt:/code/avat_dagster/logs/command_log.txt
+
+  jupyter_server:
+    build: ./avatbase
+    tty: true
+    command: bash -c "/code/deploy_scripts/run_jupyter_server.sh 2>&1 | tee -a /code/avat_dagster/logs/command_log.txt"
+    networks:
+      - a2
+    hostname: a2_prod
+    ports:
+      - "8888:8888"
+    depends_on:
+      - timescale
+    environment:
+      DJANGO_SETTINGS_MODULE: avat_api.settings
+    volumes:
+      - ./resources:/code/resources
+      - ./settings:/code/avat_api
+      - ${PWD}/logs/jupyter_server_log.txt:/code/avat_dagster/logs/log.txt
+      - ${PWD}/logs/jupyter_server_command_log.txt:/code/avat_dagster/logs/command_log.txt
+
+#  frontend:
+#    build: ./frontend
+#    ports:
+#      - "3116:3000"
+#    #   environment:
+#    #     - NODE_ENV=production
+#    networks:
+#      - a2
+#    depends_on:
+#      - backend
+
+volumes:
+  db_data: { }

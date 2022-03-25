@@ -15,18 +15,26 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.conf.urls import url
-from django.urls import path, include
+from django.urls import path, include, re_path
 from rest_framework import routers
 
 # Routers provide a way of automatically determining the URL conf.
+from api.views import ReactAppView, ReactAppView1
 from .views import UserViewSet
 
 router = routers.DefaultRouter()
 router.register(r'users', UserViewSet)
 
 urlpatterns = [
+    # path("", ReactAppView.as_view(), name="renonbill_frontend"),
     path('admin/', admin.site.urls),
     url(r'^api/', include('api.urls')),
     url(r'^api/', include(router.urls)),
+    url(r'^(?P<boo>.*ico)$', ReactAppView1.as_view(), name="renonbill_frontend11"),
+    url(r'^(?P<boo>.*png)$', ReactAppView1.as_view(), name="renonbill_frontend12"),
+    url(r'^(?P<boo>.*jpg)$', ReactAppView1.as_view(), name="renonbill_frontend13"),
+    url(r'^(?P<boo>.*json)$', ReactAppView1.as_view(), name="renonbill_frontend14"),
+    re_path(r"^(?!api)$", ReactAppView.as_view(), name="renonbill_frontend1"),
+    re_path(r"^(?!api)(?:.*)/?$", ReactAppView.as_view(), name="renonbill_frontend2"),
 ]
 
