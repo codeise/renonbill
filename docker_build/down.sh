@@ -1,2 +1,2 @@
 #!/bin/sh
-docker-compose -f a2.yml -p a2 down --remove-orphans
+docker-compose -f renon.yml -p renon down --remove-orphans

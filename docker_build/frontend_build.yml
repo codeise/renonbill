@@ -5,7 +5,7 @@ services:
     build: ./frontend_build
     command: tail -f /dev/null
     volumes:
-      - ../../a2dj_ui:/code
+      - ../frontend:/code
     expose:
       - "3000"
     environment:
