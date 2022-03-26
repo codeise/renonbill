@@ -28,23 +28,12 @@ services:
       - renon_net
 
   backend:
-    build: backend_entrypoint
+    image: ikimio/renon_backend:0.1
+    command: bash -c "/code/entrypoint.sh"
     tty: true
     secrets:
       - db-password
-    volumes:
-      - ../backend/:/code
     ports:
       - "8000:8000"
-    networks:
-      - renon_net
-
-  frontend:
-    build: frontend
-    tty: true
-    volumes:
-      - ../frontend/:/code
-    ports:
-      - "3000:3000"
     networks:
       - renon_net

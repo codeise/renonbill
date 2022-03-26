@@ -5,36 +5,10 @@ if ! dpkg-query -W -f='${Status}' rsync 2>/dev/null | grep -c "ok installed" > /
     sudo apt install rsync -y
 fi
 
-#build frontend
-./pre_build_frontend.sh
+rsync -a ../../renonbill/* backend/code --exclude docker-proxy --exclude docker_build --exclude docker_dev --exclude docker_prod --exclude docker_win --exclude stuff
+cp backend/code/backend/backend/settings_win.py backend/code/backend/backend/settings.py
+cp backend/code/frontend/src/environment_vars_win.js backend/code/frontend/src/environment_vars.js
+cp backend/entrypoint.sh backend/code/entrypoint.sh
 
-rsync -a ../../a2dj/* avatbase/code --exclude resources --exclude venv --exclude '*.sqlite3'
-rsync -a ../../a2dj/avat_api/* settings/
-rsync -a ../../a2dj/avat_api/prod_settings.py settings/settings.py
-#now in pre_build_frontent
-#rsync -a ../../a2dj_ui/* avatbase/a2dj_ui --exclude frontend/node_modules
-#rsync -a ../../a2dj_ui/* frontend/code --exclude frontend/node_modules
-
-#if the directory avatbase/code/resources doesnt exist, create it
-if [ ! -d "avatbase/code/resources" ]
-then
-    mkdir avatbase/code/resources
-fi
-#if the directory avatbase/code/settings doesnt exist, create it
-if [ ! -d "avatbase/code/settings" ]
-then
-    mkdir avatbase/code/settings
-fi
-
-touch logs/backend_log.txt
-touch logs/import_log.txt
-touch logs/import_status_log.txt
-touch logs/import_gold_log.txt
-touch logs/jupyter_server_log.txt
-
-
-touch logs/backend_command_log.txt
-touch logs/import_command_log.txt
-touch logs/import_status_command_log.txt
-touch logs/import_gold_command_log.txt
-touch logs/jupyter_server_command_log.txt
+docker-compose -f frontend_build.yml -p fb up -d --build frontend_build
+docker exec -it fb_frontend_build_1 bash -c "cd frontend && yarn install && yarn build"

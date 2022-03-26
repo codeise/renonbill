@@ -6,7 +6,7 @@ if [ -z "$1" ]
     exit 1
 fi
 
-echo "Tagging images as: ikimio/a2_avatbase:$1 ikimio/a2_frontend:$1"
+echo "Tagging images as: ikimio/renon_backend:$1"
 docker tag renon_backend:"$1" ikimio/renon_backend:"$1"
 
 echo "Pushing images..."

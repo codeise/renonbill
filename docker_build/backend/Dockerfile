@@ -7,6 +7,7 @@ RUN apt-get install -y netcat
 COPY ./entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 RUN mkdir /code
+COPY code/ /code/
 WORKDIR /code
-ENTRYPOINT ["/entrypoint.sh"]
+RUN ["chmod", "+x", "entrypoint.sh"]
 EXPOSE 8000
