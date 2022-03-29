@@ -58,7 +58,7 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
                         calc_mcs(matrices["pb"], "flagpb", inner_year, irun, nvp["van_MCPB"], statics, True)
 
         if not mc_van:
-            one_digit = "{:.1f}"
+            one_digit = "{:,.1f}"
             report["financial_values"] = {}
             report["financial_values"]["qNPV"] = {}
             for i in range(0, vita + 1):
@@ -72,13 +72,13 @@ def new_van(statics, statics_per_case, vc_f, vc_e, vita, fixed_costs, case, case
             pub_rating["irr"] = qirr
             pub_rating["dpb_zero"] = matrices["dpb"][0]
             if outflag:
-                ui_output["LabIRR"] = "{:.2f}".format(qirr * 100)
+                ui_output["LabIRR"] = "{:,.2f}".format(qirr * 100)
                 ui_output["Labvan_max"] = format_s(y_max, area)
                 ui_output["Labvan_min"] = format_s(y_min, area)
                 ui_output["pb_zero"] = one_digit.format(matrices["pb"][0])
                 ui_output["dpb_zero"] = one_digit.format(matrices["dpb"][0])
                 if matrices["matrices_van"][irun][0] != 0:
-                    ui_output["LabPI"] = "{:.2f}".format(1 - matrices["matrices_van"][irun][year] /
+                    ui_output["LabPI"] = "{:,.2f}".format(1 - matrices["matrices_van"][irun][year] /
                                                          matrices["matrices_van"][irun][0])
                     report["financial_values"]["LabPI"] = one_digit.format(1 - matrices["matrices_van"][irun][year] /
                                                                           matrices["matrices_van"][irun][0])
@@ -187,8 +187,8 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     pub_rating["irr_cb_95"] = irr_cb_95
     y_min, y_max = calc_y_values(vita, vets_org(exp_van, dev_2))
 
-    one_digit = "{:.1f}"
-    two_digit = "{:.2f}"
+    one_digit = "{:,.1f}"
+    two_digit = "{:,.2f}"
 
     green_graph_dict = vets_org(exp_van.copy(), dev_2)
     y_min = green_graph_dict[min(green_graph_dict.keys(), key=(lambda k: green_graph_dict[k]))]
@@ -373,18 +373,18 @@ def format_s(val, area):
     if area == 0:
         return ""
     elif area == 1:
-        return round(val / area)
+        return "{:,.0f}".format(val / area)
     else:
-        return "{:.1f}".format(val / area)
+        return "{:,.1f}".format(val / area)
 
 
 def format_ss(val, area):
     if area == 0:
         return 0
     elif area == 1:
-        return round(val / area)
+        return "{:,.0f}".format(val / area)
     else:
-        return "{:.2f}".format(val / area)
+        return "{:,.2f}".format(val / area)
 
 
 def init_nvp_locals(vita):

@@ -123,13 +123,16 @@ def get_bp_common_data(request):
         single_case_request.data['case_ids'] = [case.id]
         tmp = cases.filter(pk=case.id)
         consumi(project, tmp, constants, 0, 0, statics, p, vita, report, pub_rating, ui_output, outflag, matrices)
-        unitary_costs[case.id] = float(ui_output['intervention_cost'])
+        unitary_costs[case.id] = float(ui_output['intervention_cost'].replace(",", ""))
         energy_savings[case.id] = \
-            float(ui_output['saved_heating_en_losses']) + float(ui_output['saved_heating_fuel_en_consumption']) + \
-            float(ui_output['saved_heating_electric_en_consumption']) + \
-            float(ui_output['saved_heating_solar_en_exploitation']) + \
-            float(ui_output['saved_dhw_en_losses']) + float(ui_output['saved_dhw_fuel_en_consumption']) + \
-            float(ui_output['saved_dhw_electric_en_consumption']) + float(ui_output['saved_dhw_solar_en_exploitation'])
+            float(ui_output['saved_heating_en_losses'].replace(",", "")) + \
+            float(ui_output['saved_heating_fuel_en_consumption'].replace(",", "")) + \
+            float(ui_output['saved_heating_electric_en_consumption'].replace(",", "")) + \
+            float(ui_output['saved_heating_solar_en_exploitation'].replace(",", "")) + \
+            float(ui_output['saved_dhw_en_losses'].replace(",", "")) + \
+            float(ui_output['saved_dhw_fuel_en_consumption'].replace(",", "")) + \
+            float(ui_output['saved_dhw_electric_en_consumption'].replace(",", "")) + \
+            float(ui_output['saved_dhw_solar_en_exploitation'].replace(",", ""))
 
         unnecessary_case, cashflow, costs, case_output = get_erv_endpoint_common_data(single_case_request)
         try:
@@ -139,7 +142,7 @@ def get_bp_common_data(request):
                     break
         except ValueError as e:
             raise e
-        bill_savings[case.id] = case_output['obf1_bill_savings'] * 12
+        bill_savings[case.id] = float(case_output['obf1_bill_savings'].replace(",", "") )* 12
     return project, cases, unitary_costs, bill_savings, energy_savings
 
 
