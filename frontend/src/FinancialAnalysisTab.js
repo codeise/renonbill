@@ -138,7 +138,7 @@ const UpperGraphs = React.memo(function (props) {
         <Row>
             <Col sm="6" className="mt-3">
                 <Card className="npv-graph">
-                    <Card.Header className="graph-header">NPV</Card.Header>
+                    <Card.Header className="graph-header">NPV (€)</Card.Header>
                     <div className="mt-3">
                         <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
@@ -299,7 +299,7 @@ const LowerGraphs = React.memo(function (props) {
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
             <Card>
-                <Card.Header className="graph-header">MC NPV</Card.Header>
+                <Card.Header className="graph-header">MC NPV (€)</Card.Header>
                 <div className="d-flex">
                     <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 30}}>
                         <CartesianGrid/>

@@ -121,13 +121,13 @@ const EngineeringAnalysis = React.memo(function (props) {
                         prefix={"Project_"} project_id={project_id} disableUI={true}/>
 
             <Col sm="7" className="mt-3">
-                <div className="graphs-title">Energy (Planned)</div>
+                <div className="graphs-title">Energy ({type}) kWh</div>
                 <Row>
                     {getGraph(graph_values["mc_q_d"] ?? [], "needed")}
                     {getGraph(graph_values["mc_q_f"] ?? [], "fuel")}
                     {getGraph(graph_values["mc_q_e"] ?? [], "electric")}
                 </Row>
-                <div className="graphs-title mt-2">Bill (Planned)</div>
+                <div className="graphs-title mt-2">Bill ({type}) €</div>
                 <Row>
                     {getGraph(graph_values["mc_vc_f"] ?? [], "fuel")}
                     {getGraph(graph_values["mc_vc_e"] ?? [], "electric")}
