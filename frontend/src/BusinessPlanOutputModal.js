@@ -61,7 +61,7 @@ const BusinessPlanOutputModal = React.memo(function (props) {
             <Modal show={true} animation={false} dialogClassName="output-modal-w" onHide={handleClose}
                    id="bpOutputModal">
                 <Modal.Header className="rb-modal-header">
-                    <Modal.Title className="rb-modal-header-title">Outputs</Modal.Title>
+                    <Modal.Title className="rb-modal-header-title">RenOnBill Pilot Program - Economic Analysis for Utility (levered)</Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
                     <Col sm="12" className="mt-2 mb-3"><BPDataTable label={"Results"}
