@@ -4,10 +4,11 @@ EXPOSE 8000
 RUN apt-get update -y
 RUN apt-get install -y netcat
 
-COPY ./entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
 RUN mkdir /code
 COPY code/ /code/
+COPY ./entrypoint.sh /code/entrypoint.sh
+RUN chmod +x /code/entrypoint.sh
 WORKDIR /code
-RUN ["chmod", "+x", "entrypoint.sh"]
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
 EXPOSE 8000

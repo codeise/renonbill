@@ -1,2 +1,2 @@
 #!/bin/bash
-docker-compose -p renon down --remove-orphans
+docker-compose -p renonbill down --remove-orphans

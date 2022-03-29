@@ -1,2 +1,2 @@
 #!/bin/bash
-docker-compose -f renon.yml -p renon up --build
+docker-compose -f renonbill.yml -p renonbill up --build

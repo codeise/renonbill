@@ -28,7 +28,7 @@ services:
       - renon_net
 
   backend:
-    image: ikimio/renon_backend:0.1
+    image: renon_backend:0.2
     command: bash -c "/code/entrypoint.sh"
     tty: true
     secrets:
