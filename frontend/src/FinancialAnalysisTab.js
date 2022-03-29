@@ -298,7 +298,13 @@ const LowerGraphs = React.memo(function (props) {
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
                         <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]} allowDataOverflow="true"
-                               tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
+                               tickFormatter={tick => {
+                                   if(isFinite(tick)){
+                                       return Math.round(tick);
+                                   }
+                                   else
+                                       return tick
+                               }}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
                         <Scatter data={green_graph} fill="#47B371"/>

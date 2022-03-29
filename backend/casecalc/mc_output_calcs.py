@@ -368,7 +368,7 @@ def convert_graph_to_array(graph_dict):
     tmp = list(graph_dict.items())
     val_arr = []
     for i in tmp:
-        val_arr.append(i[1])
+        val_arr.append(int("{:.0f}".format(i[1])))
     return val_arr
 
 
