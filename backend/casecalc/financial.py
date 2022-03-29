@@ -193,8 +193,8 @@ def calculate_mc_van_output(project_params, case, ui_output, vita, nrun, total_a
     green_graph_dict = vets_org(exp_van.copy(), dev_2)
     y_min = green_graph_dict[min(green_graph_dict.keys(), key=(lambda k: green_graph_dict[k]))]
     y_max = green_graph_dict[max(green_graph_dict.keys(), key=(lambda k: green_graph_dict[k]))]
-    ui_output["graph_ymin"] = "{:.0f}".format(y_min - (y_max - y_min) * 0.2)
-    ui_output["graph_ymax"] = "{:.0f}".format(y_max + (y_max - y_min) * 0.1)
+    ui_output["graph_ymin"] = round(y_min - (y_max - y_min) * 0.2, 0)
+    ui_output["graph_ymax"] = round(y_max + (y_max - y_min) * 0.1, 0)
 
     delta_y, init_y_min = align_mcnpv_scatter(green_graph_dict, y_max, y_min)
     delta_graph, graph_min = get_delta_graph(green_graph_dict)
