@@ -69,8 +69,8 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     rating_2 = 0
     sum = 0
     for i in range(0, nd):
-        rr[i] = min(max((int(float(str(r[i].replace(",", ""))) - project.params[min_val[i]]) /
-                        (int(project.params[max_val[i]]) - project.params[min_val[i]]), 0.000001), 1)
+        rr[i] = min(max((int(float(str(r[i]).replace(",", "")) - project.params[min_val[i]]) /
+                        (int(project.params[max_val[i]]) - project.params[min_val[i]])), 0.000001), 1)
         sum += project.params[weight_val[i]]
         rating_1 += project.params[weight_val[i]] * rr[i]
         rating_2 += project.params[weight_val[i]] / rr[i]
