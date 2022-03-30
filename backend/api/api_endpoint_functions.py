@@ -713,3 +713,13 @@ def save_bp_data(request):
     for obr_item in request.data['obrData']:
         add_obr_item(request.data['project_id'], obr_item['name'], obr_item['value'])
     return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def edit_cases_erv_params(request):
+    cases = Case.objects.all().filter(project_id=request.data["project_id"])
+    new_erv_params = request.data["erv_params"]
+    for case in cases:
+        case.common_params = case.common_params | new_erv_params
+        case.save()
+    return Response({}, status.HTTP_200_OK)
