@@ -28,11 +28,13 @@ services:
       - renon_net
 
   backend:
-    image: renon_backend:0.2
+    image: renon_backend:0.4
     command: bash -c "/code/entrypoint.sh"
     tty: true
     secrets:
       - db-password
+    volumes:
+      - ./settings:/code/backend/backend
     ports:
       - "8000:8000"
     networks:

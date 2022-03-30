@@ -7,6 +7,8 @@ fi
 
 rsync -a ../../renonbill/* backend/code --exclude docker-proxy --exclude docker_build --exclude docker_dev --exclude docker_prod --exclude docker_win --exclude stuff
 cp backend/code/backend/backend/settings_win.py backend/code/backend/backend/settings.py
+rsync -a ../../renonbill/backend/backend/* settings/
+rsync -a ../../renonbill/backend/backend/* ../../renonbill/docker_win/settings/
 cp backend/code/frontend/src/environment_vars_win.js backend/code/frontend/src/environment_vars.js
 cp backend/entrypoint.sh backend/code/entrypoint.sh
 

@@ -11,4 +11,7 @@ RUN chmod +x /code/entrypoint.sh
 WORKDIR /code
 RUN pip install --upgrade pip
 RUN pip install -r requirements.txt
+WORKDIR /code/backend
+RUN pip install -r requirements.txt
+WORKDIR /code
 EXPOSE 8000
