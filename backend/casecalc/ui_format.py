@@ -106,5 +106,5 @@ def format_common(cp, name, c_type):
     ui_output = cp["ui_output"]
     floor_area = cp["floor_area"]
     name = c_type + "_" + name
-    strformat1, strformat2 = "{:.0f}", "{:.1f}"
+    strformat1, strformat2 = "{:,.0f}", "{:,.1f}"
     return unit_type, ui_output, floor_area, name, strformat1, strformat2

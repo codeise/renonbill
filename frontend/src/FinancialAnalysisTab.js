@@ -143,7 +143,14 @@ const UpperGraphs = React.memo(function (props) {
                         <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
                             <XAxis dataKey="name" height={8} tick={false}/>
-                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
+                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}
+                                   tickFormatter={tick => {
+                                       if(isFinite(tick)){
+                                           return Math.round(tick).toLocaleString();
+                                       }
+                                       else
+                                           return tick
+                                   }}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
                             <Bar dataKey="pv" fill="#8884d8"/>
@@ -298,7 +305,13 @@ const LowerGraphs = React.memo(function (props) {
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
                         <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]} allowDataOverflow="true"
-                               tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
+                               tickFormatter={tick => {
+                                   if(isFinite(tick)){
+                                       return Math.round(tick).toLocaleString();
+                                   }
+                                   else
+                                       return tick
+                               }}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
                         <Scatter data={green_graph} fill="#47B371"/>

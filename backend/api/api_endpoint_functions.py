@@ -1,5 +1,4 @@
 import copy
-import io
 
 from django.db.models import Q
 from django.contrib.auth.models import User
@@ -9,7 +8,6 @@ from rest_framework.decorators import api_view
 from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from operator import itemgetter
 
 from api.helper_functions import get_calc_endpoint_common_data, get_endpoint_common_data, get_all_report_data, \
     constants_memoization_init, get_erv_endpoint_common_data, get_bp_common_data
@@ -27,8 +25,6 @@ from api.services import constants as constants_service
 import os.path
 
 from casecalc.bp_calcs import calculate
-from casecalc.bp_calcs import calculate
-from casecalc.bp_helper_functions import get_investments_by_bp_project, get_investments_by_oc_project
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case

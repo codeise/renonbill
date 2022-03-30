@@ -69,8 +69,8 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     rating_2 = 0
     sum = 0
     for i in range(0, nd):
-        rr[i] = min(max((r[i] - project.params[min_val[i]]) / (project.params[max_val[i]] - project.params[min_val[i]]),
-                        0.000001), 1)
+        rr[i] = min(max((int(r[i].replace(",", "")) - project.params[min_val[i]]) /
+                        (int(project.params[max_val[i]]) - project.params[min_val[i]]), 0.000001), 1)
         sum += project.params[weight_val[i]]
         rating_1 += project.params[weight_val[i]] * rr[i]
         rating_2 += project.params[weight_val[i]] / rr[i]
@@ -78,7 +78,11 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     rating_1 = rating_1 / sum * 100
     rating_2 = sum / rating_2 * 100
 
-    one_digit = "{:.1f}"
+    one_digit = "{:,.1f}"
+    for i in range (0, 7):
+        if cb[i] != -1000000:
+            cb[i] = one_digit.format(cb[i])
+
     ui_output["pub_rating_print_values"] = {
         "exp_esav": one_digit.format(r[0]),
         "exp_npv": one_digit.format(r[1]),
@@ -87,13 +91,13 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
         "exp_loss_risk": one_digit.format(r[4]),
         "exp_churn_rate": one_digit.format(r[5]),
         "exp_default_rate": one_digit.format(r[6]),
-        "cb_esav": one_digit.format(cb[0]),
-        "cb_npv": one_digit.format(cb[1]),
-        "cb_irr": one_digit.format(cb[2]),
-        "cb_d_payback": one_digit.format(cb[3]),
-        "cb_loss_risk": one_digit.format(cb[4]),
-        "cb_churn_rate": one_digit.format(cb[5]),
-        "cb_default_rate": one_digit.format(cb[6]),
+        "cb_esav": cb[0],
+        "cb_npv": cb[1],
+        "cb_irr": cb[2],
+        "cb_d_payback": cb[3],
+        "cb_loss_risk": cb[4],
+        "cb_churn_rate": cb[5],
+        "cb_default_rate": cb[6],
         "rating_esav": one_digit.format(rr[0] * 100),
         "rating_npv": one_digit.format(rr[1] * 100),
         "rating_irr": one_digit.format(rr[2] * 100),
@@ -104,32 +108,32 @@ def project_rating_update(project, pub_rating, ui_output, floor_area, report):
     }
 
     for i in range(0, nd):
-        rr[i] = "{:.2f}".format(rr[i] * 100)
+        rr[i] = "{:,.2f}".format(rr[i] * 100)
     ui_output["pub_rating_bar_graph"] = rr
-    ui_output["pub_rating_score_1"] = "{:.2f}".format(rating_1)
-    ui_output["pub_rating_score_2"] = "{:.2f}".format(rating_2)
+    ui_output["pub_rating_score_1"] = "{:,.2f}".format(rating_1)
+    ui_output["pub_rating_score_2"] = "{:,.2f}".format(rating_2)
 
     report["pub_rating"] = {
         "weight_values": {},
         "min_values": {},
         "max_values": {},
         "exp_values": {
-            "1": "{:.1f}".format(pub_rating["erate"] or pub_rating["esaved"]),
-            "2": "{:.1f}".format(pub_rating["exp_van"] or pub_rating["van_mc_zero"]),
-            "3": "{:.1f}".format(pub_rating["irr_xi"] or pub_rating["irr"]),
-            "4": "{:.1f}".format(pub_rating["exp_dpbp"] or pub_rating["dpb_zero"]),
-            "5": "{:.1f}".format(pub_rating["neg_per_run"]),
-            "6": "{:.1f}".format(pub_rating["schrun_billnew"]),
-            "7": "{:.1f}".format(pub_rating["sdeafu_billnew"])
+            "1": one_digit.format(pub_rating["erate"] or pub_rating["esaved"]),
+            "2": one_digit.format(pub_rating["exp_van"] or pub_rating["van_mc_zero"]),
+            "3": one_digit.format(pub_rating["irr_xi"] or pub_rating["irr"]),
+            "4": one_digit.format(pub_rating["exp_dpbp"] or pub_rating["dpb_zero"]),
+            "5": one_digit.format(pub_rating["neg_per_run"]),
+            "6": one_digit.format(pub_rating["schrun_billnew"]),
+            "7": one_digit.format(pub_rating["sdeafu_billnew"])
         },
         "cb_values": {
-            "1": "{:.1f}".format(pub_rating["erate_cb952"]),
-            "2": "{:.1f}".format(pub_rating["dex_2"]),
-            "3": "{:.1f}".format(pub_rating["irr_cb_95"]),
-            "4": "{:.1f}".format(pub_rating["dev_dpbp_2"]),
+            "1": one_digit.format(pub_rating["erate_cb952"]),
+            "2": one_digit.format(pub_rating["dex_2"]),
+            "3": one_digit.format(pub_rating["irr_cb_95"]),
+            "4": one_digit.format(pub_rating["dev_dpbp_2"]),
             "5": 0,
-            "6": "{:.1f}".format(pub_rating["schrun95_billnew"]),
-            "7": "{:.1f}".format(pub_rating["sdeafu95_billnew"])
+            "6": one_digit.format(pub_rating["schrun95_billnew"]),
+            "7": one_digit.format(pub_rating["sdeafu95_billnew"])
         },
         "rating_values": {
             "1": ui_output["pub_rating_print_values"]["rating_esav"],

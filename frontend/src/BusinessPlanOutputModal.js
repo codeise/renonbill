@@ -115,9 +115,12 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                                    horizontal={false}
                                     />
                                     <XAxis dataKey="year" domain={[0, 'dataMax']}/>
-                                    <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
+                                    <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}
+                                           tickFormatter={tick => {
+                                               return tick.toLocaleString();
+                                           }}/>
                                     <ReferenceLine y={0} stroke="#000"/>
-                                    <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                                    <Tooltip cursor={{strokeDasharray: '3 3'}} formatter={(value) => new Intl.NumberFormat('en').format(value)}/>
                                     <Legend />
                                     <Bar dataKey="investments" fill="#373C78" barSize={25}/>
                                     <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>

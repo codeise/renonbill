@@ -63,7 +63,7 @@ def costifissi_cos_val(cdf, npv_values, case, total_costs, loan, bonus):
 
 # costifissi_total_values = ctv
 def costifissi_report_fill_total(ctv, report):
-    one_digit = "{:.1f}"
+    one_digit = "{:,.1f}"
     report["total_costifissi_values"] = {
         "total_current_fuel_energy": one_digit.format(ctv["current_fuel_energy"] / 3.6),
         "total_planned_fuel_energy": one_digit.format(ctv["planned_fuel_energy"] / 3.6),
@@ -173,14 +173,14 @@ def costifissi_report_fill_investment(loan, project, report, total_project_cost,
         bonus_amount *= -1
     report["investment_values"] = {
         "loan_check": project.params["loan_check"],
-        "loan_amount": "{:.1f}".format(loan * total_project_cost),
+        "loan_amount": "{:,.1f}".format(loan * total_project_cost),
         "loan_amount_%": loan * 100,
         "loan_refund_years": project.params["loan_refund_years"],
         "loan_rate": project.params["loan_rate"],
         "bonus_check": project.params["incentives_check"],
-        "bonus_amount": "{:.1f}".format(bonus_amount),
+        "bonus_amount": "{:,.1f}".format(bonus_amount),
         "bonus_amount_%": bonus,
         "bonus_refund_years": project.params["incentives_refund_years"],
-        "total_cost": "{:.1f}".format(total_project_cost),
-        "total_cost_loan": "{:.1f}".format(total_project_cost_loan)
+        "total_cost": "{:,.1f}".format(total_project_cost),
+        "total_cost_loan": "{:,.1f}".format(total_project_cost_loan)
     }
