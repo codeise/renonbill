@@ -1,4 +1,4 @@
-import {createObjectByYears, fetch, getCaretPosition} from "../commonFunctions";
+import {createObjectByYears, fetch, getCaretPosition, prepareInvestments} from "../commonFunctions";
 import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "../actions";
 import {BASE_URL} from "../environment_vars";
 import TextInputControl from "../TextInputControl";
@@ -9,6 +9,8 @@ import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
 import {conditionalRowStyles, project_styles} from "../common_styles";
+import {fetchBpCaseData} from "./Case";
+import {fetchDbInvestmentValues} from "./Project";
 
 function addBpCases(dispatch, year_count, nrGsValues) {
     return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', dispatch, {
@@ -81,7 +83,7 @@ const getCustomColumns = projectParamsBpYear => [{
         selector: 'year' + (i + 1),
         style: {minWidth: "70px"}
     }
-}))
+}), [{name: 'delete', selector: 'delete', style: {minWidth: "70px", maxWidth: "70px"}}])
 
 const getOperationalCostsColumns = () => [
     {
@@ -346,6 +348,16 @@ function getBPReportDataFromState(state) {
     }
 }
 
+function deleteInvestment(dispatch, projectId, investmentName, bp_year, investmentsID) {
+    return fetch(BASE_URL + 'api/delete_investment/', 'POST', dispatch, {
+        project_id: projectId,
+        investment_name: investmentName,
+    }).then(r => {
+        prepareInvestments(r, bp_year, investmentsID, dispatch)
+    })
+
+}
+
 export {
     addBpCases,
     updateNrGsValues,
@@ -369,5 +381,6 @@ export {
     BPDataTable,
     getBPData,
     getBPReportDataFromState,
-    BPLabelTextbox
+    BPLabelTextbox,
+    deleteInvestment
 }

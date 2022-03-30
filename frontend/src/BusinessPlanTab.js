@@ -20,7 +20,7 @@ import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
     BPDataTable,
     BPLabelTextbox,
-    BPTextField,
+    BPTextField, deleteInvestment,
     getBusinessPlanColumns,
     getConsiderationsOBRColumns,
     getCustomColumns,
@@ -35,6 +35,7 @@ import withReactContent from "sweetalert2-react-content";
 import CustomDataTable from "./CustomDataTable";
 import {AutoComplete} from "antd";
 import {BASE_URL} from "./environment_vars";
+import {XCircle} from "react-bootstrap-icons";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -316,7 +317,8 @@ const BusinessPlanTab = React.memo(function (props) {
             <div>
                 <Row>
                     <Col sm="2">
-                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns} disabled={calculationInProgress}>
+                        <Button className="bp-button-w rb-button rb-purple-button" onClick={updateTableColumns}
+                                disabled={calculationInProgress}>
                             Set number of years
                         </Button>
                     </Col>
@@ -432,7 +434,21 @@ const BusinessPlanTab = React.memo(function (props) {
                                                              updateInvestmentsValues(item.id, "year" + i, v)
                                                              setCurrentFocus(null)
                                                          }}/>
-                                                 </div>)
+                                                 </div>),
+                                                 delete: <Button variant="danger" size="sm" className="rb-icon"
+                                                                 onClick={() => {
+                                                                     MySwal.fire({
+                                                                         title: 'Are you sure, investment will be deleted?',
+                                                                         showDenyButton: true,
+                                                                         confirmButtonText: 'Yes',
+                                                                         denyButtonText: `No`,
+                                                                     }).then((result) => {
+                                                                         if (result.isConfirmed) {
+                                                                             console.log("delete", item.name)
+                                                                             deleteInvestment(dispatch, project_id, item.name,projectParamsBpYear,investmentsID)
+                                                                         }
+                                                                     })
+                                                                 }}><XCircle/></Button>
                                              }
                                          })}/>
                     </Col>
