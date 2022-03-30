@@ -134,7 +134,7 @@ def mc_output_values(mc_values, nrun, project, cp, pub_rating, report):
         }
     }
 
-    one_digit = "{:.1f}"
+    one_digit = "{:,.1f}"
     report["monte_carlo_values"] = {
         "energy_saving": {
             "value": one_digit.format(mm_values["saving"]["mm_total"] / 3.6),
@@ -214,7 +214,7 @@ def formatx(c_type, mm_values, seperated_ui_output, cb_values, mm_name, cb_name)
         seperated_ui_output[c_type][cb_name] = 0.0
     else:
         seperated_ui_output[c_type][cb_name] = \
-            "{:.1f}".format(cb_values[c_type][cb_name] / abs(mm_values[c_type][mm_name]) * 100)
+            "{:,.1f}".format(cb_values[c_type][cb_name] / abs(mm_values[c_type][mm_name]) * 100)
 
 
 def init_mm_values():
@@ -368,7 +368,7 @@ def convert_graph_to_array(graph_dict):
     tmp = list(graph_dict.items())
     val_arr = []
     for i in tmp:
-        val_arr.append(i[1])
+        val_arr.append(int("{:.0f}".format(i[1])))
     return val_arr
 
 

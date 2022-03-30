@@ -138,12 +138,19 @@ const UpperGraphs = React.memo(function (props) {
         <Row>
             <Col sm="6" className="mt-3">
                 <Card className="npv-graph">
-                    <Card.Header className="graph-header">NPV</Card.Header>
+                    <Card.Header className="graph-header">NPV (€)</Card.Header>
                     <div className="mt-3">
                         <BarChart width={500} height={350} data={npv_graph_data}>
                             <CartesianGrid strokeDasharray="3 3"/>
                             <XAxis dataKey="name" height={8} tick={false}/>
-                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}/>
+                            <YAxis dataKey="pv" domain={[Labvan_min, Labvan_max]}
+                                   tickFormatter={tick => {
+                                       if(isFinite(tick)){
+                                           return Math.round(tick).toLocaleString();
+                                       }
+                                       else
+                                           return tick
+                                   }}/>
                             <Tooltip/>
                             <ReferenceLine y={0} stroke="#000"/>
                             <Bar dataKey="pv" fill="#8884d8"/>
@@ -292,13 +299,19 @@ const LowerGraphs = React.memo(function (props) {
     return <React.Fragment>
         <Col sm="8" style={{maxWidth: "60%"}}>
             <Card>
-                <Card.Header className="graph-header">MC NPV</Card.Header>
+                <Card.Header className="graph-header">MC NPV (€)</Card.Header>
                 <div className="d-flex">
                     <ScatterChart width={450} height={390} margin={{top: 20, right: 20, bottom: 20, left: 30}}>
                         <CartesianGrid/>
                         <XAxis type="number" dataKey="x" height={1} unit="yrs" tick={false}/>
                         <YAxis type="number" dataKey="y" width={45} domain={[graph_ymin, graph_ymax]} allowDataOverflow="true"
-                               tickFormatter={tick => isFinite(tick) ? tick.toFixed(2) : tick}/>
+                               tickFormatter={tick => {
+                                   if(isFinite(tick)){
+                                       return Math.round(tick).toLocaleString();
+                                   }
+                                   else
+                                       return tick
+                               }}/>
                         <Tooltip cursor={{strokeDasharray: '3 3'}}/>
                         <Scatter data={blue_graph} fill="#8884d8"/>
                         <Scatter data={green_graph} fill="#47B371"/>

@@ -74,9 +74,9 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                      data={getBPData(outputData.data?.on_bill_components ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-3">
-                        <BPDataTable label={"Energy savings generated each year (kWh/year)"}
-                                     columns={getEnergySavingsGeneratedColumns(projectParamsBpYear)}
-                                     data={getBPData(outputData.data?.energy_savings_generated ?? [], projectParamsBpYear, "case_order", true)}/>
+                        <BPDataTable label={"Total Energy Savings (kWh)"}
+                                     columns={getEnergySavingsTotalColumns(schemeYear)}
+                                     data={getBPData(outputData.data?.energy_savings_total ?? [], schemeYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Number of energy efficiency renovations"}
@@ -88,22 +88,17 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                      data={getBPData(outputData.data?.investments ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-3">
+                        <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
+                                     data={getBPData(outputData.data?.revenues ?? [], schemeYear, "case_order", true)}/>
+                    </Col>
+                    <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Operational Costs (€)"}
                                      columns={getOperationalCostsTableColumns(projectParamsBpYear)}
                                      data={getBPData(outputData.data?.operational_costs ?? [], projectParamsBpYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-3">
-                        <BPDataTable label={"Revenues"} columns={getRevenuesColumns(schemeYear)}
-                                     data={getBPData(outputData.data?.revenues ?? [], schemeYear, "case_order", true)}/>
-                    </Col>
-                    <Col sm="12" className="mt-2 mb-3">
                         <BPDataTable label={"Cash Values (€)"} columns={getCashValuesColumns(schemeYear)}
                                      data={getBPData(outputData.data?.cash_values ?? [], schemeYear, "name", true)}/>
-                    </Col>
-                    <Col sm="12" className="mt-2 mb-3">
-                        <BPDataTable label={"Total Energy Savings (kWh)"}
-                                     columns={getEnergySavingsTotalColumns(schemeYear)}
-                                     data={getBPData(outputData.data?.energy_savings_total ?? [], schemeYear, "case_order", true)}/>
                     </Col>
                     <Col sm="12" className="mt-5">
                         <div className="mb-2">RenOnBill Pilot Program - P&L Analysis</div>
@@ -115,16 +110,19 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                                    horizontal={false}
                                     />
                                     <XAxis dataKey="year" domain={[0, 'dataMax']}/>
-                                    <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}/>
+                                    <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}
+                                           tickFormatter={tick => {
+                                               return tick.toLocaleString();
+                                           }}/>
                                     <ReferenceLine y={0} stroke="#000"/>
-                                    <Tooltip cursor={{strokeDasharray: '3 3'}}/>
+                                    <Tooltip cursor={{strokeDasharray: '3 3'}} formatter={(value) => new Intl.NumberFormat('en').format(value)}/>
                                     <Legend />
-                                    <Bar dataKey="investments" fill="#373C78" barSize={25}/>
-                                    <Bar dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
-                                    <Bar dataKey="revenues" fill="#FAAF14" barSize={25}/>
-                                    <Scatter dataKey="profits" line={{stroke: "#505050", strokeWidth: 3}}
+                                    <Bar name="Total Investments Per Year (€)" dataKey="investments" fill="#373C78" barSize={25}/>
+                                    <Bar name="Total Operational Costs (€)" dataKey="operational_costs" fill="#96C3B3" barSize={25}/>
+                                    <Bar name="Total Revenues (€)" dataKey="revenues" fill="#FAAF14" barSize={25}/>
+                                    <Scatter name="Total Net Profits (€)" dataKey="profits" line={{stroke: "#505050", strokeWidth: 3}}
                                              fill="#505050"/>
-                                    <Scatter dataKey="cash_position" line={{stroke: "#C8C8C8", strokeWidth: 3}}
+                                    <Scatter name="Cash Position (€)" dataKey="cash_position" line={{stroke: "#C8C8C8", strokeWidth: 3}}
                                              fill="#C8C8C8"/>
                                 </ComposedChart>
                             </Card>
