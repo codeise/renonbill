@@ -13,7 +13,7 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
         'scheme_year': year + max_scheme_year - 1,
         'results': [
             {'name': 'Investment cost of interventions for all buildings (€)'} | dict.fromkeys(range(1, year + 1), 0),
-            {'name': 'Investment cost of  interventions for all (€, taking into account government subventions)'} |
+            {'name': 'Investment cost of interventions for all (€, deducting subventions)'} |
             dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Investment financed by the bank (€)'} | dict.fromkeys(range(1, year + 1), 0),
             {'name': 'Remaining investment financed by the utility (€)'} | dict.fromkeys(range(1, year + 1), 0),
@@ -34,7 +34,7 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
         'cash_values': [
             {'name': 'Cumulated Investments and Costs'} | dict.fromkeys(range(1, year + max_scheme_year), 0),
             {'name': 'Cumulated Revenues'} | dict.fromkeys(range(1, year + max_scheme_year), 0),
-            {'name': 'Cash Positions'} | dict.fromkeys(range(1, year + max_scheme_year), 0),
+            {'name': 'Cash Position'} | dict.fromkeys(range(1, year + max_scheme_year), 0),
         ],
         'energy_savings_total': [],
         'graph_values': []
@@ -61,7 +61,7 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
     ui_output['revenues'].append({'name': 'Total Revenues (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
     ui_output['revenues'].append({'name': 'Total Net Profits (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
     ui_output['revenues'].append({'name': 'Cumulated Net Profits (€)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
-    ui_output['revenues'].append({'name': 'Rate of Interests (%)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
+    ui_output['revenues'].append({'name': 'Return on Investment (%)'} | dict.fromkeys(range(1, year + max_scheme_year), 0))
 
     ui_output['energy_savings_total'].append(
         {'name': 'Total Energy Savings'} | dict.fromkeys(range(1, year + max_scheme_year), 0))

@@ -357,7 +357,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                         setCurrentFocus(null)
                                                     }}
                                                     minVal={0}
-                                                    label={"Onbill Component (€):"}/>
+                                                    label={"Onbill Component of Selected Case (€/year):"}/>
                                 </Col>
                                 <Col sm="4">
                                     <BPLabelTextbox id={prefix + "os"}
