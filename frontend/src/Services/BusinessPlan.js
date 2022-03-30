@@ -353,7 +353,7 @@ function deleteInvestment(dispatch, projectId, investmentName, bp_year, investme
         project_id: projectId,
         investment_name: investmentName,
     }).then(r => {
-        prepareInvestments(r, bp_year, investmentsID, dispatch)
+        prepareInvestments(r, bp_year, investmentsID, dispatch, true)
     })
 
 }

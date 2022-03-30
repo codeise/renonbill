@@ -282,7 +282,7 @@ function isOverflown(element) {
     return element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth;
 }
 
-function prepareInvestments(data, bp_year, bpInvestmentsID, dispatch) {
+function prepareInvestments(data, bp_year, bpInvestmentsID, dispatch, deletion = false) {
     let investments = []
     if (data.data.length) {
         data.data.forEach(item => {
@@ -294,7 +294,12 @@ function prepareInvestments(data, bp_year, bpInvestmentsID, dispatch) {
                     'name': item["name"],
                     ['year' + item["year"]]: item['value']
                 })
-                bpInvestmentsID++;
+                console.log("bpInvestmentsID prev", bpInvestmentsID)
+                if (deletion)
+                    bpInvestmentsID--;
+                else
+                    bpInvestmentsID++;
+                console.log("bpInvestmentsID curr", bpInvestmentsID)
             }
         })
 

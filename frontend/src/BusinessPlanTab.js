@@ -435,7 +435,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                              setCurrentFocus(null)
                                                          }}/>
                                                  </div>),
-                                                 delete: <Button variant="danger" size="sm" className="rb-icon"
+                                                 delete: <Button variant="danger" size="sm" className="rb-icon"   style={{minWidth: "70px"}}
                                                                  onClick={() => {
                                                                      MySwal.fire({
                                                                          title: 'Are you sure, investment will be deleted?',

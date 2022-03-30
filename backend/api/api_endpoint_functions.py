@@ -720,7 +720,8 @@ def save_bp_data(request):
 @api_view(['POST'])
 def delete_investment(request):
     investment = BpInvestment.objects.filter(name=request.data["investment_name"]).first()
-    BpProject.objects.filter(Q(investment_id=investment.id) & Q(project_id=request.data["project_id"])).delete()
+    if investment:
+        BpProject.objects.filter(Q(investment_id=investment.id) & Q(project_id=request.data["project_id"])).delete()
 
     bp_project_serializer = get_bp_project(request.data["project_id"])
     return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
