@@ -405,7 +405,6 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
                                          data={investmentsValues.map(item => {
-                                             console.log("item------------", item)
                                              return {
                                                  ...item,
                                                  name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
@@ -453,12 +452,18 @@ const BusinessPlanTab = React.memo(function (props) {
                                                                                      }
                                                                                      return true
                                                                                  }).map(inv => {
+                                                                                     console.log("investmentsID",investmentsID)
+                                                                                     if (item.id === investmentsID-1) {
+                                                                                         dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", investmentsID - 1))
+                                                                                     }
                                                                                      return {
                                                                                          id: inv.id,
                                                                                          name: inv.name,
                                                                                          ...createObjectByYears(bpYear, i => inv["year" + i] ?? 0)
                                                                                      }
+
                                                                                  })))
+
                                                                              })
                                                                          }
                                                                      })
