@@ -39,6 +39,28 @@ class ReactAppView1(View):
             return HttpResponse(e, status=404)
 
 
+class ReactAppView2(View):
+    def get(self, request, boo):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(boo)
+            with open(os.path.join(path, boo), 'rb') as file:
+                return HttpResponse(file.read(), content_type='application/javascript')
+        except Exception as e:
+            return HttpResponse(e, status=404)
+
+
+class ReactAppView3(View):
+    def get(self, request, boo):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(boo)
+            with open(os.path.join(path, boo), 'rb') as file:
+                return HttpResponse(file.read(), content_type='text/css')
+        except Exception as e:
+            return HttpResponse(e, status=404)
+
+
 class CustomInvalidToken(AuthenticationFailed):
     status_code = status.HTTP_302_FOUND
     default_detail = _('Token is invalid or expired')

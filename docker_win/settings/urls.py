@@ -19,7 +19,7 @@ from django.urls import path, include, re_path
 from rest_framework import routers
 
 # Routers provide a way of automatically determining the URL conf.
-from api.views import ReactAppView, ReactAppView1
+from api.views import ReactAppView, ReactAppView1, ReactAppView2, ReactAppView3
 from .views import UserViewSet
 
 router = routers.DefaultRouter()
@@ -34,6 +34,8 @@ urlpatterns = [
     url(r'^(?P<boo>.*png)$', ReactAppView1.as_view(), name="renonbill_frontend12"),
     url(r'^(?P<boo>.*jpg)$', ReactAppView1.as_view(), name="renonbill_frontend13"),
     url(r'^(?P<boo>.*json)$', ReactAppView1.as_view(), name="renonbill_frontend14"),
+    url(r'^(?P<boo>.*js)$', ReactAppView2.as_view(), name="renonbill_frontend15"),
+    url(r'^(?P<boo>.*css)$', ReactAppView3.as_view(), name="renonbill_frontend16"),
     re_path(r"^(?!api)$", ReactAppView.as_view(), name="renonbill_frontend1"),
     re_path(r"^(?!api)(?:.*)/?$", ReactAppView.as_view(), name="renonbill_frontend2"),
 ]
