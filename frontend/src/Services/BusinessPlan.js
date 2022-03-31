@@ -352,10 +352,7 @@ function deleteInvestment(dispatch, projectId, investmentName, bp_year, investme
     return fetch(BASE_URL + 'api/delete_investment/', 'POST', dispatch, {
         project_id: projectId,
         investment_name: investmentName,
-    }).then(r => {
-        prepareInvestments(r, bp_year, investmentsID, dispatch, true)
     })
-
 }
 
 export {

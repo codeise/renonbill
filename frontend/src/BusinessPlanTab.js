@@ -6,7 +6,7 @@ import Swal from 'sweetalert2'
 import {
     createObjectByYears,
     dispatchSetField,
-    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition, fetch,
+    getPropsAreEqualFunction, hasDuplicates, setCaretPosition, getCaretPosition, fetch
 } from "./commonFunctions";
 import CasesTable from "./CasesTable";
 import {
@@ -405,6 +405,7 @@ const BusinessPlanTab = React.memo(function (props) {
                     <Col sm="12">
                         <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
                                          data={investmentsValues.map(item => {
+                                             console.log("item------------", item)
                                              return {
                                                  ...item,
                                                  name: <div style={{minWidth: "110px", maxWidth: "110px"}} key={item.id}>
@@ -435,7 +436,8 @@ const BusinessPlanTab = React.memo(function (props) {
                                                              setCurrentFocus(null)
                                                          }}/>
                                                  </div>),
-                                                 delete: <Button variant="danger" size="sm" className="rb-icon"   style={{minWidth: "70px"}}
+                                                 delete: <Button variant="danger" size="sm" className="rb-icon"
+                                                                 style={{minWidth: "70px"}}
                                                                  onClick={() => {
                                                                      MySwal.fire({
                                                                          title: 'Are you sure, investment will be deleted?',
@@ -444,8 +446,20 @@ const BusinessPlanTab = React.memo(function (props) {
                                                                          denyButtonText: `No`,
                                                                      }).then((result) => {
                                                                          if (result.isConfirmed) {
-                                                                             console.log("delete", item.name)
-                                                                             deleteInvestment(dispatch, project_id, item.name,projectParamsBpYear,investmentsID)
+                                                                             deleteInvestment(dispatch, project_id, item.name, projectParamsBpYear, investmentsID).then(r => {
+                                                                                 dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.filter(inv => { /* filter used for skipping deleted investments*/
+                                                                                     if (item.id === inv.id) {
+                                                                                         return false;
+                                                                                     }
+                                                                                     return true
+                                                                                 }).map(inv => {
+                                                                                     return {
+                                                                                         id: inv.id,
+                                                                                         name: inv.name,
+                                                                                         ...createObjectByYears(bpYear, i => inv["year" + i] ?? 0)
+                                                                                     }
+                                                                                 })))
+                                                                             })
                                                                          }
                                                                      })
                                                                  }}><XCircle/></Button>
