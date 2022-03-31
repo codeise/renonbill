@@ -67,16 +67,36 @@ const ErvTab = React.memo(function (props) {
     }
     const inputsDisabled = !selectedCase
     const dwell_count = selectedCase ? selectedCase.common_params['dwelling_count'] : ""
-
-    function saveERVParamsToDB(newErvParams = {}) {
-        return editCasesErvParams(dispatch, project_id, {...params, ...newErvParams})
-    }
-
     const setParam = (key, value) => dispatch(prefixUpdateAction(prefix + "params", {[key]: value}))
 
     useEffect(() => {
         dispatch(prefixUpdateAction(prefix + "CasesTable_cases", {...cases, data: project_cases.data}))
     }, [project_cases])
+
+    useEffect(() => {
+        if (selectedCase)
+            dispatch(keyValueUpdateAction(prefix + "params", _.pick(selectedCase.common_params, Object.keys(Erv_params_default))))
+        else
+            dispatch(keyValueUpdateAction(prefix + "params", Erv_params_default))
+    }, [selectedCase])
+
+    useEffect(() => {
+        if (time_horizon_years) {
+            let new_years = {};
+            cases.data.forEach(c => {
+                ["obf1_avg_calc_years", "obf2_avg_calc_years", "obr1_avg_calc_years", "obr2_avg_calc_years"].forEach(key => {
+                    if (c.common_params[key] > time_horizon_years) {
+                        new_years[key] = time_horizon_years;
+                    }
+                })
+            })
+            if (Object.keys(new_years).length > 0) {
+                console.log("calling editcaseservparams", new_years, time_horizon_years)
+                dispatch(prefixUpdateAction(prefix + "params", new_years))
+                editCasesErvParams(dispatch, project_id, {...params, ...new_years})
+            }
+        }
+    }, [time_horizon_years])
 
     function getField(label = null, alias = null, isInteger = null, min = undefined, max = undefined,
                       sub_label = null, className = null, style = null, label_className = null,
@@ -84,11 +104,6 @@ const ErvTab = React.memo(function (props) {
         let input_props = {min: min, max: max};
         if (isInteger !== null) input_props["is_integer_input"] = isInteger;
         if (value !== null) input_props["value"] = value;
-
-        if (alias && max && params[alias] > max) {
-            setParam(alias, max)
-            saveERVParamsToDB({[alias]: max})
-        }
 
         return <Form.Group as={Row} style={style ?? {}} className={className ?? ""}>
             <Form.Label column sm="6" className="pr-0 pt-0 d-flex">
