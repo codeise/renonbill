@@ -725,3 +725,12 @@ def delete_investment(request):
 
     bp_project_serializer = get_bp_project(request.data["project_id"])
     return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def delete_oc(request):
+    investment = BpInvestment.objects.filter(name=request.data["oc_name"]).first()
+    if investment:
+        OcProject.objects.filter(Q(investment_id=investment.id) & Q(project_id=request.data["project_id"])).delete()
+
+    return Response({}, status=status.HTTP_200_OK)

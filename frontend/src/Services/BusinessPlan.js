@@ -95,6 +95,11 @@ const getOperationalCostsColumns = () => [
         name: '€/Year',
         selector: 'value',
         style: {marginBottom: '7px', marginTop: '7px'},
+    },
+    {
+        name: 'delete',
+        selector: 'delete',
+        style: {marginBottom: '7px', marginTop: '7px'},
     }
 ]
 const getConsiderationsOBRColumns = () => [
@@ -348,10 +353,16 @@ function getBPReportDataFromState(state) {
     }
 }
 
-function deleteInvestment(dispatch, projectId, investmentName, bp_year, investmentsID) {
+function deleteInvestment(dispatch, projectId, investmentName) {
     return fetch(BASE_URL + 'api/delete_investment/', 'POST', dispatch, {
         project_id: projectId,
         investment_name: investmentName,
+    })
+}
+function deleteOperationalCost(dispatch, projectId, ocName){
+    return fetch(BASE_URL + 'api/delete_oc/', 'POST', dispatch, {
+        project_id: projectId,
+        oc_name: ocName,
     })
 }
 
@@ -379,5 +390,6 @@ export {
     getBPData,
     getBPReportDataFromState,
     BPLabelTextbox,
-    deleteInvestment
+    deleteInvestment,
+    deleteOperationalCost
 }

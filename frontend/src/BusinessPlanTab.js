@@ -20,7 +20,7 @@ import BusinessPlanOutputModal from "./BusinessPlanOutputModal";
 import {
     BPDataTable,
     BPLabelTextbox,
-    BPTextField, deleteInvestment,
+    BPTextField, deleteInvestment, deleteOperationalCost,
     getBusinessPlanColumns,
     getConsiderationsOBRColumns,
     getCustomColumns,
@@ -157,7 +157,21 @@ const BusinessPlanTab = React.memo(function (props) {
                                                          id: elem_id,
                                                          pos: getCaretPosition(document.getElementById(elem_id))
                                                      })
-                                                 }}/>
+                                                 }}/>,
+                        delete: <Button variant="danger" size="sm" className="rb-icon"
+                                        onClick={() => {
+                                            MySwal.fire({
+                                                title: 'Are you sure, investment will be deleted?',
+                                                showDenyButton: true,
+                                                confirmButtonText: 'Yes',
+                                                denyButtonText: `No`,
+                                            }).then((result) => {
+                                                if (result.isConfirmed) {
+                                                    console.log("test")
+                                                    deleteOperationalCost(dispatch, project_id, item.name)
+                                                }
+                                            })
+                                        }}><XCircle/></Button>
                     }
                 }
             )))
@@ -445,7 +459,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                                          denyButtonText: `No`,
                                                                      }).then((result) => {
                                                                          if (result.isConfirmed) {
-                                                                             deleteInvestment(dispatch, project_id, item.name, projectParamsBpYear, investmentsID).then(r => {
+                                                                             deleteInvestment(dispatch, project_id, item.name).then(r => {
                                                                                  dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.filter(inv => { /* filter used for skipping deleted investments*/
                                                                                      if (item.id === inv.id) {
                                                                                          return false;
