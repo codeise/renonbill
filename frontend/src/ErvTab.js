@@ -178,8 +178,8 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_first_case/', 1)}
 
-                                {getOutputField("Bill Savings,", obf1_avg_calc_years + " Years", obf1_bill_savings, "mt-3")}
-                                {getOutputField(" OnBill Amount,", "€ / month", obf1_onBill_amount, "mt-3")}
+                                {getOutputField("Bill Savings,", obf1_avg_calc_years + " Years / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obf1_bill_savings, "mt-3")}
+                                {getOutputField(" OnBill Amount,", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obf1_onBill_amount, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -224,10 +224,10 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_third_case/', 3)}
 
-                                {getOutputField("Invest. Repayment,", "€ / month", obr1_invest_repayment, "mt-3")}
-                                {getOutputField("OB Amount Util", "€ / month", obr1_amount_util, "mt-3")}
-                                {getOutputField("OB Amount Bank", "€ / month", obr1_amount_bank, "mt-3")}
-                                {getOutputField("OnBill Amount", "€ / month", obr1_onBill_amount, "mt-3")}
+                                {getOutputField("Invest. Repayment,", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr1_invest_repayment, "mt-3")}
+                                {getOutputField("OB Amount Util", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr1_amount_util, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr1_amount_bank, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr1_onBill_amount, "mt-3")}
                                 {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
@@ -251,10 +251,10 @@ const ErvTab = React.memo(function (props) {
                                 {getCalculateButton('erv_fourth_case/', 4)}
 
                                 {getOutputField("Tenure,", "years", obr2_tenure)}
-                                {getOutputField("OB Amount Util", "€ / month", obr2_amount_util, "mt-3")}
-                                {getOutputField("OB Amount Bank", "€ / month", obr2_amount_bank, "mt-3")}
-                                {getOutputField("OnBill Amount", "€ / month", obr2_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", obr2_avg_calc_years + " Years", obr2_bill_savings, "mt-3")}
+                                {getOutputField("OB Amount Util", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr2_amount_util, "mt-3")}
+                                {getOutputField("OB Amount Bank", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr2_amount_bank, "mt-3")}
+                                {getOutputField("OnBill Amount", "€ / month / " + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr2_onBill_amount, "mt-3")}
+                                {getOutputField("Bill Savings,", obr2_avg_calc_years + " Years /" + ((selectedCase !== null) ? selectedCase.common_params['dwelling_count'] : "") + " dwill", obr2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / " + dwill_count + " dwill", obr2_max_onBill, "mt-3")}
                             </Form>
                         </Card.Body>
