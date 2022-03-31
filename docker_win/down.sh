@@ -1,2 +1,2 @@
 #!/bin/bash
-docker-compose -p renonbill down --remove-orphans
+docker-compose -f renonbill.yml -p renonbill down --remove-orphans

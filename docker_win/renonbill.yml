@@ -13,9 +13,11 @@ secrets:
 services:
   db:
     image: postgres:13.2
+    container_name: renonbill_db_1
     tty: true
     volumes:
-      - db-data:/var/lib/postgres
+      - db-data:/var/lib/postgresql/data
+      - ./db:/db
     secrets:
       - db-password
     ports:
@@ -28,7 +30,8 @@ services:
       - renon_net
 
   backend:
-    image: renon_backend:0.4
+    image: renon_backend:0.6
+    container_name: renonbill_backend_1
     command: bash -c "/code/entrypoint.sh"
     tty: true
     secrets:
