@@ -66,7 +66,7 @@ function fetch(url, method, dispatch, data = null, prefix = null, preReducerCall
             return result
         })
             .catch(error => {
-                    if (error.response.status === UNAUTHORIZED_STATUS_CODE) {
+                        if (error.response.status === UNAUTHORIZED_STATUS_CODE) {
                         return getRefreshedTokens().then(r => {
                             if (!r.failed) {
                                 localStorage.setItem("access_token", r.data["access"])

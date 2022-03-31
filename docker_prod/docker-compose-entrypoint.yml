@@ -16,6 +16,7 @@ services:
     tty: true
     volumes:
       - db-data:/var/lib/mysql
+      - ./db/dumps:/dumps
     secrets:
       - db-password
     ports:
