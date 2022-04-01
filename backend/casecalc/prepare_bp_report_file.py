@@ -29,8 +29,6 @@ def add_horizontal_years(worksheet, initial_x, initial_y, year, format):
 def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_year):
     table_initial_y = 1
     for key in input["case_values"].keys():
-        index = int(key)
-        table_initial_y += ((index - 1) * 8)
         worksheet.write(table_initial_y, 1, "Case " + key, table_name)
         add_horizontal_years(worksheet, 3, table_initial_y, bp_year, column_name)
 
@@ -48,8 +46,7 @@ def set_inputs(worksheet, table_name, column_name, row_name, cell, input, bp_yea
         worksheet.write(table_initial_y + 5, 3, input["case_values"][key]["onbill_scheme"], cell)
         worksheet.write(table_initial_y + 6, 2, "Energy Savings (yrs)", row_name)
         worksheet.write(table_initial_y + 6, 3, input["case_values"][key]["energy_savings"], cell)
-
-    table_initial_y += 8
+        table_initial_y += 8
     worksheet.write(table_initial_y, 1, "Investments (€)", table_name)
     add_horizontal_years(worksheet, 3, table_initial_y, bp_year, column_name)
     for key in input["bp_list"].keys():

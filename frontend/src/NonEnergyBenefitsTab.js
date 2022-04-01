@@ -276,15 +276,17 @@ const NonEnergyBenefitsTab = React.memo(function (props) {
         <div>
             <Row>
                 <Col sm="12">
-                    <Card className="mt-4">
+                    <Card className="mt-4 mb-1">
                         <CasesTable state={props.state} dispatch={dispatch} singular_selection={true}
                                     prefix={prefix} project_id={project_id} disableUI={true}/>
                     </Card>
                 </Col>
                 <Col sm="12">
-                    <Button className="mt-3 rb-button rb-purple-button" disabled={inputsDisabled}
+                    <Button className="mt-3 rb-button rb-purple-button float-right mb-2" disabled={inputsDisabled}
                             onClick={update}>{updateLabel}</Button>
-                    <Card className="mt-4">
+                </Col>
+                <Col sm="12">
+                    <Card>
                         <DataTable
                             data={energyBenefitsData}
                             columns={energyBenefitsColumn}

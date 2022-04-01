@@ -1,5 +1,6 @@
 
 def project_rating_update(project, pub_rating, ui_output, floor_area, report):
+    pub_rating["van_mc_zero"] = float(pub_rating["van_mc_zero"].replace(",", ""))
     if project.params["unit_option"] in ["mjm2", "kwhm"]:
         area = floor_area
     else:

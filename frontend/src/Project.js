@@ -19,7 +19,7 @@ import ReportTab from "./ReportTab";
 import {
     addAdditionYears,
     addYearToInvestments,
-    fetch,
+    fetch, prepareInvestments,
 } from "./commonFunctions";
 import {BASE_URL} from "./environment_vars";
 import {keyValueUpdateAction, prefixUpdateAction} from "./actions";
@@ -64,27 +64,7 @@ function Project(props) {
                         dispatch(prefixUpdateAction("Project_params", r.data.params))
                         dispatch(keyValueUpdateAction("BusinessPlan_bp_year", r.data.params.bp_year ?? BusinessPlan_years_default))
                         fetchDbInvestmentValues(dispatch, project_id).then(data => {
-                            let investments = []
-                            let id = state["BusinessPlan_investmentsID"]
-                            if (data.data.length) {
-                                data.data.forEach(item => {
-                                    if (investments.find(investment => investment.name === item.name)) {
-                                        investments = addYearToInvestments(item, investments)
-                                    } else {
-                                        investments.push({
-                                            'id': id,
-                                            'name': item["name"],
-                                            ['year' + item["year"]]: item['value']
-                                        })
-                                        id++;
-                                    }
-                                })
-
-                                let investments_year_count = Object.keys(investments[0]).length - 2
-                                investments = addAdditionYears(investments_year_count, r.data.params.bp_year, investments)
-                            }
-                            dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", id))
-                            dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
+                            prepareInvestments(data, r.data.params.bp_year, state["BusinessPlan_investmentsID"], dispatch);
                         })
                         fetchOcValues(dispatch, project_id).then(data => {
                             let id = state["BusinessPlan_ocID"]
@@ -199,7 +179,8 @@ function Project(props) {
                                 <ProjectRatingTab state={state} dispatch={dispatch} project_id={project_id}
                                                   key="projectRatingTab1"/>
                             </Tab>
-                            <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits" disabled={non_cd_tabs_disabled}>
+                            <Tab eventKey="nonEnergyBenefits" title="Non Energy Benefits"
+                                 disabled={non_cd_tabs_disabled}>
                                 <NonEnergyBenefitsTab state={state} dispatch={dispatch} project_id={project_id}
                                                       key="nonEnergyBenefitsTab1"/>
                             </Tab>

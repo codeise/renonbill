@@ -30,6 +30,7 @@ import TextInputControl from "./TextInputControl";
 import CasesTable from "./CasesTable";
 import {editProjectParams} from "./Services/Project";
 import _ from 'lodash'
+import {fetchCases} from "./Services/Case";
 
 function getVarsFromState(state, prefix) {
     return {
@@ -77,6 +78,7 @@ const UpperGraphs = React.memo(function (props) {
 
         pre_npv_promise.then(() => editProjectParams(dispatch, project_id, project_params))
             .then(() => fetchNpvData(dispatch, project_id, selected_cases_ids))
+            .then(() => fetchCases(project_id, dispatch, "Project_CasesTable_cases"))
 
         dispatch(prefixUpdateAction(prefix + "params", project_params))
         dispatch(prefixUpdateAction("ProjectRating_params", params))

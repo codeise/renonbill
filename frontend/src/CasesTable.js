@@ -322,6 +322,7 @@ const CasesTable = React.memo(function (props) {
         theme="solarized"
         fixedHeader={true}
         fixedHeaderScrollHeight={"30vh"}
+        contextMessage={{singular: 'Group of renovation', plural: 'Group of renovations', message: 'selected'}}
     />
 }, getPropsAreEqualFunction(getVarsFromState, getPrefix))
 

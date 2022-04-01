@@ -86,6 +86,13 @@ function editCase(dispatch, id, project_id, common, current, planned) {
     })
 }
 
+function editCasesErvParams(dispatch, project_id, erv_params) {
+    return fetch(BASE_URL + 'api/edit_cases_erv_params/', "POST", dispatch, {
+        project_id: project_id,
+        erv_params: erv_params,
+    })
+}
+
 function deleteCase(dispatch, id) {
     return fetch(BASE_URL + 'api/cases/' + id, "DELETE", dispatch)
 }
@@ -313,5 +320,6 @@ export {
     setEnvelopeDefaults,
     onBuildingTypeChange,
     fetchBpCaseData,
-    updateCaseData
+    updateCaseData,
+    editCasesErvParams
 }
