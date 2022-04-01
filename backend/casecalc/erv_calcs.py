@@ -18,7 +18,7 @@ def erv_first_case(case, cashflow, investment, erv_output):
     interest_period = 12
     avg_monthly_cashflow = 0
     for i in range(1, case.common_params["obf1_avg_calc_years"] + 1):
-        avg_monthly_cashflow += cashflow[i] / 12
+        avg_monthly_cashflow += cashflow[i] / (12 * case.common_params["dwelling_count"])
 
     erv_output["obf1_bill_savings"] = round(avg_monthly_cashflow / case.common_params["obf1_avg_calc_years"], 1)
     utility_per_period = (case.common_params["obf1_utility_WACC"] / 100) / interest_period
@@ -62,10 +62,11 @@ def erv_third_case(case, cashflow, investment, erv_output):
     interest_period = 12
     avg_monthly_cashflow = 0
     for i in range(1, case.common_params["obr1_avg_calc_years"] + 1):
-        avg_monthly_cashflow += cashflow[i] / 12
+        avg_monthly_cashflow += cashflow[i] / (12 * case.common_params["dwelling_count"])
 
     erv_output["obr1_bill_savings"] = round(avg_monthly_cashflow / case.common_params["obr1_avg_calc_years"], 1)
-    erv_output["obr1_invest_repayment"] = round(investment / (interest_period * case.common_params["obr1_tenure"]), 1)
+    erv_output["obr1_invest_repayment"] = round(investment / (interest_period * case.common_params["obr1_tenure"] *
+                                                              case.common_params["dwelling_count"]), 1)
 
     utility_per_period = (case.common_params["obr1_utility_margin"] / 100) / interest_period
     erv_output["obr1_amount_util"] = calculate_payment(case.common_params["obr1_utility_margin"], interest_period,
@@ -95,7 +96,8 @@ def erv_fourth_case(case, cashflow, investment, erv_output):
     erv_output["obr2_max_onBill"] = round(erv_output["obr2_bill_savings"] *
                                           (1 - (case.common_params["obr2_golden_rule"] / 100)), 1)
 
-    erv_output["obr2_tenure"] = investment / (case.common_params["obr2_invest_repayment"] * interest_period)
+    erv_output["obr2_tenure"] = investment / (case.common_params["obr2_invest_repayment"] * interest_period *
+                                              case.common_params["dwelling_count"])
 
     erv_output["obr2_amount_util"] = calculate_payment(case.common_params["obr2_utility_margin"], interest_period,
                                                        erv_output["obr2_tenure"], investment,
