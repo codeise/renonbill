@@ -158,7 +158,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                                          pos: getCaretPosition(document.getElementById(elem_id))
                                                      })
                                                  }}/>,
-                        delete: <Button variant="danger" size="sm" className="rb-icon"
+                        delete: <Button variant="danger" size="sm" className="rb-icon" style={{minWidth: "70px"}}
                                         onClick={() => {
                                             MySwal.fire({
                                                 title: 'Are you sure, operational cost will be deleted?',
