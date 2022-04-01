@@ -370,8 +370,8 @@ const BusinessPlanTab = React.memo(function (props) {
                     </Col>
 
 
-                    <Col sm="12">
-                        <Card className="mb-3 mt-4 pl-3 pt-2 pb-2">
+                    <Col sm="12" className="mb-4">
+                        <Card className="mt-4 pl-3 pt-2 pb-2">
                             <Row>
                                 <Col sm="4">
                                     <BPLabelTextbox id={prefix + "oc"}
@@ -409,11 +409,11 @@ const BusinessPlanTab = React.memo(function (props) {
                             </Row>
                         </Card>
                     </Col>
-                    <Col sm="6" className="mt-3">
-                        <div className="mt-3 mb-1"> Other investments to consider for the set-up of OBS (€)</div>
+                    <Col sm="6">
+                        <div className="pt-2"> Other investments to consider for the set-up of OBS (€)</div>
                     </Col>
-                    <Col sm="6" className="mt-3 mb-2">
-                        <Button className="bp-button-w rb-button rb-purple-button float-right"
+                    <Col sm="6">
+                        <Button className="bp-button-w rb-button rb-purple-button float-right mb-2"
                                 disabled={calculationInProgress}
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "investmentsValues", {
@@ -425,7 +425,7 @@ const BusinessPlanTab = React.memo(function (props) {
                                 }}>Add investment
                         </Button>
                     </Col>
-                    <Col sm="12">
+                    <Col sm="12" className="mb-4">
                         <CustomDataTable columns={getCustomColumns(projectParamsBpYear)}
                                          data={investmentsValues.map(item => {
                                              return {
@@ -490,11 +490,12 @@ const BusinessPlanTab = React.memo(function (props) {
                                              }
                                          })}/>
                     </Col>
-                    <Col sm="6" className="mt-3">
-                        <div className="mt-3 mb-1"> Operational Costs (€)</div>
+
+                    <Col sm="6">
+                        <div className="pt-2"> Operational Costs (€)</div>
                     </Col>
-                    <Col sm="6" className="mt-3 mb-2">
-                        <Button className="bp-button-w rb-button rb-purple-button float-right"
+                    <Col sm="6">
+                        <Button className="bp-button-w rb-button rb-purple-button float-right mb-2"
                                 disabled={calculationInProgress}
                                 onClick={() => {
                                     dispatch(arrayUpdateAction(prefix + "operationalCostsValues", {
@@ -506,10 +507,10 @@ const BusinessPlanTab = React.memo(function (props) {
                                 }}>Add operational cost
                         </Button>
                     </Col>
-                    <Col sm="12" className="mt-2">
+                    <Col sm="12" className="mt-1 mb-4">
                         <BPDataTable columns={getOperationalCostsColumns()} data={operationalCostsRows}/>
                     </Col>
-                    <Col sm="12" className="mt-2">
+                    <Col sm="12">
                         <BPDataTable columns={getConsiderationsOBRColumns()} data={considerationsOBRData}/>
                     </Col>
                     <Col sm="12" className="mt-2 mb-1">

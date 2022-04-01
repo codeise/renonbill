@@ -199,7 +199,8 @@ const ProjectRatingTab = React.memo(function (props) {
         {
             name: 'Weight',
             selector: 'weight',
-            cell: row => <Field type={"weight"} row={row} prefix={"Project_"} dispatch={dispatch} setFocus={setCurrentFocus}
+            cell: row => <Field type={"weight"} row={row} prefix={"Project_"} dispatch={dispatch}
+                                setFocus={setCurrentFocus}
                                 min={1} max={null}/>
         },
         {
@@ -301,12 +302,18 @@ const ProjectRatingTab = React.memo(function (props) {
         <div>
             <CasesTable state={props.state} dispatch={dispatch} prefix={"Project_"}
                         project_id={project_id} disableUI={true}/>
-            <Button className="mt-3 rb-button rb-purple-button"
-                    onClick={e => updateProjectRating(dispatch, project_id, project_params, selected_cases_ids)}
-            >{updateLabel}</Button>
+
             <Row>
                 <Col sm="12">
-                    <Card className="mt-4">
+                    <Button className="mt-3 mb-2 rb-button rb-purple-button float-right"
+                            onClick={e => updateProjectRating(dispatch, project_id, project_params, selected_cases_ids)}
+                    >{updateLabel}</Button>
+                </Col>
+            </Row>
+
+            <Row>
+                <Col sm="12">
+                    <Card>
                         <DataTable
                             data={ratingData}
                             columns={ratingColumns}
