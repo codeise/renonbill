@@ -161,7 +161,7 @@ const BusinessPlanTab = React.memo(function (props) {
                         delete: <Button variant="danger" size="sm" className="rb-icon"
                                         onClick={() => {
                                             MySwal.fire({
-                                                title: 'Are you sure, investment will be deleted?',
+                                                title: 'Are you sure, operational cost will be deleted?',
                                                 showDenyButton: true,
                                                 confirmButtonText: 'Yes',
                                                 denyButtonText: `No`,
