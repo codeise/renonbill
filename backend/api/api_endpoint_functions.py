@@ -28,6 +28,7 @@ from casecalc.bp_calcs import calculate
 from casecalc.consumi import consumi, consumi_mc, generate_noise, consumi_van_mc
 from casecalc.core_functions import fixed_costs, npv, full_consumi
 from casecalc.erv_calcs import erv_first_case, erv_second_case, erv_third_case, erv_fourth_case
+from casecalc.financial import get_npv_params, get_npv_per_case_params
 from casecalc.fixed_costs_main import fixed_costs_main
 from casecalc.non_energy_benefits import calculate_benefits
 from casecalc.prepare_bp_report_file import create_bp_workbook
@@ -35,6 +36,8 @@ from casecalc.prepare_report_file import create_workbook
 from casecalc.public_rating import project_rating_update
 import xlsxwriter
 import json
+
+from casecalc.variable_costs import get_vita
 
 
 @api_view(['POST'])
@@ -51,13 +54,44 @@ def get_case_constants(request, user_id):
 def get_cases_by_project_id(request, project_id):
     cases = case_service.get_by_project_id(project_id)
     project = project_service.get_by_id(project_id)
-    context = {}
-
     constants = constants_memoization_init(constants_service.get_by_user_id(project.user_id))
+    context = {"fixed_costs": {}}
 
-    cases_fixed_costs = fixed_costs(project, cases, constants)
-    if cases_fixed_costs:
-        context["fixed_costs"] = cases_fixed_costs
+    report = project.report_data
+    pub_rating = project.rating_data
+    ui_output = {}
+
+    p, statics, vcs = get_npv_params(constants)
+    p = {}
+    matrices = {
+        "matrices_van": {},
+        "matrices_cash": {},
+        "dpb": {},
+        "pb": {}
+    }
+    vitamax = get_vita(vcs)
+    report['vitamax'] = vitamax
+
+    vita = min(project.params["time_horizon_years"], vitamax)
+    for case in cases:
+        p[case.id] = get_npv_per_case_params()
+    outflag = 1
+    for case in cases:
+        tmp = [case]
+        pub_rating, floor_area, cashflow, costs = npv(vitamax, tmp, constants, outflag, project, pub_rating, report,
+                                                      statics, p, matrices, ui_output, vita)
+        cases_fixed_costs = fixed_costs(project, tmp, constants)
+        if cases_fixed_costs:
+            context["fixed_costs"].update(cases_fixed_costs)
+        context["fixed_costs"][case.id]["qvan"] = ui_output["Labvan"]
+        context["fixed_costs"][case.id]["qirr"] = ui_output["LabIRR"]
+        context["fixed_costs"][case.id]["qpb"] = ui_output["dpb_zero"]
+        context["fixed_costs"][case.id]["quick_pi"] = ui_output["LabPI"]
+        context["fixed_costs"][case.id]["qvan_m2"] = \
+            "{:,.0f}".format(float(ui_output["Labvan"].replace(",", "")) /
+                             (case.common_params["floor_area"] * case.common_params["dwelling_count"] *
+                              case.common_params["floor_count"]))
+
     case_serializer = CaseSerializer(cases, many=True, context=context)
     return Response(case_serializer.data, status=status.HTTP_200_OK)
 
