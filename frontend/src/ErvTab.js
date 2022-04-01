@@ -235,7 +235,7 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years", obr1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
