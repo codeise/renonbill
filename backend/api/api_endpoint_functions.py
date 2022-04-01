@@ -608,11 +608,16 @@ def get_project_bp_year(request, project_id):
 
 @api_view(['GET'])
 def get_bp_project_data(request, project_id):
+    bp_project_serializer = get_bp_project(project_id)
+    return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
+
+
+def get_bp_project(project_id):
     bp_project_data = BpProject.objects.all().filter(project_id=project_id)
     bp_project_serializer = BpProjectsSerializer(bp_project_data, many=True)
     for data in bp_project_serializer.data:
         data["name"] = BpInvestment.objects.filter(pk=data["investment_id"]).get().name
-    return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
+    return bp_project_serializer
 
 
 @api_view(['GET'])
@@ -664,7 +669,8 @@ def generate_bp_report(request):
 
     input = copy.deepcopy(request.data["input"])
     for case_value in input['case_values']:
-        input['case_values'][case_value]['onbill_component'] = '{:,}'.format(int(float(input['case_values'][case_value]['onbill_component'])))
+        input['case_values'][case_value]['onbill_component'] = '{:,}'.format(
+            int(float(input['case_values'][case_value]['onbill_component'])))
 
     for bp in input['bp_list']:
         for key in input['bp_list'][bp].keys():
@@ -709,6 +715,25 @@ def save_bp_data(request):
     for obr_item in request.data['obrData']:
         add_obr_item(request.data['project_id'], obr_item['name'], obr_item['value'])
     return Response({}, status=status.HTTP_201_CREATED)
+
+
+@api_view(['POST'])
+def delete_investment(request):
+    investment = BpInvestment.objects.filter(name=request.data["investment_name"]).first()
+    if investment:
+        BpProject.objects.filter(Q(investment_id=investment.id) & Q(project_id=request.data["project_id"])).delete()
+
+    bp_project_serializer = get_bp_project(request.data["project_id"])
+    return Response(bp_project_serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(['POST'])
+def delete_oc(request):
+    investment = BpInvestment.objects.filter(name=request.data["oc_name"]).first()
+    if investment:
+        OcProject.objects.filter(Q(investment_id=investment.id) & Q(project_id=request.data["project_id"])).delete()
+
+    return Response({}, status=status.HTTP_200_OK)
 
 
 @api_view(['POST'])

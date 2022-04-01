@@ -23,7 +23,8 @@ from .api_endpoint_functions import auth_test, get_case_constants, get_cases_by_
     RegisterView, get_users_by_user_permissions, constants_exist, run_erv_third_case, run_erv_fourth_case, \
     reset_report_data, reset_rating_data, calculate_bp_data, \
     add_bp_cases, get_bp_case_data, get_project_bp_year, get_bp_project_data, get_oc_values, \
-    get_oc_default_values, search_investments, generate_bp_report, save_bp_data, edit_cases_erv_params
+    get_oc_default_values, search_investments, generate_bp_report, save_bp_data, edit_cases_erv_params, \
+    delete_investment, delete_oc
 from .views import ProjectList, ProjectDetail, CaseList, CaseDetail, ConstantsList, ConstantsDetail, \
     CustomTokenObtainPairView, CustomTokenRefreshView
 
@@ -81,5 +82,7 @@ urlpatterns = [
     path('oc_default_values/<int:project_id>', get_oc_default_values, name='get_oc_default_values'),
     path('search_investments/<str:name>', search_investments, name='search_investments'),
     path('generate_bp_report/', generate_bp_report, name='generate_bp_report_excel'),
-    path('save_bp_data/', save_bp_data, name='save_bp_data-bp'),
+    path('save_bp_data/', save_bp_data, name='save_bp_data_bp'),
+    path('delete_investment/', delete_investment, name='delete_investment'),
+    path('delete_oc/', delete_oc, name='delete_oc'),
 ]

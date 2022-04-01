@@ -282,6 +282,30 @@ function isOverflown(element) {
     return element.scrollHeight > element.clientHeight || element.scrollWidth > element.clientWidth;
 }
 
+function prepareInvestments(data, bp_year, bpInvestmentsID, dispatch, deletion = false) {
+    let investments = []
+    let id_index = 1
+    if (data.data.length) {
+        data.data.forEach(item => {
+            if (investments.find(investment => investment.name === item.name)) {
+                investments = addYearToInvestments(item, investments)
+            } else {
+                investments.push({
+                    'id': id_index,
+                    'name': item["name"],
+                    ['year' + item["year"]]: item['value']
+                })
+                id_index++;
+            }
+        })
+
+        let investments_year_count = Object.keys(investments[0]).length - 2
+        investments = addAdditionYears(investments_year_count, bp_year, investments)
+    }
+    dispatch(keyValueUpdateAction("BusinessPlan_investmentsID",  id_index))
+    dispatch(keyValueUpdateAction("BusinessPlan_investmentsValues", investments))
+}
+
 export {
     fetch,
     login,
@@ -313,4 +337,5 @@ export {
     addAdditionYears,
     hasDuplicates,
     isOverflown,
+    prepareInvestments,
 }
