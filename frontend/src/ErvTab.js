@@ -185,7 +185,7 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_first_case/', 1)}
 
-                                {getOutputField("Bill Savings,", obf1_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", "€ / " + obf1_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf1_bill_savings, "mt-3")}
                                 {getOutputField(" OnBill Amount,", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf1_onBill_amount, "mt-3")}
                             </Form>
                         </Card.Body>
@@ -206,7 +206,7 @@ const ErvTab = React.memo(function (props) {
 
                                 {getCalculateButton('erv_second_case/', 2)}
 
-                                {getOutputField("Bill Savings,", obf2_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf2_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", "€ / " + obf2_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obf2_max_onBill, "mt-3")}
                                 {getOutputField("Tenure,", "years", obf2_tenure, "mt-3")}
                             </Form>
@@ -235,7 +235,7 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", obr1_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", "€ / " + obr1_avg_calc_years + " Years / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr1_bill_savings, "mt-3")}
                             </Form>
                         </Card.Body>
                     </Card>
@@ -261,7 +261,7 @@ const ErvTab = React.memo(function (props) {
                                 {getOutputField("OB Amount Util", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr2_amount_util, "mt-3")}
                                 {getOutputField("OB Amount Bank", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr2_amount_bank, "mt-3")}
                                 {getOutputField("OnBill Amount", "€ / month / " + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr2_onBill_amount, "mt-3")}
-                                {getOutputField("Bill Savings,", obr2_avg_calc_years + " Years /" + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr2_bill_savings, "mt-3")}
+                                {getOutputField("Bill Savings,", "€ / " + obr2_avg_calc_years + " Years /" + (selectedCase ? selectedCase.common_params['dwelling_count'] : "") + " dwell", obr2_bill_savings, "mt-3")}
                                 {getOutputField("Max OnBill,", "€ / month / " + dwell_count + " dwell", obr2_max_onBill, "mt-3")}
                             </Form>
                         </Card.Body>
