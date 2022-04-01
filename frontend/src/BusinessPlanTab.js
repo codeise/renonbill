@@ -167,8 +167,17 @@ const BusinessPlanTab = React.memo(function (props) {
                                                 denyButtonText: `No`,
                                             }).then((result) => {
                                                 if (result.isConfirmed) {
-                                                    console.log("test")
-                                                    deleteOperationalCost(dispatch, project_id, item.name)
+                                                    if (item.id === ocID - 1) {
+                                                        dispatch(keyValueUpdateAction("BusinessPlan_ocID", ocID - 1))
+                                                    }
+                                                    deleteOperationalCost(dispatch, project_id, item.name).then(() => {
+                                                        dispatch(keyValueUpdateAction(prefix + "operationalCostsValues", operationalCostsValues.filter(oc => {
+                                                            return oc.id !== item.id;
+                                                        }).map(oc => {
+                                                                return oc
+                                                            }
+                                                        )))
+                                                    })
                                                 }
                                             })
                                         }}><XCircle/></Button>
@@ -459,17 +468,13 @@ const BusinessPlanTab = React.memo(function (props) {
                                                                          denyButtonText: `No`,
                                                                      }).then((result) => {
                                                                          if (result.isConfirmed) {
+                                                                             if (item.id === investmentsID - 1) {
+                                                                                 dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", investmentsID - 1))
+                                                                             }
                                                                              deleteInvestment(dispatch, project_id, item.name).then(r => {
                                                                                  dispatch(keyValueUpdateAction(prefix + "investmentsValues", investmentsValues.filter(inv => { /* filter used for skipping deleted investments*/
-                                                                                     if (item.id === inv.id) {
-                                                                                         return false;
-                                                                                     }
-                                                                                     return true
+                                                                                     return item.id !== inv.id;
                                                                                  }).map(inv => {
-                                                                                     console.log("investmentsID",investmentsID)
-                                                                                     if (item.id === investmentsID-1) {
-                                                                                         dispatch(keyValueUpdateAction("BusinessPlan_investmentsID", investmentsID - 1))
-                                                                                     }
                                                                                      return {
                                                                                          id: inv.id,
                                                                                          name: inv.name,
