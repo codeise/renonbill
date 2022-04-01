@@ -8,7 +8,7 @@ import Form from "react-bootstrap/Form";
 import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
-import {conditionalRowStyles, project_styles} from "../common_styles";
+import {bpConditionalRowStyles, conditionalRowStyles, project_styles} from "../common_styles";
 import {fetchBpCaseData} from "./Case";
 import {fetchDbInvestmentValues} from "./Project";
 
@@ -297,7 +297,7 @@ const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
                        data={data}
                        customStyles={project_styles}
                        noHeader={true}
-                       conditionalRowStyles={conditionalRowStyles}
+                       conditionalRowStyles={bpConditionalRowStyles}
                        className="sliderTable"/>
         </Card>
     </React.Fragment>

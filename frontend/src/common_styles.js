@@ -152,6 +152,30 @@ const conditionalRowStyles = [
 
     },
 ]
+const bpConditionalRowStyles = [
+    {
+        when: row => row.case_order === "Total Energy Savings" || row.case_order === "Total Renovation Counts" ||
+            row.case_order === "TOTAL INVESTMENTS PER YEAR" || row.case_order === "Total Operational Costs" ||
+            row.case_order === "Total Revenues (€)" || row.case_order === "Total Net Profits (€)",
+        style: {
+            backgroundColor: "#dfdfdf",
+        },
+    },
+    {
+        when: row => row.case_order === "CUMULATED INVESTMENTS" || row.case_order === "CUMULATED INVESTMENTS"
+            || row.case_order === "Cumulated Net Profits (€)",
+        style: {
+            backgroundColor: "#dfdfdf",
+        },
+    },
+    {
+        when: row => row.name ==="Cumulated Investments and Costs"
+            || row.name ==="Cumulated Revenues",
+        style: {
+            backgroundColor: "#dfdfdf",
+        },
+    }
+]
 const conditionalDetailsCellStyles = [
     {
         when: row => row.planned_heating,
@@ -239,5 +263,6 @@ export {
     conditionalRowStyles,
     conditionalDetailsCellStyles,
     project_styles,
-    projectsStyles
+    projectsStyles,
+    bpConditionalRowStyles
 }
