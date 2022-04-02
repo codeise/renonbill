@@ -30,7 +30,7 @@ services:
       - renon_net
 
   backend:
-    image: ikimio/renon_backend:0.8
+    image: ikimio/renon_backend:0.9
     container_name: renonbill_backend_1
     command: bash -c "/code/entrypoint.sh"
     tty: true
