@@ -97,8 +97,8 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
                              oc_project_investments, max_scheme_year, financing_duration)
 
     calculate_results(bill_savings, cases, energy_savings, project, ui_output, unitary_costs, year)
-    calculate_on_bill_components(cases, ui_output, year)
-    calculate_energy_savings_generated(cases, energy_savings, ui_output, year)
+    calculate_on_bill_components(ordered_cases, ui_output, year)
+    calculate_energy_savings_generated(ordered_cases, energy_savings, ui_output, year)
     calculate_number_of_renovations(cases, ordered_cases, ui_output, year)
     calculate_investments(bp_project_investments, project, ui_output, year)
     revenue_values = calculate_revenue_values(cases, financing_duration, max_scheme_year, project, ui_output, year)
@@ -107,7 +107,7 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year,
                        len(bp_project_investments))
     calculate_cash_values(max_scheme_year, project, ui_output, year, oc_project_investments, bp_project_investments, cases)
-    calculate_energy_savings_total(cases, max_scheme_year, ui_output, year)
+    calculate_energy_savings_total(ordered_cases, max_scheme_year, ui_output, year)
     ui_output['graph_values'].append(ui_output['investments'][len(bp_project_investments) + 1])
     ui_output['graph_values'].append(ui_output['operational_costs'][len(oc_project_investments) + 1])
     ui_output['graph_values'].append(ui_output['revenues'][len(cases)])
@@ -125,13 +125,16 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
 
 
 def calculate_energy_savings_total(cases, max_scheme_year, ui_output, year):
+    case_list = []
+    for case in cases:
+        case_list.append(case)
     case_count = len(cases)
     for i in range(0, case_count):
         for j in range(1, year + 1):
-            for k in range(j, j + max_scheme_year):
+            for k in range(j, j + case_list[i].common_params["on_bill_scheme"]):
                 ui_output['energy_savings_total'][i][k] += ui_output['energy_savings_generated'][i][j]
     for i in range(0, case_count):
-        for j in range(1, max_scheme_year + year):
+        for j in range(1, case_list[i].common_params["on_bill_scheme"] + year):
             ui_output['energy_savings_total'][case_count][j] += ui_output['energy_savings_total'][i][j]
     for i in range(1, max_scheme_year + year):
         if i == 1:
