@@ -1,5 +1,9 @@
+import os
+
 from django.contrib.auth.models import User
-from django.http import Http404
+from django.http import Http404, HttpResponse
+from django.shortcuts import render
+from django.views import View
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -7,9 +11,54 @@ from rest_framework_simplejwt.exceptions import InvalidToken, TokenError, Authen
 from rest_framework_simplejwt.serializers import TokenRefreshSerializer, TokenObtainPairSerializer
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenViewBase
 
+import backend.settings
 from .models import Project, Case, Constants
 from .serializers import ProjectSerializer, CaseSerializer, ConstantsSerializer, CustomTokenObtainPairSerializer
 from django.utils.translation import gettext_lazy as _
+
+
+class ReactAppView(View):
+    def get(self, request):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(path)
+            with open(os.path.join(path, "index.html")) as file:
+                return HttpResponse(file.read())
+        except Exception as e:
+            return HttpResponse(e, status=404)
+
+
+class ReactAppView1(View):
+    def get(self, request, boo):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(boo)
+            with open(os.path.join(path, boo), 'rb') as file:
+                return HttpResponse(file.read())
+        except Exception as e:
+            return HttpResponse(e, status=404)
+
+
+class ReactAppView2(View):
+    def get(self, request, boo):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(boo)
+            with open(os.path.join(path, boo), 'rb') as file:
+                return HttpResponse(file.read(), content_type='application/javascript')
+        except Exception as e:
+            return HttpResponse(e, status=404)
+
+
+class ReactAppView3(View):
+    def get(self, request, boo):
+        path = os.path.join(backend.settings.BASE_DIR, "../", "frontend", "build")
+        try:
+            # return HttpResponse(boo)
+            with open(os.path.join(path, boo), 'rb') as file:
+                return HttpResponse(file.read(), content_type='text/css')
+        except Exception as e:
+            return HttpResponse(e, status=404)
 
 
 class CustomInvalidToken(AuthenticationFailed):
