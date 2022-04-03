@@ -411,14 +411,10 @@ def import_project(request):
     dict_cases = project_serializer.initial_data['cases']
     for dict_case in dict_cases:
         dict_case['project_id'] = project_id
-        bp_cases_to_add = []
-        for bp_case in dict_case["bp_cases"]:
-            bp_cases_to_add.append(BpCase(case_id=dict_case['id'], **bp_case))
-        BpCase.objects.bulk_create(bp_case)
-    case_serializer = CaseSerializer(data=dict_cases, many=True)
-    if case_serializer.is_valid():
-        case_serializer.save()
-
+        new_case = Case(project_id=project_id, common_params=dict_case['common_params'],
+                        current_params=dict_case['current_params'], planned_params=dict_case['planned_params'])
+        new_case.save()
+        dict_case['id'] = new_case.id
     new_investments = set()
     for bp_project in project_serializer.initial_data['bp_projects']:
         inv_name = bp_project['investment']["name"]
@@ -429,19 +425,34 @@ def import_project(request):
 
     BpInvestment.objects.bulk_create(investments_to_add)
 
+    for bp_project in project_serializer.initial_data['bp_projects']:
+        bp_project['investment']['id'] = BpInvestment.objects.get(name=bp_project['investment']["name"]).id
+
+    for oc_project in project_serializer.initial_data['oc_projects']:
+        oc_project['investment']['id'] = BpInvestment.objects.get(name=oc_project['investment']["name"]).id
+
+    for dict_case in dict_cases:
+        bp_cases_to_add = []
+        for bp_case in dict_case["bp_cases"]:
+            bp_cases_to_add.append(BpCase(case_id=dict_case['id'], year=bp_case['year'],
+                                          renovation_count=bp_case['renovation_count'],
+                                          government_subsidy=bp_case['government_subsidy']))
+        BpCase.objects.bulk_create(bp_cases_to_add)
+
     oc_projects_to_add = []
     for oc_project in project_serializer.initial_data["oc_projects"]:
         oc_projects_to_add.append(
-            OcProject(project_id=project_id, **oc_project)
+            OcProject(project_id=project_id, value=oc_project['value'], investment_id=oc_project['investment_id'])
         )
     OcProject.objects.bulk_create(oc_projects_to_add)
 
     bp_projects_to_add = []
     for bp_project in project_serializer.initial_data["bp_projects"]:
         bp_projects_to_add.append(
-            BpProject(project_id=project_id, **bp_project)
+            BpProject(project_id=project_id, year=bp_project['year'], value=bp_project['value'],
+                      investment_id=bp_project['investment_id'])
         )
-    OcProject.objects.bulk_create(oc_projects_to_add)
+    BpProject.objects.bulk_create(bp_projects_to_add)
 
     return HttpResponse({}, status=status.HTTP_200_OK)
 

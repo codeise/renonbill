@@ -62,19 +62,20 @@ class CaseSerializer(serializers.ModelSerializer):
         fields = ['id', 'project_id', 'common_params', 'current_params', 'planned_params', 'fixed_costs', 'bp_cases']
 
 
-class OcProjectSerializer(serializers.ModelSerializer):
-    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
-    investment_id = PrimaryKeyRelatedField(source='investment', queryset=BpInvestment.objects.all())
-
-    class Meta:
-        model = OcProject
-        fields = ['id', 'value', 'investment_id', 'project_id']
-
-
 class BpInvestmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = BpInvestment
         fields = ['id', 'name']
+
+
+class OcProjectSerializer(serializers.ModelSerializer):
+    project_id = PrimaryKeyRelatedField(source='project', queryset=Project.objects.all())
+    investment = BpInvestmentSerializer(many=False, read_only=True)
+    investment_id = PrimaryKeyRelatedField(source='investment', queryset=BpInvestment.objects.all())
+
+    class Meta:
+        model = OcProject
+        fields = ['id', 'value', 'investment_id', 'project_id', 'investment']
 
 
 class BpProjectsSerializer(serializers.ModelSerializer):
