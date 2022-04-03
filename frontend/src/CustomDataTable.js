@@ -4,8 +4,6 @@ import {Col} from "react-bootstrap";
 import {isOverflown} from "./commonFunctions";
 
 const CustomDataTable = ({columns, data}) => {
-    // const [initialScroll, setInitialScroll] = useState(true);
-
     function fixTableWidth() {
         let tableScrollPart = document.querySelector('.scroll-group')
         let overflown = isOverflown(tableScrollPart);
@@ -27,11 +25,7 @@ const CustomDataTable = ({columns, data}) => {
 
     return (
         <div className="mt-1 scroll-group container" id="table" style={{display: "block"}}
-             onScroll={() => {
-                 // if(initialScroll)
-                 fixTableWidth()
-                 // setInitialScroll(false)
-             }}>
+             onScroll={() => fixTableWidth()}>
             <Row className="border rounded-top pt-1 pb-1 investmentValuesHeaderRow"
                  style={{backgroundColor: '#e6ebff', fontSize: "0.85em", fontWeight: "500"}}>
                 {columns.map((item, index) => <Col key={index}>
