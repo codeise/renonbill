@@ -411,9 +411,37 @@ def import_project(request):
     dict_cases = project_serializer.initial_data['cases']
     for dict_case in dict_cases:
         dict_case['project_id'] = project_id
+        bp_cases_to_add = []
+        for bp_case in dict_case["bp_cases"]:
+            bp_cases_to_add.append(BpCase(case_id=dict_case['id'], **bp_case))
+        BpCase.objects.bulk_create(bp_case)
     case_serializer = CaseSerializer(data=dict_cases, many=True)
     if case_serializer.is_valid():
         case_serializer.save()
+
+    new_investments = set()
+    for bp_project in project_serializer.initial_data['bp_projects']:
+        inv_name = bp_project['investment']["name"]
+        new_investments.add(inv_name)
+    investments_to_add = []
+    for investment in new_investments.difference(set(BpInvestment.objects.all().values_list('name', flat=True))):
+        investments_to_add.append(BpInvestment(name=investment))
+
+    BpInvestment.objects.bulk_create(investments_to_add)
+
+    oc_projects_to_add = []
+    for oc_project in project_serializer.initial_data["oc_projects"]:
+        oc_projects_to_add.append(
+            OcProject(project_id=project_id, **oc_project)
+        )
+    OcProject.objects.bulk_create(oc_projects_to_add)
+
+    bp_projects_to_add = []
+    for bp_project in project_serializer.initial_data["bp_projects"]:
+        bp_projects_to_add.append(
+            BpProject(project_id=project_id, **bp_project)
+        )
+    OcProject.objects.bulk_create(oc_projects_to_add)
 
     return HttpResponse({}, status=status.HTTP_200_OK)
 

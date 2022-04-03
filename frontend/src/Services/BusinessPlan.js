@@ -1,16 +1,14 @@
-import {createObjectByYears, fetch, getCaretPosition, prepareInvestments} from "../commonFunctions";
-import {arrayItemUpdateAction, keyValueUpdateAction, prefixUpdateAction} from "../actions";
+import {createObjectByYears, fetch, getCaretPosition} from "../commonFunctions";
+import {arrayItemUpdateAction, keyValueUpdateAction} from "../actions";
 import {BASE_URL} from "../environment_vars";
 import TextInputControl from "../TextInputControl";
 import React from "react";
 import _ from 'lodash'
 import Form from "react-bootstrap/Form";
-import {Col} from "antd";
 import Card from "react-bootstrap/Card";
 import DataTable from "react-data-table-component";
-import {bpConditionalRowStyles, conditionalRowStyles, project_styles} from "../common_styles";
-import {fetchBpCaseData} from "./Case";
-import {fetchDbInvestmentValues} from "./Project";
+import {bpConditionalRowStyles, project_styles} from "../common_styles";
+import CustomDataTable from "../CustomDataTable";
 
 function addBpCases(dispatch, year_count, nrGsValues) {
     return fetch(BASE_URL + 'api/add_bp_cases/', 'POST', dispatch, {
@@ -271,7 +269,7 @@ const getRenovationsColumns = projectParamsBpYear => [{
 }))
 
 const BPTextField = ({
-                         prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
+                         prefix, dispatch, id, _key, item, toUpdate, elemID = null, onValChange = e => {
     }
                      }) => {
     return <Form.Control
@@ -283,7 +281,6 @@ const BPTextField = ({
         onChange={e => {
             dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
-            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
             onValChange(e)
         }}
     />
@@ -293,12 +290,8 @@ const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
     return <React.Fragment>
         {label ? <div className="mb-2">{label}</div> : null}
         <Card className={cardClassName}>
-            <DataTable columns={columns}
-                       data={data}
-                       customStyles={project_styles}
-                       noHeader={true}
-                       conditionalRowStyles={bpConditionalRowStyles}
-                       className="sliderTable"/>
+            <CustomDataTable columns={columns}
+                       data={data}/>
         </Card>
     </React.Fragment>
 }
