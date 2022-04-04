@@ -75,9 +75,14 @@ def format_output(ui_output):
     for dict_name in ["results", "on_bill_components", "energy_savings_generated", "investments", "operational_costs",
                       "revenues", "cash_values", "energy_savings_total"]:
         for selected_dict in formated_ui_output[dict_name]:
-            for key in selected_dict.keys():
-                if key != "name":
-                    selected_dict[key] = '{:,.0f}'.format(round(float(selected_dict[key]), 0))
+            if selected_dict["name"] == "Return on Investment (%)":
+                for key in selected_dict.keys():
+                    if key != "name":
+                        selected_dict[key] = '{:,.0f}'.format(round(float(selected_dict[key]), 0)) + "%"
+            else:
+                for key in selected_dict.keys():
+                    if key != "name":
+                        selected_dict[key] = '{:,.0f}'.format(round(float(selected_dict[key]), 0))
     return formated_ui_output
 
 
@@ -101,10 +106,10 @@ def calculate(project, cases, unitary_costs, bill_savings, energy_savings):
     calculate_energy_savings_generated(ordered_cases, energy_savings, ui_output, year)
     calculate_number_of_renovations(cases, ordered_cases, ui_output, year)
     calculate_investments(bp_project_investments, project, ui_output, year)
-    revenue_values = calculate_revenue_values(cases, financing_duration, max_scheme_year, project, ui_output, year)
+    revenue_values = calculate_revenue_values(ordered_cases, financing_duration, max_scheme_year, project, ui_output, year)
     calculate_operational_costs(cases, financing_duration, oc_project_investments, project, revenue_values, ui_output,
                                 year)
-    calculate_revenues(cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year,
+    calculate_revenues(ordered_cases, max_scheme_year, oc_project_investments, revenue_values, ui_output, year,
                        len(bp_project_investments))
     calculate_cash_values(max_scheme_year, project, ui_output, year, oc_project_investments, bp_project_investments, cases)
     calculate_energy_savings_total(ordered_cases, max_scheme_year, ui_output, year)
