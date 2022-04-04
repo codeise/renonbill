@@ -24,7 +24,7 @@ def initialize_ui_output(cases, year, bp_list, oc_list, max_scheme_year, financi
         'energy_savings_generated': [],
         'number_of_renovations': [],
         'investments': [
-            {'name': 'Intervention costs of all dwellings (also considering government schemes)'} |
+            {'name': 'Investment cost of interventions for all (€, deducting subventions)'} |
             dict.fromkeys(range(1, year + 1), 0),
         ],
         'operational_costs': [
@@ -77,7 +77,7 @@ def format_output(ui_output):
         for selected_dict in formated_ui_output[dict_name]:
             for key in selected_dict.keys():
                 if key != "name":
-                    selected_dict[key] = '{:,}'.format(int(float(selected_dict[key])))
+                    selected_dict[key] = '{:,.0f}'.format(round(float(selected_dict[key]), 0))
     return formated_ui_output
 
 

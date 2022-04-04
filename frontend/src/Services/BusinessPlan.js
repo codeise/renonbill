@@ -269,7 +269,7 @@ const getRenovationsColumns = projectParamsBpYear => [{
 }))
 
 const BPTextField = ({
-                         prefix, dispatch, id, _key, item, toUpdate, elemID = null, onValChange = e => {
+                         prefix, dispatch, id, _key, item, setFocus, toUpdate, elemID = null, onValChange = e => {
     }
                      }) => {
     return <Form.Control
@@ -281,17 +281,32 @@ const BPTextField = ({
         onChange={e => {
             dispatch(arrayItemUpdateAction(prefix + toUpdate, id,
                 _key, e.target.value))
+            setFocus({id: e.target.id, pos: getCaretPosition(document.getElementById(e.target.id))})
             onValChange(e)
         }}
     />
 };
 
+
 const BPDataTable = ({label, columns, data, cardClassName = ""}) => {
     return <React.Fragment>
         {label ? <div className="mb-2">{label}</div> : null}
         <Card className={cardClassName}>
-            <CustomDataTable columns={columns}
-                       data={data}/>
+            <DataTable columns={columns}
+                       data={data}
+                       customStyles={project_styles}
+                       noHeader={true}
+                       conditionalRowStyles={bpConditionalRowStyles}
+                       className="sliderTable"/>
+        </Card>
+    </React.Fragment>
+}
+
+const BPCustomDataTable = ({label, columns, data, cardClassName = ""}) => {
+    return <React.Fragment>
+        {label ? <div className="mb-2">{label}</div> : null}
+        <Card className={cardClassName}>
+            <CustomDataTable columns={columns} data={data} conditionalRowStyles={bpConditionalRowStyles}/>
         </Card>
     </React.Fragment>
 }
@@ -352,7 +367,8 @@ function deleteInvestment(dispatch, projectId, investmentName) {
         investment_name: investmentName,
     })
 }
-function deleteOperationalCost(dispatch, projectId, ocName){
+
+function deleteOperationalCost(dispatch, projectId, ocName) {
     return fetch(BASE_URL + 'api/delete_oc/', 'POST', dispatch, {
         project_id: projectId,
         oc_name: ocName,
@@ -384,5 +400,6 @@ export {
     getBPReportDataFromState,
     BPLabelTextbox,
     deleteInvestment,
-    deleteOperationalCost
+    deleteOperationalCost,
+    BPCustomDataTable
 }
