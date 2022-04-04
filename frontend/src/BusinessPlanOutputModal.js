@@ -101,19 +101,19 @@ const BusinessPlanOutputModal = React.memo(function (props) {
                                      data={getBPData(outputData.data?.cash_values ?? [], schemeYear, "name", true)}/>
                     </Col>
                     <Col sm="12" className="mt-5">
-                        <div className="mb-2">RenOnBill Pilot Program - P&L Analysis</div>
+                        <div className="mb-2">RenOnBill Pilot Program - Economic Analysis for Utility (levered)</div>
                         <div className="mb-3" align="center">
                             <Card>
-                                <ComposedChart width={900} height={360} data={graph_values}>
+                                <ComposedChart width={1200} height={360} data={graph_values}>
                                     <CartesianGrid strokeDasharray="3 3"
                                                    vertical={false}
                                                    horizontal={false}
                                     />
-                                    <XAxis dataKey="year" domain={[0, 'dataMax']}/>
-                                    <YAxis type="number" width={75} domain={['dataMin', 'dataMax']}
+                                    <XAxis dataKey="year" domain={[0, 'dataMax']} unit=" years"/>
+                                    <YAxis type="number" width={100} domain={['dataMin', 'dataMax']}
                                            tickFormatter={tick => {
                                                return tick.toLocaleString();
-                                           }}/>
+                                           }} unit=" €"/>
                                     <ReferenceLine y={0} stroke="#000"/>
                                     <Tooltip cursor={{strokeDasharray: '3 3'}} formatter={(value) => new Intl.NumberFormat('en').format(value)}/>
                                     <Legend />
