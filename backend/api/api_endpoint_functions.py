@@ -527,11 +527,11 @@ def reset_rating_data(request):
 def get_users_by_user_permissions(request, user_id):
     user = User.objects.filter(pk=user_id).get()
     if not user.is_superuser:
-        users = User.objects.filter(is_superuser=False)
+        return Response({}, status=status.HTTP_200_OK)
     else:
         users = User.objects.all()
-    serializer = UserSerializer(users, many=True)
-    return Response(serializer.data, status=status.HTTP_200_OK)
+        serializer = UserSerializer(users, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
 
 class RegisterView(APIView):
