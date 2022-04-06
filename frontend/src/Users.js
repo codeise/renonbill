@@ -131,7 +131,12 @@ function Users(props) {
 
     const fetchUsers = () => {
         return fetch(BASE_URL + 'api/users_by_user_permissions/' + current_user.data.id, "GET",
-            dispatch, {}, prefix + "users")
+            dispatch, {}, prefix + "users", data => {
+                if ((typeof data === 'object' && !Array.isArray(data) && data !== null) || !data) {
+                    return null;
+                }
+                return data;
+            })
     }
 
     useEffect(() => {
@@ -183,7 +188,7 @@ function Users(props) {
                     </Card.Body>
                 </Card>
 
-                <Table
+                {users && users.data ? <Table
                     title="Users"
                     data={users.data}
                     columns={columns}
@@ -192,7 +197,7 @@ function Users(props) {
                     theme="solarized"
                     actions={actions}
                     customStyles={tableStyles}
-                />
+                /> : null}
 
                 <Card style={{height: '100%'}} className="MuiPaper-elevation1 mt-4">
                     <Card.Body>
