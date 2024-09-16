@@ -1,3 +1,3 @@
-const BASE_URL = 'http://76.72.163.137:8000/'
+const BASE_URL = 'https://renonbill.codeise.com/'
 
 export {BASE_URL}

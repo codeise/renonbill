@@ -25,7 +25,7 @@ SECRET_KEY = '&%!wueklfds-rz$i0#(jfwsds!u8(!@i*^9q7rxyp8$ypcw%c0'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', 'renonbill.ikimio.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', '216.158.90.174', 'renonbill.codeise.com', '*']
 
 # Application definition
 
@@ -58,10 +58,7 @@ ROOT_URLCONF = 'backend.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [
-            os.path.join(BASE_DIR, '../', 'frontend', 'build'),
-            os.path.join(BASE_DIR, '../', 'frontend')
-        ],
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -84,10 +81,10 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'renonbill',
         'USER': 'renonbill',
-        #'HOST': 'localhost',
-        #'PORT': '54321',
-         'HOST': 'renonbill_db_1',
-         'PORT': '5432',
+        # 'HOST': 'localhost',
+        # 'PORT': '54321',
+        'HOST': 'renonbill_db_1',
+        'PORT': '5432',
         'PASSWORD': 'Renonbill303@',
         'CHARSET': 'utf8',
         'TEST': {
@@ -131,11 +128,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/2.2/howto/static-files/
 
 STATIC_URL = '/static/'
-STATICFILES_DIRS = (
-    os.path.join(BASE_DIR, "../", 'frontend'),
-    os.path.join(BASE_DIR, "../", 'frontend', "build"),
-    os.path.join(BASE_DIR, "../", 'frontend', "build", "static"),
-)
 
 REST_FRAMEWORK = {
     # Use Django's standard `django.contrib.auth` permissions,
@@ -154,14 +146,9 @@ REST_FRAMEWORK = {
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(days=30),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=60),
+    'ACCESS_TOKEN_LIFETIME': timedelta(days=180),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=360),
     'ROTATE_REFRESH_TOKENS': True,
 }
-# todo: check why this didn't work
-CORS_ALLOWED_ORIGINS = [
-    "http://127.0.0.1:3000"
-]
 CORS_ALLOW_ALL_ORIGINS = True
 DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
-UNAUTHORIZED_STATUS_CODE = 490

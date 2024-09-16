@@ -1,3 +1,3 @@
-const BASE_URL = 'https://renonbill.ikimio.com/'
+const BASE_URL = 'https://renonbill.codeise.com/'
 
 export {BASE_URL}

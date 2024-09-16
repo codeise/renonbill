@@ -1,10 +1,9 @@
-HTTP/2 400 
+HTTP/2 200 
 server: nginx
-date: Wed, 06 Sep 2023 10:21:39 GMT
-content-type: application/problem+json
-content-length: 144
-boulder-requester: 378132790
+date: Mon, 16 Sep 2024 10:04:13 GMT
+content-type: application/json
+content-length: 746
 cache-control: public, max-age=0, no-cache
-link: <https://acme-v02.api.letsencrypt.org/directory>;rel="index"
-replay-nonce: 5x-p0dvMklPO6cVDWx7dYTMgM2bQrlPSwM-PkfWYXPcl_H1m15k
+x-frame-options: DENY
+strict-transport-security: max-age=604800
 
