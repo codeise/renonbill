@@ -48,8 +48,8 @@ services:
     expose:
       - 3000
     environment:
-      - VIRTUAL_HOST=renonbill.codeise.com
-      - LETSENCRYPT_HOST=renonbill.codeise.com
+      - VIRTUAL_HOST=renonbill.ikimio.com
+      - LETSENCRYPT_HOST=renonbill.ikimio.com
       - LETSENCRYPT_EMAIL=borg@lappasoft.com
     networks:
       - renon_net
