@@ -1,5 +1,4 @@
 alembic==1.7.5
-api==0.0.7
 asgiref==3.3.4
 banal==1.0.6
 certifi==2021.5.30

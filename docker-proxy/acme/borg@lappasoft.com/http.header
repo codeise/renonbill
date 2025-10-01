@@ -1,8 +1,8 @@
 HTTP/2 200 
 server: nginx
-date: Mon, 16 Sep 2024 10:04:13 GMT
+date: Wed, 01 Oct 2025 07:17:27 GMT
 content-type: application/json
-content-length: 746
+content-length: 995
 cache-control: public, max-age=0, no-cache
 x-frame-options: DENY
 strict-transport-security: max-age=604800
