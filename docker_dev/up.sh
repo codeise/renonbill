@@ -1,2 +1,2 @@
 #!/bin/bash
-docker-compose -p renonbill up --build
+docker compose -p renonbill up --build

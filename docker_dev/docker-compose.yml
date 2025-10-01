@@ -23,7 +23,7 @@ services:
     secrets:
       - db-password
     ports:
-      - "54321:5432"
+      - "54323:5432"
     environment:
       - POSTGRES_DATABASE=renonbill
       - POSTGRES_USER=renonbill
